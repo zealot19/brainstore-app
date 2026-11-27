@@ -1,0 +1,21 @@
+{% load ui %}<div class="sheet" role="dialog" aria-modal="true" id="se"><div class="sh-h"><div class="h"><div class="eyebrow">Plan de bus · {{ o.code }}</div><h2 class="sh-t">{{ o.label }}</h2><div class="sh-s" id="se-n"></div></div><button class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="sh-b"><div class="se-tools"><button class="btn btn-s btn-sm" data-se="r+">{% ic "plus" %}Rangée</button><button class="btn btn-s btn-sm" data-se="r-">Retirer une rangée</button><button class="btn btn-s btn-sm" data-se="c+">{% ic "plus" %}Colonne</button><button class="btn btn-s btn-sm" data-se="c-">Retirer une colonne</button></div><p class="tiny" style="margin:10px 0 14px">Cliquez une case : siège → allée → chauffeur → porte → vide. Les sièges sont renumérotés automatiquement, de l'avant vers l'arrière.</p><div style="display:flex;justify-content:center"><div id="se-g"></div></div></div>
+<div class="sh-f"><div class="sp"></div><button class="btn btn-s" data-close>Annuler</button><button class="btn btn-p" id="se-ok">{% ic "check" %}Enregistrer le plan</button></div></div>
+<script type="application/json" id="se-data">{{ layout|jsonattr|safe }}</script>
+<script>
+(function(){
+  const root=document.getElementById("se");
+  let M=JSON.parse(document.getElementById("se-data").textContent).map(r=>r.map(x=>/^\d+$/.test(x)?"S":["C","P","_"].includes(x)?x:"."));
+  if(!M.length) M=[["C","_","_","P"],["S","S","_","S"]];
+  const NEXT={S:"_",_:"C",C:"P",P:".",".":"S"};
+  const W='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 10h5.6M14.9 10h5.6M12 15v6"/></svg>', D='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM14 12h.01"/></svg>';
+  const toLayout=()=>{let n=0;return M.map(r=>r.map(x=>x==="S"?String(++n):x));};
+  const paint=()=>{const L=toLayout(),w=M[0].length;const g=root.querySelector("#se-g");
+    g.innerHTML=`<div class="seatmap" style="grid-template-columns:repeat(${w},var(--seat))">${L.map((r,i)=>r.map((c,j)=>`<button type="button" class="seat ${/^\d+$/.test(c)?"free":c==="C"?"drv":c==="P"?"door":"gap edit"}" data-i="${i}" data-j="${j}" style="cursor:pointer">${/^\d+$/.test(c)?c:c==="C"?W:c==="P"?D:""}</button>`).join("")).join("")}</div>`;
+    const n=L.flat().filter(x=>/^\d+$/.test(x)).length; root.querySelector("#se-n").textContent=n+" sièges · "+M.length+" rangées";
+    g.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{M[+b.dataset.i][+b.dataset.j]=NEXT[M[+b.dataset.i][+b.dataset.j]];paint();});};
+  paint();
+  root.querySelectorAll("[data-se]").forEach(b=>b.onclick=()=>{const a=b.dataset.se,w=M[0].length;if(a==="r+")M.push(Array(w).fill("S"));if(a==="r-"&&M.length>1)M.pop();if(a==="c+"&&w<8)M.forEach(r=>r.push("S"));if(a==="c-"&&w>2)M.forEach(r=>r.pop());paint();});
+  root.querySelector("#se-ok").onclick=()=>BS.post("{% url 'bk-plans-editor' o.pk %}",{layout:JSON.stringify(toLayout())});
+})();
+</script>

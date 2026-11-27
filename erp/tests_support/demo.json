@@ -1,0 +1,3427 @@
+{
+ "functions": {
+  "ADMIN": {
+   "Paramétrage": [
+    "Consulter",
+    "Créer",
+    "Modifier"
+   ],
+   "Devises": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Agences": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Modèles de documents": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Éditer le fichier"
+   ],
+   "Profils": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Éditer les privilèges"
+   ],
+   "Utilisateurs": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Réinitialiser le mot de passe",
+    "Verrouiller / déverrouiller"
+   ],
+   "Modules": [
+    "Consulter",
+    "Installer / mettre à jour",
+    "Renouveler la licence",
+    "Désinstaller",
+    "Configurer"
+   ],
+   "Sauvegardes": [
+    "Consulter",
+    "Créer",
+    "Importer",
+    "Restaurer",
+    "Télécharger",
+    "Supprimer"
+   ],
+   "Import / Export": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Importer",
+    "Exporter"
+   ],
+   "Messagerie": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Tester"
+   ],
+   "Déclencheurs": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Historique": [
+    "Consulter",
+    "Exporter"
+   ],
+   "Réplication": [
+    "Consulter",
+    "Connexion",
+    "Exporter",
+    "Importer"
+   ],
+   "Maintenance": [
+    "Vider le cache",
+    "Vider les logs",
+    "Vider les brouillons"
+   ]
+  },
+  "HRPAYROLL": {
+   "Tableau de bord": [
+    "Consulter"
+   ],
+   "Paramétrage": [
+    "Consulter",
+    "Créer",
+    "Modifier"
+   ],
+   "Personnel": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Désactiver"
+   ],
+   "Personnel employé": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Suspendre",
+    "Arrêter le contrat"
+   ],
+   "Congés": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Rejeter",
+    "Invalider",
+    "Payer"
+   ],
+   "Absences": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Invalider"
+   ],
+   "Promotions": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Appliquer",
+    "Invalider"
+   ],
+   "Missions": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Payer"
+   ],
+   "Éléments de paie": [
+    "Consulter",
+    "Attribuer",
+    "Modifier"
+   ],
+   "Prêts / Avances": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Solder"
+   ],
+   "Salaires": [
+    "Consulter",
+    "Lancer la simulation",
+    "Valider",
+    "Invalider",
+    "Clôturer",
+    "Annuler la clôture",
+    "Supprimer",
+    "Bulletin de paie"
+   ],
+   "Paiements": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Invalider"
+   ],
+   "Rapports": [
+    "Consulter",
+    "Exporter",
+    "Télé-déclaration"
+   ]
+  },
+  "ACCOUNTING": {
+   "Plan comptable": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Journaux": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Écritures": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Lettrer"
+   ],
+   "États financiers": [
+    "Consulter",
+    "Exporter"
+   ],
+   "Clôture": [
+    "Clôturer l'exercice"
+   ]
+  },
+  "BUSINESS": {
+   "Clients": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Fournisseurs": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Articles": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Ventes": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider"
+   ],
+   "Achats": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider"
+   ],
+   "Caisses": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Banques": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ]
+  },
+  "BOOKING": {
+   "Bagages": [
+    "Ajouter un bagage",
+    "Annuler un bagage",
+    "Générer un ticket",
+    "Modifier le prix",
+    "Modifier un bagage",
+    "Retirer un bagage",
+    "Supprimer un bagage",
+    "Voir les archives"
+   ],
+   "Gestion des colis": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Encaisser",
+    "Livrer"
+   ],
+   "Réservations": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Annuler",
+    "Imprimer le ticket"
+   ],
+   "Statistique": [
+    "Consulter",
+    "Exporter"
+   ],
+   "Voyages": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Ouvrir",
+    "Clôturer"
+   ],
+   "Catégorie de prix": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Chartes de bus": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Commissions": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Comptes SMS": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Frais de route": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Gestion des sessions": [
+    "Ouvrir",
+    "Fermer",
+    "Consulter"
+   ],
+   "Stations": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Tarification": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Trajets": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Véhicules": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ]
+  }
+ },
+ "modules": [
+  {
+   "code": "ADMIN",
+   "nom": "Administration",
+   "version": "2.0.5",
+   "install": "2016-12-12",
+   "maj": "2017-11-30",
+   "licence": "",
+   "quotaMax": 1000,
+   "quotaAlert": 900,
+   "saveData": "Après 1 semaine",
+   "saveFiles": "Après 1 mois",
+   "system": true
+  },
+  {
+   "code": "ACCOUNTING",
+   "nom": "G-Accounting",
+   "version": "1.0.6",
+   "install": "2017-06-19",
+   "maj": "2018-02-22",
+   "licence": "2034-02-22",
+   "quotaMax": 500,
+   "quotaAlert": 450,
+   "saveData": "Après 1 semaine",
+   "saveFiles": "Jamais"
+  },
+  {
+   "code": "HRPAYROLL",
+   "nom": "G-HR & Payroll",
+   "version": "2.0.5",
+   "install": "2017-06-19",
+   "maj": "2020-09-24",
+   "licence": "2034-02-16",
+   "quotaMax": 500,
+   "quotaAlert": 450,
+   "saveData": "Après 1 semaine",
+   "saveFiles": "Après 1 mois"
+  },
+  {
+   "code": "BUSINESS",
+   "nom": "G-Business",
+   "version": "2.0.5",
+   "install": "2017-06-19",
+   "maj": "2017-11-30",
+   "licence": "2034-02-20",
+   "quotaMax": 500,
+   "quotaAlert": 450,
+   "saveData": "Après 2 semaines",
+   "saveFiles": "Jamais"
+  },
+  {
+   "code": "BOOKING",
+   "nom": "G-Booking",
+   "version": "2.0.4",
+   "install": "2017-06-19",
+   "maj": "2018-02-22",
+   "licence": "2034-02-20",
+   "quotaMax": 1000,
+   "quotaAlert": 900,
+   "saveData": "Après 1 semaine",
+   "saveFiles": "Après 1 mois"
+  }
+ ],
+ "profils": [
+  {
+   "nom": "ADMINISTRATEUR",
+   "statut": "Actif",
+   "description": "Accès complet à tous les modules.",
+   "privileges": {
+    "modules": [
+     "ADMIN",
+     "ACCOUNTING",
+     "HRPAYROLL",
+     "BUSINESS",
+     "BOOKING"
+    ],
+    "functions": {
+     "ADMIN": [
+      "Paramétrage",
+      "Devises",
+      "Agences",
+      "Modèles de documents",
+      "Profils",
+      "Utilisateurs",
+      "Modules",
+      "Sauvegardes",
+      "Import / Export",
+      "Messagerie",
+      "Déclencheurs",
+      "Historique",
+      "Réplication",
+      "Maintenance"
+     ],
+     "ACCOUNTING": [
+      "Plan comptable",
+      "Journaux",
+      "Écritures",
+      "États financiers",
+      "Clôture"
+     ],
+     "HRPAYROLL": [
+      "Tableau de bord",
+      "Paramétrage",
+      "Personnel",
+      "Personnel employé",
+      "Congés",
+      "Absences",
+      "Promotions",
+      "Missions",
+      "Éléments de paie",
+      "Prêts / Avances",
+      "Salaires",
+      "Paiements",
+      "Rapports"
+     ],
+     "BUSINESS": [
+      "Clients",
+      "Fournisseurs",
+      "Articles",
+      "Ventes",
+      "Achats",
+      "Caisses",
+      "Banques"
+     ],
+     "BOOKING": [
+      "Bagages",
+      "Gestion des colis",
+      "Réservations",
+      "Statistique",
+      "Voyages",
+      "Catégorie de prix",
+      "Chartes de bus",
+      "Commissions",
+      "Comptes SMS",
+      "Frais de route",
+      "Gestion des sessions",
+      "Stations",
+      "Tarification",
+      "Trajets",
+      "Véhicules"
+     ]
+    },
+    "privileges": {
+     "ADMIN/Paramétrage": [
+      "Consulter",
+      "Créer",
+      "Modifier"
+     ],
+     "ADMIN/Devises": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "ADMIN/Agences": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "ADMIN/Modèles de documents": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Éditer le fichier"
+     ],
+     "ADMIN/Profils": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Éditer les privilèges"
+     ],
+     "ADMIN/Utilisateurs": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Réinitialiser le mot de passe",
+      "Verrouiller / déverrouiller"
+     ],
+     "ADMIN/Modules": [
+      "Consulter",
+      "Installer / mettre à jour",
+      "Renouveler la licence",
+      "Désinstaller",
+      "Configurer"
+     ],
+     "ADMIN/Sauvegardes": [
+      "Consulter",
+      "Créer",
+      "Importer",
+      "Restaurer",
+      "Télécharger",
+      "Supprimer"
+     ],
+     "ADMIN/Import / Export": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Importer",
+      "Exporter"
+     ],
+     "ADMIN/Messagerie": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Tester"
+     ],
+     "ADMIN/Déclencheurs": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "ADMIN/Historique": [
+      "Consulter",
+      "Exporter"
+     ],
+     "ADMIN/Réplication": [
+      "Consulter",
+      "Connexion",
+      "Exporter",
+      "Importer"
+     ],
+     "ADMIN/Maintenance": [
+      "Vider le cache",
+      "Vider les logs",
+      "Vider les brouillons"
+     ],
+     "ACCOUNTING/Plan comptable": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "ACCOUNTING/Journaux": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "ACCOUNTING/Écritures": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Lettrer"
+     ],
+     "ACCOUNTING/États financiers": [
+      "Consulter",
+      "Exporter"
+     ],
+     "ACCOUNTING/Clôture": [
+      "Clôturer l'exercice"
+     ],
+     "HRPAYROLL/Tableau de bord": [
+      "Consulter"
+     ],
+     "HRPAYROLL/Paramétrage": [
+      "Consulter",
+      "Créer",
+      "Modifier"
+     ],
+     "HRPAYROLL/Personnel": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Désactiver"
+     ],
+     "HRPAYROLL/Personnel employé": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Suspendre",
+      "Arrêter le contrat"
+     ],
+     "HRPAYROLL/Congés": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Rejeter",
+      "Invalider",
+      "Payer"
+     ],
+     "HRPAYROLL/Absences": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Invalider"
+     ],
+     "HRPAYROLL/Promotions": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Appliquer",
+      "Invalider"
+     ],
+     "HRPAYROLL/Missions": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Payer"
+     ],
+     "HRPAYROLL/Éléments de paie": [
+      "Consulter",
+      "Attribuer",
+      "Modifier"
+     ],
+     "HRPAYROLL/Prêts / Avances": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Solder"
+     ],
+     "HRPAYROLL/Salaires": [
+      "Consulter",
+      "Lancer la simulation",
+      "Valider",
+      "Invalider",
+      "Clôturer",
+      "Annuler la clôture",
+      "Supprimer",
+      "Bulletin de paie"
+     ],
+     "HRPAYROLL/Paiements": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Invalider"
+     ],
+     "HRPAYROLL/Rapports": [
+      "Consulter",
+      "Exporter",
+      "Télé-déclaration"
+     ],
+     "BUSINESS/Clients": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BUSINESS/Fournisseurs": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BUSINESS/Articles": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BUSINESS/Ventes": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider"
+     ],
+     "BUSINESS/Achats": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider"
+     ],
+     "BUSINESS/Caisses": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BUSINESS/Banques": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Bagages": [
+      "Ajouter un bagage",
+      "Annuler un bagage",
+      "Générer un ticket",
+      "Modifier le prix",
+      "Modifier un bagage",
+      "Retirer un bagage",
+      "Supprimer un bagage",
+      "Voir les archives"
+     ],
+     "BOOKING/Gestion des colis": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Encaisser",
+      "Livrer"
+     ],
+     "BOOKING/Réservations": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Annuler",
+      "Imprimer le ticket"
+     ],
+     "BOOKING/Statistique": [
+      "Consulter",
+      "Exporter"
+     ],
+     "BOOKING/Voyages": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Ouvrir",
+      "Clôturer"
+     ],
+     "BOOKING/Catégorie de prix": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Chartes de bus": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Commissions": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Comptes SMS": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Frais de route": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Gestion des sessions": [
+      "Ouvrir",
+      "Fermer",
+      "Consulter"
+     ],
+     "BOOKING/Stations": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Tarification": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Trajets": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Véhicules": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "DRH",
+   "statut": "Actif",
+   "description": "Direction des ressources humaines.",
+   "privileges": {
+    "modules": [
+     "HRPAYROLL"
+    ],
+    "functions": {
+     "HRPAYROLL": [
+      "Tableau de bord",
+      "Paramétrage",
+      "Personnel",
+      "Personnel employé",
+      "Congés",
+      "Absences",
+      "Promotions",
+      "Missions",
+      "Éléments de paie",
+      "Prêts / Avances",
+      "Salaires",
+      "Paiements",
+      "Rapports"
+     ]
+    },
+    "privileges": {
+     "HRPAYROLL/Tableau de bord": [
+      "Consulter"
+     ],
+     "HRPAYROLL/Paramétrage": [
+      "Consulter",
+      "Créer",
+      "Modifier"
+     ],
+     "HRPAYROLL/Personnel": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Désactiver"
+     ],
+     "HRPAYROLL/Personnel employé": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Suspendre",
+      "Arrêter le contrat"
+     ],
+     "HRPAYROLL/Congés": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Rejeter",
+      "Invalider",
+      "Payer"
+     ],
+     "HRPAYROLL/Absences": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Invalider"
+     ],
+     "HRPAYROLL/Promotions": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Appliquer",
+      "Invalider"
+     ],
+     "HRPAYROLL/Missions": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Payer"
+     ],
+     "HRPAYROLL/Éléments de paie": [
+      "Consulter",
+      "Attribuer",
+      "Modifier"
+     ],
+     "HRPAYROLL/Prêts / Avances": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Solder"
+     ],
+     "HRPAYROLL/Salaires": [
+      "Consulter",
+      "Lancer la simulation",
+      "Valider",
+      "Invalider",
+      "Clôturer",
+      "Annuler la clôture",
+      "Supprimer",
+      "Bulletin de paie"
+     ],
+     "HRPAYROLL/Paiements": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Invalider"
+     ],
+     "HRPAYROLL/Rapports": [
+      "Consulter",
+      "Exporter",
+      "Télé-déclaration"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "DAF",
+   "statut": "Actif",
+   "description": "Direction administrative et financière.",
+   "privileges": {
+    "modules": [
+     "ACCOUNTING",
+     "HRPAYROLL"
+    ],
+    "functions": {
+     "ACCOUNTING": [
+      "Plan comptable",
+      "Journaux",
+      "Écritures",
+      "États financiers",
+      "Clôture"
+     ],
+     "HRPAYROLL": [
+      "Tableau de bord",
+      "Salaires",
+      "Paiements",
+      "Rapports"
+     ]
+    },
+    "privileges": {
+     "ACCOUNTING/Plan comptable": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "ACCOUNTING/Journaux": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "ACCOUNTING/Écritures": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Valider",
+      "Lettrer"
+     ],
+     "ACCOUNTING/États financiers": [
+      "Consulter",
+      "Exporter"
+     ],
+     "ACCOUNTING/Clôture": [
+      "Clôturer l'exercice"
+     ],
+     "HRPAYROLL/Tableau de bord": [
+      "Consulter"
+     ],
+     "HRPAYROLL/Salaires": [
+      "Consulter",
+      "Valider",
+      "Bulletin de paie"
+     ],
+     "HRPAYROLL/Paiements": [
+      "Consulter",
+      "Exporter",
+      "Valider"
+     ],
+     "HRPAYROLL/Rapports": [
+      "Consulter",
+      "Exporter"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "COMPTABLE",
+   "statut": "Actif",
+   "description": "Saisie et contrôle comptable.",
+   "privileges": {
+    "modules": [
+     "ACCOUNTING"
+    ],
+    "functions": {
+     "ACCOUNTING": [
+      "Plan comptable",
+      "Journaux",
+      "Écritures",
+      "États financiers"
+     ]
+    },
+    "privileges": {
+     "ACCOUNTING/Plan comptable": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Exporter"
+     ],
+     "ACCOUNTING/Journaux": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Exporter"
+     ],
+     "ACCOUNTING/Écritures": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Exporter"
+     ],
+     "ACCOUNTING/États financiers": [
+      "Consulter",
+      "Exporter"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "GUICHET",
+   "statut": "Actif",
+   "description": "Vente de tickets et bagages en agence.",
+   "privileges": {
+    "modules": [
+     "BOOKING"
+    ],
+    "functions": {
+     "BOOKING": [
+      "Bagages",
+      "Réservations",
+      "Voyages"
+     ]
+    },
+    "privileges": {
+     "BOOKING/Bagages": [
+      "Ajouter un bagage",
+      "Générer un ticket"
+     ],
+     "BOOKING/Réservations": [
+      "Consulter",
+      "Créer",
+      "Imprimer le ticket"
+     ],
+     "BOOKING/Voyages": [
+      "Consulter",
+      "Créer"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "CAISSIER AGENCE",
+   "statut": "Actif",
+   "description": "Encaissements et sessions de caisse.",
+   "privileges": {
+    "modules": [
+     "BOOKING"
+    ],
+    "functions": {
+     "BOOKING": [
+      "Gestion des sessions",
+      "Gestion des colis"
+     ]
+    },
+    "privileges": {
+     "BOOKING/Gestion des sessions": [
+      "Ouvrir",
+      "Fermer",
+      "Consulter"
+     ],
+     "BOOKING/Gestion des colis": [
+      "Consulter",
+      "Encaisser"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "CHEF D'AGENCE",
+   "statut": "Actif",
+   "description": "Supervision d'une agence.",
+   "privileges": {
+    "modules": [
+     "BOOKING"
+    ],
+    "functions": {
+     "BOOKING": [
+      "Bagages",
+      "Gestion des colis",
+      "Réservations",
+      "Statistique",
+      "Voyages",
+      "Catégorie de prix",
+      "Chartes de bus",
+      "Commissions",
+      "Comptes SMS",
+      "Frais de route",
+      "Gestion des sessions",
+      "Stations",
+      "Tarification",
+      "Trajets",
+      "Véhicules"
+     ]
+    },
+    "privileges": {
+     "BOOKING/Bagages": [
+      "Voir les archives"
+     ],
+     "BOOKING/Gestion des colis": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Réservations": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Statistique": [
+      "Consulter",
+      "Exporter"
+     ],
+     "BOOKING/Voyages": [
+      "Consulter",
+      "Exporter",
+      "Imprimer",
+      "Ouvrir",
+      "Clôturer"
+     ],
+     "BOOKING/Catégorie de prix": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Chartes de bus": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Commissions": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Comptes SMS": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Frais de route": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Gestion des sessions": [
+      "Ouvrir",
+      "Consulter"
+     ],
+     "BOOKING/Stations": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Tarification": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Trajets": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Véhicules": [
+      "Consulter",
+      "Exporter",
+      "Imprimer"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "CHEF DE PISTE",
+   "statut": "Actif",
+   "description": "Embarquement et départs.",
+   "privileges": {
+    "modules": [
+     "BOOKING"
+    ],
+    "functions": {
+     "BOOKING": [
+      "Voyages",
+      "Bagages"
+     ]
+    },
+    "privileges": {
+     "BOOKING/Voyages": [
+      "Consulter",
+      "Ouvrir",
+      "Clôturer"
+     ],
+     "BOOKING/Bagages": [
+      "Voir les archives"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "SERVICE TECHNIQUE",
+   "statut": "Actif",
+   "description": "Maintenance des véhicules.",
+   "privileges": {
+    "modules": [
+     "BOOKING"
+    ],
+    "functions": {
+     "BOOKING": [
+      "Véhicules",
+      "Frais de route"
+     ]
+    },
+    "privileges": {
+     "BOOKING/Véhicules": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ],
+     "BOOKING/Frais de route": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "COURRIER (RÉCEPTION)",
+   "statut": "Actif",
+   "description": "Réception des colis.",
+   "privileges": {
+    "modules": [
+     "BOOKING"
+    ],
+    "functions": {
+     "BOOKING": [
+      "Gestion des colis"
+     ]
+    },
+    "privileges": {
+     "BOOKING/Gestion des colis": [
+      "Consulter",
+      "Livrer"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "COURRIER (ENVOI)",
+   "statut": "Actif",
+   "description": "Expédition des colis.",
+   "privileges": {
+    "modules": [
+     "BOOKING"
+    ],
+    "functions": {
+     "BOOKING": [
+      "Gestion des colis"
+     ]
+    },
+    "privileges": {
+     "BOOKING/Gestion des colis": [
+      "Consulter",
+      "Créer",
+      "Encaisser"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "CHEF COURRIER",
+   "statut": "Actif",
+   "description": "Responsable de la messagerie colis.",
+   "privileges": {
+    "modules": [
+     "BOOKING"
+    ],
+    "functions": {
+     "BOOKING": [
+      "Gestion des colis",
+      "Statistique"
+     ]
+    },
+    "privileges": {
+     "BOOKING/Gestion des colis": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Encaisser",
+      "Livrer"
+     ],
+     "BOOKING/Statistique": [
+      "Consulter",
+      "Exporter"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "INFORMATICIEN",
+   "statut": "Inactif",
+   "description": "Support informatique (ancien profil).",
+   "privileges": {
+    "modules": [
+     "ADMIN"
+    ],
+    "functions": {
+     "ADMIN": [
+      "Utilisateurs",
+      "Sauvegardes",
+      "Historique"
+     ]
+    },
+    "privileges": {
+     "ADMIN/Utilisateurs": [
+      "Consulter",
+      "Créer",
+      "Modifier",
+      "Supprimer",
+      "Exporter",
+      "Imprimer",
+      "Réinitialiser le mot de passe",
+      "Verrouiller / déverrouiller"
+     ],
+     "ADMIN/Sauvegardes": [
+      "Consulter",
+      "Créer",
+      "Importer",
+      "Restaurer",
+      "Télécharger",
+      "Supprimer"
+     ],
+     "ADMIN/Historique": [
+      "Consulter",
+      "Exporter"
+     ]
+    }
+   }
+  },
+  {
+   "nom": "ASSISTANCE",
+   "statut": "Inactif",
+   "description": "Assistance éditeur.",
+   "privileges": {
+    "modules": [
+     "ADMIN"
+    ],
+    "functions": {
+     "ADMIN": [
+      "Historique",
+      "Réplication"
+     ]
+    },
+    "privileges": {
+     "ADMIN/Historique": [
+      "Consulter"
+     ],
+     "ADMIN/Réplication": [
+      "Consulter"
+     ]
+    }
+   }
+  }
+ ],
+ "users": [
+  {
+   "id": "us0",
+   "civilite": "M.",
+   "nom": "ADMIN",
+   "prenom": "",
+   "matricule": "USE001",
+   "fonction": "Administrateur système",
+   "dateNaissance": "1990-08-21",
+   "lieu": "Yaoundé",
+   "emailPro": "admin@transport-express.cm",
+   "telPro": "+237 669 44 10 82",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Oui",
+   "login": "admin",
+   "motDePasse": "",
+   "profils": [
+    "ADMINISTRATEUR"
+   ],
+   "agence": "SIEGE",
+   "agences": [
+    "SIEGE",
+    "DLA",
+    "YDE"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-04 11:33",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us1",
+   "civilite": "M.",
+   "nom": "NOUROUDDINE",
+   "prenom": "Ahmadou",
+   "matricule": "USE002",
+   "fonction": "Chef d'agence",
+   "dateNaissance": "1972-07-07",
+   "lieu": "Garoua",
+   "emailPro": "nourouddine@transport-express.cm",
+   "telPro": "+237 658 32 15 34",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "nourouddine",
+   "motDePasse": "",
+   "profils": [
+    "CHEF D'AGENCE",
+    "GUICHET"
+   ],
+   "agence": "BTA",
+   "agences": [
+    "BTA"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-04 09:35",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us2",
+   "civilite": "Mme",
+   "nom": "KHINALE",
+   "prenom": "Brigitte",
+   "matricule": "USE003",
+   "fonction": "Directrice RH",
+   "dateNaissance": "1993-02-21",
+   "lieu": "Yaoundé",
+   "emailPro": "bkhinale@transport-express.cm",
+   "telPro": "+237 653 74 11 46",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "bkhinale",
+   "motDePasse": "",
+   "profils": [
+    "DRH"
+   ],
+   "agence": "SIEGE",
+   "agences": [
+    "SIEGE",
+    "DLA",
+    "YDE"
+   ],
+   "langue": "Français",
+   "modulePrefere": "HRPAYROLL",
+   "derniereConnexion": "2026-11-10 11:16",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us3",
+   "civilite": "Mme",
+   "nom": "KOMPANE",
+   "prenom": "Marie",
+   "matricule": "USE004",
+   "fonction": "Comptable",
+   "dateNaissance": "1981-02-23",
+   "lieu": "Garoua",
+   "emailPro": "mkompane@transport-express.cm",
+   "telPro": "+237 697 52 66 75",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "mkompane",
+   "motDePasse": "",
+   "profils": [
+    "COMPTABLE"
+   ],
+   "agence": "SIEGE",
+   "agences": [
+    "SIEGE",
+    "DLA",
+    "YDE"
+   ],
+   "langue": "Français",
+   "modulePrefere": "ACCOUNTING",
+   "derniereConnexion": "2026-11-07 11:05",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us4",
+   "civilite": "M.",
+   "nom": "SAMBO",
+   "prenom": "Samuel",
+   "matricule": "USE005",
+   "fonction": "Guichetier",
+   "dateNaissance": "1984-12-28",
+   "lieu": "Garoua",
+   "emailPro": "samsam@transport-express.cm",
+   "telPro": "+237 698 89 48 83",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "samsam",
+   "motDePasse": "",
+   "profils": [
+    "GUICHET"
+   ],
+   "agence": "DLA",
+   "agences": [
+    "DLA"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-12 16:14",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us5",
+   "civilite": "M.",
+   "nom": "YAYA",
+   "prenom": "Abdoulbagui",
+   "matricule": "USE006",
+   "fonction": "Caissier",
+   "dateNaissance": "1972-10-28",
+   "lieu": "Douala",
+   "emailPro": "yabdoulbagui@transport-express.cm",
+   "telPro": "+237 694 29 89 51",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "yabdoulbagui",
+   "motDePasse": "",
+   "profils": [
+    "CAISSIER AGENCE"
+   ],
+   "agence": "GRB",
+   "agences": [
+    "GRB"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-08 18:51",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us6",
+   "civilite": "Mme",
+   "nom": "AHISATOU",
+   "prenom": "Suaibu",
+   "matricule": "USE007",
+   "fonction": "Comptable agence",
+   "dateNaissance": "1977-08-05",
+   "lieu": "Yaoundé",
+   "emailPro": "asuaibu@transport-express.cm",
+   "telPro": "+237 657 29 58 92",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "asuaibu",
+   "motDePasse": "",
+   "profils": [
+    "COMPTABLE",
+    "SERVICE TECHNIQUE"
+   ],
+   "agence": "BTA",
+   "agences": [
+    "BTA"
+   ],
+   "langue": "Français",
+   "modulePrefere": "ACCOUNTING",
+   "derniereConnexion": "2026-11-16 19:02",
+   "echecs": 5,
+   "statut": "Verrouillé"
+  },
+  {
+   "id": "us7",
+   "civilite": "Mme",
+   "nom": "IMANE",
+   "prenom": "Golda",
+   "matricule": "USE008",
+   "fonction": "Comptable",
+   "dateNaissance": "1971-07-14",
+   "lieu": "Bertoua",
+   "emailPro": "igolda@transport-express.cm",
+   "telPro": "+237 661 15 88 55",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "igolda",
+   "motDePasse": "",
+   "profils": [
+    "COMPTABLE"
+   ],
+   "agence": "YDE",
+   "agences": [
+    "YDE"
+   ],
+   "langue": "Français",
+   "modulePrefere": "ACCOUNTING",
+   "derniereConnexion": "2026-11-09 17:33",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us8",
+   "civilite": "M.",
+   "nom": "MASSOU",
+   "prenom": "Yannick",
+   "matricule": "USE009",
+   "fonction": "Développeur",
+   "dateNaissance": "1983-01-24",
+   "lieu": "Yaoundé",
+   "emailPro": "ymassou@transport-express.cm",
+   "telPro": "+237 692 94 39 43",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Oui",
+   "login": "ymassou",
+   "motDePasse": "",
+   "profils": [
+    "ADMINISTRATEUR"
+   ],
+   "agence": "SIEGE",
+   "agences": [
+    "SIEGE",
+    "DLA",
+    "YDE"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-09 17:09",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us9",
+   "civilite": "M.",
+   "nom": "ETOUNDI",
+   "prenom": "Serge",
+   "matricule": "USE010",
+   "fonction": "Chef de piste",
+   "dateNaissance": "1972-03-05",
+   "lieu": "Bertoua",
+   "emailPro": "setoundi@transport-express.cm",
+   "telPro": "+237 690 71 78 72",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "setoundi",
+   "motDePasse": "",
+   "profils": [
+    "CHEF DE PISTE"
+   ],
+   "agence": "YDE",
+   "agences": [
+    "YDE"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-13 16:17",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us10",
+   "civilite": "Mme",
+   "nom": "NGO BIYONG",
+   "prenom": "Clarisse",
+   "matricule": "USE011",
+   "fonction": "Agent courrier",
+   "dateNaissance": "1994-04-12",
+   "lieu": "Garoua",
+   "emailPro": "cngobiyong@transport-express.cm",
+   "telPro": "+237 653 95 46 43",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "cngobiyong",
+   "motDePasse": "",
+   "profils": [
+    "COURRIER (ENVOI)"
+   ],
+   "agence": "DLA",
+   "agences": [
+    "DLA"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-15 10:42",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us11",
+   "civilite": "M.",
+   "nom": "TCHAMBA",
+   "prenom": "Roland",
+   "matricule": "USE012",
+   "fonction": "DAF",
+   "dateNaissance": "1972-05-24",
+   "lieu": "Bertoua",
+   "emailPro": "rtchamba@transport-express.cm",
+   "telPro": "+237 656 19 72 10",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "rtchamba",
+   "motDePasse": "",
+   "profils": [
+    "DAF"
+   ],
+   "agence": "SIEGE",
+   "agences": [
+    "SIEGE",
+    "DLA",
+    "YDE"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-15 13:49",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us12",
+   "civilite": "Mme",
+   "nom": "ABENA",
+   "prenom": "Odette",
+   "matricule": "USE013",
+   "fonction": "Agent courrier",
+   "dateNaissance": "1992-02-10",
+   "lieu": "Garoua",
+   "emailPro": "oabena@transport-express.cm",
+   "telPro": "+237 690 60 88 68",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "oabena",
+   "motDePasse": "",
+   "profils": [
+    "COURRIER (RÉCEPTION)"
+   ],
+   "agence": "BAF",
+   "agences": [
+    "BAF"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-12 14:22",
+   "echecs": 0,
+   "statut": "Actif"
+  },
+  {
+   "id": "us13",
+   "civilite": "M.",
+   "nom": "FOUDA",
+   "prenom": "Arnaud",
+   "matricule": "USE014",
+   "fonction": "Technicien",
+   "dateNaissance": "1990-05-03",
+   "lieu": "Garoua",
+   "emailPro": "afouda@transport-express.cm",
+   "telPro": "+237 663 77 42 95",
+   "emailPerso": "",
+   "telPerso": "",
+   "adresse": "",
+   "superAdmin": "Non",
+   "login": "afouda",
+   "motDePasse": "",
+   "profils": [
+    "SERVICE TECHNIQUE"
+   ],
+   "agence": "BTRI",
+   "agences": [
+    "BTRI"
+   ],
+   "langue": "Français",
+   "modulePrefere": "BOOKING",
+   "derniereConnexion": "2026-11-11 12:31",
+   "echecs": 0,
+   "statut": "Inactif"
+  }
+ ],
+ "agences": [
+  {
+   "id": "ag0",
+   "cigle": "SIEGE",
+   "nom": "Siège social",
+   "pays": "Cameroun",
+   "ville": "Douala",
+   "telephone": "+237 233 410 54 42",
+   "email": "siege@transport-express.cm",
+   "adresse": "Quartier administratif, Douala",
+   "statut": "Active"
+  },
+  {
+   "id": "ag1",
+   "cigle": "DLA",
+   "nom": "Douala",
+   "pays": "Cameroun",
+   "ville": "Douala",
+   "telephone": "+237 233 421 24 90",
+   "email": "dla@transport-express.cm",
+   "adresse": "Quartier administratif, Douala",
+   "statut": "Active"
+  },
+  {
+   "id": "ag2",
+   "cigle": "YDE",
+   "nom": "Yaoundé",
+   "pays": "Cameroun",
+   "ville": "Yaoundé",
+   "telephone": "+237 233 491 78 36",
+   "email": "yde@transport-express.cm",
+   "adresse": "Quartier administratif, Yaoundé",
+   "statut": "Active"
+  },
+  {
+   "id": "ag3",
+   "cigle": "BTA",
+   "nom": "Bertoua",
+   "pays": "Cameroun",
+   "ville": "Bertoua",
+   "telephone": "+237 233 480 68 11",
+   "email": "bta@transport-express.cm",
+   "adresse": "Gare routière, Bertoua",
+   "statut": "Active"
+  },
+  {
+   "id": "ag4",
+   "cigle": "BTRI",
+   "nom": "Batouri",
+   "pays": "Cameroun",
+   "ville": "Batouri",
+   "telephone": "+237 233 477 23 35",
+   "email": "btri@transport-express.cm",
+   "adresse": "Gare routière, Batouri",
+   "statut": "Active"
+  },
+  {
+   "id": "ag5",
+   "cigle": "GRB",
+   "nom": "Garoua-Boulaï",
+   "pays": "Cameroun",
+   "ville": "Garoua-Boulaï",
+   "telephone": "+237 233 493 14 27",
+   "email": "grb@transport-express.cm",
+   "adresse": "Quartier administratif, Garoua-Boulaï",
+   "statut": "Active"
+  },
+  {
+   "id": "ag6",
+   "cigle": "BAF",
+   "nom": "Bafoussam",
+   "pays": "Cameroun",
+   "ville": "Bafoussam",
+   "telephone": "+237 233 417 11 77",
+   "email": "baf@transport-express.cm",
+   "adresse": "Carrefour principal, Bafoussam",
+   "statut": "Active"
+  },
+  {
+   "id": "ag7",
+   "cigle": "NGD",
+   "nom": "Ngaoundéré",
+   "pays": "Cameroun",
+   "ville": "Ngaoundéré",
+   "telephone": "+237 233 490 39 36",
+   "email": "ngd@transport-express.cm",
+   "adresse": "Carrefour principal, Ngaoundéré",
+   "statut": "Active"
+  },
+  {
+   "id": "ag8",
+   "cigle": "BETARE",
+   "nom": "Bétaré-Oya",
+   "pays": "Cameroun",
+   "ville": "Bétaré-Oya",
+   "telephone": "+237 233 498 90 98",
+   "email": "betare@transport-express.cm",
+   "adresse": "Gare routière, Bétaré-Oya",
+   "statut": "Active"
+  },
+  {
+   "id": "ag9",
+   "cigle": "MANPANG",
+   "nom": "Mampang",
+   "pays": "Cameroun",
+   "ville": "Mampang",
+   "telephone": "+237 233 412 43 84",
+   "email": "manpang@transport-express.cm",
+   "adresse": "Quartier administratif, Mampang",
+   "statut": "Inactive"
+  }
+ ],
+ "devises": [
+  {
+   "id": "dv0",
+   "nom": "Franc CFA (BEAC)",
+   "symbole": "XAF",
+   "taux": 1,
+   "locale": "Oui"
+  },
+  {
+   "id": "dv1",
+   "nom": "Euro",
+   "symbole": "EUR",
+   "taux": 655.957,
+   "locale": "Non"
+  },
+  {
+   "id": "dv2",
+   "nom": "Dollar américain",
+   "symbole": "USD",
+   "taux": 550,
+   "locale": "Non"
+  },
+  {
+   "id": "dv3",
+   "nom": "Livre sterling",
+   "symbole": "GBP",
+   "taux": 900,
+   "locale": "Non"
+  },
+  {
+   "id": "dv4",
+   "nom": "Naira",
+   "symbole": "NGN",
+   "taux": 0.38,
+   "locale": "Non"
+  }
+ ],
+ "modeles": [
+  {
+   "id": "md0",
+   "type": "ENTETE",
+   "module": "ADMIN",
+   "libelle": "Entête de page standard",
+   "agence": "",
+   "depuis": "",
+   "entete": "",
+   "pied": "",
+   "parametres": "orientation=paysage;marges=10",
+   "largeur": 750,
+   "longueur": 120,
+   "utilisateurs": [
+    "admin"
+   ],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Entête de page standard</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md1",
+   "type": "PIED",
+   "module": "ADMIN",
+   "libelle": "Pied de page standard",
+   "agence": "",
+   "depuis": "",
+   "entete": "",
+   "pied": "",
+   "parametres": "orientation=paysage;marges=10",
+   "largeur": 750,
+   "longueur": 60,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Pied de page standard</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md2",
+   "type": "BUSCOLFISC",
+   "module": "BOOKING",
+   "libelle": "État de colis / courrier",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=paysage;marges=10",
+   "largeur": 1440,
+   "longueur": 763,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>État de colis / courrier</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md3",
+   "type": "BUSLISTECOLISAGE",
+   "module": "BOOKING",
+   "libelle": "Manifeste des colis (Expert)",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 900,
+   "utilisateurs": [
+    "admin"
+   ],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Manifeste des colis (Expert)</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md4",
+   "type": "BUSLISTESESSION",
+   "module": "BOOKING",
+   "libelle": "Journaux de vente",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 900,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Journaux de vente</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md5",
+   "type": "BUSTRATRESOR",
+   "module": "BOOKING",
+   "libelle": "État encaissement des transits",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 900,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>État encaissement des transits</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md6",
+   "type": "BUSCTRLVOY",
+   "module": "BOOKING",
+   "libelle": "Fiche de suivi automobile",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 900,
+   "utilisateurs": [
+    "admin"
+   ],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Fiche de suivi automobile</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md7",
+   "type": "BUSBAGTCK",
+   "module": "BOOKING",
+   "libelle": "Étiquettes bagage",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=paysage;marges=10",
+   "largeur": 750,
+   "longueur": 250,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Étiquettes bagage</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md8",
+   "type": "BUSMANIFEST",
+   "module": "BOOKING",
+   "libelle": "Bordereau des transitaires",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 900,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Bordereau des transitaires</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md9",
+   "type": "BUSMANIFEST",
+   "module": "BOOKING",
+   "libelle": "Fiche de contrôle embarquement",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 1025,
+   "utilisateurs": [
+    "admin"
+   ],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Fiche de contrôle embarquement</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md10",
+   "type": "BUSRESTCK",
+   "module": "BOOKING",
+   "libelle": "Ticket réservation (réduit)",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=paysage;marges=10",
+   "largeur": 850,
+   "longueur": 250,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Ticket réservation (réduit)</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md11",
+   "type": "BUSANALYSE",
+   "module": "BOOKING",
+   "libelle": "Analyse des retenues financières",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=paysage;marges=10",
+   "largeur": 1500,
+   "longueur": 750,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Analyse des retenues financières</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md12",
+   "type": "PAYMENT",
+   "module": "HRPAYROLL",
+   "libelle": "Personnel — paiement caisse",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 1000,
+   "utilisateurs": [
+    "admin"
+   ],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Personnel — paiement caisse</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md13",
+   "type": "PAYMENT",
+   "module": "HRPAYROLL",
+   "libelle": "Ordre de virement",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 1000,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Ordre de virement</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md14",
+   "type": "BULLETIN",
+   "module": "HRPAYROLL",
+   "libelle": "Bulletin de paie",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 1060,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Bulletin de paie</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md15",
+   "type": "CONTRAT",
+   "module": "HRPAYROLL",
+   "libelle": "Contrat de travail CDI",
+   "agence": "YDE",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 1060,
+   "utilisateurs": [
+    "admin"
+   ],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Contrat de travail CDI</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md16",
+   "type": "FACTURE",
+   "module": "BUSINESS",
+   "libelle": "Facture client",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=portrait;marges=10",
+   "largeur": 750,
+   "longueur": 1060,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Facture client</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  },
+  {
+   "id": "md17",
+   "type": "JOURNAL",
+   "module": "ACCOUNTING",
+   "libelle": "Journal comptable",
+   "agence": "",
+   "depuis": "",
+   "entete": "md0",
+   "pied": "md1",
+   "parametres": "orientation=paysage;marges=10",
+   "largeur": 1060,
+   "longueur": 750,
+   "utilisateurs": [],
+   "source": "<header class=\"doc-h\">\n  <img src=\"{{entreprise.logo}}\" alt=\"\">\n  <div>\n    <b>{{entreprise.nom}}</b>\n    <span>{{entreprise.adresse}} · {{entreprise.telephone}}</span>\n    <span>NIU {{entreprise.niu}} · RC {{entreprise.rccm}}</span>\n  </div>\n</header>\n<h1>Journal comptable</h1>\n<p>Agence : {{agence.nom}} · Édité le {{date}} par {{utilisateur.nom}}</p>\n{{contenu}}\n<footer>{{entreprise.nom}} — {{entreprise.siteweb}}</footer>"
+  }
+ ],
+ "routines": [
+  {
+   "id": "rt0",
+   "module": "BOOKING",
+   "libelle": "Importer les véhicules",
+   "table": "bus_vehicules",
+   "parents": "",
+   "enfants": "",
+   "entetes": "Immatriculation,Marque,Modele,Places,Annee",
+   "defauts": "bus_vehicules.actif=1",
+   "champs": [
+    {
+     "colonne": "Immatriculation",
+     "champ": "bus_vehicules.immatriculation"
+    },
+    {
+     "colonne": "Marque",
+     "champ": "bus_vehicules.marque"
+    },
+    {
+     "colonne": "Modele",
+     "champ": "bus_vehicules.modele"
+    },
+    {
+     "colonne": "Places",
+     "champ": "bus_vehicules.places"
+    },
+    {
+     "colonne": "Annee",
+     "champ": "bus_vehicules.annee"
+    }
+   ],
+   "derniere": "2026-10-02"
+  },
+  {
+   "id": "rt1",
+   "module": "HRPAYROLL",
+   "libelle": "Importer le timesheet",
+   "table": "sal_etats",
+   "parents": "sal_personnels",
+   "enfants": "",
+   "entetes": "Matricule,Date,Arrivee,Depart",
+   "defauts": "",
+   "champs": [
+    {
+     "colonne": "Matricule",
+     "champ": "sal_etats.matricule"
+    },
+    {
+     "colonne": "Date",
+     "champ": "sal_etats.date"
+    },
+    {
+     "colonne": "Arrivee",
+     "champ": "sal_etats.arrivee"
+    },
+    {
+     "colonne": "Depart",
+     "champ": "sal_etats.depart"
+    }
+   ],
+   "derniere": "2026-11-03"
+  },
+  {
+   "id": "rt2",
+   "module": "HRPAYROLL",
+   "libelle": "Importer les contrats",
+   "table": "sal_contrats",
+   "parents": "sal_personnels,sal_postes,sal_services",
+   "enfants": "sal_contrat_elements",
+   "entetes": "Matricule,Type,Debut,Fin,Poste,Service,Agence,SalaireBase",
+   "defauts": "sal_contrats.statut=1",
+   "champs": [
+    {
+     "colonne": "Matricule",
+     "champ": "sal_contrats.matricule"
+    },
+    {
+     "colonne": "Type",
+     "champ": "sal_contrats.type"
+    },
+    {
+     "colonne": "Debut",
+     "champ": "sal_contrats.debut"
+    },
+    {
+     "colonne": "Fin",
+     "champ": "sal_contrats.fin"
+    },
+    {
+     "colonne": "Poste",
+     "champ": "sal_contrats.poste"
+    },
+    {
+     "colonne": "Service",
+     "champ": "sal_contrats.service"
+    },
+    {
+     "colonne": "Agence",
+     "champ": "sal_contrats.agence"
+    },
+    {
+     "colonne": "SalaireBase",
+     "champ": "sal_contrats.salairebase"
+    }
+   ],
+   "derniere": "2026-10-04"
+  },
+  {
+   "id": "rt3",
+   "module": "ADMIN",
+   "libelle": "Importer les routines",
+   "table": "std_routines",
+   "parents": "",
+   "enfants": "",
+   "entetes": "Module,Libelle,Table,Entetes",
+   "defauts": "",
+   "champs": [
+    {
+     "colonne": "Module",
+     "champ": "std_routines.module"
+    },
+    {
+     "colonne": "Libelle",
+     "champ": "std_routines.libelle"
+    },
+    {
+     "colonne": "Table",
+     "champ": "std_routines.table"
+    },
+    {
+     "colonne": "Entetes",
+     "champ": "std_routines.entetes"
+    }
+   ],
+   "derniere": "2026-11-05"
+  },
+  {
+   "id": "rt4",
+   "module": "HRPAYROLL",
+   "libelle": "Importer le personnel",
+   "table": "sal_personnels",
+   "parents": "",
+   "enfants": "sal_enfants",
+   "entetes": "Matricule,Nom,Prenom,Sexe,Datenaiss,Lieunaiss,Sit_fam,Nb_enfant,Pays,National,Detail,Tel1,Tel2,Email1,Email2,Adresse,No_cni,Dateexp_cni,Datedel_cni,Lieu_cni,Cnps_matricule,Cnps_dateim,Cnps_centre",
+   "defauts": "sal_personnels.datecreation=now(),sal_personnels.id_user=1",
+   "champs": [
+    {
+     "colonne": "Matricule",
+     "champ": "sal_personnels.matricule"
+    },
+    {
+     "colonne": "Nom",
+     "champ": "sal_personnels.nom"
+    },
+    {
+     "colonne": "Prenom",
+     "champ": "sal_personnels.prenom"
+    },
+    {
+     "colonne": "Sexe",
+     "champ": "sal_personnels.sexe"
+    },
+    {
+     "colonne": "Datenaiss",
+     "champ": "sal_personnels.datenaiss"
+    },
+    {
+     "colonne": "Lieunaiss",
+     "champ": "sal_personnels.lieunaiss"
+    },
+    {
+     "colonne": "Sit_fam",
+     "champ": "sal_personnels.sit_fam"
+    },
+    {
+     "colonne": "Nb_enfant",
+     "champ": "sal_personnels.nb_enfant"
+    },
+    {
+     "colonne": "Pays",
+     "champ": "sal_personnels.pays"
+    },
+    {
+     "colonne": "National",
+     "champ": "sal_personnels.national"
+    },
+    {
+     "colonne": "Detail",
+     "champ": "sal_personnels.detail"
+    },
+    {
+     "colonne": "Tel1",
+     "champ": "sal_personnels.tel1"
+    },
+    {
+     "colonne": "Tel2",
+     "champ": "sal_personnels.tel2"
+    },
+    {
+     "colonne": "Email1",
+     "champ": "sal_personnels.email1"
+    },
+    {
+     "colonne": "Email2",
+     "champ": "sal_personnels.email2"
+    },
+    {
+     "colonne": "Adresse",
+     "champ": "sal_personnels.adresse"
+    },
+    {
+     "colonne": "No_cni",
+     "champ": "sal_personnels.no_cni"
+    },
+    {
+     "colonne": "Dateexp_cni",
+     "champ": "sal_personnels.dateexp_cni"
+    },
+    {
+     "colonne": "Datedel_cni",
+     "champ": "sal_personnels.datedel_cni"
+    },
+    {
+     "colonne": "Lieu_cni",
+     "champ": "sal_personnels.lieu_cni"
+    },
+    {
+     "colonne": "Cnps_matricule",
+     "champ": "sal_personnels.cnps_matricule"
+    },
+    {
+     "colonne": "Cnps_dateim",
+     "champ": "sal_personnels.cnps_dateim"
+    },
+    {
+     "colonne": "Cnps_centre",
+     "champ": "sal_personnels.cnps_centre"
+    }
+   ],
+   "derniere": "2026-10-06"
+  },
+  {
+   "id": "rt5",
+   "module": "HRPAYROLL",
+   "libelle": "Importer les services",
+   "table": "sal_services",
+   "parents": "",
+   "enfants": "",
+   "entetes": "Code,Nom,Parent",
+   "defauts": "",
+   "champs": [
+    {
+     "colonne": "Code",
+     "champ": "sal_services.code"
+    },
+    {
+     "colonne": "Nom",
+     "champ": "sal_services.nom"
+    },
+    {
+     "colonne": "Parent",
+     "champ": "sal_services.parent"
+    }
+   ],
+   "derniere": ""
+  },
+  {
+   "id": "rt6",
+   "module": "HRPAYROLL",
+   "libelle": "Importer les postes",
+   "table": "sal_postes",
+   "parents": "",
+   "enfants": "",
+   "entetes": "Code,Libelle,Categorie",
+   "defauts": "",
+   "champs": [
+    {
+     "colonne": "Code",
+     "champ": "sal_postes.code"
+    },
+    {
+     "colonne": "Libelle",
+     "champ": "sal_postes.libelle"
+    },
+    {
+     "colonne": "Categorie",
+     "champ": "sal_postes.categorie"
+    }
+   ],
+   "derniere": ""
+  },
+  {
+   "id": "rt7",
+   "module": "BUSINESS",
+   "libelle": "Importer les caisses",
+   "table": "com_caisses",
+   "parents": "",
+   "enfants": "",
+   "entetes": "Code,Libelle,Compte",
+   "defauts": "",
+   "champs": [
+    {
+     "colonne": "Code",
+     "champ": "com_caisses.code"
+    },
+    {
+     "colonne": "Libelle",
+     "champ": "com_caisses.libelle"
+    },
+    {
+     "colonne": "Compte",
+     "champ": "com_caisses.compte"
+    }
+   ],
+   "derniere": ""
+  },
+  {
+   "id": "rt8",
+   "module": "BUSINESS",
+   "libelle": "Importer les banques",
+   "table": "com_banques",
+   "parents": "",
+   "enfants": "",
+   "entetes": "Code,Libelle,Numero,Compte",
+   "defauts": "",
+   "champs": [
+    {
+     "colonne": "Code",
+     "champ": "com_banques.code"
+    },
+    {
+     "colonne": "Libelle",
+     "champ": "com_banques.libelle"
+    },
+    {
+     "colonne": "Numero",
+     "champ": "com_banques.numero"
+    },
+    {
+     "colonne": "Compte",
+     "champ": "com_banques.compte"
+    }
+   ],
+   "derniere": ""
+  },
+  {
+   "id": "rt9",
+   "module": "BUSINESS",
+   "libelle": "Importer les fournisseurs",
+   "table": "com_fournisseurs",
+   "parents": "",
+   "enfants": "",
+   "entetes": "Code,RaisonSociale,NIU,Telephone,Email,Adresse",
+   "defauts": "",
+   "champs": [
+    {
+     "colonne": "Code",
+     "champ": "com_fournisseurs.code"
+    },
+    {
+     "colonne": "RaisonSociale",
+     "champ": "com_fournisseurs.raisonsociale"
+    },
+    {
+     "colonne": "NIU",
+     "champ": "com_fournisseurs.niu"
+    },
+    {
+     "colonne": "Telephone",
+     "champ": "com_fournisseurs.telephone"
+    },
+    {
+     "colonne": "Email",
+     "champ": "com_fournisseurs.email"
+    },
+    {
+     "colonne": "Adresse",
+     "champ": "com_fournisseurs.adresse"
+    }
+   ],
+   "derniere": ""
+  },
+  {
+   "id": "rt10",
+   "module": "ACCOUNTING",
+   "libelle": "Importer le plan comptable",
+   "table": "cpt_comptes",
+   "parents": "",
+   "enfants": "",
+   "entetes": "Numero,Intitule,Classe,Sens",
+   "defauts": "",
+   "champs": [
+    {
+     "colonne": "Numero",
+     "champ": "cpt_comptes.numero"
+    },
+    {
+     "colonne": "Intitule",
+     "champ": "cpt_comptes.intitule"
+    },
+    {
+     "colonne": "Classe",
+     "champ": "cpt_comptes.classe"
+    },
+    {
+     "colonne": "Sens",
+     "champ": "cpt_comptes.sens"
+    }
+   ],
+   "derniere": ""
+  }
+ ],
+ "serveurs": [
+  {
+   "id": "sv1",
+   "designation": "mail.transport-express.cm",
+   "protocole": "IMAP",
+   "serveurIn": "mail.transport-express.cm",
+   "portIn": 993,
+   "certificat": "Certificat valide",
+   "typeOut": "Serveur SMTP",
+   "serveurOut": "mail.transport-express.cm",
+   "portOut": 465,
+   "securisee": "Activée",
+   "statut": "Connecté"
+  }
+ ],
+ "comptes": [
+  {
+   "id": "cm1",
+   "utilisateur": "admin",
+   "serveur": "sv1",
+   "email": "admin@transport-express.cm",
+   "login": "admin@transport-express.cm",
+   "motDePasse": "",
+   "actif": "Oui",
+   "statut": "Actif"
+  },
+  {
+   "id": "cm2",
+   "utilisateur": "bkhinale",
+   "serveur": "sv1",
+   "email": "drh@transport-express.cm",
+   "login": "drh@transport-express.cm",
+   "motDePasse": "",
+   "actif": "Oui",
+   "statut": "Actif"
+  },
+  {
+   "id": "cm3",
+   "utilisateur": "rtchamba",
+   "serveur": "sv1",
+   "email": "daf@transport-express.cm",
+   "login": "daf@transport-express.cm",
+   "motDePasse": "",
+   "actif": "Non",
+   "statut": "Inactif"
+  }
+ ],
+ "declencheurs": [
+  {
+   "id": "dc0",
+   "module": "HRPAYROLL",
+   "action": "payments",
+   "fonctions": [
+    "simulation",
+    "create",
+    "edit",
+    "delete",
+    "valid",
+    "invalid"
+   ],
+   "libelle": "Traçage des paiements",
+   "replication": "Envoi",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc1",
+   "module": "HRPAYROLL",
+   "action": "salaires",
+   "fonctions": [
+    "create",
+    "edit",
+    "lock",
+    "unlock"
+   ],
+   "libelle": "Traçage des salaires",
+   "replication": "Envoi",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc2",
+   "module": "HRPAYROLL",
+   "action": "deductions",
+   "fonctions": [
+    "create",
+    "edit",
+    "delete"
+   ],
+   "libelle": "Traçage des prêts / avances",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc3",
+   "module": "HRPAYROLL",
+   "action": "attributions",
+   "fonctions": [
+    "attrib",
+    "edit"
+   ],
+   "libelle": "Traçage des éléments de salaire",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Inactif"
+  },
+  {
+   "id": "dc4",
+   "module": "HRPAYROLL",
+   "action": "transferts",
+   "fonctions": [
+    "create",
+    "edit",
+    "delete"
+   ],
+   "libelle": "Traçage des transferts",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc5",
+   "module": "HRPAYROLL",
+   "action": "suspensions",
+   "fonctions": [
+    "create",
+    "edit",
+    "delete"
+   ],
+   "libelle": "Traçage des suspensions",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc6",
+   "module": "HRPAYROLL",
+   "action": "promotions",
+   "fonctions": [
+    "create",
+    "edit",
+    "delete"
+   ],
+   "libelle": "Traçage des promotions",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc7",
+   "module": "HRPAYROLL",
+   "action": "missions",
+   "fonctions": [
+    "create",
+    "edit",
+    "delete"
+   ],
+   "libelle": "Traçage des missions",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc8",
+   "module": "HRPAYROLL",
+   "action": "conges",
+   "fonctions": [
+    "create",
+    "edit",
+    "delete"
+   ],
+   "libelle": "Traçage des congés",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc9",
+   "module": "HRPAYROLL",
+   "action": "contrats",
+   "fonctions": [
+    "create",
+    "edit",
+    "suspend",
+    "stop"
+   ],
+   "libelle": "Traçage des contrats",
+   "replication": "Envoi/Réception",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc10",
+   "module": "BOOKING",
+   "action": "openclose",
+   "fonctions": [
+    "open",
+    "close"
+   ],
+   "libelle": "Ouverture / fermeture des caisses",
+   "replication": "Envoi/Réception",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc11",
+   "module": "BOOKING",
+   "action": "colis",
+   "fonctions": [
+    "create",
+    "attrib",
+    "update",
+    "deliver"
+   ],
+   "libelle": "Traçage des colis",
+   "replication": "Envoi/Réception",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc12",
+   "module": "BOOKING",
+   "action": "reservations",
+   "fonctions": [
+    "create",
+    "cancel"
+   ],
+   "libelle": "Traçage des réservations",
+   "replication": "Envoi",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc13",
+   "module": "ACCOUNTING",
+   "action": "ecritures",
+   "fonctions": [
+    "create",
+    "edit",
+    "valid"
+   ],
+   "libelle": "Traçage des écritures",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc14",
+   "module": "ADMIN",
+   "action": "utilisateurs",
+   "fonctions": [
+    "create",
+    "edit",
+    "delete",
+    "login",
+    "lock"
+   ],
+   "libelle": "Traçage des comptes utilisateurs",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  },
+  {
+   "id": "dc15",
+   "module": "ADMIN",
+   "action": "sauvegardes",
+   "fonctions": [
+    "create",
+    "restore",
+    "delete"
+   ],
+   "libelle": "Traçage des sauvegardes",
+   "replication": "Non",
+   "template": "{utilisateur} a exécuté {fonction} sur {action} #{id}",
+   "statut": "Actif"
+  }
+ ],
+ "contacts": [
+  {
+   "id": "ct1",
+   "portee": "Publique",
+   "nom": "MASSOU",
+   "prenom": "Yannick",
+   "emailPerso": "massouyannick@gmail.com",
+   "telPerso": "+237 699 12 34 56",
+   "entreprise": "Autelab",
+   "fonction": "Développeur",
+   "emailPro": "y.massou@autelab.cm",
+   "telPro": "",
+   "proprietaire": "admin"
+  },
+  {
+   "id": "ct2",
+   "portee": "Publique",
+   "nom": "COKETTE",
+   "prenom": "Ad",
+   "emailPerso": "cokette@yahoo.fr",
+   "telPerso": "+237 677 88 00 11",
+   "entreprise": "Autelab",
+   "fonction": "Chef de projet",
+   "emailPro": "",
+   "telPro": "",
+   "proprietaire": "admin"
+  },
+  {
+   "id": "ct3",
+   "portee": "Publique",
+   "nom": "CNPS",
+   "prenom": "Douala Bonanjo",
+   "emailPerso": "",
+   "telPerso": "",
+   "entreprise": "Caisse Nationale de Prévoyance Sociale",
+   "fonction": "Centre de prévoyance",
+   "emailPro": "contact@cnps.cm",
+   "telPro": "+237 233 42 00 00",
+   "proprietaire": "admin"
+  },
+  {
+   "id": "ct4",
+   "portee": "Privée",
+   "nom": "EKOTTO",
+   "prenom": "Hervé",
+   "emailPerso": "h.ekotto@gmail.com",
+   "telPerso": "+237 655 10 20 30",
+   "entreprise": "Garage Central",
+   "fonction": "Mécanicien chef",
+   "emailPro": "",
+   "telPro": "",
+   "proprietaire": "admin"
+  },
+  {
+   "id": "ct5",
+   "portee": "Publique",
+   "nom": "AFRILAND",
+   "prenom": "Agence Akwa",
+   "emailPerso": "",
+   "telPerso": "",
+   "entreprise": "Afriland First Bank",
+   "fonction": "Chargé de clientèle entreprises",
+   "emailPro": "akwa@afrilandfirstbank.com",
+   "telPro": "+237 233 43 00 00",
+   "proprietaire": "admin"
+  },
+  {
+   "id": "ct6",
+   "portee": "Privée",
+   "nom": "NANA",
+   "prenom": "Bertrand",
+   "emailPerso": "",
+   "telPerso": "+237 670 00 00 01",
+   "entreprise": "Assurances Zénith",
+   "fonction": "Courtier",
+   "emailPro": "b.nana@zenith.cm",
+   "telPro": "",
+   "proprietaire": "admin"
+  }
+ ],
+ "taches": [
+  {
+   "id": "ta1",
+   "titre": "Revue des droits d'accès trimestrielle",
+   "priorite": "Haute",
+   "date": "2026-11-20",
+   "heure": "09:00",
+   "description": "Vérifier les profils inactifs et les comptes verrouillés.",
+   "statut": "À faire",
+   "predefinie": "Non"
+  },
+  {
+   "id": "ta2",
+   "titre": "Renouveler le certificat SSL du serveur mail",
+   "priorite": "Très haute",
+   "date": "2026-11-24",
+   "heure": "10:00",
+   "description": "Expiration le 30 novembre.",
+   "statut": "À faire",
+   "predefinie": "Non"
+  },
+  {
+   "id": "ta3",
+   "titre": "Test de restauration de sauvegarde",
+   "priorite": "Normale",
+   "date": "2026-11-27",
+   "heure": "15:00",
+   "description": "Restaurer la sauvegarde G-HR sur l'environnement de test.",
+   "statut": "À faire",
+   "predefinie": "Oui"
+  },
+  {
+   "id": "ta4",
+   "titre": "Réunion éditeur — feuille de route 2027",
+   "priorite": "Normale",
+   "date": "2026-11-12",
+   "heure": "14:30",
+   "description": "",
+   "statut": "Validée",
+   "predefinie": "Non"
+  },
+  {
+   "id": "ta5",
+   "titre": "Clôture de la paie de novembre",
+   "priorite": "Haute",
+   "date": "2026-11-28",
+   "heure": "17:00",
+   "description": "Rappel au service RH.",
+   "statut": "À faire",
+   "predefinie": "Oui"
+  },
+  {
+   "id": "ta6",
+   "titre": "Formation des guichetiers de Bertoua",
+   "priorite": "Basse",
+   "date": "2026-12-03",
+   "heure": "08:30",
+   "description": "",
+   "statut": "À faire",
+   "predefinie": "Non"
+  }
+ ],
+ "messages": [
+  {
+   "id": "ms1",
+   "dossier": "Réception",
+   "de": "drh@transport-express.cm",
+   "a": "admin@transport-express.cm",
+   "cc": "",
+   "objet": "Création de compte pour la nouvelle chargée RH",
+   "date": "2026-11-18 08:12",
+   "lu": "Non",
+   "pj": [],
+   "corps": "Bonjour,\n\nMerci de créer un compte utilisateur pour Mme EYENGA Prisca (profil DRH, agence Siège).\n\nCordialement,\nBrigitte KHINALE"
+  },
+  {
+   "id": "ms2",
+   "dossier": "Réception",
+   "de": "système",
+   "a": "admin",
+   "cc": "",
+   "objet": "Sauvegarde G-Business échouée",
+   "date": "2026-10-27 02:05",
+   "lu": "Non",
+   "pj": [],
+   "corps": "La sauvegarde automatique des données G-Business du 27/10/2026 a échoué : espace disque insuffisant sur le volume de sauvegarde."
+  },
+  {
+   "id": "ms3",
+   "dossier": "Réception",
+   "de": "daf@transport-express.cm",
+   "a": "admin@transport-express.cm",
+   "cc": "drh@transport-express.cm",
+   "objet": "Accès G-Accounting pour l'audit externe",
+   "date": "2026-11-15 16:40",
+   "lu": "Oui",
+   "pj": [
+    "lettre_mission_audit.pdf"
+   ],
+   "corps": "Bonjour,\n\nLes auditeurs arrivent le 1er décembre. Merci de prévoir un accès en lecture seule à G-Accounting pour la durée de la mission.\n\nRoland TCHAMBA"
+  },
+  {
+   "id": "ms4",
+   "dossier": "Envoyés",
+   "de": "admin@transport-express.cm",
+   "a": "it-support@autelab.cm",
+   "cc": "",
+   "objet": "Mise à jour G-Booking 2.0.5",
+   "date": "2026-11-10 11:03",
+   "lu": "Oui",
+   "pj": [],
+   "corps": "Bonjour,\n\nPouvez-vous nous transmettre le paquet de mise à jour G-Booking 2.0.5 ?\n\nMerci."
+  },
+  {
+   "id": "ms5",
+   "dossier": "Message interne",
+   "de": "nourouddine",
+   "a": "admin",
+   "cc": "",
+   "objet": "Mot de passe oublié",
+   "date": "2026-11-17 07:45",
+   "lu": "Oui",
+   "pj": [],
+   "corps": "Bonjour, je n'arrive plus à me connecter depuis ce matin."
+  }
+ ],
+ "params": {
+  "nom": "Transport Express Cameroun",
+  "sigle": "TEC",
+  "raisonSociale": "Transport Express Cameroun SA",
+  "fax": "+237 233 42 11 12",
+  "bp": "BP 4521 Douala",
+  "deviseLocale": "XAF",
+  "siteWeb": "www.transport-express.cm",
+  "email": "contact@transport-express.cm",
+  "capital": 250000000,
+  "activite": "Transport interurbain de voyageurs et messagerie",
+  "pays": "Cameroun",
+  "ville": "Douala",
+  "rccm": "RC/DLA/2006/B/1234",
+  "niu": "M041712345678A",
+  "telephone": "+237 233 42 11 11",
+  "adresse": "Boulevard de la Liberté, Akwa, Douala",
+  "replServeur": "Siège(1)",
+  "replAdresse": "repl.transport-express.cm",
+  "replIdentifiant": "bafoussam-2",
+  "replRequetes": 198,
+  "lockMinutes": 30,
+  "pwdMin": 8,
+  "pwdExpireDays": 90,
+  "maxEchecs": 5,
+  "sessionMax": 3,
+  "langue": "Français",
+  "fuseau": "Africa/Douala",
+  "formatDate": "JJ/MM/AAAA",
+  "espaceTotal": 1000
+ }
+}

@@ -1,0 +1,18 @@
+{% load ui %}<form class="sheet {% if wide %}wide{% endif %}" role="dialog" aria-modal="true" aria-label="Formulaire" novalidate method="post" action="{{ action }}" enctype="multipart/form-data" data-ajax data-start-step="{{ start }}" {% if calc_url %}data-calc="{{ calc_url }}"{% endif %}>{% csrf_token %}
+{% if obj %}<input type="hidden" name="_version" value="{{ obj.version }}">{% endif %}
+<div class="sh-h"><div class="h"><div class="eyebrow">{{ screen.title }}</div><h2 class="sh-t">{% if is_new %}{{ screen.new_title|default:"Nouveau" }}{% else %}Modifier · {{ obj }}{% endif %}</h2>{% if wizard %}<div class="sh-s" data-step-label>Étape 1 sur {{ panes|length }} · {{ panes.0.title }}</div>{% endif %}</div>
+  <button type="button" class="btn btn-o btn-sm" data-menu="m-form">{% ic "more" %}Actions</button><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<template id="m-form"><div class="pop-h">Actions du formulaire</div><button data-reset>{% ic "refresh" %}<span>Réinitialiser</span></button>{% if obj %}<button data-sheet="{% url screen.id|add:'-detail' obj.pk %}">{% ic "eye" %}<span>Voir le détail</span></button>{% else %}<button disabled>{% ic "eye" %}<span>Voir le détail</span></button>{% endif %}</template>
+{% if wizard %}<div class="steps">{% for p in panes %}<div data-step="{{ forloop.counter0 }}"><i></i><span>{{ p.title }}</span></div>{% endfor %}</div>{% endif %}
+<div class="sh-b">
+  {% for p in panes %}<div class="fg" data-pane="{{ forloop.counter0 }}" data-title="{{ p.title }}" {% if wizard and forloop.counter0 != start %}hidden{% endif %}>
+    {% if forloop.first and non_field %}<div class="err-box">{% for e in non_field %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+    {% for f in p.fields %}{% field f %}{% endfor %}
+    {% if forloop.last %}{% block form_extra %}{% endblock %}{% endif %}
+  </div>{% endfor %}
+  {% if calc_url %}<div class="fcalc" data-calc-box style="margin-top:14px"></div>{% endif %}
+</div>
+<div class="sh-f"><button type="button" class="btn btn-s" data-close>Annuler</button><div class="sp"></div>
+  {% if wizard %}<button type="button" class="btn btn-o" data-prev hidden>{% ic "left" %}Précédent</button><button type="button" class="btn btn-p" data-next>Suivant{% ic "right" %}</button>{% endif %}
+  <button type="submit" class="btn btn-p" data-save {% if wizard %}hidden{% endif %}>{% ic "check" %}{% if is_new %}Créer{% else %}Enregistrer{% endif %}</button></div>
+</form>

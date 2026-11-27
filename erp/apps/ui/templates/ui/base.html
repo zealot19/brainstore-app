@@ -1,0 +1,62 @@
+{% load static ui %}<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{% if cur %}{{ cur.title }} · {% endif %}Brainstore{% endblock %}</title>
+<link rel="icon" href="{% static 'ui/brand.png' %}">
+<script>try{var t=localStorage.getItem("hrp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}">
+</head>
+<body data-lock="{{ lock_seconds|default:0 }}" data-csrf="{{ csrf_token }}"{% if request.user.is_authenticated %} data-user='{"n":"{{ request.user.title_label|escapejs }} {{ request.user.last_name|escapejs }}","i":"{{ request.user.initials|escapejs }}"}'{% endif %}{% block body_attrs %}{% endblock %}{% if messages %} data-messages='[{% for m in messages %}{"t":"{{ m.message|escapejs }}","i":"{{ m.extra_tags|default:'check' }}","l":"{{ m.level_tag }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'{% endif %}>
+{% block body %}
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Navigation">
+    <div class="side-top"><a class="brand" href="/" aria-label="Brainstore, accueil" style="text-decoration:none"><img src="{% static 'ui/brand.png' %}" alt="" class="brand-img" width="34" height="34"><span class="brand-t"><b>Brainstore</b><small>Post Modern ERP</small></span></a></div>
+    <button class="side-mod" data-menu="m-modules" aria-label="Changer de module"><span>Module</span><b>{{ shell_module_label }}</b></button>
+    <template id="m-modules"><div class="pop-h">Modules</div>{% for m in shell_modules %}<button data-href="{{ m.url }}" {% if m.on %}disabled{% endif %}>{% ic "box" %}<span>{{ m.label }}</span></button>{% endfor %}</template>
+    <button class="side-search" id="b-pal" title="Rechercher (⌘K)">{% ic "search" %}<span>Rechercher</span><kbd class="kbd">⌘K</kbd></button>
+    <nav class="side-nav" aria-label="Menus">
+      {% for m in shell_menus %}
+      <div class="sg {% if m.on %}on exp{% endif %}" data-sg="{{ m.id }}">
+        {% if m.single %}
+        <a class="sg-h {% if m.on %}cur{% endif %}" href="{{ m.first }}" title="{{ m.label }}" style="text-decoration:none">{% ic m.id|default:"grid" %}<span>{{ m.label }}</span>{% if m.badge %}<em class="badge num" title="Comptes verrouillés">{{ m.badge }}</em>{% endif %}</a>
+        {% else %}
+        <button class="sg-h" data-exp="{{ m.id }}" data-first="{{ m.first }}" aria-expanded="{% if m.on %}true{% else %}false{% endif %}" title="{{ m.label }}">{% ic m.id %}<span>{{ m.label }}</span>{% if m.badge %}<em class="badge num" title="Comptes verrouillés">{{ m.badge }}</em>{% endif %}<i class="sg-c">{% ic "chev" %}</i></button>
+        <div class="sg-l"><div>{% for it in m.items %}<a class="si {% if it.on %}on{% endif %}" href="{{ it.url }}" {% if it.on %}aria-current="page"{% endif %} style="text-decoration:none">{{ it.title }}</a>{% endfor %}</div></div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </nav>
+    <div class="side-foot">
+      <button class="sf-btn" data-menu="m-me" aria-label="Mon compte"><span class="avatar">{{ request.user.initials }}</span><div class="sf-t"><b>{{ request.user.full_name|default:request.user.username }}</b><span>{{ request.user.job_title|default:"Utilisateur" }}{% if work_branch %} · {{ work_branch.city|default:work_branch.name }}{% endif %}</span></div></button>
+      <button class="icon-btn" id="b-mini" title="Réduire la barre latérale" aria-label="Réduire la barre latérale">{% ic "dleft" %}</button>
+    </div>
+    <template id="m-me">
+      <div class="pop-h">{{ request.user.username }}</div>
+      <button data-href="{% url 'espace:profile' %}">{% ic "user" %}<span>Mon profil</span></button>
+      {% if user_branches|length > 1 %}<hr><div class="pop-h">Agence de travail</div>
+      {% for b in user_branches %}<button data-post="{% url 'iam:switch_branch' %}" data-field-branch="{{ b.code }}" {% if work_branch and b.pk == work_branch.pk %}disabled{% endif %}>{% ic "grid" %}<span>{{ b.name }}</span></button>{% endfor %}{% endif %}
+      <hr><button data-lock-now>{% ic "lock" %}<span>Verrouiller l'écran</span></button>
+      <button data-post="{% url 'iam:logout' %}">{% ic "logout" %}<span>Se déconnecter</span></button>
+    </template>
+  </aside>
+  <div class="col">
+    <header class="top" id="top"><div class="top-in">
+      <button class="icon-btn" id="b-menu" aria-label="Menu">{% ic "list" %}</button>
+      <nav class="crumb" aria-label="Fil d'Ariane">{% if cur %}<button data-href="{{ cur_menu_first }}">{{ cur_menu_label }}</button>{% if cur.menu != "dash" %}{% ic "chev" %}<b>{% block crumb %}{{ cur.title }}{% endblock %}</b>{% endif %}{% endif %}</nav>
+      <div class="top-sp"></div>
+      <button class="icon-btn show-m" id="b-pal2" aria-label="Rechercher">{% ic "search" %}</button>
+      {% if lock_seconds %}<button class="lock-btn" id="b-lock" title="Verrouiller l'écran maintenant">{% ic "lock" %}<span>--:--</span></button>{% endif %}
+      <button class="icon-btn notif-btn" id="b-notif" data-notif="{% url 'ui:notifications' %}" title="Notifications" aria-label="Notifications">{% ic "bell" %}{% if unread_notifications %}<em>{{ unread_notifications }}</em>{% endif %}</button>
+      <button class="icon-btn" id="b-theme" title="Thème" aria-label="Changer de thème">{% ic "moon" %}</button>
+    </div></header>
+    <main class="main" id="main"><div class="page">
+      {% if agency_node %}<div class="banner">{% ic "info" %}<span>Instance agence : la configuration est en lecture seule et se modifie sur le serveur central.</span></div>{% endif %}
+      {% block content %}{% endblock %}
+    </div></main>
+  </div>
+  <div class="side-scrim" id="sscrim"></div>
+</div>
+{% endblock %}
+<div id="layer"></div>
+<script src="{% static 'ui/ui.js' %}?v={% asset_v 'ui/ui.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

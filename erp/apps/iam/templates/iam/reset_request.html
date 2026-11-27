@@ -1,0 +1,8 @@
+{% extends "iam/auth_base.html" %}{% load ui %}{% block title %}Mot de passe oublié{% endblock %}
+{% block card %}
+<h1>Mot de passe oublié</h1><p class="sub muted">Un lien de réinitialisation valable 24 h sera envoyé à votre e-mail professionnel.</p>
+{% if sent %}<div class="auth-ok">Si un compte actif correspond à cette adresse, un lien vient d'être envoyé.</div>{% endif %}
+<form method="post" novalidate>{% csrf_token %}<div class="fg"><div class="f s6"><label for="e">E-mail professionnel</label><input class="in" type="email" id="e" name="email" autocomplete="email" autofocus></div></div>
+<button class="btn btn-p" type="submit">Envoyer le lien{% ic "mail" %}</button></form>
+<div class="auth-foot"><a class="btn-l" href="{% url 'iam:login' %}">Retour à la connexion</a></div>
+{% endblock %}

@@ -1,0 +1,306 @@
+"""Espace personnel : Mon profil, Messagerie, Calendrier."""
+import calendar as cal
+from datetime import date, datetime, timedelta
+
+from django.contrib.auth.decorators import login_required
+from django.db.models import Q
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from apps.core.errors import BusinessError
+from apps.core.models import LANGUAGES, TIMEZONES
+from apps.espace.forms import TaskForm
+from apps.espace.models import Contact, Task
+from apps.espace.services import complete, reopen, visible_contacts
+from apps.iam.models import User
+from apps.iam.services.sessions import active_sessions, current, end_user_sessions
+from apps.messagerie.models import InternalMessage, InternalRecipient, MailAccount, MailMessage
+from apps.messagerie.services import sending
+from apps.plateforme.models import InstalledModule
+from apps.ui.crud import done, fail, is_fetch, uid
+
+
+def _unread(user):
+    mails = MailMessage.objects.filter(account__user=user, folder="INBOX", seen=False).count()
+    internal = InternalRecipient.objects.filter(user=user, read_at__isnull=True, deleted_at__isnull=True,
+                                                message__is_draft=False).count()
+    return mails + internal
+
+
+# ─── Mon profil ─────────────────────────────────────────────────────────────
+@login_required
+def profile(request):
+    u = request.user
+    if request.method == "POST":
+        what = request.POST.get("what")
+        if what == "prefs":
+            u.language = request.POST.get("language", u.language)
+            u.preferred_module = request.POST.get("preferred_module", "")
+            u.timezone = request.POST.get("timezone", "")
+            u.save(update_fields=["language", "preferred_module", "timezone"])
+            return done(request, reverse("espace:profile"), "Préférences enregistrées")
+        if what == "signature":
+            u.email_signature = request.POST.get("signature", "")
+            u.save(update_fields=["email_signature"])
+            return done(request, reverse("espace:profile"), "Signature enregistrée")
+        if what == "kill":
+            n = end_user_sessions(u, "KILLED_BY_USER", keep=current(request))
+            return done(request, reverse("espace:profile"), f"{n} autre(s) session(s) fermée(s)", "lock")
+    s = u.company.settings
+    sig = u.email_signature or f"Cordialement,\n{u.full_name}\n{u.job_title} — {s.legal_name}\n{s.phone}"
+    tasks = Task.objects.filter(user=u, is_template=False)
+    me = current(request)
+    sessions = list(active_sessions(u))
+    return render(request, "espace/profile.html", {
+        "u": u, "unread": _unread(u), "messages_total": MailMessage.objects.filter(account__user=u).count() +
+        InternalRecipient.objects.filter(user=u, deleted_at__isnull=True).count(),
+        "todo": tasks.filter(status=Task.TODO).count(), "tasks_total": tasks.count(),
+        "contacts": visible_contacts(u).count(), "signature": sig, "sessions": sessions, "me": me,
+        "languages": LANGUAGES, "timezones": TIMEZONES,
+        "modules": InstalledModule.objects.filter(company=u.company).exclude(status=InstalledModule.UNINSTALLED)})
+
+
+# ─── Messagerie ─────────────────────────────────────────────────────────────
+FOLDERS = [("INBOX", "Réception", "inbox"), ("SENT", "Envoyés", "send"), ("INTERNAL", "Messages internes", "users"),
+           ("DRAFTS", "Brouillons", "edit")]
+
+
+def _items(user, folder, q=""):
+    out = []
+    if folder in ("INBOX", "SENT", "DRAFTS"):
+        qs = MailMessage.objects.filter(account__user=user, folder=folder)
+        if q:
+            qs = qs.filter(Q(subject__icontains=q) | Q(from_addr__icontains=q) | Q(to_addrs__icontains=q) | Q(body__icontains=q))
+        for m in qs[:200]:
+            out.append({"id": f"m{m.pk}", "who": m.to_addrs if folder != "INBOX" else m.from_addr, "subject": m.subject,
+                        "at": m.sent_at, "unread": not m.seen, "clip": m.has_attachments, "snippet": m.snippet})
+    if folder in ("INTERNAL", "DRAFTS"):
+        recv = InternalRecipient.objects.filter(user=user, deleted_at__isnull=True, message__is_draft=False) \
+            .select_related("message", "message__sender") if folder == "INTERNAL" else InternalRecipient.objects.none()
+        for r in recv:
+            m = r.message
+            if q and q.lower() not in (m.subject + m.body).lower():
+                continue
+            out.append({"id": f"i{m.pk}", "who": m.sender.username, "subject": m.subject, "at": m.sent_at,
+                        "unread": r.read_at is None, "clip": m.attachments.exists(), "snippet": m.body[:80]})
+        sent = InternalMessage.objects.filter(sender=user, is_draft=(folder == "DRAFTS")).prefetch_related("recipients__user")
+        for m in sent:
+            if q and q.lower() not in (m.subject + m.body).lower():
+                continue
+            to = ", ".join(r.user.username for r in m.recipients.all()) or "—"
+            out.append({"id": f"i{m.pk}", "who": ("À : " if folder == "INTERNAL" else "") + to, "subject": m.subject,
+                        "at": m.sent_at, "unread": False, "clip": False, "snippet": m.body[:80]})
+    out.sort(key=lambda x: x["at"], reverse=True)
+    return out
+
+
+def _message(user, mid):
+    if not mid:
+        return None
+    kind, pk = mid[0], mid[1:]
+    if kind == "m":
+        m = MailMessage.objects.filter(pk=pk, account__user=user).first()
+        if m is None:
+            return None
+        if not m.seen:
+            m.seen = True
+            m.save(update_fields=["seen"])
+        return {"id": mid, "internal": False, "subject": m.subject, "from": m.from_addr, "to": m.to_addrs,
+                "cc": m.cc_addrs, "bcc": m.bcc_addrs, "at": m.sent_at, "body": m.body or m.snippet,
+                "draft": m.folder == "DRAFTS", "account": str(m.account_id),
+                "attachments": [a.file_name for a in m.attachments.all()]}
+    m = InternalMessage.objects.filter(pk=pk).filter(Q(sender=user) | Q(recipients__user=user)).distinct().first()
+    if m is None:
+        return None
+    InternalRecipient.objects.filter(message=m, user=user, read_at__isnull=True).update(read_at=timezone.now())
+    rec = list(m.recipients.select_related("user"))
+    return {"id": mid, "internal": True, "subject": m.subject, "from": m.sender.username,
+            "to": ", ".join(r.user.username for r in rec if r.kind == "TO"),
+            "cc": ", ".join(r.user.username for r in rec if r.kind == "CC"), "at": m.sent_at, "body": m.body,
+            "attachments": [a.file_name for a in m.attachments.all()], "draft": m.is_draft}
+
+
+@login_required
+def mailbox(request):
+    u = request.user
+    folder = request.GET.get("folder", "INBOX")
+    if folder not in dict((f[0], 1) for f in FOLDERS):
+        folder = "INBOX"
+    q = request.GET.get("q", "").strip()
+    items = _items(u, folder, q)
+    compose = request.GET.get("compose")
+    mid = request.GET.get("m") or ("" if compose else (items[0]["id"] if items else ""))
+    msg = None if compose else _message(u, mid)
+    pre = {}
+    draft = _message(u, request.GET.get("draft", "")) if compose and request.GET.get("draft") else None
+    if draft is not None and draft.get("draft"):
+        pre = {"to": draft["to"], "cc": draft["cc"], "bcc": draft.get("bcc", ""), "subject": draft["subject"],
+               "body": draft["body"], "internal": draft["internal"], "draft_id": draft["id"],
+               "account": draft.get("account", "")}
+    elif compose:
+        pre = {"to": request.GET.get("to", ""), "cc": request.GET.get("cc", ""), "subject": request.GET.get("subject", ""),
+               "body": request.GET.get("body", ""), "internal": request.GET.get("internal") == "1"}
+        if not pre["body"]:
+            pre["body"] = "\n\n" + (u.email_signature or f"Cordialement,\n{u.full_name}")
+    counts = {"INBOX": MailMessage.objects.filter(account__user=u, folder="INBOX", seen=False).count(),
+              "INTERNAL": InternalRecipient.objects.filter(user=u, read_at__isnull=True, deleted_at__isnull=True,
+                                                           message__is_draft=False).count()}
+    folders = [{"code": c, "label": l, "icon": i, "n": counts.get(c, 0), "on": c == folder} for c, l, i in FOLDERS]
+    accounts = MailAccount.objects.filter(user=u, is_active=True)
+    suggestions = [(c.best_email, str(c)) for c in visible_contacts(u) if c.best_email] + \
+        [(x.username, x.full_name) for x in User.objects.filter(company=u.company)]
+    return render(request, "espace/mailbox.html", {"folders": folders, "folder": folder, "items": items, "msg": msg,
+                                                   "mid": mid, "compose": compose, "pre": pre, "accounts": accounts,
+                                                   "suggestions": suggestions, "q": q})
+
+
+@login_required
+@require_POST
+def mail_send(request):
+    u = request.user
+    p = request.POST
+    internal = p.get("internal") == "on"
+    draft = p.get("draft") == "1"
+    back = reverse("espace:mailbox")
+    try:
+        if internal:
+            sending.send_internal(u, p.get("to", ""), p.get("cc", ""), p.get("subject", ""), p.get("body", ""), draft=draft)
+            folder = "DRAFTS" if draft else "INTERNAL"
+            text = "Brouillon enregistré" if draft else "Message interne envoyé"
+        else:
+            acc = MailAccount.objects.filter(pk=uid(p.get("account")), user=u, is_active=True).select_related("server").first()
+            if acc is None:
+                return fail(request, "Aucun compte e-mail actif : demandez à l'administrateur d'en relier un, "
+                                     "ou cochez « Message interne ».", back)
+            if draft:
+                sending.save_mail_draft(acc, p.get("to", ""), p.get("cc", ""), p.get("subject", ""), p.get("body", ""))
+                folder, text = "DRAFTS", "Brouillon enregistré"
+            else:
+                sending.send_mail(acc, p.get("to", ""), p.get("cc", ""), p.get("bcc", ""), p.get("subject", ""),
+                                  p.get("body", ""), request.FILES.getlist("files"))
+                folder, text = "SENT", f"E-mail envoyé à {p.get('to')}"
+    except BusinessError as e:
+        return fail(request, e.message, back)
+    _drop_draft(u, p.get("draft_id", ""))
+    return done(request, f"{back}?folder={folder}", text, "edit" if draft else "send")
+
+
+def _drop_draft(user, mid):
+    """Le brouillon repris est supprimé une fois envoyé ou ré-enregistré."""
+    if not mid:
+        return
+    if mid.startswith("m"):
+        MailMessage.objects.filter(pk=mid[1:], account__user=user, folder="DRAFTS").delete()
+    elif mid.startswith("i"):
+        InternalMessage.objects.filter(pk=mid[1:], sender=user, is_draft=True).delete()
+
+
+@login_required
+@require_POST
+def mail_delete(request, mid):
+    u = request.user
+    if mid.startswith("m"):
+        MailMessage.objects.filter(pk=mid[1:], account__user=u).delete()
+    else:
+        m = InternalMessage.objects.filter(pk=mid[1:]).first()
+        if m is not None:
+            if m.sender_id == u.pk:
+                if m.is_draft:
+                    m.delete()
+                else:
+                    InternalRecipient.objects.filter(message=m, user=u).update(deleted_at=timezone.now())
+            else:
+                InternalRecipient.objects.filter(message=m, user=u).update(deleted_at=timezone.now())
+    return done(request, request.META.get("HTTP_REFERER") or reverse("espace:mailbox"), "Message supprimé", "trash")
+
+
+@login_required
+@require_POST
+def mail_sync(request):
+    from apps.messagerie.services.servers import sync_account
+    n, errs = 0, []
+    for acc in MailAccount.objects.filter(user=request.user, is_active=True).select_related("server"):
+        try:
+            n += sync_account(acc)
+        except Exception as e:
+            from apps.messagerie.services.servers import _describe
+            errs.append(f"{acc.email} : {_describe(e)}")
+    if errs:
+        return fail(request, "Relève impossible · " + errs[0], reverse("espace:mailbox"))
+    return done(request, reverse("espace:mailbox"), f"{n} nouveau(x) message(s)", "inbox")
+
+
+# ─── Calendrier ─────────────────────────────────────────────────────────────
+PRIORITIES = Task.PRIORITIES
+
+
+@login_required
+def calendar(request):
+    u = request.user
+    today = timezone.localdate()
+    try:
+        day = date.fromisoformat(request.GET.get("day", "")) if request.GET.get("day") else today
+    except ValueError:
+        day = today
+    y, m = int(request.GET.get("y", day.year)), int(request.GET.get("m", day.month))
+    if not 1 <= m <= 12:
+        y, m = today.year, today.month
+    first = date(y, m, 1)
+    start = first - timedelta(days=first.weekday())
+    cells = [start + timedelta(days=i) for i in range(42)]
+    tasks = Task.objects.filter(user=u, is_template=False, due_date__gte=cells[0], due_date__lte=cells[-1])
+    by = {}
+    for t in tasks:
+        by.setdefault(t.due_date, []).append(t)
+    grid = [{"d": c, "out": c.month != m, "today": c == today, "sel": c == day, "tasks": by.get(c, [])[:2],
+             "more": max(0, len(by.get(c, [])) - 2)} for c in cells]
+    prev = (date(y, m, 1) - timedelta(days=1))
+    nxt = (date(y, m, cal.monthrange(y, m)[1]) + timedelta(days=1))
+    return render(request, "espace/calendar.html", {
+        "grid": grid, "y": y, "m": m, "day": day, "prev": prev, "next": nxt, "today": today,
+        "day_tasks": Task.objects.filter(user=u, due_date=day, is_template=False).order_by("due_time"),
+        "pending": Task.objects.filter(user=u, status=Task.TODO, is_template=False).order_by("due_date")[:12],
+        "templates": Task.objects.filter(user=u, is_template=True)})
+
+
+@login_required
+def task_new(request):
+    u = request.user
+    form = TaskForm(request.POST or None, user=u, initial={"due_date": request.GET.get("day") or timezone.localdate(),
+                                                           "due_time": "09:00", "priority": 3})
+    if request.method == "POST" and form.is_valid():
+        t = form.save(commit=False)
+        t.company, t.user = u.company, u
+        tpl = form.cleaned_data.get("template")
+        if tpl and not t.description:
+            t.description = tpl.description
+        t.save()
+        return done(request, reverse("espace:calendar") + f"?day={t.due_date}", "Tâche créée")
+    if not is_fetch(request) and request.method == "GET":
+        return redirect(reverse("espace:calendar") + f"?open={request.get_full_path()}")
+    return render(request, "espace/task_form.html", {"form": form, "priorities": PRIORITIES,
+                                                     "templates": Task.objects.filter(user=u, is_template=True)},
+                  status=422 if request.method == "POST" else 200)
+
+
+@login_required
+@require_POST
+def task_state(request, pk, action):
+    if action not in ("done", "reopen"):
+        from django.http import Http404
+        raise Http404
+    t = get_object_or_404(Task, pk=pk, user=request.user)
+    (complete if action == "done" else reopen)(t)
+    return done(request, reverse("espace:calendar") + f"?day={t.due_date}",
+                "Tâche validée" if action == "done" else "Tâche rouverte")
+
+
+@login_required
+@require_POST
+def task_delete(request, pk):
+    t = get_object_or_404(Task, pk=pk, user=request.user)
+    d = t.due_date
+    t.soft_delete()
+    return done(request, reverse("espace:calendar") + f"?day={d}", "Tâche supprimée", "trash")

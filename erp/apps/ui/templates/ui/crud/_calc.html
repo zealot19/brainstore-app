@@ -1,0 +1,1 @@
+{% load ui %}{% for label, value, tone in rows %}<span{% if tone %} class="{{ tone }}"{% endif %}>{% if tone == "warn" %}⚠ {% endif %}{{ label }} <b class="num">{{ value|smart }}</b></span>{% empty %}<span>—</span>{% endfor %}

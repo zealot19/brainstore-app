@@ -1,0 +1,33 @@
+{% load ui %}<div class="sheet wide" role="dialog" aria-modal="true" style="width:min(1120px,100%)" id="pv-sheet"><div class="sh-h"><div class="h"><div class="eyebrow">Profil · Privilèges</div><h2 class="sh-t">{{ profile.name }}</h2><div class="sh-s" id="pv-count"></div></div><button class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="sh-b"><div class="priv-grid" id="pv"></div></div>
+<div class="sh-f"><button class="btn btn-s" id="pv-cp">Copier depuis un profil…</button><div class="sp"></div><button class="btn btn-s" data-close>Annuler</button><button class="btn btn-p" id="pv-ok">{% ic "check" %}Enregistrer</button></div></div>
+<script type="application/json" id="pv-data">{"catalog": {{ catalog|jsonattr|safe }}, "tree": {{ tree|jsonattr|safe }}, "others": {{ others|jsonattr|safe }}, "url": "{% url 'sec-profils-privileges' profile.pk %}"}</script>
+<script>
+(function(){
+  const root=document.getElementById("pv-sheet"), D=JSON.parse(document.getElementById("pv-data").textContent), $=(s,e=root)=>e.querySelector(s), $$=(s,e=root)=>[...e.querySelectorAll(s)];
+  const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const CAT=D.catalog, byMod=Object.fromEntries(CAT.map(m=>[m.code,m]));
+  let P=JSON.parse(JSON.stringify(D.tree)); P.functions=P.functions||{}; P.privileges=P.privileges||{};
+  let mod=P.modules[0]||CAT[0].code, fct=null;
+  const fns=m=>(byMod[m]||{functions:[]}).functions, fn=(m,f)=>fns(m).find(x=>x.code===f)||{privileges:[]};
+  const count=()=>{const n=Object.values(P.privileges).reduce((a,x)=>a+x.length,0);$("#pv-count").textContent=`${P.modules.length} module(s) · ${Object.values(P.functions).reduce((a,x)=>a+x.length,0)} fonction(s) · ${n} privilège(s)`;};
+  const paint=()=>{
+    const fl=fns(mod).map(x=>x.code); if(!fct||!fl.includes(fct)) fct=(P.functions[mod]||[])[0]||fl[0];
+    const on=P.modules.includes(mod), selF=P.functions[mod]||[], key=mod+"/"+fct, selP=P.privileges[key]||[], cf=fn(mod,fct);
+    $("#pv").innerHTML=`<div class="pcol"><div class="pcol-h">Modules</div>${CAT.map(x=>`<button class="prow ${x.code===mod?"cur":""}" data-mod="${x.code}"><span>${esc(x.name)}</span><input type="checkbox" class="sw" data-modon="${x.code}" ${P.modules.includes(x.code)?"checked":""} aria-label="Activer ${esc(x.name)}"></button>`).join("")}</div>
+      <div class="pcol ${on?"":"off"}"><div class="pcol-h">Fonctions · ${esc((byMod[mod]||{}).name)}<button class="btn btn-l btn-sm" data-allf>Tout</button></div>${fns(mod).map(f=>`<button class="prow ${f.code===fct?"cur":""}" data-fct="${esc(f.code)}"><span>${esc(f.label)}</span><span class="tiny num">${(P.privileges[mod+"/"+f.code]||[]).length}/${f.privileges.length}</span><input type="checkbox" class="ckb" data-fon="${esc(f.code)}" ${selF.includes(f.code)?"checked":""} aria-label="${esc(f.label)}"></button>`).join("")}</div>
+      <div class="pcol ${on&&selF.includes(fct)?"":"off"}"><div class="pcol-h">Privilèges · ${esc(cf.label||"")}<button class="btn btn-l btn-sm" data-allp>Tout</button></div><div class="chips" style="background:none;padding:4px 0">${cf.privileges.map(p=>`<button type="button" class="${selP.includes(p.code)?"on":""}" data-pv="${esc(p.code)}">${esc(p.label)}</button>`).join("")}</div><p class="tiny pv-tree-note">Les privilèges ne s'appliquent que si le module et la fonction sont cochés.</p></div>`;
+    count();
+    $$("[data-mod]").forEach(b=>b.onclick=e=>{if(e.target.matches("input"))return;mod=b.dataset.mod;fct=null;paint();});
+    $$("[data-modon]").forEach(c=>c.onchange=()=>{const k=c.dataset.modon;if(c.checked){P.modules.push(k);P.functions[k]=P.functions[k]||[];}else{P.modules=P.modules.filter(x=>x!==k);(P.functions[k]||[]).forEach(f=>delete P.privileges[k+"/"+f]);delete P.functions[k];}mod=k;paint();});
+    $$("[data-fct]").forEach(b=>b.onclick=e=>{if(e.target.matches("input"))return;fct=b.dataset.fct;paint();});
+    $$("[data-fon]").forEach(c=>c.onchange=()=>{const f=c.dataset.fon;P.functions[mod]=P.functions[mod]||[];if(c.checked){if(!P.modules.includes(mod))P.modules.push(mod);P.functions[mod].push(f);P.privileges[mod+"/"+f]=P.privileges[mod+"/"+f]||fn(mod,f).privileges.filter(x=>x.is_read).map(x=>x.code);}else{P.functions[mod]=P.functions[mod].filter(x=>x!==f);delete P.privileges[mod+"/"+f];}fct=f;paint();});
+    $$("[data-pv]").forEach(b=>b.onclick=()=>{if(!on||!selF.includes(fct))return;const a=P.privileges[key]=P.privileges[key]||[];const i=a.indexOf(b.dataset.pv);i<0?a.push(b.dataset.pv):a.splice(i,1);paint();});
+    $("[data-allf]").onclick=()=>{if(!on)return;P.functions[mod]=fns(mod).map(x=>x.code);fns(mod).forEach(f=>P.privileges[mod+"/"+f.code]=f.privileges.map(x=>x.code));paint();};
+    $("[data-allp]").onclick=()=>{if(!on||!selF.includes(fct))return;P.privileges[key]=cf.privileges.map(x=>x.code);paint();};
+  };
+  paint();
+  $("#pv-cp").onclick=async()=>{ if(!D.others.length) return BS.toast("Aucun autre profil","x"); const id=await BS.alert({title:"Copier les privilèges",text:"Les droits actuels de ce profil seront remplacés (enregistrez ensuite).",select:{label:"Profil source",options:D.others.map(o=>[o.id,o.name])},ok:"Copier"}); if(!id)return; const o=D.others.find(x=>x.id===id); const t=await (await fetch(o.url,{headers:{"X-Requested-With":"fetch"}})).json(); P=t; P.functions=P.functions||{}; P.privileges=P.privileges||{}; mod=P.modules[0]||mod; fct=null; paint(); BS.toast("Droits copiés depuis "+o.name,"copy"); };
+  $("#pv-ok").onclick=()=>BS.post(D.url,{tree:JSON.stringify(P)});
+})();
+</script>

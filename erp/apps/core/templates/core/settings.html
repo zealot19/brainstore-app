@@ -1,0 +1,14 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div>
+<div class="ph-act" id="ph-act">{% if can_edit %}<button class="btn btn-s" data-settings-reset>Réinitialiser</button><button class="btn btn-p" data-settings-save disabled>{% ic "check" %}Enregistrer</button>{% endif %}</div></header>
+<form method="post" enctype="multipart/form-data" data-settings-form novalidate>{% csrf_token %}
+<div class="set-grid"><nav class="set-nav" aria-label="Sections">{% for g in form.sections %}<button type="button" class="{% if forloop.first %}on{% endif %}" data-sec="sec-{{ forloop.counter0 }}">{{ g.title }}</button>{% endfor %}{% if versions %}<button type="button" data-sec="sec-hist">Historique</button>{% endif %}</nav>
+<div>
+{% if form.non_field_errors %}<div class="banner">{{ form.non_field_errors.0 }}</div>{% endif %}
+{% for g in form.sections %}<section class="group" id="sec-{{ forloop.counter0 }}"><h3>{{ g.title }}</h3><div class="list">
+  {% for f in g.rows %}<div class="row"><div class="row-l"><b>{{ f.label }}</b>{% if f.errors %}<span class="ferr">{{ f.errors.0 }}</span>{% elif f.name == "logo" and settings_obj.logo %}<span>Logo actuel : {{ settings_obj.logo.name|cut:"company/logo/" }}</span>{% elif f.help_text %}<span>{{ f.help_text }}</span>{% endif %}</div>{% if can_edit %}{{ f }}{% else %}<span class="ro">{{ f.value|default:"—" }}</span>{% endif %}</div>{% endfor %}
+</div>{% if g.foot %}<p class="foot">{{ g.foot }}</p>{% endif %}</section>{% endfor %}
+{% if versions %}<section class="group" id="sec-hist"><h3>Historique des enregistrements</h3><div class="list">{% for v in versions %}<div class="row"><div class="row-l"><b>Version enregistrée</b><span>{{ v.at|fdt }}</span></div><span class="ro">{{ v.user.username|default:"système" }}</span></div>{% endfor %}</div></section>{% endif %}
+</div></div></form>
+{% endblock %}

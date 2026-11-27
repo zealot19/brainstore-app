@@ -1,0 +1,3 @@
+{% load ui %}<form class="sheet narrow" role="dialog" aria-modal="true" method="post" action="{% url 'plateforme:config' mod.code %}" data-ajax novalidate>{% csrf_token %}<div class="sh-h"><div class="h"><div class="eyebrow">{{ mod.name }}</div><h2 class="sh-t">Configuration de sauvegarde</h2></div><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div><div class="sh-b"><div class="fg">
+{% for f in form %}{% field f %}{% endfor %}</div></div>
+<div class="sh-f"><div class="sp"></div><button type="button" class="btn btn-s" data-close>Annuler</button><button class="btn btn-p">Enregistrer</button></div></form>

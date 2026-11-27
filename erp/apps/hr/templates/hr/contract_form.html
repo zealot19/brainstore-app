@@ -1,0 +1,10 @@
+{% extends "ui/crud/form.html" %}{% load ui %}
+{% block form_extra %}
+<div class="f s6"><label>Avantages permanents du contrat</label>
+<div id="al-lines" style="display:flex;flex-direction:column;gap:6px">{% for code, amount in form.lines %}<div class="mapline" style="grid-template-columns:1fr 160px 34px"><select class="in" name="al_code" aria-label="Avantage">{% for a in form.allowance_choices %}<option value="{{ a.code }}" {% if a.code == code %}selected{% endif %}>{{ a.code }} · {{ a.label }}</option>{% endfor %}</select><input class="in num" name="al_amount" value="{{ amount }}" inputmode="numeric" aria-label="Montant"><button type="button" class="icon-btn" data-rm aria-label="Retirer">{% ic "x" %}</button></div>{% endfor %}</div>
+<div style="margin-top:8px"><button type="button" class="btn btn-s btn-sm" id="al-add">{% ic "plus" %}Ajouter un avantage</button></div>
+<div class="fh">Montants mensuels ; ils entrent dans les assiettes définies en configuration (CNPS, IRPP…).</div>
+<template id="al-tpl"><div class="mapline" style="grid-template-columns:1fr 160px 34px"><select class="in" name="al_code" aria-label="Avantage">{% for a in form.allowance_choices %}<option value="{{ a.code }}">{{ a.code }} · {{ a.label }}</option>{% endfor %}</select><input class="in num" name="al_amount" inputmode="numeric" placeholder="Montant" aria-label="Montant"><button type="button" class="icon-btn" data-rm aria-label="Retirer">{% ic "x" %}</button></div></template>
+<script>(function(){const box=document.getElementById("al-lines");document.getElementById("al-add").onclick=()=>{box.insertAdjacentHTML("beforeend",document.getElementById("al-tpl").innerHTML);box.lastElementChild.querySelector("input").focus();};box.addEventListener("click",e=>{const r=e.target.closest("[data-rm]");if(r){r.closest(".mapline").remove();box.closest("form").dispatchEvent(new Event("change",{bubbles:true}));}});})();</script>
+</div>
+{% endblock %}

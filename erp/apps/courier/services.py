@@ -1,0 +1,242 @@
+"""Bagages (§13.3, §14.10) et colis (§13.4, §14.11)."""
+from decimal import Decimal
+
+from django.db import transaction
+from django.utils import timezone
+
+from apps.core.errors import BusinessError
+from apps.courier.models import Baggage, Parcel, ParcelEvent
+from apps.transport.services import (baggage_price, bk_emit, check_price_in_range, next_number, parcel_price,
+                                     settings_for)
+from apps.trips.models import Trip
+
+
+def parcel_event(p, kind, note="", user=None, trip=None, branch=None):
+    return ParcelEvent.objects.create(parcel=p, kind=kind, note=note, user=user, trip=trip or p.trip, branch=branch)
+
+
+# ─── Bagages ────────────────────────────────────────────────────────────────
+@transaction.atomic
+def register_baggage(b: Baggage, user, branch=None, price=None):
+    from apps.treasury.services import record_payment, require_session
+    if b.trip.status != Trip.SCHEDULED:
+        raise BusinessError("TRIP_NOT_OPEN", statut=b.trip.display_status_label.lower())
+    if b.ticket_id and (b.ticket.trip_id != b.trip_id or b.ticket.status not in ("RESERVED", "PAID", "BOARDED")):
+        raise BusinessError("TICKET_TRIP_MISMATCH", field="ticket")
+    proposed = baggage_price(b.company, b.type, b.count, bool(b.ticket_id))
+    if b.payment_mode == "GIFT":
+        b.price = 0
+    elif price is not None and price != proposed and b.type.price_editable:
+        b.price = check_price_in_range(b.type, price) if price else 0
+    else:
+        b.price = proposed
+    session = require_session(user, b.treasury) if b.price > 0 else None
+    b.branch = branch
+    b.number = next_number(b.company, "baggage", branch)
+    b.owner_name = b.owner_name.upper()
+    b.save()
+    record_payment(b.company, "BAGGAGE", b, b.price, b.payment_mode, b.treasury, user, session)
+    bk_emit("bagages", "create", obj=b, label=f"Bagage enregistré · {b.count} pièce(s) · {b.price}")
+    from apps.sms.services import queue_event
+    queue_event(b.company, "NEW_BAGGAGE", b.owner_name, b.phone, {"ticket": b.number, "voyage": b.trip.number,
+                                                                  "destination": b.trip.route.to_station.short}, b.number)
+    return b
+
+
+def _bag_step(b, frm, to, label, user, **extra):
+    if b.status not in frm:
+        raise BusinessError("STATUS_INCOMPATIBLE")
+    b.status = to
+    for k, v in extra.items():
+        setattr(b, k, v)
+    b.save(update_fields=["status"] + list(extra))
+    bk_emit("bagages", "update", obj=b, label=label)
+
+
+def load_baggage(b, note="", user=None):
+    _bag_step(b, [Baggage.REGISTERED], Baggage.LOADED, "Chargé", user)
+
+
+def arrive_baggage(b, note="", user=None):
+    _bag_step(b, [Baggage.LOADED], Baggage.ARRIVED, "Arrivé", user)
+
+
+def withdraw_baggage(b, id_number, user=None):
+    if not (id_number or "").strip():
+        raise BusinessError("ID_REQUIRED")
+    _bag_step(b, [Baggage.ARRIVED], Baggage.WITHDRAWN, f"Remis au voyageur · pièce {id_number}", user,
+              withdrawn_at=timezone.now(), withdrawn_by_id_number=id_number.strip())
+
+
+@transaction.atomic
+def cancel_baggage(b, user, refund_now=True):
+    from apps.treasury.services import refund
+    if b.status != Baggage.REGISTERED:
+        raise BusinessError("STATUS_INCOMPATIBLE")
+    b.status = Baggage.CANCELLED
+    b.save(update_fields=["status"])
+    if refund_now and b.price and b.payment_mode != "GIFT":
+        refund(b.company, treasury=b.treasury, user=user, amount=b.price, label=f"Remboursement bagage {b.number}",
+               source_ref=b.number, code="REMBBAG", trip=b.trip)
+    bk_emit("bagages", "cancel", obj=b, label="Annulé")
+
+
+# ─── Colis ──────────────────────────────────────────────────────────────────
+def weight_in_kg(weight, unit):
+    w = Decimal(weight or 0)
+    return w / 1000 if unit == "g" else w
+
+
+@transaction.atomic
+def register_parcel(p: Parcel, user, branch=None, price=None):
+    from apps.treasury.services import record_payment, require_session
+    if p.to_station_id not in {s.pk for s in p.route.destinations()}:
+        raise BusinessError("FARE_DESTINATION", field="to_station")
+    p.weight_kg = weight_in_kg(p.weight, p.weight_unit)
+    proposed = parcel_price(p.company, p.type, p.route, p.weight_kg, p.declared_value)
+    if p.payment_mode == "GIFT":
+        p.price = 0
+    elif price:
+        p.price = check_price_in_range(p.type, price)
+    else:
+        p.price = proposed
+    pay_now = p.price > 0 and p.payment_mode not in ("ON_ARRIVAL", "GIFT")
+    session = require_session(user, p.treasury) if pay_now else None
+    p.branch = branch
+    p.number = next_number(p.company, "parcel", branch)
+    p.sender_name, p.recipient_name = p.sender_name.upper(), p.recipient_name.upper()
+    p.save()
+    if pay_now:
+        record_payment(p.company, "PARCEL", p, p.price, p.payment_mode, p.treasury, user, session)
+    parcel_event(p, "REGISTERED", f"Agence {getattr(branch, 'name', '')}", user, branch=branch)
+    bk_emit("colis", "create", obj=p, label=f"Colis enregistré · {p.price} · {p.get_payment_mode_display()}")
+    from apps.sms.services import queue_event
+    queue_event(p.company, "NEW_PARCEL", p.sender_name, p.sender_phone, {"ticket": p.number, "destinataire": p.recipient_name,
+                                                                        "destination": p.to_station.short}, p.number)
+    return p
+
+
+def shippable(trip):
+    dests = {s.pk for s in trip.route.destinations()}
+    return Parcel.objects.filter(company=trip.company, status=Parcel.REGISTERED, to_station_id__in=dests,
+                                 route__from_station=trip.route.from_station)
+
+
+@transaction.atomic
+def ship(parcels, trip, user):
+    if trip.status != Trip.SCHEDULED:
+        raise BusinessError("TRIP_NOT_OPEN", statut=trip.display_status_label.lower())
+    dests = {s.pk for s in trip.route.destinations()}
+    n = 0
+    for p in parcels:
+        if p.status != Parcel.REGISTERED:
+            continue
+        if p.to_station_id not in dests:
+            raise BusinessError("PARCEL_TRIP_ROUTE")
+        p.status, p.trip = Parcel.SHIPPED, trip
+        p.save(update_fields=["status", "trip"])
+        parcel_event(p, "SHIPPED", f"Voyage {trip.number}", user, trip=trip)
+        bk_emit("colis", "attrib", obj=p, label=f"Expédié · {trip.number}")
+        n += 1
+    return n
+
+
+@transaction.atomic
+def unship(p, user):
+    if p.status != Parcel.SHIPPED or (p.trip and p.trip.status != Trip.SCHEDULED):
+        raise BusinessError("STATUS_INCOMPATIBLE")
+    trip = p.trip
+    p.status, p.trip = Parcel.REGISTERED, None
+    p.save(update_fields=["status", "trip"])
+    parcel_event(p, "UNLOADED", f"Déchargé de {trip.number}", user, trip=trip)
+    bk_emit("colis", "update", obj=p, label=f"Déchargé de {trip.number}")
+
+
+@transaction.atomic
+def receive(p, received, lost, damaged, user, branch=None):
+    if p.status != Parcel.SHIPPED:
+        raise BusinessError("STATUS_INCOMPATIBLE")
+    if not p.trip or p.trip.status != Trip.ARRIVED:
+        raise BusinessError("PARCEL_NOT_READY")
+    received, lost, damaged = int(received or 0), int(lost or 0), int(damaged or 0)
+    if received + lost + damaged != p.count or min(received, lost, damaged) < 0:
+        raise BusinessError("RECEIVE_COUNTS", n=p.count)
+    p.received_count, p.lost_count, p.damaged_count = received, lost, damaged
+    if lost == p.count:
+        p.status = Parcel.LOST
+    elif received == 0 and damaged:
+        p.status = Parcel.DAMAGED
+    else:
+        p.status = Parcel.RECEIVED
+    p.received_at = timezone.now()
+    p.save(update_fields=["received_count", "lost_count", "damaged_count", "status", "received_at"])
+    parcel_event(p, "RECEIVED", f"{received} reçu(s), {lost} perdu(s), {damaged} endommagé(s)", user, branch=branch)
+    bk_emit("colis", "update", obj=p, label=f"Réceptionné · {received}/{lost}/{damaged}")
+    if p.status == Parcel.RECEIVED:
+        from apps.sms.services import queue_event
+        queue_event(p.company, "PARCEL_RECEIVED", p.recipient_name, p.recipient_phone,
+                    {"ticket": p.number, "destinataire": p.recipient_name, "destination": p.to_station.short,
+                     "agence": getattr(branch, "name", "")}, p.number)
+
+
+@transaction.atomic
+def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name=""):
+    from apps.treasury.services import record_payment, require_session
+    if p.status != Parcel.RECEIVED:
+        raise BusinessError("PARCEL_NOT_READY")
+    if not (id_number or "").strip():
+        raise BusinessError("ID_REQUIRED")
+    home_fee = int(home_fee or 0)
+    if p.payment_mode == "ON_ARRIVAL" or home_fee:
+        session = require_session(user, treasury)
+        if p.payment_mode == "ON_ARRIVAL" and p.price:
+            record_payment(p.company, "PARCEL", p, p.price, "CASH", treasury, user, session)
+        if home_fee:
+            from apps.treasury.models import Payment
+            Payment.objects.create(company=p.company, source="DELIVERY", parcel=p, session=session, treasury=treasury,
+                                   amount=home_fee, mode="CASH", user=user)
+    p.status, p.delivered_at = Parcel.DELIVERED, timezone.now()
+    p.delivered_to_id_number, p.delivered_to_name = id_number.strip(), (name or p.recipient_name).upper()
+    p.home_delivery_address, p.home_delivery_fee = home_address, home_fee
+    p.save(update_fields=["status", "delivered_at", "delivered_to_id_number", "delivered_to_name",
+                          "home_delivery_address", "home_delivery_fee"])
+    parcel_event(p, "DELIVERED", ("Livré à domicile · " + home_address if home_address else "Remis") + f" · pièce {id_number}",
+                 user)
+    bk_emit("colis", "deliver", obj=p, label=f"Livré · pièce {id_number}")
+
+
+@transaction.atomic
+def cancel_parcel(p, note, user):
+    from apps.treasury.services import refund
+    if p.status != Parcel.REGISTERED:
+        raise BusinessError("STATUS_INCOMPATIBLE")
+    p.status = Parcel.CANCELLED
+    p.save(update_fields=["status"])
+    if p.price and p.payment_mode not in ("ON_ARRIVAL", "GIFT"):
+        refund(p.company, treasury=p.treasury, user=user, amount=p.price, label=f"Remboursement colis {p.number}",
+               source_ref=p.number, code="REMBCOL")
+    parcel_event(p, "CANCELLED", note, user)
+    bk_emit("colis", "cancel", obj=p, label="Annulé")
+
+
+@transaction.atomic
+def declare(p, kind, note, user):
+    allowed = {"LOST": (Parcel.SHIPPED, Parcel.RECEIVED), "DAMAGED": (Parcel.RECEIVED,)}[kind]
+    if p.status not in allowed:
+        raise BusinessError("STATUS_INCOMPATIBLE")
+    p.status = kind
+    p.save(update_fields=["status"])
+    parcel_event(p, "INCIDENT", f"Déclaré {'perdu' if kind == 'LOST' else 'endommagé'} · {note}", user)
+    bk_emit("colis", "update", obj=p, label=f"Déclaré {'perdu' if kind == 'LOST' else 'endommagé'} · {note}")
+
+
+def lookup(company, model, q, ready_status, fields):
+    from django.db.models import Q
+    qs = model.objects.filter(company=company)
+    q = (q or "").strip()
+    if not q:
+        return list(qs.filter(status=ready_status)[:12])
+    cond = Q()
+    for f in fields:
+        cond |= Q(**{f"{f}__icontains": q})
+    return list(qs.filter(cond)[:12])

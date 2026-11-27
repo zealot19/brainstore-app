@@ -1,0 +1,32 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div>
+<div class="ph-act">{% if accounts %}<button class="btn btn-s" data-post="{% url 'espace:mail_sync' %}">{% ic "refresh" %}Relever</button>{% endif %}<button class="btn btn-p" data-href="?compose=1">{% ic "edit" %}Nouveau message</button></div></header>
+<div class="mail-grid"><nav class="card mail-f">{% for f in folders %}<button class="prow {% if f.on %}cur{% endif %}" data-href="?folder={{ f.code }}">{% ic f.icon %}<span>{{ f.label }}</span>{% if f.n %}<em class="badge num">{{ f.n }}</em>{% endif %}</button>{% endfor %}
+  <form method="get" style="padding:8px 4px 2px"><input type="hidden" name="folder" value="{{ folder }}"><label class="search" style="min-width:0;flex:1">{% ic "search" %}<input name="q" value="{{ q }}" placeholder="Rechercher" aria-label="Rechercher"></label></form></nav>
+  <section class="card mail-l">{% for m in items %}<button class="ml {% if m.id == mid and not compose %}cur{% endif %} {% if m.unread %}unread{% endif %}" data-href="?folder={{ folder }}&{% if folder == 'DRAFTS' %}compose=1&draft{% else %}m{% endif %}={{ m.id }}"><span class="ml-t"><b>{{ m.who|default:"—" }}</b><span class="tiny">{{ m.at|fdate }}</span></span><span class="ml-s">{{ m.subject }}{% if m.clip %} {% ic "clip" "" "width:12px;height:12px;vertical-align:-1px" %}{% endif %}</span><span class="tiny ml-p">{{ m.snippet|truncatechars:80 }}</span></button>{% empty %}<div class="empty"><b>Dossier vide</b>{% if folder == "INBOX" and not accounts %}Aucun compte e-mail relié à votre utilisateur.{% endif %}</div>{% endfor %}</section>
+  <section class="card mail-r">
+  {% if compose %}
+    <form class="card-b" method="post" action="{% url 'espace:mail_send' %}" enctype="multipart/form-data" data-ajax novalidate>{% csrf_token %}{% if pre.draft_id %}<input type="hidden" name="draft_id" value="{{ pre.draft_id }}"><div class="banner" style="grid-column:span 6">{% ic "edit" %}<span>Brouillon repris : il sera remplacé à l'envoi ou au prochain enregistrement.</span></div>{% endif %}<div class="fg">
+      <div class="f s3"><label for="m-acc">Compte</label><select class="in" id="m-acc" name="account">{% for a in accounts %}<option value="{{ a.pk }}" {% if pre.account == a.pk|stringformat:"s" %}selected{% endif %}>{{ a.email }}</option>{% empty %}<option value="">Aucun compte (messages internes)</option>{% endfor %}</select></div>
+      <div class="f s3"><label class="tg" for="m-int" style="margin-top:20px"><span>Message interne</span><input type="checkbox" class="sw" id="m-int" name="internal" {% if pre.internal or not accounts %}checked{% endif %}></label></div>
+      <div class="f s6"><label for="m-a">À</label><input class="in" id="m-a" name="to" value="{{ pre.to }}" list="m-dl" autocomplete="off"><datalist id="m-dl">{% for v, l in suggestions %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</datalist><div class="fh">Plusieurs destinataires séparés par des virgules ; identifiants pour un message interne.</div></div>
+      <div class="f s3"><label for="m-cc">Cc</label><input class="in" id="m-cc" name="cc" value="{{ pre.cc }}"></div><div class="f s3"><label for="m-bcc">Cci</label><input class="in" id="m-bcc" name="bcc" value="{{ pre.bcc|default:'' }}"></div>
+      <div class="f s6"><label for="m-o">Objet</label><input class="in" id="m-o" name="subject" value="{{ pre.subject }}"></div>
+      <div class="f s6"><label for="m-pj">Pièces jointes</label><input class="in" type="file" id="m-pj" name="files" multiple style="padding-top:9px"></div>
+      <div class="f s6"><label for="m-b">Message</label><textarea class="in" id="m-b" name="body" rows="9">{{ pre.body }}</textarea></div></div>
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-s" name="draft" value="1">Enregistrer le brouillon</button><div style="flex:1"></div><button class="btn btn-p">{% ic "send" %}Envoyer</button></div></form>
+  {% elif msg %}
+    <div class="card-b"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+      {% if msg.draft %}<button class="btn btn-p btn-sm" data-href="?folder=DRAFTS&compose=1&draft={{ msg.id }}">{% ic "edit" %}Reprendre le brouillon</button>{% else %}
+      <button class="btn btn-s btn-sm" data-href="?compose=1&to={{ msg.from|urlencode }}&subject={{ 'RE : '|add:msg.subject|urlencode }}{% if msg.internal %}&internal=1{% endif %}">{% ic "undo" %}Répondre</button>
+      <button class="btn btn-s btn-sm" data-href="?compose=1&to={{ msg.from|urlencode }}&cc={{ msg.cc|urlencode }}&subject={{ 'RE : '|add:msg.subject|urlencode }}{% if msg.internal %}&internal=1{% endif %}">Répondre à tous</button>
+      <button class="btn btn-s btn-sm" data-href="?compose=1&subject={{ 'TR : '|add:msg.subject|urlencode }}&body={{ msg.body|urlencode }}{% if msg.internal %}&internal=1{% endif %}">{% ic "send" %}Transférer</button>{% endif %}
+      <div style="flex:1"></div><button class="icon-btn" data-post="{% url 'espace:mail_delete' msg.id %}" data-confirm="Supprimer ce message ?" data-ok="Supprimer" aria-label="Supprimer">{% ic "trash" %}</button></div>
+      <h2 class="sh-t" style="font-size:22px">{{ msg.subject }}</h2>
+      <dl class="kv" style="margin:12px 0 18px"><dt>De</dt><dd>{{ msg.from }}</dd><dt>À</dt><dd>{{ msg.to|default:"—" }}</dd>{% if msg.cc %}<dt>Cc</dt><dd>{{ msg.cc }}</dd>{% endif %}<dt>Date</dt><dd>{{ msg.at|fdt }}</dd></dl>
+      <div style="white-space:pre-wrap;line-height:1.6">{{ msg.body }}</div>
+      {% if msg.attachments %}<div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap">{% for p in msg.attachments %}<span class="chip">{% ic "clip" "" "width:12px;height:12px" %}{{ p }}</span>{% endfor %}</div>{% endif %}</div>
+  {% else %}<div class="empty"><b>Aucun message sélectionné</b></div>{% endif %}
+  </section></div>
+{% endblock %}

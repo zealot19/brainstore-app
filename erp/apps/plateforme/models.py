@@ -1,0 +1,151 @@
+"""Modules installés, licences, mises à jour, sauvegardes et maintenance."""
+import uuid
+
+from django.conf import settings
+from django.core.validators import MinValueValidator
+from django.db import models
+from django.utils import timezone
+
+from apps.core.models_base import BaseModel
+
+BACKUP_FREQ = [("NEVER", "Jamais"), ("DAILY", "Chaque jour"), ("1W", "Après 1 semaine"), ("2W", "Après 2 semaines"),
+               ("3W", "Après 3 semaines"), ("1M", "Après 1 mois"), ("2M", "Après 2 mois")]
+FREQ_DAYS = {"NEVER": None, "DAILY": 1, "1W": 7, "2W": 14, "3W": 21, "1M": 30, "2M": 60}
+
+
+class InstalledModule(BaseModel):
+    ACTIVE, READ_ONLY, MAINTENANCE, UNINSTALLED = "ACTIVE", "READ_ONLY", "MAINTENANCE", "UNINSTALLED"
+    STATUS = [(ACTIVE, "Actif"), (READ_ONLY, "Lecture seule"), (MAINTENANCE, "Maintenance"),
+              (UNINSTALLED, "Désinstallé")]
+
+    code = models.CharField("Code", max_length=20)
+    name = models.CharField("Nom", max_length=60)
+    semver = models.CharField("Version", max_length=20)
+    installed_at = models.DateTimeField("Installé le", default=timezone.now)
+    upgraded_at = models.DateTimeField("Mis à jour le", null=True, blank=True)
+    status = models.CharField("Statut", max_length=12, choices=STATUS, default=ACTIVE)
+    is_system = models.BooleanField(default=False)
+    licence_key_enc = models.BinaryField(null=True, blank=True, editable=False)
+    licence_expires_on = models.DateField("Licence", null=True, blank=True)
+    licence_max_users = models.PositiveIntegerField(null=True, blank=True)
+    licence_max_branches = models.PositiveIntegerField(null=True, blank=True)
+    backup_data_every = models.CharField("Sauvegarder les données", max_length=10, choices=BACKUP_FREQ, default="1W")
+    backup_files_every = models.CharField("Sauvegarder les fichiers", max_length=10, choices=BACKUP_FREQ, default="1M")
+    quota_max_mb = models.PositiveIntegerField("Quota max", default=500, validators=[MinValueValidator(1)])
+    quota_alert_mb = models.PositiveIntegerField("Quota d'alerte", default=450, validators=[MinValueValidator(1)])
+    storage_used_bytes = models.BigIntegerField(default=0)
+    manifest = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        verbose_name = "Module"
+        ordering = ["installed_at", "code"]
+        constraints = [models.UniqueConstraint(fields=["company", "code"], name="uniq_installed_module")]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def licence_days(self):
+        if not self.licence_expires_on:
+            return None
+        return (self.licence_expires_on - timezone.localdate()).days
+
+    @property
+    def licence_pct(self):
+        d = self.licence_days
+        if d is None:
+            return 100
+        return max(4, min(100, round(d / 3650 * 100)))
+
+    @property
+    def short(self):
+        return self.name.replace("G-", "")[:2]
+
+
+class ModuleUpdateJob(models.Model):
+    RUNNING, DONE, FAILED = "RUNNING", "DONE", "FAILED"
+    STEPS = ["Vérification de la signature", "Sauvegarde automatique avant mise à jour", "Copie des fichiers",
+             "Migrations de la base de données", "Mise à jour du catalogue des fonctions et privilèges",
+             "Nettoyage du cache"]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey("core.Company", on_delete=models.CASCADE, related_name="+")
+    module_code = models.CharField(max_length=20, blank=True)
+    package_name = models.CharField(max_length=200, blank=True)
+    from_version = models.CharField(max_length=20, blank=True)
+    to_version = models.CharField(max_length=20, blank=True)
+    status = models.CharField(max_length=10, default=RUNNING)
+    step_label = models.CharField(max_length=120, blank=True)
+    progress = models.PositiveSmallIntegerField(default=0)
+    pre_backup = models.ForeignKey("plateforme.Backup", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    log = models.JSONField(default=list, blank=True)
+    error = models.TextField(blank=True)
+    started_at = models.DateTimeField(default=timezone.now)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+
+    class Meta:
+        ordering = ["-started_at"]
+
+
+class Backup(models.Model):
+    """Point de restauration d'un module (propre au site : jamais synchronisé)."""
+    DATA, FILES = "DATA", "FILES"
+    KINDS = [(DATA, "Données"), (FILES, "Fichiers")]
+    ORIGINS = [("MANUAL", "Manuelle"), ("SCHEDULED", "Automatique"), ("PRE_UPDATE", "Avant mise à jour"),
+               ("PRE_RESTORE", "Avant restauration"), ("IMPORTED", "Importée")]
+    RUNNING, DONE, FAILED = "RUNNING", "DONE", "FAILED"
+    STATUS = [(RUNNING, "En cours"), (DONE, "Terminée"), (FAILED, "Échouée")]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey("core.Company", on_delete=models.CASCADE, related_name="+")
+    module_code = models.CharField("Module", max_length=20)
+    kind = models.CharField("Type", max_length=6, choices=KINDS, default=DATA)
+    module_version = models.CharField("Version", max_length=20, blank=True)
+    size_bytes = models.BigIntegerField("Taille", default=0)
+    origin = models.CharField("Origine", max_length=14, choices=ORIGINS, default="MANUAL")
+    status = models.CharField("Statut", max_length=10, choices=STATUS, default=RUNNING)
+    file_path = models.CharField(max_length=255, blank=True)
+    file_name = models.CharField(max_length=200, blank=True)
+    checksum_sha256 = models.CharField(max_length=64, blank=True)
+    encryption_key_id = models.CharField(max_length=40, blank=True)
+    rows = models.PositiveIntegerField(default=0)
+    started_at = models.DateTimeField("Date", default=timezone.now)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    error = models.TextField(blank=True)
+    restored_at = models.DateTimeField(null=True, blank=True)
+    restored_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                    related_name="+")
+    legal_hold = models.BooleanField(default=False)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                   related_name="+")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Sauvegarde"
+        ordering = ["-started_at"]
+
+    def __str__(self):
+        return f"{self.module_code} · {self.get_kind_display()} · {timezone.localtime(self.started_at):%d/%m/%Y %H:%M}"
+
+    @property
+    def size_mb(self):
+        return round(self.size_bytes / 1048576, 1)
+
+    @property
+    def status_ui(self):
+        """Statut affiché (« Restaurée » quand restored_at est renseigné)."""
+        return "RESTORED" if self.restored_at and self.status == self.DONE else self.status
+
+
+class MaintenanceRun(models.Model):
+    KINDS = [("CACHE", "Vider le cache"), ("LOGS", "Vider les logs"), ("DRAFTS", "Vider les brouillons")]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey("core.Company", on_delete=models.CASCADE, related_name="+")
+    kind = models.CharField(max_length=10, choices=KINDS)
+    freed_bytes = models.BigIntegerField(default=0)
+    items = models.PositiveIntegerField(default=0)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+    at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ["-at"]

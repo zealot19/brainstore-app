@@ -1,0 +1,3 @@
+{% extends "ui/crud/form.html" %}
+{% block form_extra %}<script type="application/json" id="tpl-types">{{ type_map|safe }}</script>
+<script>(function(){const map=JSON.parse(document.getElementById("tpl-types").textContent);const form=document.getElementById("tpl-types").closest("form");const m=form.querySelector("[name=module_code]"),t=form.querySelector("[name=doc_type]");m.addEventListener("change",()=>{const cur=t.value;t.innerHTML=(map[m.value]||[]).map(x=>`<option value="${x}" ${x===cur?"selected":""}>${x}</option>`).join("");});})();</script>{% endblock %}

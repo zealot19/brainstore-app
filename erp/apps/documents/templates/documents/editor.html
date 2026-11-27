@@ -1,0 +1,14 @@
+{% load ui %}<div class="sheet wide" role="dialog" aria-modal="true" style="width:min(1180px,100%)" id="tpl-ed"><div class="sh-h"><div class="h"><div class="eyebrow">Modèle · {{ t.doc_type }} · {{ t.module_code }}</div><h2 class="sh-t">{{ t.label }}</h2><div class="sh-s">{{ t.width_px }} × {{ t.height_px }} px · {{ t.params }} · version {{ t.current_version }}</div></div>{% if versions|length > 1 %}<button class="btn btn-o btn-sm" data-menu="tpl-v">{% ic "clock" %}Versions</button>{% endif %}<button class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<template id="tpl-v"><div class="pop-h">Versions enregistrées</div>{% for v in versions %}<button data-post="{% url 'conf-modeles-source' t.pk %}" data-field-restore_version="{{ v.version }}" data-confirm="Restaurer la version {{ v.version }} ?" data-text="Une nouvelle version est créée à partir de celle-ci." data-ok="Restaurer" {% if v.version == t.current_version %}disabled{% endif %}>{% ic "undo" %}<span>v{{ v.version }} · {{ v.at|fdt }} · {{ v.user.username|default:"—" }}</span></button>{% endfor %}</template>
+<div class="sh-b"><div class="tpl-grid"><div><div class="tpl-vars">{% for v in vars %}<button type="button" class="chip" data-var="{{ v }}">{{ v }}</button>{% endfor %}</div><textarea class="in mono" id="tpl-src" spellcheck="false" aria-label="Code source du modèle" style="min-height:380px">{{ t.source }}</textarea></div><div><div class="tiny" style="margin-bottom:6px">Aperçu avec les données de l'entreprise (en-tête et pied inclus)</div><div class="paper tpl-prev" id="tpl-prev"></div></div></div></div>
+<div class="sh-f"><button class="btn btn-s" id="tpl-rs">Restaurer la version enregistrée</button><div class="sp"></div><button class="btn btn-s" data-close>Annuler</button><button class="btn btn-p" id="tpl-ok">{% ic "check" %}Enregistrer</button></div></div>
+<script>
+(function(){
+  const root=document.getElementById("tpl-ed"), src=root.querySelector("#tpl-src"), pv=root.querySelector("#tpl-prev"), saved=src.value, url="{% url 'conf-modeles-render' t.pk %}";
+  let tm; const paint=()=>{clearTimeout(tm);tm=setTimeout(async()=>{const fd=new FormData();fd.append("source",src.value);const r=await fetch(url,{method:"POST",body:fd,headers:{"X-CSRFToken":document.body.dataset.csrf,"X-Requested-With":"fetch"}});pv.innerHTML=await r.text();},250);};
+  src.addEventListener("input",paint); paint();
+  root.querySelectorAll("[data-var]").forEach(b=>b.onclick=()=>{const p=src.selectionStart;src.setRangeText(b.dataset.var,p,src.selectionEnd,"end");src.focus();paint();});
+  root.querySelector("#tpl-rs").onclick=()=>{src.value=saved;paint();};
+  root.querySelector("#tpl-ok").onclick=()=>BS.post("{% url 'conf-modeles-source' t.pk %}",{source:src.value});
+})();
+</script>

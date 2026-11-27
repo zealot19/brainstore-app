@@ -1,0 +1,334 @@
+{
+ "_note": "Catalogue des fonctions et privilèges des modules V 2.0.5 (non construits ici) — sert de manifeste par défaut.",
+ "functions": {
+  "HRPAYROLL": {
+   "Tableau de bord": [
+    "Consulter"
+   ],
+   "Paramétrage": [
+    "Consulter",
+    "Créer",
+    "Modifier"
+   ],
+   "Personnel": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Désactiver"
+   ],
+   "Personnel employé": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Suspendre",
+    "Arrêter le contrat"
+   ],
+   "Congés": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Rejeter",
+    "Invalider",
+    "Payer"
+   ],
+   "Absences": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Invalider"
+   ],
+   "Promotions": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Appliquer",
+    "Invalider"
+   ],
+   "Missions": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Payer"
+   ],
+   "Éléments de paie": [
+    "Consulter",
+    "Attribuer",
+    "Modifier"
+   ],
+   "Prêts / Avances": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Solder"
+   ],
+   "Salaires": [
+    "Consulter",
+    "Lancer la simulation",
+    "Valider",
+    "Invalider",
+    "Clôturer",
+    "Annuler la clôture",
+    "Supprimer",
+    "Bulletin de paie"
+   ],
+   "Paiements": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Invalider"
+   ],
+   "Rapports": [
+    "Consulter",
+    "Exporter",
+    "Télé-déclaration"
+   ]
+  },
+  "ACCOUNTING": {
+   "Plan comptable": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Journaux": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Écritures": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider",
+    "Lettrer"
+   ],
+   "États financiers": [
+    "Consulter",
+    "Exporter"
+   ],
+   "Clôture": [
+    "Clôturer l'exercice"
+   ]
+  },
+  "BUSINESS": {
+   "Clients": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Fournisseurs": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Articles": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Ventes": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider"
+   ],
+   "Achats": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Valider"
+   ],
+   "Caisses": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Banques": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ]
+  },
+  "BOOKING": {
+   "Bagages": [
+    "Ajouter un bagage",
+    "Annuler un bagage",
+    "Générer un ticket",
+    "Modifier le prix",
+    "Modifier un bagage",
+    "Retirer un bagage",
+    "Supprimer un bagage",
+    "Voir les archives"
+   ],
+   "Gestion des colis": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Encaisser",
+    "Livrer"
+   ],
+   "Réservations": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Annuler",
+    "Imprimer le ticket"
+   ],
+   "Statistique": [
+    "Consulter",
+    "Exporter"
+   ],
+   "Voyages": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer",
+    "Ouvrir",
+    "Clôturer"
+   ],
+   "Catégorie de prix": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Chartes de bus": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Commissions": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Comptes SMS": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Frais de route": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Gestion des sessions": [
+    "Ouvrir",
+    "Fermer",
+    "Consulter"
+   ],
+   "Stations": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Tarification": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Trajets": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ],
+   "Véhicules": [
+    "Consulter",
+    "Créer",
+    "Modifier",
+    "Supprimer",
+    "Exporter",
+    "Imprimer"
+   ]
+  }
+ }
+}

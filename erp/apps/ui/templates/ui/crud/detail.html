@@ -1,0 +1,19 @@
+{% load ui %}<div class="sheet wide" role="dialog" aria-modal="true" aria-label="Détail">
+<div class="sh-h"><div class="h"><div class="eyebrow">{{ screen.title }} · Détail</div><h2 class="sh-t">{{ obj }}</h2><div class="sh-s">{% if status %}<span class="st st-{{ status_style }}">{{ status_label }}</span>{% endif %} {% block sub %}{% endblock %}</div></div>
+  <button class="btn btn-o btn-sm" data-menu="m-detail">{% ic "more" %}Actions</button><button class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<template id="m-detail">{% include "ui/_menu.html" with items=menu %}</template>
+<div class="sh-b"><div class="grid2" style="grid-template-columns:1.6fr 1fr">
+  <div>{% for g in groups %}{% if g.title %}<h4 class="eyebrow" style="margin:14px 0 8px">{{ g.title }}</h4>{% endif %}<dl class="kv">{% for f in g.fields %}{% if f.name != "password" and f.name != "new_password" %}<dt>{{ f.label }}</dt><dd>{% display f %}</dd>{% endif %}{% endfor %}</dl>{% endfor %}
+    {% if extra %}{{ extra }}{% endif %}</div>
+  <div>
+    <h4 class="eyebrow" style="margin:14px 0 8px">Historique</h4>
+    <div class="tl">{% for h in history %}<div class="tl-i">{{ h.label }}<span>{{ h.at|fdt }} · {{ h.username }}{% if h.status == "ERROR" %} · erreur{% endif %}</span></div>{% empty %}<div class="tl-i">Aucune action tracée<span>—</span></div>{% endfor %}</div>
+    <h4 class="eyebrow" style="margin:14px 0 8px">Pièces jointes</h4>
+    <div class="att">{% for a in attachments %}<a class="chip" href="{% url 'ui:attachment' a.pk %}">{% ic "clip" "" "width:12px;height:12px" %}{{ a.file_name }}</a>{% empty %}<span class="tiny">Aucune</span>{% endfor %}</div>
+    <form method="post" action="{% url 'ui:attach' obj|attach_type obj.pk %}" enctype="multipart/form-data" data-ajax style="margin-top:8px">{% csrf_token %}<label class="btn btn-s btn-sm" style="cursor:pointer">{% ic "clip" %}Joindre un document<input type="file" name="file" hidden data-autosubmit></label></form>
+  </div>
+</div></div>
+<div class="sh-f"><button class="btn btn-l" {% if not can_delete %}disabled title="{{ delete_reason }}"{% endif %} data-post="{% url screen.id|add:'-delete' obj.pk %}" data-confirm="Supprimer « {{ obj }} » ?" data-text="Cette action est définitive." data-ok="Supprimer">{% ic "trash" %}Supprimer</button><div class="sp"></div>
+  {% for t in transitions %}<button class="btn {% if t.primary %}btn-p{% else %}btn-o{% endif %}" data-post="{{ t.post }}"{% if t.confirm %} data-confirm="{{ t.confirm }}"{% endif %}{% if t.text %} data-text="{{ t.text }}"{% endif %}{% if t.ask %} data-ask="{{ t.ask }}"{% endif %} data-ok="{{ t.ok }}">{% ic t.icon %}{{ t.label }}</button>{% endfor %}
+  {% if can_edit %}<button class="btn {% if transitions %}btn-s{% else %}btn-p{% endif %}" data-sheet="{% url screen.id|add:'-edit' obj.pk %}">{% ic "edit" %}Modifier</button>{% endif %}</div>
+</div>

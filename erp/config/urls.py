@@ -1,0 +1,64 @@
+"""Routage : un seul projet Django, rendu serveur (pas d'API REST hormis la synchro)."""
+from django.conf import settings
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect
+from django.urls import include, path, reverse
+
+from apps.audit.screens import SCREENS as AUDIT
+from apps.core.screens import SCREENS as CORE
+from apps.dataio.screens import SCREENS as DATAIO
+from apps.documents.screens import SCREENS as DOCUMENTS
+from apps.espace.screens import SCREENS as ESPACE
+from apps.iam.screens import SCREENS as IAM
+from apps.messagerie.screens import SCREENS as MESSAGERIE
+from apps.plateforme.screens import SCREENS as PLATEFORME
+from apps.courier.screens import SCREENS as COURIER
+from apps.fleet.screens import SCREENS as FLEET
+from apps.sms.screens import SCREENS as SMS
+from apps.ticketing.screens import SCREENS as TICKETING
+from apps.transport.screens import SCREENS as TRANSPORT
+from apps.treasury.screens import SCREENS as TREASURY
+from apps.trips.screens import SCREENS as TRIPS
+from apps.hr.screens import SCREENS as HR
+from apps.payroll.screens import SCREENS as PAYROLL
+
+SCREENS = CORE + DOCUMENTS + IAM + PLATEFORME + DATAIO + MESSAGERIE + AUDIT + ESPACE
+SCREENS += TRANSPORT + FLEET + TRIPS + TICKETING + COURIER + TREASURY + SMS  # G-Booking
+SCREENS += HR + PAYROLL  # G-HR & Payroll
+
+
+@login_required
+def home(request):
+    from apps.ui.registry import home_for
+    return redirect(home_for(request.user).url)
+
+
+urlpatterns = [
+    path("", home, name="home"),
+    path("", include("apps.iam.urls")),
+    path("", include("apps.core.urls")),
+    path("", include("apps.plateforme.urls")),
+    path("", include("apps.audit.urls")),
+    path("", include("apps.espace.urls")),
+    path("", include("apps.sync.ui_views")),
+    path("", include("apps.transport.urls")),
+    path("", include("apps.trips.urls")),
+    path("", include("apps.ticketing.urls")),
+    path("", include("apps.courier.urls")),
+    path("", include("apps.treasury.urls")),
+    path("", include("apps.sms.urls")),
+    path("", include("apps.stats.urls")),
+    path("", include("apps.hr.urls")),
+    path("", include("apps.payroll.urls")),
+    path("ui/", include("apps.ui.urls")),
+    path("api/v1/sync/", include("apps.sync.urls")),
+]
+for s in SCREENS:
+    urlpatterns += s.urls()
+
+handler403 = "apps.ui.views.denied"
+handler404 = "apps.ui.views.not_found"
+
+if settings.DEBUG:
+    from django.conf.urls.static import static
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

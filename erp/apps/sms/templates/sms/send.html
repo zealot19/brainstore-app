@@ -1,0 +1,13 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div><div class="ph-act"><span class="chip">Crédit {{ acc.balance }} SMS</span></div></header>
+{% if acc.provider == "NONE" %}<div class="err-box" style="margin-bottom:16px">Aucun fournisseur SMS n'est configuré : les messages seront conservés « En file » jusqu'à sa configuration (Compte SMS).</div>{% endif %}
+<form class="card" method="post" data-ajax novalidate id="sms-f" style="max-width:760px">{% csrf_token %}<div class="card-b"><div class="fg">
+<div class="f s3"><label for="s-l">Destinataires</label><select class="in" id="s-l" name="list"><option value="">Saisie libre</option>{% for l in lists %}<option value="{{ l.pk }}" {% if sel == l.pk|stringformat:"s" %}selected{% endif %}>{{ l.label }} · {{ counts|get:l.pk|default:0 }} contact(s)</option>{% endfor %}</select></div>
+<div class="f s3"><label for="s-t">Modèle</label><select class="in" id="s-t"><option value="">—</option>{% for t in templates %}<option data-body="{{ t.body }}">{{ t.label }}</option>{% endfor %}</select></div>
+<div class="f s6" data-show-if="list="><label for="s-to">Contacts</label><textarea class="in" id="s-to" name="to" rows="4" placeholder="Un contact par ligne : Nom ; téléphone"></textarea></div>
+<div class="f s6"><label for="s-n">Nom de l'envoi</label><input class="in" id="s-n" name="name" placeholder="Facultatif"></div>
+<div class="f s6"><label for="s-b">Message <span class="req">*</span></label><textarea class="in" id="s-b" name="body" rows="5"></textarea><div class="fh" id="s-c">0 caractère · 1 SMS</div></div></div>
+<button class="btn btn-p" style="margin-top:8px">{% ic "send" %}Envoyer</button></div></form>
+<script>(function(){const b=document.getElementById("s-b"),c=document.getElementById("s-c"),t=document.getElementById("s-t");const gsm=/^[@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&'()*+,\-./0-9:;<=>?¡A-ZÄÖÑÜ§¿a-zäöñüà^{}\\\[~\]|€]*$/;const upd=()=>{const v=b.value,g=gsm.test(v),n=v.length,s=g?(n<=160?1:Math.ceil(n/153)):(n<=70?1:Math.ceil(n/67));c.textContent=`${n} caractère(s) · ${s} SMS${g?"":" (caractères spéciaux : 70 par SMS)"}`;};b.oninput=upd;t.onchange=()=>{const o=t.selectedOptions[0];if(o&&o.dataset.body){b.value=o.dataset.body;upd();}};upd();})();</script>
+{% endblock %}

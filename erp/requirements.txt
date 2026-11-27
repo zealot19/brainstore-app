@@ -1,0 +1,11 @@
+Django>=5.2,<6.1
+argon2-cffi>=23.1
+cryptography>=42
+Jinja2>=3.1
+openpyxl>=3.1
+# Postgres (master) : psycopg[binary]>=3.2
+# Tests
+pytest>=8
+pytest-django>=4.8
+Pillow>=10
+qrcode>=7.4

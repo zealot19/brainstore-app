@@ -1,0 +1,10 @@
+{% load static ui %}<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}Connexion{% endblock %} · Brainstore</title><link rel="icon" href="{% static 'ui/brand.png' %}">
+<script>try{var t=localStorage.getItem("hrp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}"></head>
+<body{% if messages %} data-messages='[{% for m in messages %}{"t":"{{ m.message|escapejs }}","i":"check","l":"{{ m.level_tag }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'{% endif %}>
+<div class="auth"><div class="auth-card">
+  <div class="auth-brand"><img src="{% static 'ui/brand.png' %}" alt=""><div><b>Brainstore</b><small>Post Modern ERP · Administration</small></div></div>
+  {% block card %}{% endblock %}
+</div></div>
+<script src="{% static 'ui/ui.js' %}?v={% asset_v 'ui/ui.js' %}"></script></body></html>

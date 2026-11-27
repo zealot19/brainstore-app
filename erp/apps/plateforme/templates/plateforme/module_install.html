@@ -1,0 +1,13 @@
+{% load ui %}<form class="sheet narrow" role="dialog" aria-modal="true" method="post" action="{% url 'plateforme:install' %}" enctype="multipart/form-data" data-ajax novalidate>{% csrf_token %}<div class="sh-h"><div class="h"><div class="eyebrow">Modules</div><h2 class="sh-t">Installer ou mettre à jour</h2></div><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="sh-b">
+{% if job %}
+  <div class="runbar"><i style="width:{{ job.progress }}%"></i></div>
+  <div class="job-steps">{% for l in job.log %}<div>{% ic "check" %}<span>{{ l.step }}{% if l.detail %} <span class="tiny">· {{ l.detail }}</span>{% endif %}</span></div>{% endfor %}</div>
+  {% if job.status == "DONE" %}<div class="fcalc" style="margin-top:14px"><b>{{ job.module_code }} {% if job.from_version %}mis à jour {{ job.from_version }} → {% else %}installé en {% endif %}{{ job.to_version }}</b></div>{% endif %}
+{% endif %}
+{% if err %}<div class="banner" style="margin-top:12px">{% ic "x" %}<span>{{ err }}</span></div>{% endif %}
+{% if not job or job.status != "DONE" %}
+  <label class="rep-empty file-drop" for="pk"><div>{% ic "box" %}<div style="margin-top:8px"><b data-file-name>Déposez le paquet du module</b><br><span class="tiny">Fichier .zip signé par l'éditeur (manifest.json + manifest.sig)</span></div></div></label><input type="file" id="pk" name="package" hidden accept=".zip" onchange="this.form.querySelector('[data-file-name]').textContent=this.files[0]?this.files[0].name:'Déposez le paquet du module'">
+{% endif %}
+</div>
+<div class="sh-f"><div class="sp"></div>{% if job and job.status == "DONE" %}<button type="button" class="btn btn-p" data-href="{% url 'plateforme:modules' %}">Terminer</button>{% else %}<button type="button" class="btn btn-s" data-close>Annuler</button><button class="btn btn-p">Installer</button>{% endif %}</div></form>

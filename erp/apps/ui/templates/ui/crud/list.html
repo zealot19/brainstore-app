@@ -1,0 +1,33 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div>
+<div class="ph-act" id="ph-act">{% for t in toolbar %}<button class="btn btn-s" {% if t.sheet %}data-sheet="{{ t.sheet }}"{% elif t.post %}data-post="{{ t.post }}"{% elif t.href %}data-href="{{ t.href }}"{% endif %}>{% ic t.icon %}{{ t.label }}</button>{% endfor %}{% if can_new %}<button class="btn btn-p" data-sheet="{{ screen.url_new }}">{% ic "plus" %}{{ screen.new_label }}</button>{% endif %}</div></header>
+<section class="card" aria-label="{{ cur.title }}" data-list data-bulk-url="{% url screen.id|add:'-bulk' %}" data-bulk='{{ bulk|jsonattr }}'>
+  <form class="tb" method="get" data-soft-form>
+    <label class="search">{% ic "search" %}<input name="q" id="q" placeholder="Rechercher" value="{{ q }}" aria-label="Rechercher" autocomplete="off"></label>
+    {% if cur_filter %}<input type="hidden" name="filter" value="{{ cur_filter }}">{% endif %}
+    {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+    {% if per != 10 %}<input type="hidden" name="per" value="{{ per }}">{% endif %}
+    {% if filters %}<div class="seg" role="tablist" aria-label="Filtre">{% for f in filters %}<button type="button" class="{% if f.on %}on{% endif %}" data-soft-href="?{% if q %}q={{ q|urlencode }}&{% endif %}{% if f.v %}filter={{ f.v|urlencode }}{% endif %}">{{ f.label }}{% if f.n is not None %} <span class="tiny num">{{ f.n }}</span>{% endif %}</button>{% endfor %}</div>{% endif %}
+    <div class="tb-sp"></div><div id="bulk"></div>
+    <button type="button" class="icon-btn" data-soft-href="{{ request.get_full_path }}" data-toast="Liste rechargée" title="Recharger" aria-label="Recharger">{% ic "refresh" %}</button>
+  </form>
+  <div class="tw" id="tw">
+  {% if rows %}
+  <table class="t"><thead><tr><th class="ck"><input type="checkbox" class="ckb" id="ck-all" aria-label="Tout sélectionner"></th>
+    {% for c in screen.columns %}<th class="{% if c.sort %}sort{% endif %} {% if c.kind == 'num' or c.kind == 'money' %}r{% endif %}">{% if c.sort %}<a data-soft href="?{% for k, v in params.items %}{% if k != 'sort' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}sort={% if sort == c.key %}-{% endif %}{{ c.key }}" style="text-decoration:none;color:inherit">{{ c.label }}{% if sort == c.key %}<span class="ar">↑</span>{% elif sort == "-"|add:c.key %}<span class="ar">↓</span>{% endif %}</a>{% else %}{{ c.label }}{% endif %}</th>{% endfor %}<th class="r">Actions</th></tr></thead>
+  <tbody>{% for r in rows %}<tr data-id="{{ r.obj.pk }}" data-detail="{% url screen.id|add:'-detail' r.obj.pk %}" class="{% if flash == r.obj.pk|stringformat:'s' %}flash{% endif %}"><td class="ck"><input type="checkbox" class="ckb" data-ck="{{ r.obj.pk }}" aria-label="Sélectionner"></td>
+    {% for c in r.cells %}{% include "ui/crud/_cell.html" %}{% endfor %}
+    <td><div class="ra">{% if screen.can_edit %}<button class="icon-btn" data-sheet="{% url screen.id|add:'-edit' r.obj.pk %}" title="Modifier" aria-label="Modifier">{% ic "edit" %}</button>{% endif %}<button class="icon-btn" data-menu="m-{{ r.obj.pk }}" title="Actions" aria-label="Actions">{% ic "more" %}</button></div>
+    <template id="m-{{ r.obj.pk }}">{% include "ui/_menu.html" with items=r.menu %}</template></td></tr>{% endfor %}</tbody></table>
+  {% else %}
+  <div class="empty"><b>Aucun résultat</b>{% if q or cur_filter %}Modifiez la recherche ou le filtre.{% else %}Créez le premier enregistrement avec « {{ screen.new_label }} ».{% endif %}</div>
+  {% endif %}
+  </div>
+  {% if totals %}<div class="posbar num" style="margin:0;border-radius:0">{% for k, v in totals.items %}<span>{{ k }} (page) <b>{{ v|money }} XAF</b></span>{% endfor %}</div>{% endif %}
+  <div class="pager" id="pager"><span class="num">{% if page.paginator.count %}{{ page.start_index }}–{{ page.end_index }} sur {{ page.paginator.count }}{% else %}0 résultat{% endif %}</span>
+    <div style="display:flex;gap:10px;align-items:center"><select class="in" data-per style="height:30px;width:auto;font-size:12.5px" aria-label="Lignes par page">{% for n in per_options %}<option {% if n == per %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    <div class="seg">{% for p in page_range %}<button type="button" class="{% if p == page.number %}on{% endif %}" data-soft-href="?{% for k, v in params.items %}{{ k }}={{ v|urlencode }}&{% endfor %}page={{ p }}">{{ p }}</button>{% endfor %}</div></div></div>
+</section>
+{% block after_list %}{% endblock %}
+{% endblock %}

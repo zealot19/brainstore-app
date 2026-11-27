@@ -1,0 +1,177 @@
+"""Trésorerie : caisses et banques, sessions de vente (billetage), demandes
+d'explication, journal unifié des opérations, registre des encaissements."""
+import uuid
+
+from django.conf import settings
+from django.db import models
+from django.utils import timezone
+
+from apps.core.models_base import BaseModel
+
+DENOMINATIONS = [("B10000", "Billet 10 000", 10000), ("B5000", "Billet 5 000", 5000), ("B2000", "Billet 2 000", 2000),
+                 ("B1000", "Billet 1 000", 1000), ("B500", "Billet 500", 500), ("P500", "Pièce 500", 500),
+                 ("P100", "Pièce 100", 100), ("P50", "Pièce 50", 50), ("P25", "Pièce 25", 25)]
+OTHER_VALUES = [("VOUCHER", "Bons de caisse"), ("FOREIGN", "Monnaie étrangère (contre-valeur)"),
+                ("DIGITAL", "Monnaie électronique"), ("OTHER", "Autres valeurs")]
+
+
+class Treasury(BaseModel):
+    CASH, BANK, MOBILE_MONEY = "CASH", "BANK", "MOBILE_MONEY"
+    KINDS = [(CASH, "Caisse"), (BANK, "Banque"), (MOBILE_MONEY, "Mobile Money")]
+    NATURES = [("MAIN", "Principal"), ("COUNTER", "Guichet"), ("BRANCH", "Agence"), ("THIRD_PARTY", "Tiers"), ("DEPOSIT", "Dépôt")]
+    kind = models.CharField("Type", max_length=12, choices=KINDS, default=CASH)
+    nature = models.CharField("Nature", max_length=12, choices=NATURES, default="COUNTER")
+    branch = models.ForeignKey("core.Branch", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
+                               verbose_name="Agence")
+    code = models.CharField("Code", max_length=20)
+    label = models.CharField("Désignation", max_length=120)
+    gl_account = models.CharField("Compte", max_length=20, blank=True)
+    min_balance = models.BigIntegerField("Solde minimum", default=0)
+    partner = models.ForeignKey("fleet.Partner", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    rib = models.CharField("RIB", max_length=40, blank=True)
+    merchant_number = models.CharField("N° marchand", max_length=40, blank=True)
+    is_main = models.BooleanField("Principale", default=False)
+    active = models.BooleanField("Active", default=True)
+    managers = models.ManyToManyField(settings.AUTH_USER_MODEL, blank=True, related_name="managed_treasuries",
+                                      verbose_name="Gestionnaires")
+
+    class Meta:
+        ordering = ["kind", "code"]
+        constraints = [models.UniqueConstraint(fields=["company", "code"], condition=models.Q(is_deleted=False),
+                                               name="uniq_treasury_code")]
+
+    def __str__(self):
+        return f"{self.code} · {self.label}"
+
+
+class CashSession(BaseModel):
+    OPEN, CLOSED, SETTLED = "OPEN", "CLOSED", "SETTLED"
+    STATUS = [(OPEN, "Ouverte"), (CLOSED, "Fermée"), (SETTLED, "Clôturée")]
+    number = models.CharField("N° session", max_length=30)
+    treasury = models.ForeignKey(Treasury, on_delete=models.PROTECT, related_name="sessions", verbose_name="Caisse")
+    cashier = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="cash_sessions",
+                                verbose_name="Caissier")
+    opened_at = models.DateTimeField("Ouverture", default=timezone.now)
+    opening_float = models.BigIntegerField("Fond", default=0)
+    closed_at = models.DateTimeField("Fermeture", null=True, blank=True)
+    settled_at = models.DateTimeField(null=True, blank=True)
+    settled_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    total_tickets = models.BigIntegerField(default=0)
+    total_baggage = models.BigIntegerField(default=0)
+    total_parcels = models.BigIntegerField(default=0)
+    total_expenses = models.BigIntegerField(default=0)
+    total_receipts = models.BigIntegerField(default=0)
+    total_non_cash = models.BigIntegerField(default=0)
+    theoretical_balance = models.BigIntegerField("Théorique", default=0)
+    counted_balance = models.BigIntegerField("Réel", default=0)
+    gap = models.BigIntegerField("Écart", default=0)
+    count_lines = models.JSONField(default=dict, blank=True)
+    surplus_tolerance = models.BigIntegerField(default=0)
+    shortage_tolerance = models.BigIntegerField(default=0)
+    transfer_to = models.ForeignKey(Treasury, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    status = models.CharField("Statut", max_length=8, choices=STATUS, default=OPEN)
+    observation = models.TextField("Observation", blank=True)
+    reopen_count = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["-opened_at"]
+        constraints = [
+            models.UniqueConstraint(fields=["treasury"], condition=models.Q(status="OPEN"), name="uniq_open_session_desk"),
+            models.UniqueConstraint(fields=["cashier"], condition=models.Q(status="OPEN"), name="uniq_open_session_cashier"),
+        ]
+
+    def __str__(self):
+        return self.number
+
+
+class ExplanationRequest(BaseModel):
+    PENDING, ANSWERED, FILED = "PENDING", "ANSWERED", "FILED"
+    number = models.CharField("N° demande", max_length=30)
+    session = models.ForeignKey(CashSession, null=True, blank=True, on_delete=models.SET_NULL, related_name="explanations",
+                                verbose_name="Session")
+    treasury = models.ForeignKey(Treasury, on_delete=models.PROTECT, related_name="explanations", verbose_name="Caisse")
+    requested_on = models.DateField("Date", default=timezone.localdate)
+    due_hours = models.PositiveSmallIntegerField("Délai (h)", default=48)
+    subject = models.CharField("Objet", max_length=200)
+    body = models.TextField("Contenu", blank=True)
+    answer = models.TextField("Réponse", blank=True)
+    answered_on = models.DateTimeField(null=True, blank=True)
+    addressed_to = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                     related_name="explanation_requests")
+    status = models.CharField("Statut", max_length=8, choices=[(PENDING, "En attente"), (ANSWERED, "Répondue"), (FILED, "Classée")],
+                              default=PENDING)
+
+    class Meta:
+        ordering = ["-requested_on", "-created_at"]
+
+    def __str__(self):
+        return self.number
+
+
+class Operation(BaseModel):
+    EXPENSE, RECEIPT, TRANSFER = "EXPENSE", "RECEIPT", "TRANSFER"
+    KINDS = [(EXPENSE, "Dépense"), (RECEIPT, "Recette"), (TRANSFER, "Transfert")]
+    GROUPS = [("VEHICLE", "Véhicule"), ("BRANCH", "Agence"), ("COURIER", "Messagerie"), ("TRIP", "Voyage"),
+              ("REFUND", "Remboursement"), ("TRANSFER", "Transfert"), ("PAYROLL", "Paie et personnel")]
+    SOURCES = [("MANUAL", "Saisie"), ("ROAD_FEE_AUTO", "Frais de route automatiques"), ("REFUND", "Remboursement"),
+               ("CASH_GAP", "Écart de caisse"), ("SESSION_TRANSFER", "Fermeture de caisse"), ("REVERSAL", "Contre-passation"),
+               ("PAYROLL", "Paiement G-HR")]
+    DRAFT, VALIDATED, INVALIDATED = "DRAFT", "VALIDATED", "INVALIDATED"
+    number = models.CharField("Pièce", max_length=20, blank=True)
+    kind = models.CharField("Nature", max_length=8, choices=KINDS, default=EXPENSE)
+    group = models.CharField("Groupe", max_length=8, choices=GROUPS, default="BRANCH")
+    type = models.ForeignKey("transport.OperationType", null=True, blank=True, on_delete=models.PROTECT, related_name="+",
+                             verbose_name="Opération")
+    treasury = models.ForeignKey(Treasury, on_delete=models.PROTECT, related_name="operations", verbose_name="Trésorerie")
+    counter_treasury = models.ForeignKey(Treasury, null=True, blank=True, on_delete=models.PROTECT, related_name="+",
+                                         verbose_name="Trésorerie (+)")
+    vehicle = models.ForeignKey("fleet.Vehicle", null=True, blank=True, on_delete=models.SET_NULL, related_name="operations",
+                                verbose_name="Véhicule")
+    trip = models.ForeignKey("trips.Trip", null=True, blank=True, on_delete=models.SET_NULL, related_name="operations",
+                             verbose_name="Voyage")
+    partner = models.ForeignKey("fleet.Partner", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    session = models.ForeignKey(CashSession, null=True, blank=True, on_delete=models.SET_NULL, related_name="operations")
+    date = models.DateField("Date", default=timezone.localdate)
+    amount = models.BigIntegerField("Montant")
+    label = models.CharField("Libellé", max_length=200, blank=True)
+    detail = models.TextField("Détail", blank=True)
+    source = models.CharField(max_length=16, choices=SOURCES, default="MANUAL")
+    source_ref = models.CharField(max_length=60, blank=True)
+    status = models.CharField("Statut", max_length=12, choices=[(DRAFT, "Brouillon"), (VALIDATED, "Validée"),
+                                                                 (INVALIDATED, "Invalidée")], default=DRAFT)
+    validated_at = models.DateTimeField(null=True, blank=True)
+    validated_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    invalidated_at = models.DateTimeField(null=True, blank=True)
+    invalidation_reason = models.TextField(blank=True)
+    reversal_of = models.OneToOneField("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="reversal")
+
+    class Meta:
+        ordering = ["-date", "-created_at"]
+
+    def __str__(self):
+        return self.number or "Brouillon"
+
+
+class Payment(models.Model):
+    """Registre des encaissements (billets, bagages, colis, livraisons).
+    Les totaux de session somment ce registre : un billet réservé dans la session A
+    et soldé dans la session B compte dans chacune pour sa part."""
+    SOURCES = [("TICKET", "Billet"), ("BAGGAGE", "Bagage"), ("PARCEL", "Colis"), ("DELIVERY", "Livraison")]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey("core.Company", on_delete=models.CASCADE, related_name="+")
+    source = models.CharField(max_length=8, choices=SOURCES)
+    ticket = models.ForeignKey("ticketing.Ticket", null=True, blank=True, on_delete=models.CASCADE, related_name="payments")
+    baggage = models.ForeignKey("courier.Baggage", null=True, blank=True, on_delete=models.CASCADE, related_name="payments")
+    parcel = models.ForeignKey("courier.Parcel", null=True, blank=True, on_delete=models.CASCADE, related_name="payments")
+    session = models.ForeignKey(CashSession, null=True, blank=True, on_delete=models.PROTECT, related_name="payments")
+    treasury = models.ForeignKey(Treasury, null=True, blank=True, on_delete=models.PROTECT, related_name="payments")
+    amount = models.BigIntegerField()
+    mode = models.CharField(max_length=10, default="CASH")
+    reference = models.CharField(max_length=60, blank=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+    at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-at"]
+        indexes = [models.Index(fields=["session", "source"])]

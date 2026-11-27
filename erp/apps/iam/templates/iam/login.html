@@ -1,0 +1,14 @@
+{% extends "iam/auth_base.html" %}{% load ui %}
+{% block card %}
+<h1>Connexion</h1><p class="sub muted">Identifiez-vous pour accéder à l'ERP.</p>
+{% if error %}<div class="auth-err" role="alert">{% ic "lock" "" "width:15px;height:15px;flex:none" %}{{ error }}</div>{% endif %}
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+<div class="fg">
+  <div class="f s6"><label for="u">Identifiant ou e-mail</label><input class="in" id="u" name="username" value="{{ username }}" autocomplete="username" autofocus required></div>
+  <div class="f s6"><label for="p">Mot de passe</label><input class="in" id="p" name="password" type="password" autocomplete="current-password" required></div>
+  <div class="f s6"><label for="b">Agence de travail</label><select class="in" id="b" name="branch"><option value="">Mon agence principale</option>{% for b in branches %}<option value="{{ b.code }}" {% if b.code == branch %}selected{% endif %}>{{ b.name }} ({{ b.code }})</option>{% endfor %}</select></div>
+</div>
+<button class="btn btn-p" type="submit">Se connecter{% ic "arrow" %}</button>
+</form>
+<div class="auth-foot"><a class="btn-l" href="{% url 'iam:reset_request' %}">Mot de passe oublié ?</a><span class="tiny">Session sécurisée</span></div>
+{% endblock %}
