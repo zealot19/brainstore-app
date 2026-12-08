@@ -11,6 +11,8 @@ import csv
 import io
 import unicodedata
 from datetime import datetime
+from xml.etree.ElementTree import ParseError
+from zipfile import BadZipFile
 
 from django.apps import apps as django_apps
 from django.core.files.base import ContentFile
@@ -35,9 +37,16 @@ def read_table(data: bytes, filename=""):
     """Renvoie (en-têtes, lignes) depuis un CSV ou un XLSX."""
     if filename.lower().endswith(".xlsx"):
         from openpyxl import load_workbook
-        wb = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
-        rows = [["" if c is None else (c.strftime("%d/%m/%Y") if hasattr(c, "strftime") else str(c)) for c in r]
-                for r in wb.worksheets[0].iter_rows(values_only=True)]
+        from openpyxl.utils.exceptions import InvalidFileException
+        try:
+            wb = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+            try:
+                rows = [["" if c is None else (c.strftime("%d/%m/%Y") if hasattr(c, "strftime") else str(c)) for c in r]
+                        for r in wb.worksheets[0].iter_rows(values_only=True)]
+            finally:
+                wb.close()
+        except (BadZipFile, InvalidFileException, ParseError, KeyError, IndexError, ValueError, TypeError, OSError):
+            raise BusinessError("IMPORT_HEADERS", missing="fichier XLSX illisible") from None
     else:
         text = None
         for enc in ("utf-8-sig", "cp1252"):
@@ -159,8 +168,9 @@ def upload(routine, uploaded, user):
     job = ImportJob(routine=routine, file_name=getattr(uploaded, "name", "import.csv"), user=user)
     job.file.save(job.file_name, ContentFile(data), save=False)
     job.save()
-    headers, rows = read_table(data, job.file_name)
+    headers, rows = [], []
     try:
+        headers, rows = read_table(data, job.file_name)
         records, errors, warnings = validate_rows(routine, headers, rows)
     except BusinessError as e:
         job.status = ImportJob.FAILED
@@ -183,6 +193,8 @@ def _save_record(target, routine, rec, defaults, company):
     model = django_apps.get_model(target.model_label)
     data = {k: v for k, v in rec.items() if k in target.fields}
     for k, v in defaults.items():
+        if k not in target.fields:
+            raise BusinessError("MAPPING_FIELD", field="defaults", champ=k)
         data.setdefault(k, v)
     if target.model_label == "dataio.ImportRoutine":
         r, _ = ImportRoutine.objects.update_or_create(company=company, label=data["label"], defaults=data)

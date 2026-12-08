@@ -607,7 +607,7 @@ class HrSettingsForm(forms.ModelForm):
         if d.get("night_range") and not re.fullmatch(r"\d\dh\d\d-\d\dh\d\d", d["night_range"]):
             self.add_error("night_range", "Format attendu : 22h00-06h00")
         last = d.get("matricule_last")
-        if last is not None and fmt:
+        if last is not None and re.search(r"\{0+\}", fmt):
             prefix, _, suffix = re.split(r"(\{0+\})", fmt, maxsplit=1)
             nums = []
             for m in M.Person.all_objects.filter(company=self.instance.company).values_list("matricule", flat=True):

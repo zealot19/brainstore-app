@@ -56,7 +56,7 @@ ADMIN = {
     },
     # Applications Django dont les données forment la sauvegarde « Données » du module
     "backup_apps": ["core", "iam", "documents", "dataio", "messagerie", "espace", "plateforme", "audit"],
-    "backup_exclude": ["plateforme.backup", "plateforme.moduleupdatejob", "audit.auditevent", "iam.usersession",
+    "backup_exclude": ["plateforme.backgroundjob", "plateforme.backup", "plateforme.moduleupdatejob", "audit.auditevent", "iam.usersession",
                        "iam.loginattempt", "iam.passwordresettoken", "core.draft", "core.notification",
                        "messagerie.mailmessage", "messagerie.mailattachment"],
     "files_prefixes": ["attachments", "company", "avatars", "audit"],
@@ -141,6 +141,10 @@ def all_manifests():
         _CACHE["BOOKING"] = BOOKING
         from apps.hr.manifest import MANIFEST as HRPAYROLL
         _CACHE["HRPAYROLL"] = HRPAYROLL
+        from apps.accounting.manifest import MANIFEST as ACCOUNTING
+        _CACHE["ACCOUNTING"] = ACCOUNTING
+        from apps.business.manifest import MANIFEST as BUSINESS
+        _CACHE["BUSINESS"] = BUSINESS
     return _CACHE
 
 

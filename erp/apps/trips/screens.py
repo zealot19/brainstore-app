@@ -247,9 +247,11 @@ class TripScreen(BkScreen):
                                                                                     "free": {x.pk: len(svc.free_seats(x)) for x in targets}})
 
     def latecomers_view(self, request, pk):
+        self.need(request, ".read")
         t = self.get_object(request, pk)
         if request.method == "POST":
             action = request.POST.get("action")
+            self.need(request, "BOOKING.billets.noshow" if action == "no_show" else ".delay")
             n = svc.latecomers(t, request.POST.getlist("tickets"), action, request.user)
             return done(request, self.url("list", flash=t.pk),
                         f"{n} {'non-partant(s) déclaré(s)' if action == 'no_show' else 'retardataire(s)'}", "clock")

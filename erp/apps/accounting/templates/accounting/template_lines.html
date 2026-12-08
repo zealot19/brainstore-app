@@ -1,0 +1,18 @@
+{% load ui %}<form class="sheet wide" role="dialog" aria-modal="true" method="post" action="{% url 'acc-modeles-lines' o.pk %}" data-ajax novalidate id="tl-f" style="width:min(1100px,100%)">{% csrf_token %}
+<div class="sh-h"><div class="h"><div class="eyebrow">Modèle · {{ o.code }}</div><h2 class="sh-t">Lignes du modèle</h2><div class="sh-s">{{ o.label }} · {{ o.get_edit_mode_display }}</div></div><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="sh-b"><div class="tw"><table class="t"><thead><tr><th style="width:34px">#</th><th>Type de flux</th><th>Obligatoire</th><th>Comptes autorisés</th><th>Libellé</th><th class="r">Montant</th><th>Commentaire</th><th></th></tr></thead><tbody id="tl-rows">
+{% for r in rows %}<tr><td class="tiny" data-n>{{ forloop.counter }}</td>
+<td><select class="in" name="side" aria-label="Type de flux">{% for v, l in sides %}<option value="{{ v }}" {% if v == r.side %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></td>
+<td><select class="in" name="required" aria-label="Obligatoire"><option value="1" {% if r.required %}selected{% endif %}>Oui</option><option value="0" {% if not r.required %}selected{% endif %}>Non</option></select></td>
+<td><input class="in mono" name="allowed" value="{{ r.allowed_accounts|default:'' }}" placeholder="6053,6054" aria-label="Comptes autorisés"></td>
+<td><input class="in" name="label" value="{{ r.label|default:'' }}" aria-label="Libellé"></td>
+<td><input class="in num r" name="amount" value="{% if r.default_amount %}{{ r.default_amount|money }}{% endif %}" placeholder="—" aria-label="Montant par défaut" style="width:120px"></td>
+<td><input class="in" name="comment" value="{{ r.comment|default:'' }}" aria-label="Commentaire"></td>
+<td><div class="ra"><button type="button" class="icon-btn" data-up aria-label="Monter">▲</button><button type="button" class="icon-btn" data-rm aria-label="Supprimer">{% ic "x" %}</button></div></td></tr>{% endfor %}
+</tbody></table></div>
+{% if err %}<div class="eerr" role="alert" style="margin-top:12px"><span>{{ err }}</span></div>{% else %}<p class="tiny" style="margin-top:12px">« Équilibre » reçoit automatiquement la différence débit/crédit à la saisie. Les comptes autorisés sont des numéros ou des préfixes séparés par des virgules ; la saisie propose le premier compte final du premier préfixe.</p>{% endif %}</div>
+<div class="sh-f"><button type="button" class="btn btn-s btn-sm" id="tl-add">{% ic "plus" %}Ajouter une ligne</button><div class="sp"></div><button type="button" class="btn btn-s" data-close>Annuler</button>{% if request.user|has:"ACCOUNTING.modeles.lines" %}<button type="submit" class="btn btn-p">{% ic "check" %}Enregistrer</button>{% endif %}</div>
+<script>(function(){const b=document.getElementById("tl-rows");const ren=()=>[...b.rows].forEach((tr,i)=>{tr.querySelector("[data-n]").textContent=i+1;tr.querySelector("[data-up]").disabled=!i;});
+document.getElementById("tl-add").onclick=()=>{const tr=b.lastElementChild.cloneNode(true);tr.querySelectorAll("input").forEach(i=>i.value="");tr.querySelector("[name=side]").value="DEBIT";tr.querySelector("[name=required]").value="1";b.appendChild(tr);ren();tr.querySelector("[name=allowed]").focus();};
+b.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;const tr=x.closest("tr");if(x.dataset.up!==undefined&&tr.previousElementSibling)b.insertBefore(tr,tr.previousElementSibling);if(x.dataset.rm!==undefined&&b.rows.length>1)tr.remove();ren();});ren();})();</script>
+</form>

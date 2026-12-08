@@ -82,7 +82,7 @@ class ScheduleSlot(BaseModel):
     @property
     def weekdays_label(self):
         d = dict(WEEKDAYS)
-        return ", ".join(d[int(x)][:3] for x in sorted(int(x) for x in self.weekdays or []))
+        return ", ".join(d[int(x)][:3].lower() + "." for x in sorted(int(x) for x in self.weekdays or []))
 
 
 class Trip(BaseModel):

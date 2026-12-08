@@ -36,5 +36,17 @@ def get(table):
     return TARGETS.get(table)
 
 
+def table_label(table):
+    """« core_branch » → « Agences » (nom du modèle cible), le code de table restant l'identifiant technique."""
+    t = TARGETS.get(table)
+    if t is None:
+        return table
+    from django.apps import apps as django_apps
+    try:
+        return str(django_apps.get_model(t.model_label)._meta.verbose_name_plural).capitalize()
+    except LookupError:
+        return table
+
+
 def resolve_field(target, field_name):
     return ALIASES.get(target.table, {}).get(field_name, field_name)

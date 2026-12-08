@@ -149,3 +149,36 @@ class MaintenanceRun(models.Model):
 
     class Meta:
         ordering = ["-at"]
+
+
+class BackgroundJob(models.Model):
+    """Durable, at-least-once work; only explicit handlers may consume payloads."""
+    QUEUED, RUNNING, SUCCEEDED, FAILED = 'QUEUED', 'RUNNING', 'SUCCEEDED', 'FAILED'
+    STATUS = [(QUEUED, 'En attente'), (RUNNING, 'En cours'), (SUCCEEDED, 'Terminée'), (FAILED, 'Échouée')]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey('core.Company', on_delete=models.CASCADE, related_name='+')
+    task_kind = models.CharField(max_length=20, choices=[('BACKUP', 'Sauvegarde')])
+    payload = models.JSONField(default=dict)
+    dedupe_key = models.CharField(max_length=120)
+    status = models.CharField(max_length=10, choices=STATUS, default=QUEUED)
+    attempts = models.PositiveIntegerField(default=0)
+    max_attempts = models.PositiveIntegerField(default=3, validators=[MinValueValidator(1)])
+    next_attempt_at = models.DateTimeField(default=timezone.now)
+    lock_token = models.UUIDField(null=True, editable=False)
+    lease_expires_at = models.DateTimeField(null=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    started_at = models.DateTimeField(null=True)
+    finished_at = models.DateTimeField(null=True)
+    updated_at = models.DateTimeField(default=timezone.now)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name='+')
+    result = models.JSONField(default=dict)
+    last_error = models.CharField(max_length=60, blank=True)
+    history = models.JSONField(default=list)
+
+    class Meta:
+        ordering = ['-created_at']
+        indexes = [models.Index(fields=['status', 'next_attempt_at'], name='background_job_due')]
+        constraints = [
+            models.UniqueConstraint(fields=['company', 'dedupe_key'], condition=models.Q(status__in=['QUEUED', 'RUNNING']), name='unique_active_background_job'),
+            models.CheckConstraint(condition=models.Q(max_attempts__gte=1), name='background_job_positive_attempts'),
+        ]

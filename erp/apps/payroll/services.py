@@ -63,7 +63,7 @@ def simulate(company, key, user, filters=None, only=None):
     n = 0
     try:
         contracts = eligible_contracts(company, period, filters)
-        if only:
+        if only is not None:
             contracts = contracts.filter(pk__in=only)
         frozen = set(Payslip.objects.filter(period=period).exclude(status=Payslip.SIMULATED).values_list("contract_id", flat=True))
         for c in contracts:
@@ -73,7 +73,7 @@ def simulate(company, key, user, filters=None, only=None):
             save_payslip(ctx, c, period, run, data)
             n += 1
         # bulletins simulés devenus hors périmètre (contrat suspendu…) : supprimés
-        if not only and not filters:
+        if only is None and not filters:
             live = {c.pk for c in contracts}
             Payslip.objects.filter(period=period, status=Payslip.SIMULATED).exclude(contract_id__in=live).delete()
         run.status, run.payslips_created, run.warnings, run.finished_at = "DONE", n, ctx.warnings, timezone.now()
@@ -283,7 +283,8 @@ def save_items(company, contract_rows, kind, key, user):
 def remove_items(company, ids, kind, key):
     if kind == "VARIABLE":
         assert_open(company, key)
-    return PayItemAssignment.objects.filter(company=company, pk__in=ids).delete()[0]
+    return PayItemAssignment.objects.filter(company=company, pk__in=ids, kind=kind,
+        period=key if kind == "VARIABLE" else "").delete()[0]
 
 
 # ─── Paiements ──────────────────────────────────────────────────────────────
@@ -390,17 +391,27 @@ def _reference(payment):
 
 @transaction.atomic
 def validate_payment(pay, user):
+    from apps.treasury.models import Treasury
     from apps.treasury.services import balance, make_operation, open_session
+    pay = Payment.objects.select_for_update().get(pk=pay.pk, company=pay.company)
+    if pay.status != "DRAFT":
+        raise BusinessError("STATUS_INCOMPATIBLE")
     st = settings_for(pay.company)
-    slips = list(pay.payslips.all())
+    slips = list(pay.payslips.select_for_update().all())
+    if slips and (pay.amount != sum(s.net for s in slips) or any(
+            s.status not in (Payslip.VALIDATED, Payslip.CLOSED) or s.company_id != pay.company_id
+            or s.settlement_status != "IN_PROGRESS" or s.treasury_id != pay.treasury_account_id
+            or s.pay_mode != pay.pay_mode for s in slips)):
+        raise BusinessError("STATUS_INCOMPATIBLE")
     if st.sod_payroll_payment and any(s.validated_by_id == user.pk for s in slips) and not user.is_superuser:
         raise BusinessError("SOD_VIOLATION")
     if not pay.reference:
         pay.reference = _reference(pay)
-    warn = ""
-    bal = balance(pay.treasury_account)
-    if bal < pay.amount:
-        warn = f"Solde de {pay.treasury_account.code} insuffisant ({money(bal)} XAF)"
+    # fonds disponibles : même contrôle bloquant que les règlements commerciaux (solde minimal de la trésorerie)
+    t = Treasury.objects.select_for_update().get(pk=pay.treasury_account_id)
+    bal = balance(t)
+    if bal - pay.amount < (t.min_balance or 0):
+        raise BusinessError("TREASURY_MIN_BALANCE", treasury=t.label, balance=money(bal), min=money(t.min_balance or 0))
     op = make_operation(pay.company, kind="EXPENSE", group="PAYROLL", treasury=pay.treasury_account, amount=pay.amount,
                         label=f"{pay.expense_type.label} · {pay.beneficiary_name}", user=user, source="PAYROLL",
                         source_ref=pay.reference, session=open_session(pay.treasury_account),
@@ -409,12 +420,14 @@ def validate_payment(pay, user):
     pay.save()
     Payslip.objects.filter(pk__in=[s.pk for s in slips]).update(settlement_status="PAID")
     hr_emit("paiements", "validate", obj=pay, label=f"Paiement validé · {pay.reference} · {money(pay.amount)} XAF")
-    return warn
 
 
 @transaction.atomic
 def invalidate_payment(pay, user, reason=""):
     from apps.treasury.services import invalidate_operation
+    pay.refresh_from_db(from_queryset=Payment.objects.select_for_update().filter(company=pay.company))
+    if pay.status != "VALIDATED":
+        raise BusinessError("STATUS_INCOMPATIBLE")
     if pay.treasury_operation_id and pay.treasury_operation.status == "VALIDATED":
         invalidate_operation(pay.treasury_operation, user, reason or f"Paiement {pay.reference} invalidé", check_manager=False)
     pay.status = "DRAFT"
@@ -425,6 +438,9 @@ def invalidate_payment(pay, user, reason=""):
 
 @transaction.atomic
 def cancel_payment(pay, user):
+    pay.refresh_from_db(from_queryset=Payment.objects.select_for_update().filter(company=pay.company))
+    if pay.status != "DRAFT":
+        raise BusinessError("STATUS_INCOMPATIBLE")
     pay.status = "CANCELLED"
     pay.save(update_fields=["status", "updated_at", "version"])
     pay.payslips.update(settlement_status="UNPAID")

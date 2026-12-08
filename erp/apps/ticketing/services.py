@@ -50,9 +50,11 @@ def upsert_customer(company, name, phone, id_type="CNI", id_number="", branch=No
     return c
 
 
+@transaction.atomic
 def add_points(customer, points, reason, user=None, ticket=None, note=""):
     if not customer or not points:
         return
+    customer.refresh_from_db(from_queryset=Customer.objects.select_for_update())
     LoyaltyMove.objects.create(customer=customer, ticket=ticket, points=points, reason=reason, note=note, user=user)
     Customer.objects.filter(pk=customer.pk).update(points=max(0, customer.points + points))
     customer.refresh_from_db()
@@ -76,6 +78,7 @@ def reverse_points(t, user=None):
 
 @transaction.atomic
 def give_gift(customer, user):
+    customer.refresh_from_db(from_queryset=Customer.objects.select_for_update())
     st = settings_for(customer.company)
     if customer.points < st.points_for_gift:
         raise BusinessError("GIFT_NOT_REACHED", nom=customer.name, points=customer.points, requis=st.points_for_gift)
@@ -87,6 +90,7 @@ def give_gift(customer, user):
 
 @transaction.atomic
 def reset_points(customer, reason, user):
+    customer.refresh_from_db(from_queryset=Customer.objects.select_for_update())
     if customer.points:
         add_points(customer, -customer.points, "RESET", user, note=reason)
     bk_emit("fidelite", "edit", obj=customer, label=f"Points remis à zéro · {reason}")
@@ -192,6 +196,7 @@ def _need(t, *states):
 @transaction.atomic
 def pay_balance(t, user, treasury=None, mode="CASH"):
     from apps.treasury.services import record_payment, require_session
+    t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
     _need(t, Ticket.RESERVED)
     treasury = treasury or t.treasury
     session = require_session(user, treasury)
@@ -200,6 +205,7 @@ def pay_balance(t, user, treasury=None, mode="CASH"):
         record_payment(t.company, "TICKET", t, due, mode, treasury, user, session)
     t.paid_amount, t.status, t.treasury = t.amount, Ticket.PAID, treasury
     t.save(update_fields=["paid_amount", "status", "treasury"])
+    Ticket.objects.filter(return_of=t, status=Ticket.RESERVED).update(status=Ticket.PAID)
     earn_points(t, user)
     bk_emit("billets", "update", obj=t, label=f"Solde encaissé · {due}")
 
@@ -237,6 +243,7 @@ def penalty_for(t, reason):
 
 @transaction.atomic
 def cancel(t, reason, user):
+    t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
     _need(t, Ticket.RESERVED, Ticket.PAID, Ticket.NO_SHOW)
     reason = reason or "Demande du voyageur"
     t.penalty_amount = penalty_for(t, reason)
@@ -257,6 +264,7 @@ def cancel(t, reason, user):
 @transaction.atomic
 def refund(t, user, treasury=None):
     from apps.treasury.services import refund as treasury_refund
+    t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
     _need(t, Ticket.CANCELLED)
     amount = max(0, t.paid_amount - t.penalty_amount - t.refunded_amount)
     treasury = treasury or t.treasury
@@ -280,11 +288,14 @@ def change_targets(t):
 @transaction.atomic
 def change_trip(t, target, user, seat=None):
     from apps.trips.services import free_seats, remaining_on_sale
+    t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
+    target = Trip.objects.select_for_update().get(pk=target.pk)
     if t.status not in (Ticket.RESERVED, Ticket.PAID, Ticket.NO_SHOW):
         raise BusinessError("STATUS_INCOMPATIBLE")
     if t.trip and t.trip.status != Trip.SCHEDULED:
         raise BusinessError("CHANGE_NOT_ALLOWED")
-    if target.route_id != t.route_id or target.fare_class_id != t.fare_class_id or target.status != Trip.SCHEDULED:
+    if (target.company_id != t.company_id or target.route_id != t.route_id or target.fare_class_id != t.fare_class_id
+            or target.status != Trip.SCHEDULED or target.departs_at <= timezone.now()):
         raise BusinessError("NO_TARGET_TRIP")
     free = free_seats(target, user)
     if not free or remaining_on_sale(target) <= 0:
@@ -299,14 +310,19 @@ def change_trip(t, target, user, seat=None):
     return t
 
 
+@transaction.atomic
 def assign_return(t, target, user, seat=None):
-    if not t.is_open_return:
+    from apps.trips.services import free_seats, remaining_on_sale
+    t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
+    target = Trip.objects.select_for_update().get(pk=target.pk)
+    if not t.is_open_return or t.status not in (Ticket.PAID, Ticket.RESERVED):
         raise BusinessError("STATUS_INCOMPATIBLE")
-    if target.route_id != t.route_id:  # un retour peut emprunter le trajet inverse
-        pass
-    from apps.trips.services import free_seats
+    if (target.company_id != t.company_id or target.fare_class_id != t.fare_class_id
+            or target.route.from_station_id != t.from_station_id
+            or not target.route.serves(t.to_station) or target.departs_at <= timezone.now()):
+        raise BusinessError("NO_TARGET_TRIP")
     free = free_seats(target, user)
-    if target.status != Trip.SCHEDULED or not free:
+    if target.status != Trip.SCHEDULED or not free or remaining_on_sale(target) <= 0:
         raise BusinessError("NO_TARGET_TRIP")
     seat = int(seat) if seat and int(seat) in free else free[0]
     t.trip, t.seat_number, t.route = target, seat, target.route
@@ -317,7 +333,7 @@ def assign_return(t, target, user, seat=None):
 
 def return_targets(t):
     """Voyages du trajet retour (départ = destination de l'aller)."""
-    from apps.trips.services import free_seats
+    from apps.trips.services import free_seats, remaining_on_sale
     qs = Trip.objects.filter(company=t.company, status=Trip.SCHEDULED, departs_at__gt=timezone.now(),
                              route__from_station=t.from_station, fare_class=t.fare_class).order_by("departs_at")
-    return [x for x in qs[:60] if free_seats(x)]
+    return [x for x in qs[:60] if x.route.serves(t.to_station) and remaining_on_sale(x) > 0 and free_seats(x)]

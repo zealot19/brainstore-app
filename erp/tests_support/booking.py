@@ -10,7 +10,7 @@ from apps.iam.models import User
 
 
 def setup_booking(company, *, open_session=True, days=1):
-    from apps.fleet.models import Partner, Vehicle
+    from apps.fleet.models import CrewMember, Partner, Vehicle
     from apps.transport.models import Fare, FareClass, ParcelType, Route, RouteStop, SeatMap, Station
     from apps.transport.services import default_layout
     from apps.treasury.models import Treasury
@@ -47,6 +47,8 @@ def setup_booking(company, *, open_session=True, days=1):
     dep = (timezone.localtime() + timedelta(days=days)).replace(hour=7, minute=0, second=0, microsecond=0)
     trip = Trip(company=company, route=route, fare_class=cls, seat_map=sm, vehicle=bus, departs_at=dep,
                 arrives_at=default_arrival(route, dep), reservations_allowed=3)
-    trip = save_trip(trip, True, admin, branch=branch)
-    return {"admin": admin, "branch": branch, "stations": st, "seat_map": sm, "cls": cls, "route": route, "own": own,
+    driver = CrewMember.objects.create(company=company, name="MBARGA JEAN", role="DRIVER", phone="677000001",
+                                       licence_number="CE-123456")
+    trip = save_trip(trip, True, admin, crew=[driver], branch=branch)
+    return {"driver": driver, "admin": admin, "branch": branch, "stations": st, "seat_map": sm, "cls": cls, "route": route, "own": own,
             "partner": ext, "bus": bus, "bus2": bus2, "desk": desk, "main": main, "session": session, "trip": trip}

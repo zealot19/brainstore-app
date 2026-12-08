@@ -42,12 +42,17 @@ P = {
     "swap": "M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7",
     "ticket": "M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3zM14 6v12",
     "wheel": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 10h5.6M14.9 10h5.6M12 15v6",
-    "chart": "M4 20V10M10 20V4M16 20v-7M22 20H2", "eye-menu": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z",
+    "chart": "M4 20V10M10 20V4M16 20v-7M22 20H2",
+    "scale": "M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8",
+    "bank": "M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18M12 3l9 5H3z", "eye-menu": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z",
 }
 MENU_ICON = {"dash": "grid", "conf": "sliders", "secu": "lock", "mail": "mail", "surv": "eye", "perso": "user",
              "t-dash": "grid", "t-conf": "sliders", "voy": "bus", "bil": "ticket", "bag": "case", "col": "box", "tres": "cash",
              "com": "mail", "stat": "chart", "hr-dash": "grid", "hr-conf": "sliders", "hr-rh": "users", "hr-paie": "cash",
-             "hr-rap": "chart"}
+             "hr-rap": "chart", "acc-dash": "grid", "acc-conf": "sliders", "acc-saisie": "edit", "acc-etats": "doc",
+             "biz-dash": "grid", "biz-param": "sliders", "biz-part": "users", "biz-tres": "cash", "biz-art": "list", "biz-stock": "box",
+             "biz-achat": "down", "biz-vente": "up", "biz-abo": "refresh", "biz-pdv": "ticket", "biz-od": "swap", "biz-regl": "check",
+             "biz-stat": "chart"}
 
 
 @register.simple_tag
@@ -75,7 +80,9 @@ def frnum(v, digits=None):
         f = float(v)
     except (TypeError, ValueError):
         return v
-    if digits is not None:
+    if digits is not None and int(digits) < 0:  # comme floatformat:"-n" : au plus n décimales, sans zéros inutiles
+        s = f"{round(f, -int(digits)):,.{-int(digits)}f}".rstrip("0").rstrip(".")
+    elif digits is not None:
         s = f"{f:,.{int(digits)}f}"
     else:
         s = (f"{f:,.6f}".rstrip("0").rstrip(".")) if f != int(f) else f"{int(f):,}"
@@ -146,7 +153,8 @@ def pill(value, label, styles=None):
 
 @register.filter
 def jsonattr(v):
-    return json.dumps(v, ensure_ascii=False, default=str)
+    return (json.dumps(v, ensure_ascii=False, default=str)
+            .replace("&", "\\u0026").replace("<", "\\u003C").replace(">", "\\u003E"))
 
 
 @register.filter

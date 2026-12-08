@@ -8,6 +8,7 @@ logiquement), dans une transaction.
 """
 import io
 import os
+import uuid
 import zipfile
 from datetime import timedelta
 from pathlib import Path
@@ -16,7 +17,7 @@ from django.apps import apps as django_apps
 from django.conf import settings
 from django.core import serializers
 from django.db import connection, transaction
-from django.db.models import ForeignKey
+from django.db.models import FileField, ForeignKey
 from django.utils import timezone
 
 from apps.audit.services import emit
@@ -80,14 +81,20 @@ def _dump_files(code, company):
     root = Path(settings.MEDIA_ROOT)
     buf, n = io.BytesIO(), 0
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for pre in prefixes:
-            base = root / pre
-            if not base.exists():
+        names = set()
+        for model in module_models(code):
+            fields = [f for f in model._meta.concrete_fields if isinstance(f, FileField)]
+            if not fields:
                 continue
-            for p in base.rglob("*"):
-                if p.is_file():
-                    z.write(p, p.relative_to(root).as_posix())
-                    n += 1
+            for obj in scoped_queryset(model, company):
+                names.update(getattr(obj, f.name).name for f in fields if getattr(obj, f.name))
+        root = root.resolve()
+        for name in sorted(names):
+            p = (root / name).resolve()
+            if (p.is_relative_to(root) and p.is_file()
+                    and any(name == pre.rstrip("/") or name.startswith(pre.rstrip("/") + "/") for pre in prefixes)):
+                z.write(p, name)
+                n += 1
     return buf.getvalue(), n
 
 
@@ -114,7 +121,7 @@ def run_backup(company, code, kind=Backup.DATA, origin="MANUAL", user=None):
         quota = (mod.quota_max_mb or 0) * 1048576
         if quota and mod.storage_used_bytes + len(data) > quota:
             raise BusinessError("QUOTA_EXCEEDED")
-        name = f"{code}-{kind.lower()}-{timezone.localtime(b.started_at):%Y%m%d-%H%M%S}.bsk"
+        name = f"{code}-{kind.lower()}-{timezone.localtime(b.started_at):%Y%m%d-%H%M%S}-{b.pk.hex}.bsk"
         path = backup_dir(company) / name
         path.write_bytes(data)
         b.file_path, b.file_name = str(path), name
@@ -145,7 +152,7 @@ def import_backup(company, uploaded, user=None):
         raise BusinessError("BACKUP_CORRUPT", detail="l'archive appartient à une autre société")
     code = man.get("module")
     _module(company, code)
-    name = f"{code}-{man.get('kind', 'DATA').lower()}-import-{timezone.localtime():%Y%m%d-%H%M%S}.bsk"
+    name = f"{code}-{man.get('kind', 'DATA').lower()}-import-{timezone.localtime():%Y%m%d-%H%M%S}-{uuid.uuid4().hex}.bsk"
     path = backup_dir(company) / name
     path.write_bytes(data)
     b = Backup.objects.create(
@@ -160,6 +167,40 @@ def import_backup(company, uploaded, user=None):
 
 def _restore_data(company, code, payload):
     objs = list(serializers.deserialize("json", payload, ignorenonexistent=True))
+    allowed = set(module_models(code))
+    lookup = {(d.object.__class__, d.object.pk): d.object for d in objs}
+
+    def owner(obj, seen=None):
+        seen = set() if seen is None else seen
+        marker = (obj.__class__, obj.pk)
+        if marker in seen:
+            return None
+        seen.add(marker)
+        if obj._meta.label_lower == "core.company":
+            return obj.pk
+        if hasattr(obj, "company_id"):
+            return obj.company_id
+        for field in obj._meta.concrete_fields:
+            if isinstance(field, ForeignKey):
+                pk = getattr(obj, field.attname)
+                if pk is None:
+                    continue
+                related = lookup.get((field.related_model, pk))
+                if related is None:
+                    related = field.related_model._base_manager.filter(pk=pk).first()
+                if related is not None:
+                    found = owner(related, seen)
+                    if found is not None:
+                        return found
+        return None
+
+    for d in objs:
+        obj = d.object
+        if obj.__class__ not in allowed or owner(obj) not in (None, company.pk):
+            raise BusinessError("BACKUP_CORRUPT", detail="données hors du périmètre du module ou de la société")
+        existing = obj.__class__._base_manager.filter(pk=obj.pk).first()
+        if existing is not None and owner(existing) not in (None, company.pk):
+            raise BusinessError("BACKUP_CORRUPT", detail="identifiant appartenant à une autre société")
     keep = {}
     with transaction.atomic():
         with connection.constraint_checks_disabled():
@@ -189,7 +230,9 @@ def _restore_files(payload):
     with zipfile.ZipFile(io.BytesIO(payload)) as z:
         for info in z.infolist():
             target = (root / info.filename).resolve()
-            if not str(target).startswith(str(root)):  # protection « zip slip »
+            if not target.is_relative_to(root) or target == root:  # protection « zip slip »
+                continue
+            if info.is_dir():
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(z.read(info))

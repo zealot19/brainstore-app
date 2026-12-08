@@ -1,0 +1,140 @@
+{
+  "proofs": [
+    {
+      "user": "it.admin",
+      "url": "http://127.0.0.1:8768/administration/"
+    },
+    {
+      "user": "caissier.douala",
+      "url": "http://127.0.0.1:8768/transport/"
+    },
+    {
+      "user": "colis.yaounde",
+      "url": "http://127.0.0.1:8768/transport/"
+    },
+    {
+      "user": "employe",
+      "url": "http://127.0.0.1:8768/moi/profil/"
+    },
+    {
+      "user": "finance.manager",
+      "url": "http://127.0.0.1:8768/rh/"
+    },
+    {
+      "user": "comptable",
+      "url": "http://127.0.0.1:8768/comptabilite/"
+    },
+    {
+      "user": "finance.manager",
+      "url": "http://127.0.0.1:8768/rh/"
+    },
+    {
+      "user": "achats",
+      "url": "http://127.0.0.1:8768/commerce/"
+    },
+    {
+      "user": "exploitation",
+      "url": "http://127.0.0.1:8768/transport/"
+    },
+    {
+      "user": "guichet.douala",
+      "url": "http://127.0.0.1:8768/transport/"
+    },
+    {
+      "user": "employe",
+      "url": "http://127.0.0.1:8768/moi/profil/"
+    },
+    {
+      "user": "it.admin",
+      "url": "http://127.0.0.1:8768/administration/"
+    },
+    {
+      "user": "comptable",
+      "url": "http://127.0.0.1:8768/comptabilite/configurations/plan/"
+    },
+    {
+      "user": "it.admin",
+      "url": "http://127.0.0.1:8768/administration/"
+    }
+  ],
+  "results": [
+    {
+      "id": "MOG-01",
+      "status": "PASS_WITH_EXISTING_PROFILE_CAVEAT",
+      "detail": "Ten available operational templates created through UI; existing CHEF D AGENCE and COMPTABLE preserved.",
+      "user": "it.admin"
+    },
+    {
+      "id": "MOG-01",
+      "status": "PASS",
+      "detail": "Assigned generated CAISSIER CENTRAL profile through user wizard; non-super cashier logged in and accessed branch-scoped sales journals.",
+      "user": "caissier.douala"
+    },
+    {
+      "id": "MOG-04",
+      "status": "PASS",
+      "detail": "Same Yaounde-only clerk received and delivered formerly blocked Douala parcel, collecting 2000 COD.",
+      "user": "colis.yaounde"
+    },
+    {
+      "id": "MOG-07",
+      "status": "PASS",
+      "detail": "Linked ordinary employee through matricule MAT0002 in user UI; own validated payslip opened, two-day leave request submitted pending; broad payroll list remains 403",
+      "user": "employe"
+    },
+    {
+      "id": "MOG-06",
+      "status": "PASS_NEGATIVE",
+      "detail": "CNPS259636 rejected on underfunded CC; Solde insuffisant sur Caisse centrale : -235 463 XAF disponibles (solde minimal 0).",
+      "user": "finance.manager"
+    },
+    {
+      "id": "MOG-06",
+      "status": "PASS_POSITIVE",
+      "detail": "Accountant changed draft to funded BQ01; separate finance user validated CNPS259636 successfully.",
+      "user": "finance.manager"
+    },
+    {
+      "id": "MOG-05",
+      "status": "PASS_UI",
+      "detail": "Buyer advance field readonly=\"\"; no advance-treasury control; ordinary supplier invoice created without advance. Server forged-advance refusal verified by regression test.",
+      "user": "achats"
+    },
+    {
+      "id": "MOG-03",
+      "status": "PASS_NEGATIVE",
+      "detail": "Aucun chauffeur affecté à ce voyage : renseignez l'équipage (Personnels) avant le départ.; valid vehicle and compliant check, missing crew, trip stays scheduled.",
+      "user": "exploitation"
+    },
+    {
+      "id": "MOG-03",
+      "status": "PASS_POSITIVE",
+      "detail": "Assigned an active DRIVER via trip edit; same compliant trip then departed successfully.",
+      "user": "exploitation"
+    },
+    {
+      "id": "MOG-02",
+      "status": "PASS_NAVIGATION",
+      "detail": "Today -> Tomorrow -> Today -> Tomorrow using in-page navigation, no reload; seat1 and seat2 holds200; 1 hold request for final click; checkout shows selected seat.",
+      "user": "guichet.douala"
+    },
+    {
+      "id": "MOG-02",
+      "status": "PASS_END_TO_END",
+      "detail": "Seat2 reservation created after repeated day changes without reload; 19 places remain and reservation counter1/5.",
+      "user": "guichet.douala"
+    },
+    {
+      "id": "MOG-07",
+      "status": "PASS_PRIVACY",
+      "detail": "Attempt to open another employee own-payslip URL returned 404",
+      "user": "employe"
+    },
+    {
+      "id": "MOG-01",
+      "status": "PARTIALLY_RESOLVED",
+      "detail": "New templates work, but existing COMPTABLE cannot be selected for template creation and still has only four chart-of-accounts grants. Assigning it to accountant yields 403 for entry operations. Existing profiles require manual review/migration.",
+      "user": "comptable"
+    }
+  ]
+}

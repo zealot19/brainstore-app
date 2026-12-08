@@ -1,0 +1,104 @@
+{% load ui biz %}<form class="sheet wide dedit" role="dialog" aria-modal="true" aria-label="Document" novalidate method="post" action="{{ action }}" data-ajax id="de" style="width:min(1240px,100%)">{% csrf_token %}
+{% if source %}<input type="hidden" name="source" value="{{ source.pk }}">{% endif %}
+<div class="sh-h"><div class="h"><div class="eyebrow">{{ screen.title }} · {% if is_new %}Nouveau{% else %}{{ doc.number }}{% endif %}</div>
+<h2 class="sh-t">{% if kind == "QUOTE" %}Devis{% elif kind == "ORDER" %}Bon de commande{% elif kind == "DELIVERY" %}Bon de livraison{% elif kind == "RETURN" %}Bon de retour{% elif kind == "INVOICE" %}Facture{% elif kind == "CREDIT_NOTE" %}Facture d'avoir{% elif kind == "REQUEST" %}Demande de prix{% elif kind == "CONTRACT" %}Contrat d'abonnement{% elif kind == "TEMP_INVOICE" %}Facture temporaire{% endif %}{% if source %} · depuis {{ source.number }}{% endif %}</h2>
+<div class="sh-s" id="de-bal">{% if h.partner %}{{ h.partner.name }} · {% if screen.direction == "SALE" %}encours {{ bal|money }}{% if h.partner.credit_limit %} / {{ h.partner.credit_limit|money }}{% endif %} XAF{% else %}dette {{ bal|money }} XAF{% endif %}{% endif %}</div></div>
+<button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="sh-b">
+<datalist id="it-dl"></datalist>
+<div class="dhead">
+  <div class="f"><label for="d-branch">Agence <span class="req">*</span></label><select class="in" id="d-branch" name="branch">{% for b in branches %}<option value="{{ b.pk }}" {% if h.branch and b.pk == h.branch.pk %}selected{% endif %}>{{ b.code }} · {{ b.name }}</option>{% endfor %}</select></div>
+  <div class="f"><label for="d-partner">{{ screen.partner_label }} <span class="req">*</span></label><select class="in" id="d-partner" name="partner"><option value="">—</option>{% for p in partners %}<option value="{{ p.pk }}" {% if h.partner and p.pk == h.partner.pk %}selected{% endif %}>{{ p.name }}{% if p.code %} · {{ p.code }}{% endif %}</option>{% endfor %}</select></div>
+  <div class="f"><label for="d-date">{% if kind == "CONTRACT" %}Date de signature{% else %}Date{% endif %} <span class="req">*</span></label><input class="in" type="date" id="d-date" name="date" value="{{ h.date|date:'Y-m-d' }}"></div>
+  {% if screen.direction == "PURCHASE" and kind != "REQUEST" %}<div class="f"><label for="d-ext">N° du fournisseur</label><input class="in" id="d-ext" name="external_number" value="{{ h.external_number|default:'' }}"></div>{% endif %}
+  {% if kind == "QUOTE" %}<div class="f"><label for="d-val">Validité (jours)</label><input class="in num" id="d-val" name="validity_days" value="{{ h.validity_days|default:30 }}" inputmode="numeric"></div>{% endif %}
+  {% if kind == "CREDIT_NOTE" %}<div class="f"><label for="d-reason">Motif</label><select class="in" id="d-reason" name="reason"><option value="RETURNED_GOODS" {% if h.reason == "RETURNED_GOODS" %}selected{% endif %}>Retour d'articles</option><option value="PACKAGING" {% if h.reason == "PACKAGING" %}selected{% endif %}>Emballages restitués</option><option value="OFF_INVOICE_DISCOUNT" {% if h.reason == "OFF_INVOICE_DISCOUNT" %}selected{% endif %}>Réductions hors facture</option></select></div>{% endif %}
+  {% if kind == "DELIVERY" or kind == "RETURN" or kind == "INVOICE" and screen.direction == "PURCHASE" %}<div class="f"><label for="d-wh">Magasin</label><select class="in" id="d-wh" name="warehouse"><option value="">Par défaut / FEFO tous magasins</option>{% for w in warehouses %}<option value="{{ w.pk }}" {% if h.warehouse and w.pk == h.warehouse.pk %}selected{% endif %}>{{ w.code }} · {{ w.name }}</option>{% endfor %}</select></div>{% endif %}
+  {% if kind == "CONTRACT" %}
+  <div class="f"><label for="d-ps">Début du contrat <span class="req">*</span></label><input class="in" type="date" id="d-ps" name="period_start" value="{{ h.period_start|date:'Y-m-d' }}"></div>
+  <div class="f"><label for="d-pe">Fin du contrat</label><input class="in" type="date" id="d-pe" name="period_end" value="{{ h.period_end|date:'Y-m-d' }}"></div>
+  <div class="f"><label for="d-rd">Date de référence</label><input class="in" type="date" id="d-rd" name="reference_date" value="{{ h.reference_date|date:'Y-m-d' }}"></div>
+  <div class="f"><label for="d-ct">Type de contrat</label><select class="in" id="d-ct" name="contract_type"><option value="PREPAID" {% if h.contract_type == "PREPAID" %}selected{% endif %}>Prépayé</option><option value="POSTPAID" {% if h.contract_type == "POSTPAID" %}selected{% endif %}>Postpayé</option></select></div>
+  <div class="f"><label for="d-per">Périodicité</label><select class="in" id="d-per" name="periodicity">{% for v, l in "DAY|Jour,WEEK|Semaine,MONTH|Mois,YEAR|Année"|split_pairs %}<option value="{{ v }}" {% if h.periodicity == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="f"><label for="d-off">Décalage de facturation (j)</label><input class="in num" id="d-off" name="invoice_offset_days" value="{{ h.invoice_offset_days|default:0 }}"></div>
+  {% endif %}
+</div>
+<div class="dbody"><div>
+<div class="tw dlines"><table class="t"><thead><tr><th style="width:150px">Article</th><th>Désignation</th><th class="r" style="width:84px">Qté</th>{% if not no_price %}<th class="r" style="width:120px">P.U. HT</th><th class="r" style="width:74px">Rem. %</th><th class="r" style="width:120px">Total</th>{% endif %}<th style="width:44px"></th></tr></thead>
+<tbody id="de-rows">{% for l in lines %}<tr class="{% if l.err %}lerr{% endif %}"><td><input type="hidden" name="src" value="{{ l.source_line|default:'' }}"><input class="in mono" list="it-dl" name="ref" value="{{ l.ref }}" aria-label="Article {{ forloop.counter }}" autocomplete="off"><div class="acc-n">{{ l.err }}</div></td>
+<td><input class="in" name="lbl" value="{{ l.label }}" aria-label="Désignation {{ forloop.counter }}"></td>
+<td><input class="in num r" name="qty" value="{{ l.qty|inval }}" inputmode="decimal" aria-label="Quantité {{ forloop.counter }}"></td>
+{% if not no_price %}<td><input class="in num r" name="pu" value="{{ l.unit_price|inval }}" inputmode="decimal" aria-label="Prix {{ forloop.counter }}"></td>
+<td><input class="in num r" name="rate" value="{% if l.rate %}{{ l.rate|inval }}{% endif %}" inputmode="decimal" aria-label="Remise {{ forloop.counter }}"></td>
+<td class="r num"><b data-lt></b></td>{% else %}<input type="hidden" name="pu" value="0"><input type="hidden" name="rate" value="0">{% endif %}
+<td><button type="button" class="icon-btn" data-rm aria-label="Retirer la ligne">{% ic "x" %}</button></td></tr>{% endfor %}</tbody></table></div>
+<button type="button" class="btn btn-s btn-sm" id="de-add" style="margin-top:10px">{% ic "plus" %}Ajouter un article</button>
+{% if errors %}<div class="eerr" role="alert" style="margin-top:12px">{% for x in errors %}<span>{{ x }}</span>{% endfor %}</div>{% endif %}
+{% if conflict == "CREDIT_LIMIT" and can_force_limit %}<label class="tg tg-l" style="margin-top:10px"><input type="checkbox" class="sw" name="force_limit"><span>Dépasser le seuil d'endettement (droit spécifique, tracé)</span></label>{% endif %}
+{% if can_force_price and screen.direction == "SALE" %}<label class="tg tg-l" style="margin-top:10px;display:{% if errors %}flex{% else %}none{% endif %}" id="de-fp"><input type="checkbox" class="sw" name="force_price"><span>Autoriser un prix sous le minimum (droit spécifique)</span></label>{% endif %}
+{% if kind != "REQUEST" and kind != "CONTRACT" and kind != "CREDIT_NOTE" %}<details class="dmore" {% if h.delivery_mode or h.packaging_mode != "NONE" %}open{% endif %}><summary>Livraison et emballages</summary><div class="dhead">
+<div class="f"><label for="d-dm">Mode de livraison</label><input class="in" id="d-dm" name="delivery_mode" value="{{ h.delivery_mode|default:'' }}"></div>
+<div class="f"><label for="d-dn">Destinataire</label><input class="in" id="d-dn" name="delivery_name" value="{{ h.delivery_name|default:'' }}"></div>
+<div class="f"><label for="d-da">Adresse</label><input class="in" id="d-da" name="delivery_address" value="{{ h.delivery_address|default:'' }}"></div>
+<div class="f"><label for="d-dp">Téléphone</label><input class="in" id="d-dp" name="delivery_phone" value="{{ h.delivery_phone|default:'' }}"></div>
+<div class="f"><label for="d-pk">Emballages</label><select class="in" id="d-pk" name="packaging_mode"><option value="NONE" {% if h.packaging_mode == "NONE" %}selected{% endif %}>Aucun</option><option value="DEPOSIT" {% if h.packaging_mode == "DEPOSIT" %}selected{% endif %}>Emballages consignés</option><option value="SOLD" {% if h.packaging_mode == "SOLD" %}selected{% endif %}>Emballages vendus</option></select></div>
+<div class="f"><label for="d-dd">Délai de consignation (j)</label><input class="in num" id="d-dd" name="deposit_days" value="{{ h.deposit_days|default:'' }}"></div></div></details>{% endif %}
+<div class="f" style="margin-top:12px"><label for="d-obs">Observation</label><input class="in" id="d-obs" name="comment" value="{{ h.comment|default:'' }}"></div></div>
+{% if not no_price %}<aside class="dside"><div class="dhead one">
+<div class="f"><label for="d-dt">Type de remise</label><select class="in" id="d-dt" name="discount_type"><option value="PERCENT" {% if h.discount_type == "PERCENT" %}selected{% endif %}>Pourcentage</option><option value="AMOUNT" {% if h.discount_type == "AMOUNT" %}selected{% endif %}>Constant</option></select></div>
+<div class="f"><label for="d-disc" id="d-disc-l">Remise {% if h.discount_type == "AMOUNT" %}(XAF){% else %}(%){% endif %}</label><input class="in num" id="d-disc" name="discount" value="{{ h.discount|inval }}" inputmode="decimal"></div>
+<div class="f"><label for="d-reb">Rabais (%)</label><input class="in num" id="d-reb" name="rebate_rate" value="{{ h.rebate_rate|inval }}" inputmode="decimal"></div>
+<div class="f"><label for="d-esc">Escompte (%)</label><input class="in num" id="d-esc" name="cash_discount_rate" value="{{ h.cash_discount_rate|inval }}" inputmode="decimal"></div>
+<div class="f"><label for="d-vat">TVA</label><select class="in" id="d-vat" name="vat_rate">{% for v in "0,19.25"|csv_list %}<option value="{{ v }}" {% if h.vat_rate|same:v %}selected{% endif %}>{{ v|frnum }} %</option>{% endfor %}</select></div>
+<div class="f"><label for="d-prec">Précompte</label><select class="in" id="d-prec" name="precompte_rate">{% for v in "0,1,5"|csv_list %}<option value="{{ v }}" {% if h.precompte_rate|same:v %}selected{% endif %}>{{ v|frnum }} %</option>{% endfor %}</select></div>
+<div class="f"><label for="d-exc">Droit d'accise</label><select class="in" id="d-exc" name="excise_rate">{% for v in "0,25"|csv_list %}<option value="{{ v }}" {% if h.excise_rate|same:v %}selected{% endif %}>{{ v|frnum }} %</option>{% endfor %}</select></div>
+<div class="f"><label for="d-aba">Abattement</label><select class="in" id="d-aba" name="abatement_rate">{% for v in "10,15"|csv_list %}<option value="{{ v }}" {% if h.abatement_rate|same:v %}selected{% endif %}>{{ v|frnum }} %</option>{% endfor %}</select></div>
+<div class="f"><label for="d-tr">Frais de transport</label><input class="in num" id="d-tr" name="transport_fee" value="{% if h.transport_fee %}{{ h.transport_fee }}{% endif %}" inputmode="numeric"></div>
+{% if kind == "INVOICE" or kind == "CONTRACT" %}<div class="f"><label for="d-pm">Mode de paiement</label><select class="in" id="d-pm" name="payment_mode">{% for v, l in pay_modes %}<option value="{{ v }}" {% if h.payment_mode == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div class="f"><label for="d-pd">Délai de paiement (j)</label><input class="in num" id="d-pd" name="payment_days" value="{{ h.payment_days|default:0 }}" inputmode="numeric"></div>{% endif %}
+{% if kind == "INVOICE" and can_advance %}<div class="f"><label for="d-at">Trésorerie de l'avance</label><select class="in" id="d-at" name="advance_treasury"><option value="">—</option>{% for t in treasuries %}<option value="{{ t.pk }}" {% if h.advance_treasury and t.pk == h.advance_treasury.pk %}selected{% endif %}>{{ t.code }} · {{ t.label }}</option>{% endfor %}</select></div>
+<div class="f"><label for="d-adv">Avance (XAF)</label><input class="in num" id="d-adv" name="advance" value="{% if h.advance %}{{ h.advance }}{% endif %}" inputmode="numeric"></div>{% elif kind == "INVOICE" %}<input type="hidden" name="advance_treasury" value="{{ h.advance_treasury.pk|default:'' }}"><input type="hidden" id="d-adv" name="advance" value="{% if h.advance %}{{ h.advance }}{% endif %}">
+<div class="f"><label>Avance (XAF)</label><input class="in num" value="{{ h.advance|default:0 }}" readonly title="Réservé aux utilisateurs ayant le droit Règlements › Encaisser / payer"><div class="fh">Les paiements passent par Règlements.</div></div>{% endif %}
+</div><div class="dtot" id="de-tot"></div></aside>{% endif %}
+</div></div>
+<div class="sh-f"><button type="button" class="btn btn-s" data-close>Annuler</button><div class="sp"></div><button type="submit" class="btn btn-p">{% ic "check" %}{% if is_new %}Créer{% else %}Enregistrer{% endif %}</button></div>
+{{ catalog|json_script:"de-catalog" }}{{ partner_info|json_script:"de-partners" }}
+<script>(function(){
+const F=document.getElementById("de"),body=document.getElementById("de-rows"),CAT=JSON.parse(document.getElementById("de-catalog").textContent),PINFO=JSON.parse(document.getElementById("de-partners").textContent),DIR="{{ screen.direction }}",KIND="{{ kind }}",NOPRICE={{ no_price|yesno:"true,false" }};
+const dl=document.getElementById("it-dl");Object.entries(CAT).forEach(([r,a])=>{const o=document.createElement("option");o.value=r;o.textContent=a.n+(a.st===null?" · service":" · stock "+a.st);dl.appendChild(o);});
+const num=v=>+String(v||"").replace(/[\s  ]/g,"").replace(",",".").replace(/[^\d.\-]/g,"")||0;
+const fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/ | /g," ");
+const r0=x=>Math.round(x+1e-9);
+const rows=()=>[...body.rows],inp=(tr,n)=>tr.querySelector(`[name=${n}]`),hv=n=>F.elements[n]?num(F.elements[n].value):0;
+/* prix proposé (§13.2) : prix de base, gamme de prix, promotion active si plus favorable */
+function price(ref,q){const a=CAT[ref];if(!a)return null;let p=a.p,d=0;if(DIR==="SALE"){for(const[mn,mx,k,rt,pr]of a.r){if(q>=mn&&q<=mx){if(k==="FIXED_PRICE")p=pr;else d=rt;break;}}
+  const dt=F.elements.date.value;if(a.pr&&dt>=a.pr[1]&&dt<=a.pr[2]&&a.pr[0]>d)d=a.pr[0];}return{p,d};}
+function note(tr){const ref=inp(tr,"ref").value.trim(),a=CAT[ref],n=tr.querySelector(".acc-n");if(tr.classList.contains("lerr"))return;
+  if(!ref){n.textContent="";return;}if(!a){n.textContent="Article inconnu";return;}
+  const q=num(inp(tr,"qty").value),pu=NOPRICE?0:num(inp(tr,"pu").value);let w="";
+  if(DIR==="SALE"&&a.st!==null&&["ORDER","DELIVERY","INVOICE"].includes(KIND)&&a.st<q)w="Stock disponible : "+a.st;
+  else if(DIR==="SALE"&&!NOPRICE&&KIND!=="CREDIT_NOTE"&&a.mn&&pu<a.mn){w="Prix < minimum "+fmt(a.mn);const fp=document.getElementById("de-fp");if(fp)fp.style.display="flex";}
+  else if(DIR==="SALE"&&!NOPRICE&&a.mx&&pu>a.mx)w="Prix > maximum "+fmt(a.mx);
+  n.textContent=w||(a.st!==null?"En stock : "+a.st:a.pkg?"Emballage":"Service");}
+function tot(){if(NOPRICE)return;let g=0;rows().forEach(tr=>{const t=r0(num(inp(tr,"qty").value)*num(inp(tr,"pu").value)*(1-num(inp(tr,"rate").value)/100));g+=t;const c=tr.querySelector("[data-lt]");if(c)c.textContent=fmt(t);});
+  const dt=F.elements.discount_type.value,disc=dt==="AMOUNT"?r0(hv("discount")):r0(g*hv("discount")/100),reb=r0((g-disc)*hv("rebate_rate")/100),esc=r0((g-disc-reb)*hv("cash_discount_rate")/100);
+  const net=g-disc-reb-esc,ex=hv("excise_rate")?r0(net*(1-hv("abatement_rate")/100)*hv("excise_rate")/100):0,vat=r0((net+ex)*hv("vat_rate")/100),pre=r0(net*hv("precompte_rate")/100),tr=hv("transport_fee"),ttc=net+ex+vat+pre+tr,adv=hv("advance");
+  const L=(l,v,m)=>v?`<div><span>${l}</span><b>${m?"−":""}${fmt(v)}</b></div>`:"";
+  document.getElementById("de-tot").innerHTML=`<div><span>Brut HT</span><b>${fmt(g)}</b></div>${L("Remise",disc,1)}${L("Rabais",reb,1)}${L("Escompte",esc,1)}<div><span>Net HT</span><b>${fmt(net)}</b></div>${L("Droit d'accise",ex)}<div><span>TVA</span><b>${fmt(vat)}</b></div>${L("Précompte",pre)}${L("Transport",tr)}<div class="ttc"><span>Net à payer</span><b>${fmt(ttc)} <small>XAF</small></b></div>${adv?`<div><span>Avance</span><b>−${fmt(adv)}</b></div><div><span>Reste</span><b>${fmt(ttc-adv)}</b></div>`:""}`;}
+function pick(tr){const i=inp(tr,"ref");let ref=i.value.trim();if(ref&&!CAT[ref]){const lv=ref.toLowerCase(),hits=Object.keys(CAT).filter(k=>k.toLowerCase()===lv||CAT[k].n.toLowerCase().includes(lv));if(hits.length===1){ref=hits[0];i.value=ref;}}
+  const a=CAT[ref];tr.classList.remove("lerr");if(!a){note(tr);return;}inp(tr,"lbl").value=a.n;const q=num(inp(tr,"qty").value)||1;inp(tr,"qty").value=q;
+  if(!NOPRICE){const p=price(ref,q);inp(tr,"pu").value=p.p;inp(tr,"rate").value=p.d||"";}
+  if(tr===rows()[rows().length-1])add(false);note(tr);tot();}
+function add(focus=true){const tr=rows()[rows().length-1].cloneNode(true);tr.classList.remove("lerr");tr.querySelectorAll("input").forEach(i=>i.value=i.name==="qty"?"1":"");tr.querySelector(".acc-n").textContent="";body.appendChild(tr);if(focus)inp(tr,"ref").focus();return tr;}
+body.addEventListener("change",e=>{const tr=e.target.closest("tr");if(!tr)return;if(e.target.name==="ref")pick(tr);
+  if(e.target.name==="qty"&&!NOPRICE&&DIR==="SALE"){const ref=inp(tr,"ref").value.trim();if(CAT[ref]){const p=price(ref,num(e.target.value));inp(tr,"pu").value=p.p;inp(tr,"rate").value=p.d||"";}}note(tr);tot();});
+body.addEventListener("input",e=>{if(["qty","pu","rate"].includes(e.target.name)){tot();}});
+body.addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b&&rows().length>1){b.closest("tr").remove();tot();}});
+document.getElementById("de-add").onclick=()=>add();
+F.addEventListener("input",e=>{if(e.target.closest(".dside"))tot();});
+F.addEventListener("change",e=>{if(e.target.name==="discount_type"){document.getElementById("d-disc-l").textContent="Remise "+(e.target.value==="AMOUNT"?"(XAF)":"(%)");tot();}
+  if(e.target.name==="partner"&&PINFO[e.target.value]){const pi=PINFO[e.target.value];if(F.elements.precompte_rate&&KIND!=="REQUEST")F.elements.precompte_rate.value=String(pi.prec).replace(/\.0+$/,"");
+    if(F.elements.payment_days)F.elements.payment_days.value=pi.days;if(F.elements.payment_mode)F.elements.payment_mode.value=pi.mode;tot();}});
+rows().forEach(note);tot();setTimeout(()=>{const f=inp(rows()[0],"ref");if(!f.value)f.focus();},80);
+})();</script>
+</form>

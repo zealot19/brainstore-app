@@ -24,7 +24,7 @@ class RoutineScreen(CrudScreen):
     steps = [("Routine", ["module_code", "label", "main_table", "parent_tables", "child_tables"]),
              ("Correspondance", ["headers", "fields_map", "defaults"])]
     columns = [Col("module_code", "Module", sort="module_code"), Col("label", "Libellé", sort="label"),
-               Col("main_table", "Table principale", "code", sort="main_table"),
+               Col("main_table", "Table principale", sort="main_table", value=lambda o: targets.table_label(o.main_table)),
                Col("n_cols", "Colonnes", "num", value=lambda o: len(o.header_list)),
                Col("last_run_at", "Dernière exécution", "date", sort="last_run_at")]
     row_actions = [

@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("hrp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}">
 </head>
-<body data-lock="{{ lock_seconds|default:0 }}" data-csrf="{{ csrf_token }}"{% if request.user.is_authenticated %} data-user='{"n":"{{ request.user.title_label|escapejs }} {{ request.user.last_name|escapejs }}","i":"{{ request.user.initials|escapejs }}"}'{% endif %}{% block body_attrs %}{% endblock %}{% if messages %} data-messages='[{% for m in messages %}{"t":"{{ m.message|escapejs }}","i":"{{ m.extra_tags|default:'check' }}","l":"{{ m.level_tag }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'{% endif %}>
+<body data-ctx="{{ ui_module_ctx }}" data-lock="{{ lock_seconds|default:0 }}" data-csrf="{{ csrf_token }}"{% if request.user.is_authenticated %} data-user='{"n":"{{ request.user.title_label|escapejs }} {{ request.user.last_name|escapejs }}","i":"{{ request.user.initials|escapejs }}"}'{% endif %}{% block body_attrs %}{% endblock %}{% if messages %} data-messages='[{% for m in messages %}{"t":"{{ m.message|escapejs }}","i":"{{ m.extra_tags|default:'check' }}","l":"{{ m.level_tag }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'{% endif %}>
 {% block body %}
 <div class="app" id="app">
   <aside class="side" id="side" aria-label="Navigation">
@@ -46,9 +46,10 @@
       <button class="icon-btn show-m" id="b-pal2" aria-label="Rechercher">{% ic "search" %}</button>
       {% if lock_seconds %}<button class="lock-btn" id="b-lock" title="Verrouiller l'écran maintenant">{% ic "lock" %}<span>--:--</span></button>{% endif %}
       <button class="icon-btn notif-btn" id="b-notif" data-notif="{% url 'ui:notifications' %}" title="Notifications" aria-label="Notifications">{% ic "bell" %}{% if unread_notifications %}<em>{{ unread_notifications }}</em>{% endif %}</button>
+      <form method="post" action="{% url 'ui:set_language' %}" class="lang-f">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><select name="lang" class="lang-sel" aria-label="Langue de l'interface" title="Langue de l'interface" onchange="this.form.submit()">{% for code, label in ui_langs %}<option value="{{ code }}" {% if code == ui_lang %}selected{% endif %}>{{ code|upper }} · {{ label }}</option>{% endfor %}</select></form>
       <button class="icon-btn" id="b-theme" title="Thème" aria-label="Changer de thème">{% ic "moon" %}</button>
     </div></header>
-    <main class="main" id="main"><div class="page">
+    <main class="main" id="main" data-ctx="{% block i18n_ctx %}{% endblock %}"><div class="page">
       {% if agency_node %}<div class="banner">{% ic "info" %}<span>Instance agence : la configuration est en lecture seule et se modifie sur le serveur central.</span></div>{% endif %}
       {% block content %}{% endblock %}
     </div></main>
@@ -57,6 +58,7 @@
 </div>
 {% endblock %}
 <div id="layer"></div>
+{% if ui_lang != "fr" %}<script src="{% url 'ui:i18n_js' ui_lang %}?v={{ i18n_v }}"></script>{% endif %}
 <script src="{% static 'ui/ui.js' %}?v={% asset_v 'ui/ui.js' %}"></script>
 {% block scripts %}{% endblock %}
 </body></html>

@@ -233,6 +233,8 @@ def start_guards(trip):
         raise BusinessError("NO_VEHICLE")
     if trip.vehicle.status != trip.vehicle.IN_SERVICE:
         raise BusinessError("VEHICLE_OUT_OF_SERVICE")
+    if st.driver_required and not trip.crew.filter(role="DRIVER", status="ACTIVE").exists():
+        raise BusinessError("NO_DRIVER")
     expired = trip.vehicle.expired_documents()
     if expired:
         raise BusinessError("VEHICLE_DOC_EXPIRED", documents=", ".join(d.get_kind_display() for d in expired))
@@ -296,7 +298,7 @@ def arrive(trip, note="", user=None):
 
 @transaction.atomic
 def cancel(trip, note, user=None):
-    from apps.courier.models import Parcel
+    from apps.courier.models import Baggage, Parcel
     from apps.courier.services import parcel_event
     from apps.treasury.models import Operation
     _need(trip, Trip.SCHEDULED, Trip.SUSPENDED)
@@ -306,6 +308,10 @@ def cancel(trip, note, user=None):
         t.save(update_fields=["status", "cancellation_reason", "penalty_amount"])
         from apps.ticketing.services import reverse_points
         reverse_points(t, user)
+        from apps.ticketing.models import Ticket
+        Ticket.objects.filter(return_of=t, status__in=Ticket.LIVE).update(
+            status=Ticket.CANCELLED, cancellation_reason="Annulation de l'aller", penalty_amount=0)
+    Baggage.objects.filter(trip=trip, status__in=[Baggage.REGISTERED, Baggage.LOADED]).update(status=Baggage.CANCELLED)
     for p in Parcel.objects.filter(trip=trip, status=Parcel.SHIPPED):
         p.status, p.trip = Parcel.REGISTERED, None
         p.save(update_fields=["status", "trip"])
@@ -373,13 +379,16 @@ def generate(company, date_from, date_to, user, route=None, fare_class=None, sta
 # ─── Bilan du voyage (§14.5) et partenaires (§14.13) ────────────────────────
 def ledger(trip):
     from apps.courier.models import Baggage, Parcel
-    from apps.treasury.models import Operation
-    tickets = sum(t.paid_amount for t in trip.tickets.exclude(status__in=["CANCELLED", "REFUNDED"]))
-    baggage = sum(b.price for b in Baggage.objects.filter(trip=trip).exclude(status="CANCELLED"))
-    parcels = sum(p.price for p in Parcel.objects.filter(trip=trip).exclude(status="CANCELLED"))
+    from apps.treasury.models import Operation, Payment
+    tickets = sum(t.paid_amount - t.refunded_amount for t in trip.tickets.all())
+    baggage = sum(Payment.objects.filter(baggage__trip=trip).values_list("amount", flat=True))
+    parcels = sum(Payment.objects.filter(parcel__trip=trip).values_list("amount", flat=True))
     ops = list(Operation.objects.filter(trip=trip).exclude(source="REVERSAL").select_related("treasury").order_by("date"))
     other = sum(o.amount for o in ops if o.kind == "RECEIPT" and o.status == "VALIDATED")
-    fees = sum(o.amount for o in ops if o.kind == "EXPENSE" and o.status in ("VALIDATED", "DRAFT"))
+    baggage -= sum(o.amount for o in ops if o.source == "REFUND" and o.status == "VALIDATED"
+                   and o.type_id and o.type.code == "REMBBAG")
+    fees = sum(o.amount for o in ops if o.kind == "EXPENSE" and o.group != "REFUND"
+               and o.status in ("VALIDATED", "DRAFT"))
     gross = tickets + baggage + parcels + other
     rate = commission_rate(trip)
     commission = round(gross * rate / 100)

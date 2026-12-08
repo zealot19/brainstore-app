@@ -1,0 +1,19 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div>
+<div class="ph-act">{% if can_edit %}<button class="btn btn-s" data-settings-reset>Réinitialiser</button><button class="btn btn-p" data-settings-save disabled>{% ic "check" %}Enregistrer</button>{% endif %}</div></header>
+<form method="post" data-settings-form novalidate>{% csrf_token %}
+<div class="set-grid"><nav class="set-nav" aria-label="Sections">{% for g in form.sections %}<button type="button" class="{% if forloop.first %}on{% endif %}" data-sec="sec-{{ forloop.counter0 }}">{{ g.title }}</button>{% endfor %}{% for g in groups %}<button type="button" data-sec="num-{{ forloop.counter0 }}">{{ g.title }}</button>{% endfor %}</nav>
+<div>{% for g in form.sections %}<section class="group" id="sec-{{ forloop.counter0 }}"><h3>{{ g.title }}</h3><div class="list">
+{% for f in g.rows %}<div class="row"><div class="row-l"><b>{{ f.label }}</b>{% if f.errors %}<span class="ferr">{{ f.errors.0 }}</span>{% endif %}</div>{% if can_edit %}{{ f }}{% else %}<span class="ro">{{ f.value|default:"—" }}</span>{% endif %}</div>{% endfor %}
+</div>{% if g.foot %}<p class="foot">{{ g.foot }}</p>{% endif %}</section>{% endfor %}
+{% for g in groups %}<section class="group" id="num-{{ forloop.counter0 }}"><h3>{{ g.title }}</h3><div class="tw"><table class="t"><thead><tr><th>Objet</th><th>Génération</th><th>Format</th><th class="r">Taille</th><th class="r">Dernier n°</th><th>Prochain</th></tr></thead><tbody>
+{% for r in g.rows %}<tr><td>{{ r.label }}{% if r.err %}<div class="ferr">{{ r.err }}</div>{% endif %}</td>
+<td><select class="in" name="mode_{{ r.key }}" style="height:34px" {% if not can_edit %}disabled{% endif %} aria-label="Génération {{ r.label }}">{% for v, l in modes %}<option value="{{ v }}" {% if r.n.mode == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></td>
+<td><input class="in mono" name="fmt_{{ r.key }}" value="{{ r.n.format }}" style="height:34px;width:140px" {% if not can_edit %}readonly{% endif %} aria-label="Format {{ r.label }}"></td>
+<td><input class="in num r" name="size_{{ r.key }}" value="{{ r.n.size }}" style="height:34px;width:64px" {% if not can_edit %}readonly{% endif %} aria-label="Taille {{ r.label }}"></td>
+<td><input class="in num r" name="last_{{ r.key }}" value="{{ r.last }}" style="height:34px;width:90px" {% if not can_edit %}readonly{% endif %} aria-label="Dernier numéro {{ r.label }}"></td>
+<td><span style="font-family:var(--mono);font-size:12.5px">{{ r.preview }}</span></td></tr>{% endfor %}</tbody></table></div>
+{% if forloop.first %}<p class="foot">%n numéro, %Y / %y année, %m mois, %d jour, %a code agence. Manuel : saisi ; Automatique : attribué ; Semi-automatique : proposé, modifiable. Le dernier numéro porte sur l'année en cours quand le format contient l'année.</p>{% endif %}</section>{% endfor %}
+</div></div></form>
+{% endblock %}

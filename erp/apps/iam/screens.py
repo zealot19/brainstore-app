@@ -24,6 +24,8 @@ class ProfileScreen(CrudScreen):
                Col("n_users", "Utilisateurs", "num", sort="n_users"), Col("status", "Statut", "status")]
     row_actions = [Action("priv", "Privilèges", "key", "sheet", lambda s, o: reverse("sec-profils-privileges", args=[o.pk]),
                           priv=".edit_privileges")]
+    toolbar = [Action("templates", "Modèles de profils", "wand", "sheet", lambda s, o: reverse("sec-profils-templates"),
+                      priv=".create")]
     transitions = [
         Transition("off", "Désactiver", "x", ["ACTIVE"], lambda o, n, r: profiles.deactivate(o, n), ".edit",
                    confirm="Les utilisateurs perdent immédiatement les droits de ce profil."),
@@ -63,8 +65,36 @@ class ProfileScreen(CrudScreen):
 
     def extra_urls(self):
         from django.contrib.auth.decorators import login_required
-        return [path(f"{self.base}/<uuid:pk>/privileges/", login_required(self.privileges_view), name=f"{self.id}-privileges"),
+        return [path(f"{self.base}/modeles/", login_required(self.templates_view), name=f"{self.id}-templates"),
+                path(f"{self.base}/<uuid:pk>/privileges/", login_required(self.privileges_view), name=f"{self.id}-privileges"),
                 path(f"{self.base}/<uuid:pk>/arbre/", login_required(self.tree_json), name=f"{self.id}-tree")]
+
+    def templates_view(self, request):
+        """Modèles de rôles opérationnels : aperçu des droits, puis création des profils choisis."""
+        from apps.iam.services import role_templates
+        self.need(request, ".create")
+        self.need(request, ".edit_privileges")
+        if request.method == "POST":
+            codes, fill = request.POST.getlist("tpl"), request.POST.getlist("fill")
+            if not codes and not fill:
+                return fail(request, "Choisissez au moins un modèle")
+            try:
+                created = role_templates.create_from_templates(request.company, codes, request.user)
+                completed = role_templates.complete_from_templates(request.company, fill, request.user)
+            except BusinessError as e:
+                return fail(request, e.message)
+            if not created and not completed:
+                return fail(request, "Ces profils existent déjà et sont à jour")
+            parts = []
+            if created:
+                parts.append(f"{len(created)} profil(s) créé(s)")
+            if completed:
+                parts.append(f"{sum(n for _, n in completed)} droit(s) ajouté(s) à {len(completed)} profil(s) existant(s)")
+            return done(request, self.url("list"), " · ".join(parts) + " · affectez-les aux utilisateurs avec leurs agences",
+                        "key")
+        if not is_fetch(request):
+            return self.sheet_or_list(request, request.get_full_path())
+        return render(request, "iam/profile_templates.html", {"templates": role_templates.preview(request.company)})
 
     def tree_json(self, request, pk):
         self.need(request, ".read")

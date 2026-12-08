@@ -1,8 +1,12 @@
 """G-Payroll — Éléments de paie, Salaires (simulation → validation → clôture), bulletins."""
+from urllib.parse import urlencode
+from datetime import date
+
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.db.models import Count, Q, Sum
 from django.http import Http404
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 
@@ -20,7 +24,11 @@ from apps.ui.crud import done, fail, is_fetch, uid
 
 def _key(request):
     k = request.GET.get("period") or request.POST.get("period") or P.current_key()
-    return k if len(k) == 7 and k[4] == "-" else P.current_key()
+    try:
+        date.fromisoformat(k + "-01")
+    except (ValueError, TypeError):
+        return P.current_key()
+    return k if len(k) == 7 else P.current_key()
 
 
 # ─── Éléments de paie ───────────────────────────────────────────────────────
@@ -36,7 +44,7 @@ def items(request):
     contracts = list(scope(Contract.objects.filter(company=c, status__in=["ACTIVE", "SUSPENDED"]), request)
                      .select_related("person", "position").order_by("person__last_name"))
     can_edit = request.user.has_priv("HRPAYROLL.elements_de_paie.attrib") and not closed
-    scope_q = PayItemAssignment.objects.filter(company=c, kind=kind)
+    scope_q = PayItemAssignment.objects.filter(company=c, kind=kind, contract__in=contracts)
     if kind == "VARIABLE":
         scope_q = scope_q.filter(period=key)
     if mode == "personnel":
@@ -61,21 +69,25 @@ def items(request):
             rows = []
             ids, amounts = request.POST.getlist("row_id"), request.POST.getlist("row_amount")
             removes = set(request.POST.getlist("remove"))
+            assigned_ids = {str(a.pk) for a in assigned}
+            if not (set(ids) | removes) <= assigned_ids:
+                return fail(request, "Sélection invalide")
             for rid, amt in zip(ids, amounts):  # lignes existantes modifiées
                 if rid in removes:
                     continue
-                it = PayItemAssignment.objects.get(company=c, pk=rid)
-                rows.append((it.contract, it.allowance, "".join(ch for ch in amt if ch.isdigit())))
+                it = scope_q.get(pk=uid(rid))
+                rows.append((it.contract, it.allowance, int(amt.replace(" ", "").replace("\u00a0", ""))))
             for new_id, amt in zip(request.POST.getlist("add_id"), request.POST.getlist("add_amount")):
                 if mode == "personnel":
-                    rows.append((target, Allowance.objects.get(company=c, pk=new_id), "".join(ch for ch in amt if ch.isdigit())))
+                    rows.append((target, next(a for a in allowances if str(a.pk) == new_id), int(amt.replace(" ", ""))))
                 else:
-                    rows.append((Contract.objects.get(company=c, pk=new_id), target, "".join(ch for ch in amt if ch.isdigit())))
-            n_del = P.remove_items(c, list(removes), kind, key) if removes else 0
-            n = P.save_items(c, rows, kind, key, request.user)
+                    rows.append((next(x for x in contracts if str(x.pk) == new_id), target, int(amt.replace(" ", ""))))
+            with transaction.atomic():
+                n_del = P.remove_items(c, list(removes), kind, key) if removes else 0
+                n = P.save_items(c, rows, kind, key, request.user)
         except BusinessError as e:
             return fail(request, e.message)
-        except (PayItemAssignment.DoesNotExist, Allowance.DoesNotExist, Contract.DoesNotExist):
+        except (PayItemAssignment.DoesNotExist, Allowance.DoesNotExist, Contract.DoesNotExist, ValueError, StopIteration):
             return fail(request, "Sélection invalide")
         S.hr_emit("elements_de_paie", "attrib", label=f"Éléments de paie {kind.lower()} · {n} enregistré(s), {n_del} retiré(s)")
         return done(request, request.get_full_path(), f"{n} élément(s) enregistré(s)" + (f" · {n_del} retiré(s)" if n_del else ""),
@@ -111,7 +123,7 @@ def salaries(request):
         q = f["q"]
         qs = qs.filter(Q(person__last_name__icontains=q) | Q(person__first_name__icontains=q) | Q(person__matricule__icontains=q))
     rows = list(qs.order_by("person__last_name"))
-    all_ = Payslip.objects.filter(period=period)
+    all_ = qs
     agg = all_.aggregate(g=Sum("gross"), d=Sum("employee_deductions"), c=Sum("employer_charges"), n=Sum("net"), k=Count("pk"))
     counts = {s: all_.filter(status=s).count() for s in ("SIMULATED", "VALIDATED", "CLOSED")}
     run = PayRun.objects.filter(period=period).first()
@@ -133,16 +145,27 @@ def _salaries_post(request, key):
     if not need or not request.user.has_priv(f"HRPAYROLL.salaires.{need}"):
         return fail(request, "Vous n'avez pas le droit d'effectuer cette action")
     url = reverse("payroll:salaries") + f"?period={key}"
+    period_slips = Payslip.objects.filter(company=c, period__period=key)
+    allowed = scope(period_slips, request)
+    allowed_ids = {str(pk) for pk in allowed.values_list("pk", flat=True)}
+    if ids is not None and not set(ids) <= allowed_ids:
+        return fail(request, "Sélection invalide")
+    ids = ids if ids is not None else list(allowed_ids)
+    if op in ("close", "reopen") and period_slips.exclude(pk__in=allowed_ids).exists():
+        raise PermissionDenied
     try:
         if op == "simulate":
             filters = {"branch": request.POST.get("branch"), "contract_type": request.POST.get("contract_type")}
-            run = P.simulate(c, key, request.user, filters)
+            from apps.transport.scope import all_branches
+            only = None if all_branches(request.user) else list(scope(Contract.objects.filter(company=c), request)
+                                                               .values_list("pk", flat=True))
+            run = P.simulate(c, key, request.user, filters, only=only)
             text = f"Simulation réussie · {run.payslips_created} bulletin(s) calculé(s)"
             if run.warnings:
                 text += f" · {len(run.warnings)} avertissement(s)"
             return done(request, url, text, "bolt")
         if op == "recompute":
-            slip = get_object_or_404(Payslip, company=c, pk=uid(request.POST.get("id")), status="SIMULATED")
+            slip = get_object_or_404(allowed, pk=uid(request.POST.get("id")), status="SIMULATED")
             P.simulate(c, key, request.user, only=[slip.contract_id])
             return done(request, url, f"Bulletin recalculé · {slip.person.full_name}", "refresh")
         if op == "validate":
@@ -177,22 +200,28 @@ def simulate_sheet(request):
 @require_priv("HRPAYROLL.salaires.read")
 def run_report(request, pk):
     run = get_object_or_404(PayRun, pk=pk, period__company=request.company)
-    if not is_fetch(request):
-        raise Http404
+    if not is_fetch(request):  # ouvert hors dialogue : la liste des salaires, avec la feuille ouverte
+        return redirect(reverse("payroll:salaries") + "?" + urlencode({"open": request.get_full_path()}))
     return render(request, "payroll/run.html", {"run": run})
+
+
+def year_to_date(ps):
+    """Cumuls de l'année : mois précédents validés ou clôturés + le bulletin lui-même (quel que soit son statut)."""
+    prev = Payslip.objects.filter(contract__person=ps.person, period__year=ps.period.year, period__month__lt=ps.period.month,
+                                  status__in=["VALIDATED", "CLOSED"]).aggregate(g=Sum("gross"), i=Sum("irpp"), n=Sum("net"))
+    return {"g": (prev["g"] or 0) + ps.gross, "i": (prev["i"] or 0) + ps.irpp, "n": (prev["n"] or 0) + ps.net}
 
 
 @require_priv("HRPAYROLL.salaires.read")
 def payslip(request, pk):
-    ps = get_object_or_404(Payslip.objects.select_related("person", "contract", "position", "branch", "category", "grade",
-                                                          "period", "contract_type"), company=request.company, pk=pk)
+    ps = get_object_or_404(scope(Payslip.objects.select_related("person", "contract", "position", "branch", "category", "grade",
+                                                          "period", "contract_type"), request), company=request.company, pk=pk)
     if not request.user.has_priv("HRPAYROLL.salaires.payslip") and not request.user.has_priv("HRPAYROLL.salaires.validate"):
         raise PermissionDenied
     lines = list(ps.lines.all())
     gains = [l for l in lines if l.section == "GAIN"]
     deds = sorted((l for l in lines if l.section in ("DEDUCTION", "CHARGE")), key=lambda l: l.sort_order)
-    ytd = Payslip.objects.filter(contract__person=ps.person, period__year=ps.period.year, period__month__lte=ps.period.month,
-                                 status__in=["VALIDATED", "CLOSED"]).aggregate(g=Sum("gross"), i=Sum("irpp"), n=Sum("net"))
+    ytd = year_to_date(ps)
     ctx = {"ps": ps, "gains": gains, "deds": deds, "company": request.company, "settings": S.settings_for(request.company),
            "ytd": ytd, "print_all": False}
     if not is_fetch(request) and not request.GET.get("print"):
@@ -212,7 +241,7 @@ def payslips_print(request):
     pages = []
     for ps in qs:
         lines = list(ps.lines.all())
-        pages.append({"ps": ps, "gains": [l for l in lines if l.section == "GAIN"],
+        pages.append({"ps": ps, "ytd": year_to_date(ps), "gains": [l for l in lines if l.section == "GAIN"],
                       "deds": sorted((l for l in lines if l.section in ("DEDUCTION", "CHARGE")), key=lambda l: l.sort_order)})
     return render(request, "payroll/payslips_print.html", {"pages": pages, "company": request.company, "settings": st,
                                                            "label": S.period_label(key)})

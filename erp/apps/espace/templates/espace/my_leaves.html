@@ -1,0 +1,16 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div></header>
+{% if not person or not contract %}<div class="empty"><b>Aucun contrat actif relié à votre compte</b>Le lien se fait par votre matricule ({{ request.user.employee_no|default:"non renseigné" }}). Demandez aux RH de le vérifier.</div>
+{% else %}<div class="kpis"><div class="kpi"><span class="kpi-l">Droit annuel</span><span class="kpi-v">{{ balance.entitlement|floatformat:"-1" }} j</span></div><div class="kpi"><span class="kpi-l">Déjà pris</span><span class="kpi-v">{{ balance.taken|floatformat:"-1" }} j</span></div><div class="kpi"><span class="kpi-l">Solde</span><span class="kpi-v">{{ balance.balance|floatformat:"-1" }} j</span></div></div>
+<section class="card" style="margin-bottom:16px"><div class="card-h"><h2 class="card-t">Nouvelle demande</h2></div><div class="card-b"><form method="post" action="{% url 'espace:my_leaves' %}" data-ajax novalidate>{% csrf_token %}<div class="fg">
+<div class="f s2"><label for="ml-t">Type de congé</label><select class="in" id="ml-t" name="leave_type">{% for k, v in types %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+<div class="f s2"><label for="ml-s">Date début</label><input class="in" type="date" id="ml-s" name="start_date" min="{{ today|date:'Y-m-d' }}" required></div>
+<div class="f s2"><label for="ml-e">Date fin</label><input class="in" type="date" id="ml-e" name="end_date" min="{{ today|date:'Y-m-d' }}" required></div>
+<div class="f s6"><label for="ml-c">Commentaires</label><textarea class="in" id="ml-c" name="comments" rows="2"></textarea></div></div>
+<div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="submit" class="btn btn-p">{% ic "send" %}Envoyer aux RH</button></div></form></div></section>
+<section class="card"><div class="card-h"><h2 class="card-t">Mes demandes</h2></div>
+<table class="t"><thead><tr><th>Type</th><th>Début</th><th>Fin</th><th class="r">Jours</th><th>Statut</th></tr></thead><tbody>
+{% for l in rows %}<tr><td>{{ l.get_leave_type_display }}</td><td>{{ l.start_date|fdate }}</td><td>{{ l.end_date|fdate }}</td><td class="num r">{{ l.days|floatformat:"-1" }}</td><td>{{ l.get_status_display }}{% if l.reject_reason %} · {{ l.reject_reason }}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5"><div class="empty" style="padding:24px 8px"><b>Aucune demande</b>Vos demandes et leur suivi apparaissent ici.</div></td></tr>{% endfor %}</tbody></table></section>{% endif %}
+{% endblock %}

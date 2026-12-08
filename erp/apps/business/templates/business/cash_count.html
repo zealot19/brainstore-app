@@ -1,0 +1,11 @@
+{% load ui biz %}<form class="sheet" role="dialog" aria-modal="true" method="post" action="{% url 'biz-caisses-count' t.pk %}" data-ajax novalidate id="cc">{% csrf_token %}
+<div class="sh-h"><div class="h"><div class="eyebrow">Billetage · {{ t.code }}</div><h2 class="sh-t">{{ t.label }}</h2><div class="sh-s">Solde comptable {{ book|money }} XAF</div></div><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="sh-b"><div class="bill">{% for k, l, v in denoms %}<label class="bill-r" for="b-{{ k }}"><span>{{ l }}</span><input class="in num" id="b-{{ k }}" name="{{ k }}" data-v="{{ v }}" value="{{ last|get:k|default:'' }}" inputmode="numeric" placeholder="0"><b class="num" data-t></b></label>{% endfor %}</div>
+<div class="fcalc" id="cc-sum" style="margin-top:14px"></div>
+<div class="fg" style="margin-top:12px"><div class="f s6"><label for="cc-c">Commentaire</label><input class="in" id="cc-c" name="comment"></div>
+<div class="f s6"><label class="tg tg-l"><input type="checkbox" class="sw" name="regularise"><span>Régulariser l'écart (opération « Manquant » ou « Excédent de caisse »)</span></label></div></div></div>
+<div class="sh-f"><button type="button" class="btn btn-s" data-close>Annuler</button><div class="sp"></div><button type="submit" class="btn btn-p">{% ic "check" %}Enregistrer</button></div>
+<script>(function(){const F=document.getElementById("cc"),B={{ book }},fmt=x=>x.toLocaleString("fr-FR").replace(/ | /g," ");
+function sum(){let t=0;F.querySelectorAll("[data-v]").forEach(i=>{const s=(+i.value.replace(/\D/g,"")||0)*+i.dataset.v;t+=s;i.nextElementSibling.textContent=fmt(s);});const g=t-B;
+document.getElementById("cc-sum").innerHTML=`<span>Compté <b>${fmt(t)} XAF</b></span><span>Écart <b>${g>0?"+":g<0?"−":""}${fmt(Math.abs(g))} XAF</b></span>`;}
+F.addEventListener("input",sum);sum();})();</script></form>

@@ -61,6 +61,8 @@ INSTALLED_APPS = [
     "apps.stats",
     "apps.hr",
     "apps.payroll",
+    "apps.accounting",
+    "apps.business",
     "apps.ui",
 ]
 
@@ -76,6 +78,8 @@ MIDDLEWARE = [
     "apps.core.middleware.RequestContextMiddleware",
     # Sessions applicatives : suivi, fin de session, verrouillage d'écran, mot de passe expiré
     "apps.iam.middleware.SessionSecurityMiddleware",
+    # Langues : interface selon l'utilisateur, documents imprimés selon la société
+    "apps.ui.i18n_middleware.LanguageMiddleware",
     # Modules en maintenance -> 503
     "apps.plateforme.middleware.ModuleMaintenanceMiddleware",
 ]
@@ -96,6 +100,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "apps.ui.context_processors.shell",
+                "apps.ui.context_processors.languages",
             ],
         },
     },

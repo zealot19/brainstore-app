@@ -1,0 +1,16 @@
+{% load ui %}<form class="sheet" role="dialog" aria-modal="true" method="post" action="{% url 'acc-exercices-close' y.pk %}" data-ajax novalidate data-submit-confirm="Clôturer l'exercice {{ y.year }} ?" data-submit-text="L'exercice devient non modifiable. Les écritures de résultat et d'à-nouveaux sont générées et validées." data-submit-ok="Clôturer">{% csrf_token %}
+<div class="sh-h"><div class="h"><div class="eyebrow">Exercices · Clôture</div><h2 class="sh-t">Clôturer l'exercice {{ y.year }}</h2><div class="sh-s">du {{ y.start_date|fdate }} au {{ y.end_date|fdate }}</div></div><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="steps"><div class="{% if p.ok %}done{% else %}on{% endif %}"><i></i><span>Contrôles</span></div><div class="{% if p.ok %}on{% endif %}"><i></i><span>Résultat</span></div><div><i></i><span>Clôture</span></div></div>
+<div class="sh-b">
+<h4 class="eyebrow" style="margin:0 0 8px">Contrôles</h4>
+<div class="alist">{% for c in p.checks %}<div class="al"><span class="ic">{% if c.warn %}{% ic "info" %}{% elif c.ok %}{% ic "check" %}{% else %}{% ic "x" %}{% endif %}</span><div class="tx"><b>{{ c.label }}</b><span>{{ c.text }}</span></div></div>{% endfor %}</div>
+{% if p.ok %}<h4 class="eyebrow" style="margin:18px 0 8px">Ce qui va se passer</h4>
+<div class="paper" style="padding:16px 18px"><div class="meta"><div><span>Résultat</span>{{ p.result|money }} XAF</div><div><span>Nature</span>{% if p.result >= 0 %}Bénéfice{% else %}Perte{% endif %}</div><div><span>Compte</span>{% if p.result >= 0 %}{{ p.profit.number }}{% else %}{{ p.loss.number }}{% endif %}</div><div><span>Comptes soldés</span>{{ p.pl_count }}</div></div>
+<ol style="margin:14px 0 0;padding-left:18px;line-height:1.7"><li>Écriture de détermination du résultat dans le journal {{ st.closing_journal.code }}, datée du {{ y.end_date|fdate }} : les comptes 6, 7 et 8 sont soldés.</li>
+<li>{% if p.next %}Exercice {{ p.next.year }} existant{% else %}Création de l'exercice {{ p.next_year }} (12 mois, même régime){% endif %}.</li>
+<li>Écriture d'à-nouveaux dans le journal {{ st.opening_journal.code }} sur {{ p.next_year }} : soldes des comptes de bilan (classes 1 à 5).</li>
+<li>L'exercice {{ y.year }} passe à « Clôturé » et devient l'exercice précédent ; l'affectation du résultat se saisit ensuite (modèle AFFR).</li></ol></div>
+{% if p.early %}<label class="tg tg-l" style="margin-top:14px"><input type="checkbox" class="sw" name="confirm_early" id="cl-early" required><span>Je confirme la clôture <b>anticipée</b> : l'exercice se termine le {{ y.end_date|fdate }}.</span></label>{% endif %}{% else %}<p class="tiny" style="margin-top:12px">Corrigez les points ci-dessus, puis relancez la clôture.</p>{% endif %}
+</div>
+<div class="sh-f"><button type="button" class="btn btn-s" data-close>Annuler</button><div class="sp"></div><button type="submit" class="btn btn-p" id="cl-go" {% if not p.ok or p.early %}disabled{% endif %}>{% ic "lock" %}Clôturer l'exercice</button></div>
+{% if p.ok and p.early %}<script>(function(){const c=document.getElementById("cl-early"),b=document.getElementById("cl-go");c.addEventListener("change",()=>b.disabled=!c.checked);})();</script>{% endif %}</form>

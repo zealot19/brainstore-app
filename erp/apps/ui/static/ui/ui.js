@@ -14,9 +14,54 @@
   const ic = (n, st = "") => `<svg ${st ? `style="${st}"` : ""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n] || P.check}"/></svg>`;
   const E = window.BS = {};
 
+  /* ---------------- langues : textes produits par le navigateur ----------------
+     Le serveur traduit les pages ; ce traducteur couvre ce que JavaScript écrit ensuite (toasts, dialogues,
+     éditeurs). Les copies d'impression (.i18n-prt) gardent la langue des documents. */
+  const I18N = window.BS_I18N || null;
+  const T = (() => {
+    if (!I18N || I18N.lang === "fr") return s => s;
+    const pats = I18N.patterns.map(([p, t, c, q]) => { try { return [new RegExp(p, "s"), t, c || null, q || []]; } catch (e) { return null; } }).filter(Boolean);
+    const UNITS = new Set(["kg", "km", "min", "mm", "cm", "px", "ml", "mo", "go", "ko", "xaf", "eur", "usd", "sms"]);
+    const STOP = new Set(["de", "du", "des", "la", "le", "les", "et", "au", "aux", "en", "sur", "pour", "par", "un", "une", "dans", "avec"]);
+    const EN = new Set([...Object.values(I18N.exact), ...pats.map(p => p[1])].flatMap(v => (v.match(/[A-Za-z]{2,}/g) || []).map(w => w.toLowerCase())));
+    const prose = v => { const w = (v.match(/(?<![\p{L}\d_])[a-zàâçéèêëîïôûùüÿœ]{2,}(?![\p{L}\d_])/gu) || []).filter(x => !UNITS.has(x) && (!EN.has(x) || STOP.has(x)));
+      return w.length > 0 && (w.length >= 2 || w.some(x => STOP.has(x)) || w.some(x => /[^\x00-\x7f]/.test(x))); };
+    // Textes déjà traduits par le serveur (fragments insérés dans un dialogue) : ne pas retraduire (« Balance » → « Trial balance »)
+    const done = new Set(Object.values(I18N.exact));
+    // Nombres français → anglais. « 2,000 » (virgule + 3 chiffres) est déjà au format anglais (texte traduit par le serveur).
+    const num = s => /\d/.test(s) ? s.replace(/(^|[^\d.,\/:])(?<!\d-)(\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|\d+,(?:\d{1,2}|\d{4,}))(?![\d\/:]|,\d)/g, (_, a, n) => a + n.replace(",", ".").replace(/[   ]/g, ","))
+      .replace(/(\d) %/g, "$1%") : s;
+    const one = (s, ctx) => { const k = s.replace(/\s+/g, " ");
+      for (const c of ctx) if ((k + "|" + c) in I18N.exact) return I18N.exact[k + "|" + c];
+      if (k in I18N.exact) return I18N.exact[k];
+      if (done.has(k)) return s;
+      for (const [rx, t, pc, q] of pats) { if (pc && !ctx.includes(pc)) continue; const m = k.match(rx); if (!m || m.slice(1).some(g => / · | — /.test(g || ""))) continue;
+        const vals = m.slice(1).map(g => one(g || "", ctx)); if (m.slice(1).some((g, i) => !q.includes(i) && vals[i] === g && (prose(g || "") || (/^[a-zàâçéèêëîïôûùüÿœ]/.test(g || "") && !EN.has((g || "").split(/[\s,.;:]/)[0]))))) continue;
+        return t.replace(/\{(\d+)\}/g, (_, i) => vals[+i] ?? ""); }
+      for (const sep of [" · ", " — ", " : "]) if (k.includes(sep)) { const p = k.split(sep), q = p.map(x => one(x, ctx));
+        if (q.some((x, i) => x !== p[i]) && !p.some((x, i) => x === q[i] && /^[a-zàâçéèêëîïôûùüÿœ]/.test(x) && prose(x))) return q.join(sep === " : " ? ": " : sep); }
+      return num(s); };
+    return (s, ctx) => { if (typeof s !== "string" || !s.trim()) return s; const c = s.trim(), o = one(c, ctx || []); return o === c ? s : s.replace(c, o); };
+  })();
+  const ctxOf = el => { const out = []; for (let e = el; e && e.getAttribute; e = e.parentElement) { const c = e.getAttribute("data-ctx"); if (c) out.push(...c.split(/\s+/)); } return out; };
+  E.t = T;
+  if (I18N && I18N.lang !== "fr" && window.MutationObserver) {
+    const ZONE = ".i18n-prt,[translate=no]";
+    const tr = node => {
+      if (node.nodeType === 3) { const p = node.parentElement; if (p && !p.closest("script,style,textarea," + ZONE)) { const v = T(node.nodeValue, ctxOf(p)); if (v !== node.nodeValue) node.nodeValue = v; } return; }
+      if (node.nodeType !== 1 || node.closest(ZONE) || /^(SCRIPT|STYLE|TEXTAREA)$/.test(node.tagName)) return;
+      const attrs = el => ["placeholder", "title", "aria-label"].forEach(a => { if (el.hasAttribute(a)) { const v = T(el.getAttribute(a), ctxOf(el)); if (v !== el.getAttribute(a)) el.setAttribute(a, v); } });
+      attrs(node); node.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el => { if (!el.closest(ZONE)) attrs(el); });
+      const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) tr(n);
+    };
+    new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") tr(m.target); else m.addedNodes.forEach(tr); }))
+      .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  }
+
   /* ---------------- îlot (toast) ---------------- */
   let islandT;
   E.toast = (msg, icon = "check") => {
+    msg = T(msg);
     let el = $("#island"); if (!el) { el = document.createElement("div"); el.id = "island"; el.className = "island"; el.setAttribute("role", "status"); body.appendChild(el); }
     el.innerHTML = `<i>${ic(icon)}</i><span>${esc(msg)}</span>`; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
     clearTimeout(islandT); islandT = setTimeout(() => el.classList.remove("show"), 3200);
@@ -26,21 +71,44 @@
   /* ---------------- couches modales ---------------- */
   const layer = () => $("#layer") || body.appendChild(Object.assign(document.createElement("div"), { id: "layer" }));
   function openModal(html, onClose) {
+    const opener = document.activeElement;
     const s = document.createElement("div"); s.className = "scrim"; s.innerHTML = html; layer().appendChild(s);
-    const close = () => { s.remove(); document.removeEventListener("keydown", kd); onClose && onClose(); };
-    const kd = e => { if (e.key === "Escape" && s === layer().lastElementChild && !$(".pop")) close(); };
+    s.tabIndex = -1;
+    let closed = false;
+    const focusable = () => $$("button:not([disabled]),a[href],input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1'])", s).filter(el => el.getClientRects().length && !el.closest("[hidden],[inert]"));
+    const close = () => {
+      if (closed) return; closed = true;
+      const wasTop = s === layer().lastElementChild;
+      s.remove(); document.removeEventListener("keydown", kd);
+      if (wasTop && opener && opener.isConnected) opener.focus();
+      onClose && onClose();
+    };
+    const kd = e => {
+      if (s !== layer().lastElementChild || $(".lock-screen") || $(".pop")) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      if (e.key === "Tab") {
+        const items = focusable(), first = items[0], last = items[items.length - 1];
+        if (!first) { e.preventDefault(); s.focus(); }
+        else if (!s.contains(document.activeElement) || (e.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+          e.preventDefault(); (e.shiftKey ? last : first).focus();
+        }
+      }
+    };
     document.addEventListener("keydown", kd);
     s.addEventListener("mousedown", e => { if (e.target === s) close(); });
-    s._close = close; return s;
+    s._close = close;
+    setTimeout(() => { if (s.isConnected && s === layer().lastElementChild) (focusable()[0] || s).focus(); }, 0);
+    return s;
   }
   E.openModal = openModal;
   E.alert = ({ title, text, ok = "Confirmer", cancel = "Annuler", input, select }) => new Promise(res => {
-    const s = openModal(`<div class="alert" role="alertdialog" aria-modal="true"><div class="ab"><h4>${esc(title)}</h4><p>${esc(text || "")}</p>
+    title = T(title); text = T(text); ok = T(ok); cancel = T(cancel); input = T(input);
+    const s = openModal(`<div class="alert" role="alertdialog" aria-modal="true" aria-label="${esc(title)}"><div class="ab"><h4>${esc(title)}</h4><p>${esc(text || "")}</p>
       ${input ? `<div class="ai"><input class="in" id="al-in" placeholder="${esc(input)}" aria-label="${esc(input)}"></div>` : ""}
       ${select ? `<div class="ai"><select class="in" id="al-sel" aria-label="${esc(select.label)}">${select.options.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select></div>` : ""}
       </div><div class="af">${cancel ? `<button data-r="0">${esc(cancel)}</button>` : ""}<button data-r="1">${esc(ok)}</button></div></div>`, () => res(null));
     const f = $("#al-in", s) || $("#al-sel", s) || $("[data-r='1']", s); setTimeout(() => f.focus(), 30);
-    const go = v => { s.remove(); res(v); };
+    const go = v => { res(v); s._close(); };
     $$("[data-r]", s).forEach(b => b.onclick = () => {
       if (b.dataset.r !== "1") return go(null);
       const v = input ? $("#al-in", s).value.trim() : select ? $("#al-sel", s).value : true;
@@ -61,6 +129,7 @@
       if (d.sheet) { if (sheetScrim) sheetScrim._close(); openSheet(d.sheet); }
       if (d.toast) E.toast(d.toast, d.icon || "check");
       if (d.error) E.toast(d.error, "x");
+      else if (!resp.ok && !d.message && !d.toast) E.toast("Action impossible (" + resp.status + ")", "x");
       if (d.message && !d.error && !d.toast) E.toast(d.message, "x");
       return d;
     }
@@ -80,24 +149,28 @@
   E.keepListState = keepListState;
   E.post = async (url, data = {}, scrim) => {
     const fd = data instanceof FormData ? data : new FormData(); if (!(data instanceof FormData)) Object.entries(data).forEach(([k, v]) => Array.isArray(v) ? v.forEach(x => fd.append(k, x)) : fd.append(k, v));
-    let r;
-    try { r = await fetch(url, { method: "POST", body: fd, headers: { "X-CSRFToken": CSRF(), "X-Requested-With": "fetch" }, credentials: "same-origin" }); }
-    catch (err) { E.toast("Serveur injoignable : rien n'a été enregistré. Vérifiez la connexion et réessayez.", "x"); return; }
-    return handle(r, scrim);
+    try { const r = await fetch(url, { method: "POST", body: fd, headers: { "X-CSRFToken": CSRF(), "X-Requested-With": "fetch" }, credentials: "same-origin" });
+      return await handle(r, scrim);
+    } catch (err) { E.toast("Réponse indisponible. Vérifiez le résultat de l’action avant de réessayer.", "x"); }
   };
 
   /* ---------------- feuilles (sheets) ---------------- */
   async function openSheet(url, s) {
     s = s || openModal(`<div class="sheet"><div class="sheet-loading">Chargement…</div></div>`);
-    let r;
+    const load = {}; s._sheetLoad = load;
+    s.innerHTML = `<div class="sheet"><div class="sheet-loading" role="status">Chargement…</div></div>`;
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
-    try { r = await fetch(url, { headers: { "X-Requested-With": "fetch" }, credentials: "same-origin", signal: ctl.signal }); }
-    catch (err) { clearTimeout(timer); sheetFailed(s, url, err && err.name === "AbortError" ? "Le serveur ne répond pas." : "Serveur injoignable."); return; }
-    clearTimeout(timer);
-    if (r.status === 423) { s._close(); showLock(); return; }
-    if ((r.headers.get("Content-Type") || "").includes("application/json")) { s._close(); return handle(r); }
-    if (!r.ok) { s._close(); E.toast(r.status === 403 ? "Vous n'avez pas le droit d'effectuer cette action" : "Chargement impossible (" + r.status + ")", "x"); return; }
-    fillSheet(s, await r.text()); return s;
+    try {
+      const r = await fetch(url, { headers: { "X-Requested-With": "fetch" }, credentials: "same-origin", signal: ctl.signal });
+      if (!s.isConnected || s._sheetLoad !== load) return;
+      if (r.status === 423) { s._close(); showLock(); return; }
+      if ((r.headers.get("Content-Type") || "").includes("application/json")) { const result = await handle(r); s._close(); return result; }
+      if (!r.ok) { s._close(); E.toast(r.status === 403 ? "Vous n'avez pas le droit d'effectuer cette action" : "Chargement impossible (" + r.status + ")", "x"); return; }
+      const html = await r.text();
+      if (s.isConnected && s._sheetLoad === load) fillSheet(s, html); return s;
+    } catch (err) {
+      if (s.isConnected && s._sheetLoad === load) sheetFailed(s, url, err && err.name === "AbortError" ? "Le serveur ne répond pas." : "Serveur injoignable.");
+    } finally { clearTimeout(timer); }
   }
   E.openSheet = openSheet;
   /* échec de chargement : on sort de « Chargement… », on explique, on propose de réessayer ou de fermer */
@@ -121,9 +194,44 @@
     e.preventDefault();
     if (f._busy) return;
     if (f.dataset.startStep !== undefined && f._wizard && !f._wizard.validateAll()) return;
-    if (f.dataset.submitConfirm && !await E.alert({ title: f.dataset.submitConfirm, text: f.dataset.submitText || "", ok: f.dataset.submitOk || "Confirmer" })) return;
-    f._busy = true; const sb = $("[type=submit]", f); sb && (sb.disabled = true);
-    try { await E.post(f.getAttribute("action") || location.href, new FormData(f, e.submitter || undefined), f.closest(".scrim")); } finally { f._busy = false; sb && (sb.disabled = false); }
+    if (!f.noValidate && !(e.submitter && e.submitter.formNoValidate) && !f.reportValidity()) return;
+    f._busy = true;
+    const buttons = [...f.elements].filter(el => el.type === "submit" || (el.tagName === "BUTTON" && !el.type));
+    const states = buttons.map(b => [b, b.disabled]);
+    const busy = f.getAttribute("aria-busy");
+    try {
+      if (f.dataset.submitConfirm && !await E.alert({ title: f.dataset.submitConfirm, text: f.dataset.submitText || "", ok: f.dataset.submitOk || "Confirmer" })) return;
+      const fd = new FormData(f, e.submitter || undefined);
+      if (!fd.has("_request_key")) {
+        if (!f._requestKey) f._requestKey = window.crypto.randomUUID ? window.crypto.randomUUID() : Array.from(window.crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+        fd.append("_request_key", f._requestKey);
+      }
+      buttons.forEach(b => b.disabled = true); f.setAttribute("aria-busy", "true");
+      const result = await E.post(f.getAttribute("action") || location.href, fd, f.closest(".scrim"));
+      if (result && typeof result === "object" && (result.error || result.errors)) delete f._requestKey;
+    } finally {
+      f._busy = false; states.forEach(([b, disabled]) => b.disabled = disabled);
+      if (busy === null) f.removeAttribute("aria-busy"); else f.setAttribute("aria-busy", busy);
+    }
+  });
+
+  // Native POSTs keep browser validation and serialize the clicked button before disabling.
+  const nativePending = new Map();
+  document.addEventListener("submit", e => {
+    const f = e.target;
+    if (e.defaultPrevented || f.matches("form[data-ajax],[data-soft-form]") || (f.method || "get").toLowerCase() !== "post") return;
+    if (f._busy) { e.preventDefault(); return; }
+    f._busy = true;
+    const states = [...f.elements].filter(el => el.type === "submit").map(b => [b, b.disabled]);
+    nativePending.set(f, [states, f.getAttribute("aria-busy")]); f.setAttribute("aria-busy", "true");
+    setTimeout(() => { if (f._busy) states.forEach(([b]) => b.disabled = true); }, 0);
+  });
+  addEventListener("pageshow", () => {
+    nativePending.forEach(([states, busy], f) => {
+      f._busy = false; states.forEach(([b, disabled]) => b.disabled = disabled);
+      if (busy === null) f.removeAttribute("aria-busy"); else f.setAttribute("aria-busy", busy);
+    });
+    nativePending.clear();
   });
 
   /* ---------------- widgets ---------------- */
@@ -154,9 +262,26 @@
     $$("[data-strength]", root).forEach(i => { const bar = $(i.dataset.strength), txt = $(i.dataset.strengthText), min = +i.dataset.min || 8; i.oninput = () => { const v = i.value; const sc = (v.length >= min) + /\d/.test(v) + /[A-Z]/.test(v) + /[^\w]/.test(v); bar.style.width = sc * 25 + "%"; txt.textContent = ["Très faible", "Faible", "Moyen", "Bon", "Excellent"][sc]; }; });
     mapping(root);
     $$("form[data-calc]", root).forEach(f => {
-      const box = $("[data-calc-box]", f); if (!box) return; let t;
-      const go = async () => { const r = await fetch(f.dataset.calc, { method: "POST", body: new FormData(f), headers: { "X-CSRFToken": document.body.dataset.csrf, "X-Requested-With": "fetch" } }); if (r.ok) box.innerHTML = await r.text(); };
-      f.addEventListener("input", () => { clearTimeout(t); t = setTimeout(go, 350); }); f.addEventListener("change", () => { clearTimeout(t); t = setTimeout(go, 120); }); go();
+      const box = $("[data-calc-box]", f); if (!box || f._calcReady) return; f._calcReady = true;
+      let t, version = 0, controller;
+      box.setAttribute("aria-live", "polite"); box.setAttribute("role", "status");
+      const go = async () => {
+        const current = ++version;
+        if (controller) controller.abort(); controller = new AbortController();
+        box.setAttribute("aria-busy", "true");
+        try {
+          const r = await fetch(f.dataset.calc, { method: "POST", body: new FormData(f), headers: { "X-CSRFToken": CSRF(), "X-Requested-With": "fetch" }, signal: controller.signal });
+          if (current !== version) return;
+          if (r.status === 423) { showLock(); return; }
+          if (!r.ok) throw new Error("calculation");
+          const html = await r.text(); if (current === version) box.innerHTML = html;
+        } catch (err) {
+          if (current === version && err.name !== "AbortError") box.innerHTML = `<span>${esc(T("Calcul indisponible. Les totaux affichés doivent être vérifiés."))}</span><button type="button" class="btn btn-s btn-sm" data-calc-retry>${esc(T("Réessayer"))}</button>`;
+        } finally { if (current === version) box.removeAttribute("aria-busy"); }
+      };
+      const schedule = delay => { ++version; if (controller) controller.abort(); clearTimeout(t); t = setTimeout(go, delay); };
+      box.addEventListener("click", e => { if (e.target.closest("[data-calc-retry]")) go(); });
+      f.addEventListener("input", () => schedule(350)); f.addEventListener("change", () => schedule(120)); go();
     });
   }
   E.initWidgets = initWidgets;
@@ -219,19 +344,25 @@
 
   /* ---------------- actions déléguées ---------------- */
   async function runPost(el) {
-    let note = "";
-    const d = el.dataset;
-    if (d.ask) { note = await E.alert({ title: d.confirm || el.textContent.trim(), text: d.text || "", input: d.ask, ok: d.ok || "Confirmer" }); if (!note) return; }
-    else if (d.confirm) { if (!await E.alert({ title: d.confirm, text: d.text || "", ok: d.ok || "Confirmer" })) return; }
-    const data = { note };
-    Object.keys(d).filter(k => k.startsWith("field")).forEach(k => data[k.slice(5).toLowerCase()] = d[k]);
-    const scrim = el.closest(".scrim");
-    el.disabled = true;
-    try { await E.post(d.post, data, scrim && d.inSheet ? scrim : null); } finally { el.disabled = false; }
+    if (el._busy) return;
+    el._busy = true;
+    const disabled = el.disabled;
+    try {
+      let note = "";
+      const d = el.dataset;
+      if (d.ask) { note = await E.alert({ title: d.confirm || el.textContent.trim(), text: d.text || "", input: d.ask, ok: d.ok || "Confirmer" }); if (!note) return; }
+      else if (d.confirm && !await E.alert({ title: d.confirm, text: d.text || "", ok: d.ok || "Confirmer" })) return;
+      const data = { note };
+      Object.keys(d).filter(k => k.startsWith("field")).forEach(k => data[k.slice(5).toLowerCase()] = d[k]);
+      const scrim = el.closest(".scrim");
+      el.disabled = true; el.setAttribute("aria-busy", "true");
+      await E.post(d.post, data, scrim && d.inSheet ? scrim : null);
+    } finally { el._busy = false; el.disabled = disabled; el.removeAttribute("aria-busy"); }
   }
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-sheet],[data-post],[data-href],[data-download],[data-menu],[data-close],[data-soft-href],[data-lock-now],[data-reset],tr[data-detail],[data-exp]");
+    const t = e.target.closest("[data-sheet],[data-post],[data-href],[data-download],[data-menu],[data-close],[data-soft-href],[data-lock-now],[data-reset],tr[data-detail],[data-exp],[data-print]");
     if (!t || t.disabled) return;
+    if (t.dataset.print !== undefined) { e.preventDefault(); window.print(); return; }
     if (t.matches("tr[data-detail]")) { if (e.target.closest("input,button,a,label")) return; openSheet(t.dataset.detail); return; }
     if (t.dataset.exp !== undefined && t.dataset.exp) { const app = $(".app"); if (app.classList.contains("mini") && !matchMedia("(max-width:900px)").matches) { location.href = t.dataset.first; return; } const sg = t.closest(".sg"); const on = !sg.classList.contains("exp"); sg.classList.toggle("exp", on); t.setAttribute("aria-expanded", on); return; }
     if (t.dataset.menu) { e.stopPropagation(); const tpl = document.getElementById(t.dataset.menu); if (tpl) popMenu(t, tpl.innerHTML); return; }
@@ -246,20 +377,37 @@
   });
 
   /* ---------------- navigation douce des listes ---------------- */
+  let navVersion = 0;
   async function softNav(url, toast) {
+    const current = ++navVersion;
     const u = new URL(url, location.href);
-    const r = await fetch(u, { credentials: "same-origin" });
-    if (r.status === 423) return showLock();
-    const html = await r.text(); const doc = new DOMParser().parseFromString(html, "text/html");
-    const nm = $("#main", doc); if (!nm) { location.href = u; return; }
-    u.searchParams.delete("flash");
-    const q = $("#q"); const hadFocus = q && document.activeElement === q; const caret = q ? q.selectionStart : 0;
-    $("#main").replaceWith(nm); history.replaceState(null, "", u);
-    initPage(nm);
-    if (hadFocus) { const nq = $("#q"); nq.focus(); nq.setSelectionRange(caret, caret); }
-    if (toast) E.toast(toast, "refresh");
+    try {
+      const r = await fetch(u, { credentials: "same-origin" });
+      if (current !== navVersion) return;
+      if (r.status === 423) return showLock();
+      if (!r.ok) throw new Error("navigation");
+      const html = await r.text(); if (current !== navVersion) return;
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const nm = $("#main", doc); if (!nm) { location.href = u; return; }
+      u.searchParams.delete("flash");
+      const q = $("#q"); const hadFocus = q && document.activeElement === q; const caret = q ? q.selectionStart : 0;
+      $("#main").replaceWith(nm); history.replaceState(null, "", u);
+      initPage(nm); runScripts(nm, doc);
+      if (hadFocus) { const nq = $("#q"); if (nq) { nq.focus(); nq.setSelectionRange(caret, caret); } }
+      if (toast) E.toast(toast, "refresh");
+    } catch (err) {
+      if (current === navVersion) E.toast("Chargement impossible. Vérifiez la connexion puis réessayez.", "x");
+    }
   }
   E.softNav = softNav;
+  /* un DOMParser n'exécute pas les scripts : on relance ceux de la page (contenu + bloc scripts) pour rebrancher les handlers */
+  const inline = x => !x.src && (!x.type || x.type === "text/javascript");
+  function runScripts(nm, doc) {
+    const page = $$("body > script", doc).filter(inline).map(x => x.textContent);
+    $$("script", nm).filter(inline).forEach(old => { const n = document.createElement("script"); n.textContent = old.textContent; old.replaceWith(n); });
+    $$("body > script", document).filter(inline).forEach(x => x.remove());
+    page.forEach(t => { const n = document.createElement("script"); n.textContent = t; document.body.appendChild(n); });
+  }
   let qT;
   document.addEventListener("input", e => {
     if (e.target.id === "q" && e.target.closest("[data-soft-form]")) { clearTimeout(qT); const f = e.target.form; qT = setTimeout(() => { const p = new URLSearchParams(new FormData(f)); [...p.keys()].forEach(k => !p.get(k) && p.delete(k)); softNav("?" + p.toString()); }, 300); }
@@ -296,10 +444,10 @@
     if ($(".pal")) return;
     const m = openModal(`<div class="pal" role="dialog" aria-modal="true" aria-label="Recherche"><input id="pi" placeholder="Rechercher un écran, un utilisateur, un profil…" aria-label="Rechercher"><div class="pal-l" id="pl"></div></div>`);
     if (!palData) { try { palData = await (await fetch("/ui/palette/", { headers: { "X-Requested-With": "fetch" } })).json(); } catch (e) { palData = { items: [] }; } }
-    const actions = [{ g: "Actions", t: "Verrouiller l'écran", run: () => lockScreen() }, { g: "Actions", t: "Changer de thème", run: () => theme.toggle() }];
+    const actions = [{ g: T("Actions"), t: T("Verrouiller l'écran"), k: "Verrouiller l'écran", run: () => lockScreen() }, { g: T("Actions"), t: T("Changer de thème"), k: "Changer de thème", run: () => theme.toggle() }];
     const all = palData.items.map(x => ({ ...x, run: () => x.sheet ? (location.href = x.url + (x.url.includes("?") ? "&" : "?") + "open=" + encodeURIComponent(x.sheet)) : (location.href = x.url) })).concat(actions);
     let i = 0, list = [];
-    const paint = q => { q = (q || "").toLowerCase(); list = all.filter(x => !q || (x.t + " " + (x.sub || "")).toLowerCase().includes(q)).slice(0, 40); i = Math.max(0, Math.min(i, list.length - 1)); let g = ""; $("#pl", m).innerHTML = list.map((x, k) => (x.g !== g ? `<div class="pal-g">${esc(g = x.g)}</div>` : "") + `<button class="${k === i ? "on" : ""}" data-k="${k}">${esc(x.t)}<small>${esc(x.sub || "")}</small></button>`).join("") || '<div class="empty">Aucun résultat</div>'; $$("[data-k]", m).forEach(b => b.onclick = () => { m._close(); list[+b.dataset.k].run(); }); };
+    const paint = q => { q = (q || "").toLowerCase(); list = all.filter(x => !q || (x.t + " " + (x.sub || "") + " " + (x.k || "")).toLowerCase().includes(q)).slice(0, 40); i = Math.max(0, Math.min(i, list.length - 1)); let g = ""; $("#pl", m).innerHTML = list.map((x, k) => (x.g !== g ? `<div class="pal-g">${esc(g = x.g)}</div>` : "") + `<button class="${k === i ? "on" : ""}" data-k="${k}">${esc(x.t)}<small>${esc(x.sub || "")}</small></button>`).join("") || '<div class="empty">Aucun résultat</div>'; $$("[data-k]", m).forEach(b => b.onclick = () => { m._close(); list[+b.dataset.k].run(); }); };
     const inp = $("#pi", m); inp.oninput = () => { i = 0; paint(inp.value); };
     inp.onkeydown = e => { if (e.key === "ArrowDown") { i = Math.min(list.length - 1, i + 1); paint(inp.value); e.preventDefault(); } if (e.key === "ArrowUp") { i = Math.max(0, i - 1); paint(inp.value); e.preventDefault(); } if (e.key === "Enter" && list[i]) { m._close(); list[i].run(); } };
     paint(""); setTimeout(() => inp.focus(), 30);
@@ -311,7 +459,7 @@
   const paintTheme = () => { const b = $("#b-theme"); if (b) b.innerHTML = ic(theme.get() === "dark" ? "sun" : "moon"); };
   const isMobile = () => matchMedia("(max-width: 900px)").matches;
   let mini = false; try { mini = localStorage.getItem("hrp-mini") === "1"; } catch (e) { }
-  const paintMini = () => { const a = $(".app"); if (!a) return; a.classList.toggle("mini", mini && !isMobile()); const b = $("#b-mini"); if (b) { b.innerHTML = ic(mini ? "dright" : "dleft"); b.title = (mini ? "Déployer" : "Réduire") + " la barre latérale"; } };
+  const paintMini = () => { const a = $(".app"); if (!a) return; a.classList.toggle("mini", mini && !isMobile()); const b = $("#b-mini"); if (b) { b.innerHTML = ic(mini ? "dright" : "dleft"); b.title = T((mini ? "Déployer" : "Réduire") + " la barre latérale"); b.setAttribute("aria-label", b.title); } };
   function initShell() {
     paintTheme(); paintMini();
     const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };

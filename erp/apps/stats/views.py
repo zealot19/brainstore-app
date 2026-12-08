@@ -14,7 +14,7 @@ from apps.stats.reports import RECAP_AXES, REPORTS
 from apps.transport.scope import scope
 from apps.treasury.models import CashSession, ExplanationRequest, Payment
 from apps.trips.models import Trip
-from apps.trips.services import sold_count
+from apps.trips.services import live_tickets, sold_count
 
 
 @require_priv("BOOKING.statistique.read", "BOOKING.voyages.read", "BOOKING.vente.sell", any_of=True)
@@ -23,7 +23,9 @@ def dashboard(request):
     trips = list(scope(Trip.objects.filter(company=c, departs_at__date=today), request)
                  .select_related("route", "route__to_station", "fare_class", "vehicle").order_by("departs_at"))
     for t in trips:
-        t.sold = sold_count(t)
+        # parti / arrivé : seuls les embarqués ont voyagé (les non-partants gardent leur siège mais ne comptent pas)
+        t.sold = (live_tickets(t).filter(status="BOARDED").count() if t.status in (Trip.DEPARTED, Trip.ARRIVED)
+                  else sold_count(t))
         t.fill = round(100 * t.sold / t.seats_on_sale) if t.seats_on_sale else 0
     live = [t for t in trips if t.status != Trip.CANCELLED]
     pax, cap = sum(t.sold for t in live), sum(t.seats_on_sale for t in live)
@@ -34,7 +36,7 @@ def dashboard(request):
         q = pays.filter(at__date=d)
         days.append({"d": d, "v": q.aggregate(s=Sum("amount"))["s"] or 0, "p": q.filter(source="TICKET").count()})
     vmax, pmax = max([1] + [x["v"] for x in days]), max([1] + [x["p"] for x in days])
-    bw = 590 / 14
+    bw = 552 / 14  # place à droite pour l'axe des billets
     for i, x in enumerate(days):
         x["x"], x["w"] = 44 + i * bw + bw * .18, bw * .64
         x["h"] = 165 * x["v"] / vmax
@@ -70,7 +72,7 @@ def dashboard(request):
         "departed": sum(1 for t in trips if t.status in ("DEPARTED", "ARRIVED")), "late": sum(1 for t in trips if t.is_delayed),
         "transit": parcels.filter(status__in=["SHIPPED", "RECEIVED"]).count(), "to_ship": parcels.filter(status="REGISTERED").count(),
         "open_sessions": CashSession.objects.filter(company=c, status="OPEN").count(),
-        "today_rec": days[-1]["v"], "days": days, "vmax": vmax, "line": line, "routes": routes, "alerts": alerts,
+        "today_rec": days[-1]["v"], "days": days, "vmax": vmax, "pmax": pmax, "line": line, "routes": routes, "alerts": alerts,
         "today": today, "now": timezone.localtime()})
 
 

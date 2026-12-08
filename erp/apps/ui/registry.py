@@ -4,7 +4,8 @@ Chaque écran appartient à un module (ADMIN, BOOKING…) ; la barre latérale a
 les menus du module courant et le bloc « Module » permet d'en changer."""
 from dataclasses import dataclass, field
 
-MODULES = [("ADMIN", "Administration"), ("BOOKING", "G-Booking · Transport"), ("HRPAYROLL", "G-HR & Payroll")]
+MODULES = [("ADMIN", "Administration"), ("BOOKING", "G-Booking · Transport"), ("HRPAYROLL", "G-HR & Payroll"),
+           ("ACCOUNTING", "G-Accounting"), ("BUSINESS", "G-Business")]
 
 MENUS = [
     {"id": "dash", "label": "Tableau de bord", "lead": "L'état de santé de la plateforme en un coup d'œil."},
@@ -30,6 +31,27 @@ MENUS = [
      "lead": "Du recrutement au départ, tout le cycle de vie du salarié."},
     {"id": "hr-paie", "label": "Gestion de la Paie", "module": "HRPAYROLL", "lead": "Préparer, simuler, valider, clôturer et payer."},
     {"id": "hr-rap", "label": "Rapports", "module": "HRPAYROLL", "lead": "Les états officiels, prêts à imprimer et à déclarer."},
+    {"id": "acc-dash", "label": "Tableau de bord", "module": "ACCOUNTING", "lead": "La santé financière de l'exercice en un coup d'œil."},
+    {"id": "acc-conf", "label": "Configurations", "module": "ACCOUNTING",
+     "lead": "Paramètres, exercices, plan comptable, modèles de saisie et journaux."},
+    {"id": "acc-saisie", "label": "Saisies comptables", "module": "ACCOUNTING",
+     "lead": "Les écritures, saisies à la main ou importées des autres modules."},
+    {"id": "acc-etats", "label": "États comptables", "module": "ACCOUNTING",
+     "lead": "Relevé, journal, grand livre, balance, bilan et compte de résultat SYSCOHADA."},
+    {"id": "biz-dash", "label": "Tableau de bord", "module": "BUSINESS", "lead": "Chiffre d'affaires, soldes, échéanciers, taxes et stock."},
+    {"id": "biz-param", "label": "Paramétrage", "module": "BUSINESS", "lead": "Numérotation, fiscalité, stock et archivage."},
+    {"id": "biz-part", "label": "Partenaires", "module": "BUSINESS", "lead": "Clients, fournisseurs et commerciaux."},
+    {"id": "biz-tres", "label": "Trésorerie", "module": "BUSINESS", "lead": "Banques, Mobile Money et caisses."},
+    {"id": "biz-art", "label": "Articles", "module": "BUSINESS", "lead": "Catalogue : familles, unités, promotions, articles et emballages."},
+    {"id": "biz-stock", "label": "Gestion du stock", "module": "BUSINESS", "lead": "Magasins, inventaire, mouvements et historique."},
+    {"id": "biz-achat", "label": "Achats", "module": "BUSINESS", "lead": "De la demande de prix à la facture fournisseur."},
+    {"id": "biz-vente", "label": "Ventes", "module": "BUSINESS", "lead": "Du devis à la facture client et à l'avoir."},
+    {"id": "biz-abo", "label": "Abonnements", "module": "BUSINESS", "lead": "Contrats récurrents et facturation périodique."},
+    {"id": "biz-pdv", "label": "Point de vente", "module": "BUSINESS", "lead": "La vente au comptoir en quelques secondes."},
+    {"id": "biz-od", "label": "Opérations diverses", "module": "BUSINESS",
+     "lead": "Dépenses, recettes, transferts et opérations sur comptes de tiers."},
+    {"id": "biz-regl", "label": "Règlements", "module": "BUSINESS", "lead": "Encaissements clients et décaissements fournisseurs."},
+    {"id": "biz-stat", "label": "Statistiques", "module": "BUSINESS", "lead": "Relevés, états et analyses."},
 ]
 for _m in MENUS:
     _m.setdefault("module", "ADMIN")
@@ -45,6 +67,7 @@ class Entry:
     subtitle: str = ""
     priv: str = ""          # privilège de lecture requis ("" = tout utilisateur connecté)
     any_prefix: str = ""     # ou : n'importe quel privilège commençant par ce préfixe
+    needs_module: str = ""   # module installé requis (entrée de l'espace personnel liée à un module)
     keywords: list = field(default_factory=list)
     url_args: tuple = ()
 
@@ -61,6 +84,8 @@ class Entry:
         if not user.is_authenticated:
             return False
         if self.module != "ADMIN" and not module_installed(user, self.module):
+            return False
+        if self.needs_module and not module_installed(user, self.needs_module):
             return False
         if self.any_prefix:
             from apps.iam.services.privileges import has_any
@@ -109,6 +134,10 @@ ENTRIES = [
     Entry("perso-messagerie", "perso", "Messagerie", "espace:mailbox",
           "Lire et envoyer des e-mails et des messages internes sans quitter l'ERP."),
     Entry("perso-calendrier", "perso", "Calendrier", "espace:calendar", "Mes tâches et rappels, au mois, avec priorités."),
+    Entry("perso-bulletins", "perso", "Mes bulletins", "espace:my_payslips",
+          "Mes bulletins de paie validés, à consulter et imprimer.", needs_module="HRPAYROLL"),
+    Entry("perso-conges", "perso", "Mes congés", "espace:my_leaves",
+          "Mon solde de congés, mes demandes et leur suivi par les RH.", needs_module="HRPAYROLL"),
     Entry("perso-contacts", "perso", "Carnet d'adresses", "perso-contacts-list", "Contacts publics (partagés) et privés."),
 ]
 T = "BOOKING."
@@ -279,6 +308,86 @@ ENTRIES += [
 ]
 from apps.payroll.reports import REPORTS as HR_REPORTS  # noqa: E402
 ENTRIES += [Entry(f"hr-rap-{k}", "hr-rap", t, "payroll:report", d, H + "rapports.read", url_args=(k,)) for k, t, d in HR_REPORTS]
+
+A = "ACCOUNTING."
+ENTRIES += [
+    Entry("acc-dashboard", "acc-dash", "Tableau de bord", "accounting:dashboard",
+          "Chiffre d'affaires, résultat, trésorerie et écritures à traiter.", A + "tableau_de_bord.read"),
+    Entry("acc-parametrage", "acc-conf", "Paramétrage", "accounting:settings",
+          "Exercice courant, numérotation et règles de saisie.", A + "parametrage.read"),
+    Entry("acc-exercices", "acc-conf", "Exercices", "acc-exercices-list", "Ouvrir, suivre et clôturer les exercices.",
+          A + "exercices.read"),
+    Entry("acc-plan", "acc-conf", "Plan comptable", "acc-plan-list",
+          "Le plan de comptes SYSCOHADA révisé, ses sous-comptes et leurs soldes.", A + "plan_comptable.read",
+          keywords=["compte", "syscohada"]),
+    Entry("acc-modeles", "acc-conf", "Modèles de saisie", "acc-modeles-list",
+          "Des écritures types qui pré-remplissent les lignes et contrôlent les comptes.", A + "modeles.read"),
+    Entry("acc-journaux", "acc-conf", "Journaux comptables", "acc-journaux-list",
+          "Les journaux, leur numérotation et les comptes qu'ils mouvementent.", A + "journaux.read"),
+    Entry("acc-operations", "acc-saisie", "Opérations", "acc-operations-list",
+          "Saisir, équilibrer, valider et contre-passer les écritures.", A + "ecritures.read", keywords=["écriture"]),
+    Entry("acc-transactions", "acc-saisie", "Transactions", "acc-transactions-list",
+          "Les lots d'écritures importés de G-Booking, G-HR & Payroll et G-Business.", A + "transactions.read",
+          keywords=["import"]),
+]
+from apps.accounting.reports import REPORTS as ACC_REPORTS  # noqa: E402
+ENTRIES += [Entry(f"acc-etat-{k}", "acc-etats", t, "accounting:report", d, A + f"etats_financiers.{k}", url_args=(k,))
+            for k, t, d in ACC_REPORTS]
+
+B = "BUSINESS."
+_BIZ = [("biz-dashboard", "biz-dash", "Tableau de bord", "business:dashboard", "Ventes, soldes, échéanciers, taxes et stock.", "tableau_de_bord"),
+        ("biz-parametrage", "biz-param", "Paramétrage", "business:settings", "Numérotation, fiscalité, stock et archivage.", "parametrage"),
+        ("biz-clients", "biz-part", "Clients", "biz-clients-list", "Les clients, leur encours et leurs conditions de paiement.", "clients"),
+        ("biz-fournisseurs", "biz-part", "Fournisseurs", "biz-fournisseurs-list", "Les fournisseurs, nos dettes et leurs conditions.",
+         "fournisseurs"),
+        ("biz-commerciaux", "biz-part", "Commerciaux", "biz-commerciaux-list", "Les commerciaux et leur portefeuille.", "commerciaux"),
+        ("biz-banques", "biz-tres", "Banques", "biz-banques-list", "Comptes bancaires et comptes marchands Mobile Money.", "banques"),
+        ("biz-caisses", "biz-tres", "Caisses", "biz-caisses-list", "Les caisses, leur solde et leur billetage.", "caisses"),
+        ("biz-familles", "biz-art", "Familles", "biz-familles-list", "Le classement des articles.", "familles"),
+        ("biz-unites", "biz-art", "Unités", "biz-unites-list", "Les unités de vente et de stock.", "unites"),
+        ("biz-promotions", "biz-art", "Promotions et soldes", "biz-promotions-list", "Des remises datées, rattachées aux articles.",
+         "promotions"),
+        ("biz-articles", "biz-art", "Articles", "biz-articles-list", "Marchandises, matières, produits et services, avec prix et stock.",
+         "articles"),
+        ("biz-emballages", "biz-art", "Emballages", "biz-emballages-list", "Emballages récupérables (consignés) ou perdus.", "emballages"),
+        ("biz-magasins", "biz-stock", "Magasins", "biz-magasins-list", "Les lieux de stockage et leurs responsables.", "magasins"),
+        ("biz-inventaire", "biz-stock", "Inventaire", "biz-inventaire-list",
+         "Le stock par magasin, emplacement et lot ; entrées, sorties et transformations.", "inventaire"),
+        ("biz-mouvements", "biz-stock", "Livraisons et retours", "biz-mouvements-list",
+         "Les entrées et sorties de stock générées par les livraisons, retours et ventes.", "inventaire"),
+        ("biz-historique", "biz-stock", "Historique", "biz-historique-list", "Tous les mouvements avec stock initial, final et marge.",
+         "inventaire")]
+for _s, _t in (("achat", "achats"), ("vente", "ventes")):
+    for _slug, _title, _sub in (("demande", "Demandes de prix", ""), ("devis", "Devis", ""), ("commande", "Commandes", ""),
+                                ("livraison", "Livraisons", ""), ("retour", "Retours", ""), ("facture", "Factures", ""),
+                                ("avoir", "Avoirs", "")):
+        _BIZ.append((f"biz-{_s}-{_slug}", f"biz-{_s}", _title, f"biz-{_s}-{_slug}-list", _sub, _t))
+_BIZ += [("biz-abo-contrats", "biz-abo", "Contrats d'abonnement", "biz-abo-contrats-list", "Les services récurrents facturés par période.",
+          "abonnements"),
+         ("biz-abo-temporaires", "biz-abo", "Factures temporaires", "biz-abo-temporaires-list",
+          "Les factures générées par période, à vérifier avant de les rendre définitives.", "abonnements"),
+         ("biz-abo-definitives", "biz-abo", "Factures définitives", "biz-abo-definitives-list", "Les factures d'abonnement émises.",
+          "abonnements"),
+         ("biz-pdv", "biz-pdv", "Point de vente", "business:pos", "Vendre au comptoir : articles, client, encaissement, ticket.",
+          "point_de_vente"),
+         ("biz-od-depenses", "biz-od", "Dépenses", "biz-od-depenses-list", "Les charges payées par caisse ou banque.", "operations_diverses"),
+         ("biz-od-recettes", "biz-od", "Recettes", "biz-od-recettes-list", "Les produits encaissés hors facture.", "operations_diverses"),
+         ("biz-od-transferts", "biz-od", "Transferts", "biz-od-transferts-list", "Les mouvements de fonds entre caisses et banques.",
+          "operations_diverses"),
+         ("biz-od-clients", "biz-od", "Opérations clients", "biz-od-clients-list", "Les écritures directes sur le compte d'un client.",
+          "operations_diverses"),
+         ("biz-od-fournisseurs", "biz-od", "Opérations fournisseurs", "biz-od-fournisseurs-list",
+          "Les écritures directes sur le compte d'un fournisseur.", "operations_diverses"),
+         ("biz-od-config", "biz-od", "Configuration des opérations", "biz-od-config-list",
+          "Les natures de dépenses et de recettes et leurs comptes.", "operations_diverses"),
+         ("biz-regl-vente", "biz-regl", "Règlements clients", "biz-regl-vente-list",
+          "Les encaissements des clients et leur affectation aux factures.", "reglements"),
+         ("biz-regl-achat", "biz-regl", "Règlements fournisseurs", "biz-regl-achat-list",
+          "Les paiements aux fournisseurs et leur affectation aux factures.", "reglements")]
+ENTRIES += [Entry(i, m, t, u, d, B + f + (".sell" if f == "point_de_vente" else ".read")) for i, m, t, u, d, f in _BIZ]
+from apps.business.reports import REPORTS as BIZ_REPORTS  # noqa: E402
+ENTRIES += [Entry(f"biz-stat-{k}", "biz-stat", t, "business:report", d, B + f"statistiques.{k}", url_args=(k,))
+            for k, t, d in BIZ_REPORTS]
 
 MENU_MODULE = {m["id"]: m["module"] for m in MENUS}
 URL_ALIASES = {"hr:dossier": "hr:dossier_pick"}  # pages qui appartiennent à une entrée de menu sans en être l'URL

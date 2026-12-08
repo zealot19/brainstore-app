@@ -152,8 +152,11 @@ def push(company, user=None):
         resp = request_json(f"{url}/sync/push/", tok, "POST", {"changes": [entry_to_dict(c) for c in pending]})
     except Exception as e:
         return _finish(batch, site, 0, len(pending), _err(e))
-    ChangeLog.objects.filter(id__in=[c.id for c in pending]).update(synced_at=timezone.now())
     failed = int(resp.get("failed", 0) or 0)
+    # The peer reports a batch-level failure count, not which entries failed.
+    # Retry the whole idempotent batch rather than permanently losing failures.
+    if not failed:
+        ChangeLog.objects.filter(id__in=[c.id for c in pending]).update(synced_at=timezone.now())
     return _finish(batch, site, len(pending) - failed, failed)
 
 
@@ -190,7 +193,7 @@ def pull(company, user=None):
     batch.ops_count = len(changes)
     ok, err = apply_batch(changes, batch)
     new_cursor = resp.get("cursor", cursor.pull_cursor)
-    if new_cursor != cursor.pull_cursor:
+    if not err and new_cursor != cursor.pull_cursor:
         cursor.pull_cursor = new_cursor
         cursor.save(update_fields=["pull_cursor", "updated_at"])
     return _finish(batch, site, ok, err)

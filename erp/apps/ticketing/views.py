@@ -13,6 +13,7 @@ from apps.ticketing import services as svc
 from apps.ticketing.models import ID_TYPES, Ticket
 from apps.transport.models import FareClass, Route, Station
 from apps.transport.services import fare_amount, resolve_fare, settings_for
+from apps.transport.scope import scope
 from apps.treasury.models import Treasury
 from apps.treasury.services import open_session, totals, user_desks
 from apps.trips.models import Trip
@@ -44,7 +45,7 @@ def sale(request):
     dests = route.destinations()
     dest = next((s for s in dests if str(s.pk) == g.get("dest")), route.to_station)
     date = timezone.localdate() + timedelta(days=day)
-    trips = list(Trip.objects.filter(company=c, route=route, fare_class=cls, departs_at__date=date)
+    trips = list(scope(Trip.objects.filter(company=c, route=route, fare_class=cls, departs_at__date=date), request)
                  .select_related("vehicle").order_by("departs_at"))
     for t in trips:
         t.free_n = min(len(free_seats(t, request.user)), remaining_on_sale(t))
@@ -63,7 +64,7 @@ def sale(request):
                rows=seat_rows(trip, request.user) if trip else None,
                sold=live_tickets(trip).count() if trip else 0,
                reserved=live_tickets(trip).filter(status="RESERVED").count() if trip else 0,
-               printed=Ticket.objects.filter(company=c, pk=uid(g.get("printed"))).first() if g.get("printed") else None,
+               printed=scope(Ticket.objects.filter(company=c), request).filter(pk=uid(g.get("printed"))).first() if g.get("printed") else None,
                change=g.get("change"))
     return render(request, "ticketing/sale.html", ctx)
 
@@ -72,11 +73,17 @@ def sale(request):
 @require_priv("BOOKING.vente.sell")
 def sell(request):
     c, p = request.company, request.POST
-    trip = get_object_or_404(Trip, company=c, pk=uid(p.get("trip")))
+    trip = get_object_or_404(scope(Trip.objects.filter(company=c), request), pk=uid(p.get("trip")))
     dest = get_object_or_404(Station, company=c, pk=uid(p.get("dest")))
     desk = Treasury.objects.filter(company=c, pk=uid(p.get("desk"))).first()
     reserve = p.get("reserve") == "1"
-    digits = lambda v: "".join(ch for ch in (v or "") if ch.isdigit())  # noqa: E731  « 6 000 » → 6000
+    def amount(value):
+        if not value:
+            return None
+        parsed = int("".join(value.split()))
+        if parsed < 0:
+            raise ValueError("negative amount")
+        return parsed
     if reserve and not request.user.has_priv("BOOKING.vente.reserve"):
         return fail(request, "Vous n'avez pas le droit de réserver sans paiement")
     try:
@@ -84,11 +91,13 @@ def sell(request):
                              passenger={"name": p.get("name", ""), "phone": p.get("phone", ""), "id_type": p.get("id_type", "CNI"),
                                         "id_number": p.get("id_number", "")},
                              payment_mode=p.get("mode", "CASH"), treasury=desk,
-                             amount_received=digits(p.get("received")) or None, reserve=reserve,
-                             advance=digits(p.get("advance")) or 0,
+                             amount_received=amount(p.get("received")), reserve=reserve,
+                             advance=amount(p.get("advance")) or 0,
                              payment_ref=p.get("ref", ""), branch=getattr(request, "branch", None))
     except BusinessError as e:
         return JsonResponse({"error": e.message, "field": e.field}, status=409)
+    except (ValueError, TypeError, OverflowError):
+        return JsonResponse({"error": "Siège ou montant invalide"}, status=409)
     back = request.META.get("HTTP_REFERER") or reverse("ticketing:sale")
     from urllib.parse import urlencode, urlparse, parse_qsl, urlunparse
     u = urlparse(back)
@@ -109,14 +118,14 @@ def sell(request):
 @require_POST
 @require_priv("BOOKING.vente.sell")
 def hold(request, trip_id):
-    trip = get_object_or_404(Trip, company=request.company, pk=trip_id)
+    trip = get_object_or_404(scope(Trip.objects.filter(company=request.company), request), pk=trip_id)
     seat = request.POST.get("seat")
     try:
         if request.POST.get("release"):
             svc.release_hold(trip, int(seat), request.user)
             return JsonResponse({"ok": True})
         h = svc.hold_seat(trip, int(seat), request.user)
-    except (BusinessError, ValueError) as e:
+    except (BusinessError, ValueError, TypeError, OverflowError) as e:
         return JsonResponse({"ok": False, "error": getattr(e, "message", "Siège invalide")}, status=409)
     return JsonResponse({"ok": True, "expires": h.expires_at.isoformat()})
 
@@ -134,7 +143,7 @@ def customer_lookup(request):
 def ticket_print(request, pk):
     if not (request.user.has_priv("BOOKING.billets.reprint") or request.user.has_priv("BOOKING.vente.sell")):
         raise Http404
-    t = get_object_or_404(Ticket.objects.select_related("trip", "trip__vehicle", "from_station", "to_station", "fare_class"),
+    t = get_object_or_404(scope(Ticket.objects.select_related("trip", "trip__vehicle", "from_station", "to_station", "fare_class"), request),
                           company=request.company, pk=pk)
     session = t.payments.order_by("at").first()
     return render(request, "ticketing/ticket_print.html", {"t": t, "settings": request.company.settings,

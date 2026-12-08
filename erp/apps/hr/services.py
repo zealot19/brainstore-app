@@ -178,6 +178,7 @@ def check_leave(leave: LeaveRequest):
     c, warnings = leave.contract, []
     if leave.end_date < leave.start_date:
         raise BusinessError("DATE_ORDER", field="end_date")
+    assert_open(c.company, *periods_between(leave.start_date, leave.end_date))
     other = c.leaves.filter(status__in=["APPROVED", "PAID", "PENDING"], start_date__lte=leave.end_date,
                             end_date__gte=leave.start_date).exclude(pk=leave.pk).first()
     if other:
@@ -431,6 +432,7 @@ TRANSFER_FIELDS = ["branch_id", "department_id", "schedule_id"]
 
 @transaction.atomic
 def apply_transfer(t, user=None):
+    assert_open(t.company, period_key(t.transfer_date))
     c = Contract.objects.select_for_update().get(pk=t.contract_id)
     if t.branch_id == c.branch_id and t.department_id == c.department_id:
         raise BusinessError("REQUIRED", field="branch")
@@ -449,6 +451,7 @@ def apply_transfer(t, user=None):
 
 @transaction.atomic
 def reset_transfer(t, user=None):
+    assert_open(t.company, period_key(t.transfer_date))
     from apps.hr.models import Transfer
     if Transfer.objects.filter(contract=t.contract, status="APPLIED", transfer_date__gt=t.transfer_date).exists():
         raise BusinessError("LATER_MOVE")
@@ -524,6 +527,7 @@ def pay_leave(l, user=None):
 def check_mission(m):
     if m.end_date < m.start_date:
         raise BusinessError("DATE_ORDER", field="end_date")
+    assert_open(m.contract.company, *periods_between(m.start_date, m.end_date))
     other = m.contract.missions.exclude(status="CANCELLED").exclude(pk=m.pk).filter(
         start_date__lte=m.end_date, end_date__gte=m.start_date).first()
     if other:

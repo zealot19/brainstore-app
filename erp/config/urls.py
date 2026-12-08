@@ -21,10 +21,15 @@ from apps.treasury.screens import SCREENS as TREASURY
 from apps.trips.screens import SCREENS as TRIPS
 from apps.hr.screens import SCREENS as HR
 from apps.payroll.screens import SCREENS as PAYROLL
+from apps.accounting.screens import SCREENS as ACCOUNTING
+from apps.business.screens import SCREENS as BIZ_REF
+from apps.business.docscreens import SCREENS as BIZ_DOCS
 
 SCREENS = CORE + DOCUMENTS + IAM + PLATEFORME + DATAIO + MESSAGERIE + AUDIT + ESPACE
 SCREENS += TRANSPORT + FLEET + TRIPS + TICKETING + COURIER + TREASURY + SMS  # G-Booking
 SCREENS += HR + PAYROLL  # G-HR & Payroll
+SCREENS += ACCOUNTING  # G-Accounting
+SCREENS += BIZ_REF + BIZ_DOCS  # G-Business
 
 
 @login_required
@@ -50,6 +55,8 @@ urlpatterns = [
     path("", include("apps.stats.urls")),
     path("", include("apps.hr.urls")),
     path("", include("apps.payroll.urls")),
+    path("", include("apps.accounting.urls")),
+    path("", include("apps.business.urls")),
     path("ui/", include("apps.ui.urls")),
     path("api/v1/sync/", include("apps.sync.urls")),
 ]

@@ -1,0 +1,9 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div></header>
+{% if not person %}<div class="empty"><b>Aucune fiche du personnel reliée à votre compte</b>Le lien se fait par votre matricule ({{ request.user.employee_no|default:"non renseigné" }}). Demandez aux RH de le vérifier.</div>
+{% else %}<section class="card"><div class="card-h"><h2 class="card-t">{{ person.full_name }} · {{ person.matricule }}</h2></div>
+<table class="t"><thead><tr><th>Période</th><th class="r">Brut</th><th class="r">Retenues</th><th class="r">Net à payer</th><th>Règlement</th><th></th></tr></thead><tbody>
+{% for ps in rows %}<tr><td>{{ ps.period }}</td><td class="num r">{{ ps.gross|money }}</td><td class="num r">{{ ps.employee_deductions|money }}</td><td class="num r"><b>{{ ps.net|money }}</b></td><td>{{ ps.get_settlement_status_display }}</td><td class="r"><button type="button" class="btn btn-s btn-sm" data-sheet="{% url 'espace:my_payslip' ps.pk %}">{% ic "doc" %}Bulletin</button></td></tr>
+{% empty %}<tr><td colspan="6"><div class="empty" style="padding:24px 8px"><b>Aucun bulletin</b>Vos bulletins apparaissent ici dès leur validation.</div></td></tr>{% endfor %}</tbody></table></section>{% endif %}
+{% endblock %}

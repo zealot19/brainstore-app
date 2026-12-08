@@ -3,3 +3,16 @@ __pycache__/
 *.pyc
 var/
 .pytest_cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+.coverage
+htmlcov/
+test-results*.xml
+*.log
+*.bsk
+*.sqlite3
+*.sqlite3-*
+node_modules/
+.superpowers/

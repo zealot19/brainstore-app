@@ -1,0 +1,3726 @@
+[
+  {
+    "path": "erp/apps/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/apps.py",
+    "lines": 8,
+    "sha256": "31c80bbdb22fc1d807c8da5a58abe3f6ee0223e68e6e33d4dfedc4310f4b29be",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/forms.py",
+    "lines": 191,
+    "sha256": "142ebd8897740cd864fb28c2e4b8e3180237d3175ed427547024ea60db2dc521",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/imports.py",
+    "lines": 536,
+    "sha256": "478ff8bab1291dd7aa84541e7e5382b632dad222d3d34acb960d87126bee888b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/management/commands/enable_accounting.py",
+    "lines": 41,
+    "sha256": "1f22e6a8c278c438fa30fcbe7250a4201c3cabfc6dc28c7870f7d591e6ff72f2",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/manifest.py",
+    "lines": 43,
+    "sha256": "216f2b78f54d2545be7e6a5dba159a9a9ecd7b4d3fd5c8d8421364ba7ec8fa5e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/migrations/0001_initial.py",
+    "lines": 393,
+    "sha256": "2f55803428224ff69455d4706d6caa64caf19dc3369c02259ddf05ade48d8479",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/models.py",
+    "lines": 338,
+    "sha256": "9f9cc2d37e477416535e4ce7e742d020640855b9fb9c5b20d75ef08153b65083",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/reports.py",
+    "lines": 406,
+    "sha256": "65a4f4cee9d43094cdd57d8c0c23bb287300102ebf6273befdd15d48bac7f5bb",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/screens.py",
+    "lines": 757,
+    "sha256": "b6d0d67839e4ee78d6db39c8b17c54e3b1b140d4dbb7d911ac2fff79450b0877",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/seeds.py",
+    "lines": 304,
+    "sha256": "e34517bfc57242425ce10ab39f6d0fc4d76284308f52471a403f9d88ce5bee30",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/services.py",
+    "lines": 815,
+    "sha256": "5d62242ea3bd83bcc97396c5e9e709c2c0e4f5dcbbe67d39eed847db278f9e17",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/_entry_paper.html",
+    "lines": 6,
+    "sha256": "b2c709abbe9a2eca6def7978a94a7ffbdfebec0dd2f870334724cc788035f734",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/close.html",
+    "lines": 16,
+    "sha256": "5b20f0fa389840194df0bf8a0d7e2c05ceeab782630c5e1446a9ab18b32f57aa",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/dashboard.html",
+    "lines": 23,
+    "sha256": "52d4e1defc8479ec4a305680114d34cdc7d738383150a02c87203e61350d9b48",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/entry_detail.html",
+    "lines": 19,
+    "sha256": "584687969e6f256c619b7c7c4230e23b0793babf98f4c071ebe03b30903e732c",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/entry_editor.html",
+    "lines": 75,
+    "sha256": "5d360e50e9250766ff851c6ae6dee804f9a689103b35463ad82d50b3c4131a09",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/entry_print.html",
+    "lines": 3,
+    "sha256": "92e890450a6044f4f4992e0f680c70785ad144332e7837f175d351901d1bb9a0",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/import.html",
+    "lines": 32,
+    "sha256": "610d67b1d90a1c22ae88df5e50c487b299ce5d6c57e0082c19e8eba65273e1cc",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/report.html",
+    "lines": 27,
+    "sha256": "d67b48fb1958673205fc3a915e33a83ac938cf362ad9a0f07dc6f8b0f5b95d76",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templates/accounting/template_lines.html",
+    "lines": 18,
+    "sha256": "6a6ac4bfcb0f2148bca2271cd9f36a6cb8f910527755c354ac4222cdf48d6897",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templatetags/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/templatetags/acc.py",
+    "lines": 14,
+    "sha256": "f8d2f8c5f8a2d274654741a340555fdbd5ddf1229d1e302be6e213c52aa510de",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/tests/test_accounting.py",
+    "lines": 310,
+    "sha256": "993a7cc7e011887d4834352d65266f20729df3783aedef4ff79334e795181cf8",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/urls.py",
+    "lines": 10,
+    "sha256": "b2e18a2f92bfe2acdc55bc19b91356c23645d7cafc313ab4aaf19dceca6d9ea0",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/accounting/views.py",
+    "lines": 237,
+    "sha256": "2d1ce002c3ced43030382f97a0786670e4a49c22a8bc0ac34e23ee1e5c4674f2",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/apps.py",
+    "lines": 7,
+    "sha256": "3e378dd7dcd8aa5a1a8948fff83237871901690ef452f9e33c6808a7a28e8305",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/forms.py",
+    "lines": 29,
+    "sha256": "ad4bd0679b4a35e72b96f451afb9902508602fe3d1c146f094469293fc9426aa",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/migrations/0001_initial.py",
+    "lines": 68,
+    "sha256": "ae48270ae26d866d31e59876bfab3cd6799c7b9b3bd900d819aface5c0bbc52b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/migrations/0002_initial.py",
+    "lines": 69,
+    "sha256": "0a1ce6b7cefea63ba0f0bf01aba42540e213694d8f90c81a17b2c0fb6aad489e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/models.py",
+    "lines": 95,
+    "sha256": "1c2291d84df81069944eccd85f29602c61a95934adb4856fdb487e4c7b0b27e5",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/screens.py",
+    "lines": 67,
+    "sha256": "891de32270cb5aae4fec97d4832c1541ab7209fa260ced3a869b9faf5c6011c9",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/services.py",
+    "lines": 106,
+    "sha256": "074fa713bca06bf0711fa2bc8efd258233beb0b55724190dc5d1c0d475898a65",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/templates/audit/history.html",
+    "lines": 20,
+    "sha256": "93a7a33eabb9c719bdb3a682c2f7267cae3df2809f8fc665846954356b2afc05",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/templatetags/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/templatetags/audit.py",
+    "lines": 64,
+    "sha256": "23c35108ba88bd78f19050c6575907d40717e2678cd35fa665451f3205b59eff",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/tests/test_audit.py",
+    "lines": 42,
+    "sha256": "2a9954e6bfcf62ca4678b8bfdd3d07961ddaaa4cda86c8b689d2efc57e14ba97",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/urls.py",
+    "lines": 9,
+    "sha256": "13eb25abc5c89305b34ab0a5eb52028192abad917d5083ac9b284563113b1c11",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/audit/views.py",
+    "lines": 76,
+    "sha256": "c301661dac4440db9ff8e34fb93599ed1f7e92b1361dacd6252dbc0be46b0b3b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/apps.py",
+    "lines": 8,
+    "sha256": "71e91e72954d552e6b404455bd852dc748cc2298645c7c1a5185ad279833fe7a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/docscreens.py",
+    "lines": 690,
+    "sha256": "190fc02b7924348d5b8b0db070c4dcd28ea703342424dea3b0a833e82037f95c",
+    "review": "scoped review complete",
+    "audit_start_sha256": "16e482b576be544d70fee9841f497f93f607d257fdafc1b743b50aab96b647c7",
+    "review_scope": "Credit-note editor invoice visibility",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/documents.py",
+    "lines": 675,
+    "sha256": "4165d923f3c7da57179b69bafbe185ee012b8fa5895f8aa4d9c040d2a2bc5411",
+    "review": "scoped review complete",
+    "audit_start_sha256": "581643535669be6f73b957bbc7dbf7df4091d3e964c2448c393b6428adb3496b",
+    "review_scope": "Credit exposure on customer changes and order edits; source/delivery guards",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/forms.py",
+    "lines": 360,
+    "sha256": "40e3074bbef7b314438e88f7300a40bd02687602bde40bc7553ea333fc2236f4",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/management/commands/enable_business.py",
+    "lines": 40,
+    "sha256": "34ab6b9402a91530cbf53bff59e9f91e0f0bf35f836fb65d6d0629bc12600b13",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/manifest.py",
+    "lines": 51,
+    "sha256": "dceba4c4d38c9a3eec07f9c401867ebe350cded9033bf19686994c6ece73d505",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/migrations/0001_initial.py",
+    "lines": 747,
+    "sha256": "04a2b24e62d32624c2747fd56134bad15f2ec47b4b300264f9f49573035b05d6",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/migrations/0002_alter_document_discount_type_alter_promotion_kind.py",
+    "lines": 23,
+    "sha256": "b5be5002edf1a216bb0decce37bf7a6bfdeb8aa72c1ad2797c46fbf7e412d101",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/migrations/0003_alter_stockmove_date_alter_stockmove_direction_and_more.py",
+    "lines": 71,
+    "sha256": "29b048df39fa431140107c204a6477604283e6ef2c81d334985cfcf34eaced1d",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/models.py",
+    "lines": 717,
+    "sha256": "aa1851f64257a21e9f96c2d2e175f0d7a76f4b4407118289bacc2fe2e446117e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/payments.py",
+    "lines": 317,
+    "sha256": "847531ef40ebfc09135c6596f0d3706c272f27e2a0d6d29aaa3a853b7c9a94c6",
+    "review": "scoped review complete",
+    "audit_start_sha256": "faf0b3200c90d14361c1ff56b22405f2751a0b2d516bbc6733330dfe2f5bc988",
+    "review_scope": "Current-state checks and locking for financial transitions",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/reports.py",
+    "lines": 461,
+    "sha256": "1a2c5a462bd788aef8ad73a8ef3662c53097521c721c506f29121b33535dcd2c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/screens.py",
+    "lines": 776,
+    "sha256": "084f334b630e178c27de5b953c49afc0951d44c22942cdaf3ab46c20293adb6b",
+    "review": "scoped review complete",
+    "audit_start_sha256": "2408c488eca32879a9523b983f3501ec8ffc9dfba8fcfe95488976d18bca18ce",
+    "review_scope": "Price range validation and stock/partner screen boundaries",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/seeds.py",
+    "lines": 47,
+    "sha256": "edaa63d81f469ebca80ce07c3c4c5227e234aad44a3df5d872ef182009bd0e5f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/services.py",
+    "lines": 184,
+    "sha256": "25fba867b55a2819373aa91c5273f0908cc3fd1f41405211c83b1f754b00a40f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/stock.py",
+    "lines": 236,
+    "sha256": "8768d5be2ef874b624996793dfb43ef9c9d31ded3b1c5f42f00ff7b0729f3216",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/subscriptions.py",
+    "lines": 195,
+    "sha256": "76f4e916c82919efda69a8c3d729459bd1575e00a2e8f4ca0f2c325f6c992310",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/_doc_paper.html",
+    "lines": 21,
+    "sha256": "5a32e1a050d53c085eec7d740bff63253fe2c71e3f9faddeee57e06e26478086",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/allocate.html",
+    "lines": 5,
+    "sha256": "9a27f0ec6a45fc68220efdd2a43e6ceefacd0438e61096013758d2fdff14a1c6",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/article_sheet.html",
+    "lines": 7,
+    "sha256": "e8ecd354bfa9b4932395cd987854fe903c5d808e64fb1cb117798c6937431882",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/cash_count.html",
+    "lines": 11,
+    "sha256": "d4640b2f980e256dce71c3cb6e9da6ced114831d49ad832fcaed33995f4b4854",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/dashboard.html",
+    "lines": 25,
+    "sha256": "729568acac9210948cb0814c6a7a27f646cc77dd4da62acac55e580619a5f6e0",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/doc_detail.html",
+    "lines": 20,
+    "sha256": "4a2805ce81b99b18d14511f287c915505de7aed04b276241ea443cc5caee168f",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/doc_editor.html",
+    "lines": 102,
+    "sha256": "beb5f6324e71d2dab6d766133823233860e803af6748ab366bdd9aa35d18abf2",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/doc_print.html",
+    "lines": 3,
+    "sha256": "c632ce7f53c08d2ba7aa2c6466215cdbac21ed001d358e4b8a5750e7cc36c97f",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/generate.html",
+    "lines": 5,
+    "sha256": "9d7424c4fab8d46839d7fa09e622d0b82726aaca1a9be86ccd1ffd970eb18c30",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/pos.html",
+    "lines": 45,
+    "sha256": "db9da7c5b08931bd4719bcecd748e954e6364ca0ad6a37b825f190ff4afb13ab",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/price_ranges.html",
+    "lines": 11,
+    "sha256": "214e98770eecdcdef0f9bc48de9dd5c6307e9b576b7db1017c4371a718e5879b",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/receipt.html",
+    "lines": 6,
+    "sha256": "e3b713c1b06106a56711c18fc126da8e9cf36a46295ef0da5d1aa8bec43a3e20",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/report.html",
+    "lines": 17,
+    "sha256": "d1305b32a613701826aead2c4aee68eb25cfcfe9359b5efc0f9e0deadb97a0f1",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/settings.html",
+    "lines": 19,
+    "sha256": "cc6f1147cac40a01b28893d3e4ec777f37b940f17ff3660f220da580567d88b1",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/settlement_detail.html",
+    "lines": 14,
+    "sha256": "ee48466cb510dcbfffd07fd18df34aad0dd6a6b2635579d471a225582b1b6093",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/settlement_editor.html",
+    "lines": 39,
+    "sha256": "75bedba6f78657991aacdc62d7c83fe4b30bac49a3e038983a17fd801a90816a",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/stock_count.html",
+    "lines": 6,
+    "sha256": "c6cabd1a5ef6c5c2068b866b50eccdfce3c9ce008c47652f4aa2bd4919478476",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/stock_move.html",
+    "lines": 19,
+    "sha256": "270d29341a8d6138909a202f5cd4cd0f2a7105a372758b332efca15f9c5ec10a",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templates/business/ticket.html",
+    "lines": 7,
+    "sha256": "42004c4b9017329a41cef927d9b6549ef9d76ef385af3a9feb919d5a8b02bcac",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templatetags/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/templatetags/biz.py",
+    "lines": 40,
+    "sha256": "00747fb0e9e27172c61ab2c33781c27520237367e6a7a05c7b613eae5682129a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/tests/test_engine.py",
+    "lines": 240,
+    "sha256": "2b83e423e77007c234d41c9ea34fa236e7119f0ca29ebfbe5450b17695ae86fa",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/tests/test_payment_replays.py",
+    "lines": 56,
+    "sha256": "82f280fb6d4f3ed8750cce1679851f60d8adbbc9881be30b7c44a6954ee99933",
+    "review": "scoped review complete",
+    "review_scope": "All new Business stale-payment regressions",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/tests/test_review_regressions.py",
+    "lines": 141,
+    "sha256": "84ec1a3b9e333415fce3ff8700f36cf8f21ce8ad1174fb50f960137d41734587",
+    "review": "scoped review complete",
+    "review_scope": "Existing integrity regressions and new order-credit regression",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/tests/test_screens.py",
+    "lines": 90,
+    "sha256": "65c468d8f0737ce40e09d5103be51684f41f3f6bd04211bd12b79d553d848f86",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/urls.py",
+    "lines": 18,
+    "sha256": "b28c6ccbd5c4224fc962e681b1e0f529bf40eff044cd50e36eb0bb9ffc4b1049",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/business/views.py",
+    "lines": 411,
+    "sha256": "7cb92a991f7c458ec4815395efe1a48d1125d56305e7d307f518eb970d817f7a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/admin.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/apps.py",
+    "lines": 7,
+    "sha256": "c292be79aa20ccd2f862a8c956a6bd4b1920e8e2e3e0a07eda51a518177a9a86",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/context.py",
+    "lines": 57,
+    "sha256": "daed66fa42a6f0ffcd50e8cfb178b5129b436a468643b5046f16b174a5013f1e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/crypto.py",
+    "lines": 35,
+    "sha256": "3e4c45fe4aa1eeb2c7b470471e2af70c4145bc5bfbcd217c84ec6ab52acd3e59",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/errors.py",
+    "lines": 304,
+    "sha256": "b82a23ea2441a3be0d51131632761831b7ca280c43e344f8f1e94bb8796213f0",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/forms.py",
+    "lines": 94,
+    "sha256": "69eaca5dfcb63d79cd9866e7f82f906c198921a1982738fa861f3b679ed92244",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/management/commands/init_erp.py",
+    "lines": 150,
+    "sha256": "05a1c1ff5f0e06474a039b068137545731bbd58efd8fe98362c20522a441aafb",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/middleware.py",
+    "lines": 43,
+    "sha256": "ad72d1de79bcf2c3a6290c4557fe4d5ddd0f7abef1d17659d0b149270858f565",
+    "review": "scoped review complete",
+    "audit_start_sha256": "86681242a27fdca9abb169f1907c9710ae8b159f1b0680172b5d4ae153fcba06",
+    "review_scope": "Request company/branch context and invalid time-zone recovery",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/migrations/0001_initial.py",
+    "lines": 196,
+    "sha256": "b2f7fd1822a6a0d71b4aeba11e35e721c1d362a579acb539cc2cc8f7270fd987",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/migrations/0002_initial.py",
+    "lines": 130,
+    "sha256": "f7bedebfcd72444a19ccb99586d4c5dd47c8f44c7af6d6c15dd98ce7b7c853ec",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/migrations/0003_alter_companysettings_default_language.py",
+    "lines": 18,
+    "sha256": "6a686fd67433038f95404e8c059cd0e22248ab8697f09a45a4658080d1550d04",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/models.py",
+    "lines": 248,
+    "sha256": "af164df111bb364ae6e224683b2781dfe16d141bc97975194ad4138d5e8eb005",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/models_base.py",
+    "lines": 84,
+    "sha256": "42ae1f888f34aed0c0c68c6376f3301de23f4cec50a73d02e05d1ec190db4f7f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/screens.py",
+    "lines": 96,
+    "sha256": "e05e50d50aa6d5301303bd7d86a764ae876676b81fd617cb288698d5ea8998cb",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/services/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/services/company.py",
+    "lines": 40,
+    "sha256": "7beabf354d38004e797cc574b1356937c3b2b564b1d49d7075c5f5a828621f3f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/services/notifications.py",
+    "lines": 16,
+    "sha256": "f269f2f4d8dba3f2ed071ebeb5614693bfbffd2c7647944267c009ccf63f243f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/services/numbering.py",
+    "lines": 23,
+    "sha256": "da04a9845a995682fd9ce73491ed8086e885488adffadeff915b939186bf3581",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/services/references.py",
+    "lines": 91,
+    "sha256": "18295fea9142059959340134aa41676e388906bdeb84ad3ba1b07d7a0381d839",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/templates/core/_rates.html",
+    "lines": 1,
+    "sha256": "3d1506d5b7f9b8c8d403a506771d11a4f1819ceae10dda34b3b5e4b10fddef4a",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/templates/core/settings.html",
+    "lines": 14,
+    "sha256": "b8f145867fbf1e258f862af9c3c75a15f77506344d6c9fb65143dab7b952a6bf",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/tests/test_config.py",
+    "lines": 56,
+    "sha256": "e2cad49e15406dfe1b8d110d1d78300a714c0c50571bd8487b28cf700a521c5a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/tests/test_init.py",
+    "lines": 28,
+    "sha256": "0e83127cbbc67e30139cff8f177fd2c7092e0d4d9bed9c4871924d9870e6401c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/urls.py",
+    "lines": 6,
+    "sha256": "84b468b6135d558ac86d6350abd7d554604cb29969b599c760601f3e52238182",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/core/views.py",
+    "lines": 37,
+    "sha256": "387009239122789a4d2de5d7e9eb2195d9d83a661c877ec9b6c62609deb5618f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/apps.py",
+    "lines": 7,
+    "sha256": "01220d2a6a2f1e62540ff7c0b1f3e4f33d163720df413e90e4698ea0c65fc22d",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/migrations/0001_initial.py",
+    "lines": 102,
+    "sha256": "611a09a9cfe67aa11d0a6d8ced27b0f3331c6027c6c548044ae77c720beb43d1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/migrations/0002_initial.py",
+    "lines": 22,
+    "sha256": "e70f98b7ebb37c139caf09d1a69d461b742c646d9eac387aa69b587b3a5a7d20",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/migrations/0003_initial.py",
+    "lines": 22,
+    "sha256": "d17d02b7a761db1c63940a3eb7ca7e428be8352a0f03c75e01942752303317ec",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/migrations/0004_initial.py",
+    "lines": 115,
+    "sha256": "a31b5a4067a1a8473e948183e57074025091331a8e6caf63102acc048665cb6c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/models.py",
+    "lines": 109,
+    "sha256": "59b6d1f1f8fc6f0d9ab2ad6514fdfa42e3a8dc36cfcafbc4ec4498405f1577b0",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/screens.py",
+    "lines": 258,
+    "sha256": "66f28d872e9c1e4360f59b353105b6d665049bbf00cf7e4ba55029aa0f8e1bbb",
+    "review": "scoped review complete",
+    "audit_start_sha256": "21d1c115b1fa787a4580fb82ecf4b16fa09185eef00eaca080c9cf79c51d3e71",
+    "review_scope": "Custom label/receipt/tracking read permission checks",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/services.py",
+    "lines": 242,
+    "sha256": "61804b479de30f77072e8bb9b5bdedf594e6b1e3f57074abc17d8b6e9492bf97",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/templates/courier/_track.html",
+    "lines": 2,
+    "sha256": "29bd502471ec1cbd11bfd8921cbadb60a4dcea125a9c7d1be9c9867f8c5dc7af",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/templates/courier/bag_label.html",
+    "lines": 4,
+    "sha256": "7cf9886c40fa0c1be911bad930fbc4a93b1951be9e87f53d0d741532f30e52da",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/templates/courier/bag_lookup.html",
+    "lines": 7,
+    "sha256": "92fe3ab64e0510bf069790a83894cd06a480df4ffdbbd4912af8222cd908d805",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/templates/courier/deliver.html",
+    "lines": 12,
+    "sha256": "2f2cf3d22024f72a55598ecc9ce8e759ae658203bdaa2f5451dc12051f45a196",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/templates/courier/parcel_receipt.html",
+    "lines": 6,
+    "sha256": "b9316342ceb9e62c0c745f55347e93fcbbb791404cc5fd8958dd6204d4a15478",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/templates/courier/receive.html",
+    "lines": 6,
+    "sha256": "177f2d074e98bcd2e8fbb5c48feaebd0212287dd4edc9cef1fbcdae6630023a5",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/templates/courier/ship.html",
+    "lines": 9,
+    "sha256": "6336b5895cbb5085200ad2418cac77ff4643d53d678f3e61e25be0c8ed602159",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/templates/courier/track_sheet.html",
+    "lines": 1,
+    "sha256": "2a3edf3ecb4c396b3fc1f5247ee24c97237b098e3fe2a06161c11a30e9e11d1e",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/urls.py",
+    "lines": 12,
+    "sha256": "5b7f053e4162d34f577422b4a6328a632b601d2aa96417a3375721a0d44cbe91",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/courier/views.py",
+    "lines": 108,
+    "sha256": "dd15e5c00be863e9b2c1455298fedfd819e1ef2013f40cadaf645a11daffb854",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/apps.py",
+    "lines": 7,
+    "sha256": "bdc1ff33232eab2134ae5133b3d33e32773c39f48b0d18810a8f5b1443f96910",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/forms.py",
+    "lines": 32,
+    "sha256": "bacc543fc3f7a5f96b267032d6163a5ed2a83290381754fa8efc914d84370758",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/migrations/0001_initial.py",
+    "lines": 99,
+    "sha256": "3acfa08f3448963269d68fa0f74d6b5d6144c513088e5dee2bc9f6742cb65349",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/models.py",
+    "lines": 87,
+    "sha256": "9ab8aa5a4b6a01923aec6b60cf7f109009cc8c6a7d352845ee4f3b6acf5f3410",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/screens.py",
+    "lines": 139,
+    "sha256": "e512eb08a543c037fac8300015941fdcb83e138f66a65f5df9e4a3942d1b6927",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/services.py",
+    "lines": 347,
+    "sha256": "d8a5ac507536900a3c7115d3a7d4eebd0d41ed6988aa923f541b1c01591ef0eb",
+    "review": "scoped review complete",
+    "audit_start_sha256": "72057fd78b3ab50cd5760a09c1c37fd4201f47968387d41f7128f91a4f53f1a3",
+    "review_scope": "Workbook parsing/upload failures and import default allowlist",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/targets.py",
+    "lines": 52,
+    "sha256": "b35be8f2c83a49a333395a9a57c9e44f0c8e8426eeaa3aacc8619d084d061d65",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/templates/dataio/_routine_extra.html",
+    "lines": 3,
+    "sha256": "a6a486b634f2f0f31981eb4d1b6b10733884a070da2e7e8ef91b1b5523bcaced",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/templates/dataio/form.html",
+    "lines": 1,
+    "sha256": "aa9eed323f42ad1ca2ac8118c4cdf09de0f14bdf4fed9dd025be8484517010b6",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/templates/dataio/import.html",
+    "lines": 25,
+    "sha256": "5b7633ef7c09c24958fc9200a0a60c748d45858c9b954985e6adce952f6f85c9",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/tests/test_import.py",
+    "lines": 49,
+    "sha256": "1ce74a9fd2eac911918598fd4ce59c031ba78c569cb53c7eccea061a9e4c55d3",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/dataio/tests/test_review_boundaries.py",
+    "lines": 41,
+    "sha256": "ec48284ec3bc889babec688e39a619a513ec65315ee0ffbac8be6aa7c7f6c335",
+    "review": "scoped review complete",
+    "review_scope": "Corrupt upload and structured corrupt XLSX regressions",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/apps.py",
+    "lines": 7,
+    "sha256": "0fff18bdf50e335f8472bec0ed7c4326a7e4ef973f4441c0533d71897fd80c32",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/forms.py",
+    "lines": 52,
+    "sha256": "631c3879c87cf8dada86dfb14c0448f71101bf6bc8c6ab4af0493d98dfab5f92",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/migrations/0001_initial.py",
+    "lines": 70,
+    "sha256": "11eecbe0af98030cadc937d702df83256479232650259b998488be12f876a0a4",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/models.py",
+    "lines": 63,
+    "sha256": "e565cf1ce7788b6a83e8d1c9db6d29270627ed9ac19f8e274661d6ee5595e12c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/screens.py",
+    "lines": 125,
+    "sha256": "e8be286a4a6fcfeabcfc1649021e8488cd38ec8f34d3b545e1fdd09ceef03262",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/services.py",
+    "lines": 252,
+    "sha256": "a4453afa9bff54e5c932b97ca57a7e7bbd06a97d51e69ed5561d488fd84a1afd",
+    "review": "scoped review complete",
+    "audit_start_sha256": "6c19828f698df67c86b7391aca49ef3a08531f310c8e92391546ac1e940419d0",
+    "review_scope": "HTML sanitizer and unknown-variable preview highlighting",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/templates/documents/editor.html",
+    "lines": 14,
+    "sha256": "3ac118b5e53bce59833c4cadea7b83b24b8a28822599d5a6b00b33e9e68f3fa3",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/templates/documents/form.html",
+    "lines": 3,
+    "sha256": "093e24de97fd287b411536e45513c0c3695d5f3d0b4a6885ff78a4355431e673",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/templates/documents/preview.html",
+    "lines": 1,
+    "sha256": "9f86b280fb0f6c8b458965c89011c7c4540d9f43adaae3874d4461f40f480183",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/documents/tests/test_templates.py",
+    "lines": 36,
+    "sha256": "7d12ec4c5789714e8f02b4242778a752b6d54e7e81a50d8ae23eef6287e9361e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/apps.py",
+    "lines": 7,
+    "sha256": "5f3fc622773448eafd6987056c42ebdbff908646bd2739de490261dc2b6db0cf",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/forms.py",
+    "lines": 43,
+    "sha256": "238457c776e2dbe2e884bb5d898b9b0198aee25b45dcf25285ab6849732dfe6a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/migrations/0001_initial.py",
+    "lines": 95,
+    "sha256": "f39d44e593633012ec430de1bc9c37011ad1783f098ba1a816f2ac977f5b41a3",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/models.py",
+    "lines": 71,
+    "sha256": "7e27984f08270b53b54e7a4442619fc302f31038d0991f9cb3f3939609723458",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/screens.py",
+    "lines": 68,
+    "sha256": "2ff9808f25f12214fe390dd0d727e37c799cdba91ebdc01a9370d32aa5ac11a9",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/services.py",
+    "lines": 45,
+    "sha256": "9ad558b76657003e05a151e800c4a780eab259839648c38eaf308cb906409bb0",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/templates/espace/calendar.html",
+    "lines": 11,
+    "sha256": "829e8cf5469ea322883de8fe31ae0faa1c70238332983931edfa4f05f657c645",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/templates/espace/mailbox.html",
+    "lines": 32,
+    "sha256": "986c87a9ee460e62c3e568b961f437eb6a5ce9723745a770d076718edbf2a77d",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/templates/espace/profile.html",
+    "lines": 16,
+    "sha256": "8070fedcb3bcd305ae0e70771375089c12dd3766dffda8ddc0a89c89165df4c4",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/templates/espace/task_form.html",
+    "lines": 9,
+    "sha256": "4c09021d19f1c0275012dd187e1022c4100ea7b0300e50d417bd41604599db62",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/tests/test_espace.py",
+    "lines": 34,
+    "sha256": "6a1f47999b9669dfdd289c1eb0c66a9a88edde5cbfccc156a34861191342775f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/tests/test_review_boundaries.py",
+    "lines": 35,
+    "sha256": "bf328c025f6f9f6744bc7919c688061bf992b60af3095e51d4a6a85fbea16fa5",
+    "review": "scoped review complete",
+    "review_scope": "All new preference/calendar behavioral regressions",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/urls.py",
+    "lines": 16,
+    "sha256": "27835c66e3e941183c668dff6643c9a23fd5df135ede625d045b8bcbc68fa38f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/espace/views.py",
+    "lines": 318,
+    "sha256": "9ba4d36148615f58525ea95e7df7458b7c3eb8c87d3575373f240b51597ce214",
+    "review": "scoped review complete",
+    "audit_start_sha256": "ae1c8180f9d0f577607c1ea0a8b0e51adeb451d3b2064c770c6e27f14a98b73c",
+    "review_scope": "Preferences, calendar bounds and personal mailbox/task boundaries",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/apps.py",
+    "lines": 7,
+    "sha256": "65a0983f07e9eef514b7097098b0480e793f651b894715ef6b3a24567f796ebc",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/migrations/0001_initial.py",
+    "lines": 142,
+    "sha256": "0f3e7a71ceccf96a9445cae4d517acdd022df89f437665f78c1f88d2ea9ccb7e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/migrations/0002_initial.py",
+    "lines": 63,
+    "sha256": "e3ba1da1ce3d4eca5bfbceac75b85daf00d0c50637bb3ad5ee98f7238477ec03",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/models.py",
+    "lines": 136,
+    "sha256": "96ef1d41f2b973136c3c89df552c5ceeb9591dd198ec0032d980d01b8a6ede6a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/screens.py",
+    "lines": 315,
+    "sha256": "0377b8a76ae43cbd5ac89842edd7ca029baa7c278b5ba144200e7d415dfa51ba",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/templates/fleet/statement.html",
+    "lines": 5,
+    "sha256": "c2caf2990c745101b59c40b6fe6f380051e5cc072f22f61baea3ff728ade89cb",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/fleet/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/apps.py",
+    "lines": 8,
+    "sha256": "1d52c384cd9dc8e794b06ea58a6eb0dab1855b6339e3995b25427f0ec3745c8c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/forms.py",
+    "lines": 620,
+    "sha256": "68888f56367fe215041f552bbd7e0a92a8e2131d728322033933f5378978ae5f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/management/commands/enable_hr.py",
+    "lines": 41,
+    "sha256": "f28c6fe097d741e645410b3c942f907761ece04d745e22aeb61f7889fd6112b0",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/management/commands/hr_daily.py",
+    "lines": 13,
+    "sha256": "9b2a9afed090de8c8834b75ecb353f797e76e9e7e04700f5fdddf6338a1f883e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/manifest.py",
+    "lines": 56,
+    "sha256": "f856742adf80c8d299ad3dc6f0b4b54411431452cb4437c477b89826a2efd94d",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/migrations/0001_initial.py",
+    "lines": 1005,
+    "sha256": "ac7144dd3750f70155920d3a32e12ec74a14f0b29e5af7c2a9a0c32bed13c7c1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/migrations/0002_alter_contracttype_renewals.py",
+    "lines": 18,
+    "sha256": "63dc0c8598a23a0a6278db384cd0eef5828c58da979e29b1d123187c3c7bf38d",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/migrations/0003_deduction_tax_charge_account.py",
+    "lines": 17,
+    "sha256": "53855bd02c400dd8d6f6b49f34a13fb10736aa3f84224172c873f8f7cb540767",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/migrations/0004_alter_salarycategory_sort_order.py",
+    "lines": 18,
+    "sha256": "bc7fafa1262cfeedae255185d5c674d966bbd2c8c07608742dd8432e43398ce3",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/models.py",
+    "lines": 819,
+    "sha256": "d3bb55a034e87c29817c36b68d9a30e82d2dedc8004e88f95766b4b8c93b5204",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/rules.py",
+    "lines": 324,
+    "sha256": "27c74798e8faccb5b122de9e007e54fb0b6d7ae74a1fa05300067fd94b58edc1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/scales.py",
+    "lines": 45,
+    "sha256": "8be376576403cd6860efea3e652028d9a47f3ba27d23dd23f2f4172dbff8c64d",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/screens.py",
+    "lines": 1180,
+    "sha256": "67f64c2042d8a1d04fb3d98d73656452a8ad7fa25aae1f43055aa27eb0fecfd0",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/seeds.py",
+    "lines": 179,
+    "sha256": "a4484e644e511422c512a78467ccdc0e23abad54bed5b67fc5089f2fe4b59ce6",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/services.py",
+    "lines": 624,
+    "sha256": "60c78d28b4b346e205df9ed9de5ee534fa48635c73ac6da719cd2c626e4c55ef",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/brackets.html",
+    "lines": 12,
+    "sha256": "2b704afb315fedc070f4f6f66714dcc384588ead02c5f81532c3bb2b25a2ae57",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/certificate.html",
+    "lines": 7,
+    "sha256": "0a67f76634bdfba275bff8dcff2cd3a317de4f8d3aa4d6a321f9c59c24ca94c2",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/contract_form.html",
+    "lines": 10,
+    "sha256": "b3c16b505f1d7c0f76065aca243b8d689052cfd70b2f21ba1ac4154f2aee99c3",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/dashboard.html",
+    "lines": 16,
+    "sha256": "d8b8dfeb7fb56047a8f300e8b6f6653a2fe5997363c52b5e97b173b994e543f8",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/dossier.html",
+    "lines": 27,
+    "sha256": "14b4570877352e51bda98640aff5e4357b4ebae3498507476b80fbc2d17074d6",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/mission_order.html",
+    "lines": 7,
+    "sha256": "d929c6efebedf259e628b598316da45769d5f15a853dfbb1961ab36dbbe43ca6",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/rule_test.html",
+    "lines": 9,
+    "sha256": "b5fc21bfb8eb1b923012b4dde12a58846cc0364e343a1bf19e3499a7e5baab26",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/settlement.html",
+    "lines": 5,
+    "sha256": "9caaa5ebab7131c37e04b5e885e6a7fbcd4a26dcf8909ac993df0bd060dbdcfa",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/slots.html",
+    "lines": 5,
+    "sha256": "5779603cf7e46394c989e1fed794f39a7fa2cb57fc15e30c21e5b07e97908ff3",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/templates/hr/stop.html",
+    "lines": 4,
+    "sha256": "9a5d19e7fcee64f2f435d4fe6401628631179b5de934380ecc1b66d20a73dfef",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/tests/test_smoke.py",
+    "lines": 71,
+    "sha256": "0a0151b1f30e5828400712dbafd330b181d78666aed386ff3518e8aa7def2993",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/urls.py",
+    "lines": 12,
+    "sha256": "afa2a579422c111e73dab85a44debaeafca4c6493d7674f2936251f1f2234040",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/hr/views.py",
+    "lines": 219,
+    "sha256": "3f0d7c7158468e38cd70be29037701dc74fe5165185600b2b79e68b1670fa8fd",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/apps.py",
+    "lines": 10,
+    "sha256": "e496298c3ae77fa33c98e788d38e9eb03b8e222a35d41b263b599921e05be523",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/backends.py",
+    "lines": 18,
+    "sha256": "3897c63b77228793523f1c67e7edbe3da9edefde57cf96e1dd989284f9d4b2e1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/decorators.py",
+    "lines": 19,
+    "sha256": "a6ddf3a2587477f70d6cae4de9f3e3d7c83039b2aa879309610a5b7a75899fcc",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/forms.py",
+    "lines": 57,
+    "sha256": "d62a3a4c31ad6a76c5dc6520baa58b413e53c3d0892365d2077e6f2f49af0abf",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/middleware.py",
+    "lines": 70,
+    "sha256": "1b2fe19f10876a6a57d5ab6f0af4e3fac0dd03016acdaefd82d46344e6e9374c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/migrations/0001_initial.py",
+    "lines": 250,
+    "sha256": "64d024220055482da047cf66ec4216c3e13976ddf6c860cd220ae51d0772415d",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/migrations/0002_alter_user_language.py",
+    "lines": 18,
+    "sha256": "1d53bc886951901b5efe73e2877e46a1f74523c8bd79db3949f9c7807d19d7d8",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/models.py",
+    "lines": 294,
+    "sha256": "a2e6c7bc3cce14174de1a1d7d660be0260bedee8753d27ff5eb66afbeff349be",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/screens.py",
+    "lines": 200,
+    "sha256": "90a00931df8f8ddab898d37af19d22f48600e958beee8a0f397ceca68db1be2c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/services/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/services/auth.py",
+    "lines": 125,
+    "sha256": "c10e340b2e9c7a60342e99dbe94d616cbdb5bce3a1570fdf1a78cc4fc00634e8",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/services/passwords.py",
+    "lines": 84,
+    "sha256": "aaea6387c0cf2a80c25dd3a0e36a578f38ef7b779747a2cde9cffea81ac32462",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/services/privileges.py",
+    "lines": 218,
+    "sha256": "a48f5d9d73e3926973fe660bd4a40d81abd9c281981cdc6f57f6ade373d62a83",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/services/profiles.py",
+    "lines": 60,
+    "sha256": "587167cb2e2a6b878d2d299581a022d66178c7e945c4c35a766fedf93756ad3f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/services/sessions.py",
+    "lines": 100,
+    "sha256": "6b92cc67e59a5c64107330d1fefb73f46fed5498c0359376c63f66c1a0126f14",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/services/users.py",
+    "lines": 195,
+    "sha256": "03030eda993e05939403f6310110c918ac959722d7d09b7ab64fa15d0bb733f7",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/signals.py",
+    "lines": 28,
+    "sha256": "e42ed6c716634a51bfcd714bdb68927fb4bf177dee20147a175d68fe3d355052",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/_user_extra.html",
+    "lines": 2,
+    "sha256": "2cf7275f3a12782c2f50c456ec5e6231bd13ec8b2d6c3aad5a1551d0d4eab217",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/auth_base.html",
+    "lines": 12,
+    "sha256": "aa69016c420cb36a3dacfd8ee461db8493968912dcc52a65e091d78d64d05477",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/locked.html",
+    "lines": 1,
+    "sha256": "ea16913574b6ce2e944b40f42b6b6e003e20a0737465101e952bb3372f0cc538",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/login.html",
+    "lines": 14,
+    "sha256": "2d31d948c6152a6fa464ae7532ebefe6d1fe17402da5a4b82d6da59b39919d6b",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/password_change.html",
+    "lines": 12,
+    "sha256": "22bc49c5973b9dfe6f9a892cd07b9f38c8d266ce23de713286ea4cf570bbd429",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/privileges.html",
+    "lines": 33,
+    "sha256": "4d1b512301feac7c99672ec146b422417e0a2ccf22fbb4408f5fd7bf001f0028",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/reset_confirm.html",
+    "lines": 13,
+    "sha256": "93757e5e42d55a69af797c6a6caa42c99bdbbc23fd43bd9ec24ac538fa7eba03",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/reset_request.html",
+    "lines": 8,
+    "sha256": "ac3d15af03cd16763463bdb4720c6cbd4e51faa5533b6af2ae2dd84debfcf6af",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/templates/iam/rights.html",
+    "lines": 3,
+    "sha256": "b0516f62b59d6bed5c3aad5118fbcc1d648252730d2815a9398aa7211c00565e",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/tests/test_screens.py",
+    "lines": 73,
+    "sha256": "f2a3319082bdd89c2de40995e4664a1c173cfc25e78a4c24f3a582910ab67975",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/tests/test_security.py",
+    "lines": 131,
+    "sha256": "42c3877d43cf59c013544b6fcb669ce298603638d15393674b7430d2c0106e68",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/urls.py",
+    "lines": 16,
+    "sha256": "48bf8bbe219b0163f9d45dc90233312e999cce3a4c31774212b205bb803ca218",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/iam/views.py",
+    "lines": 150,
+    "sha256": "63dbffd03f0dbafe090b4de872929df5963a7036a15907beb55e89ba7767cfe6",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/apps.py",
+    "lines": 7,
+    "sha256": "f9d36b09e910d365fa3f2e0456a8768099678dad829fd69688e298bcf80118f2",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/forms.py",
+    "lines": 52,
+    "sha256": "389ba6a0788ccb3287c25929c363097a1fe9c16b1e225c6803313aa76aeb7b0c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/management/commands/mail_sync.py",
+    "lines": 16,
+    "sha256": "bf097d8af306fe8e6af078efe4164cde6398eb17ed69a03738055470b1b7bc1c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/migrations/0001_initial.py",
+    "lines": 151,
+    "sha256": "0848436fe0e987024ec4d4d7336d3369f9c1d0317c2b22e1d1da4c9fcc4c1c6d",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/models.py",
+    "lines": 133,
+    "sha256": "e285a438952474f0c5f087cd51c39bd64af506cba0dc4b63c8d508d6eff9f5c7",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/screens.py",
+    "lines": 125,
+    "sha256": "d461d5864333dbbfcfaf3fb4392aff1e8cc45982a1e69508ec17ba1716d6fa95",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/services/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/services/sending.py",
+    "lines": 88,
+    "sha256": "f02f277642677262e2724988d9c9123befdfaca03328df706a0a6e2637629fc9",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/services/servers.py",
+    "lines": 183,
+    "sha256": "74671df550ac7d8d7b3b99e9220081db1078025b39798335235712a4a977a5dc",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/messagerie/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/apps.py",
+    "lines": 8,
+    "sha256": "b2d11b8adaace1608f04db48304938afd8521dff5d24087d9a50f78d2cad1f06",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/engine.py",
+    "lines": 285,
+    "sha256": "445ed9f3f8d5ec337bd65845e80c7ea66a4098fc660975006cfcfc6371c1ae4c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/forms.py",
+    "lines": 65,
+    "sha256": "659d30c3b6c1e96156470e354f33307f6b306c929dba2569e7f1c0fb68fd8736",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/migrations/0001_initial.py",
+    "lines": 259,
+    "sha256": "0ebec9d9db6edaf0b15169d5f951dce355916626fc34024c8ee3bfd7ef161931",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/models.py",
+    "lines": 252,
+    "sha256": "d266ed784429a4ecd0d3cc04c2c7881cc793d565c394c89a2d6fd77a31ab1bcd",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/reports.py",
+    "lines": 232,
+    "sha256": "a37c33ff38e4f5fb2fc6a9aa935d681ad0f29c9a14b44fc8c77b1ad769708686",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/screens.py",
+    "lines": 187,
+    "sha256": "d817a458b32ba856d0fef40434d296d3ed41bd7e6a33ea569d165a859f77a628",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/services.py",
+    "lines": 446,
+    "sha256": "6e4217d31f057e3eb71c86a0952dba4366ef358dfed2db9acf47588416a0a646",
+    "review": "scoped review complete",
+    "audit_start_sha256": "7f93eb47c79776d515492c854bdd089058327685668b64b13b2cf0edb014f76f",
+    "review_scope": "Payment cancellation/invalidation state locks and existing payment validation",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/_payslip_body.html",
+    "lines": 10,
+    "sha256": "d8281dd1e6f6ca24b1f5bd6ad859577c57509b9edbe834d0637890fbc245019b",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/generate.html",
+    "lines": 4,
+    "sha256": "115c5a65ef334b169c7f0aa4a1e15f6dbae744fd6df144842dc1ca611741d76f",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/items.html",
+    "lines": 23,
+    "sha256": "640b870974ccfba64f25cb65f2e381aefb9b72396feefe0fdfa754004607d02c",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/payslip.html",
+    "lines": 1,
+    "sha256": "bd1a4603d131eb14564a795d797d35949cbf33aecaec32f870cf7e735a253fcd",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/payslips_print.html",
+    "lines": 3,
+    "sha256": "0a4530ce7d5a5d2724c5ac2714c4822ed4c19073a6a774a598a7f24879d22749",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/report.html",
+    "lines": 16,
+    "sha256": "d0a4f92be2966b1ee4ae226496ce35b5c2734037f0d1a0f3ff984beca3c7e15b",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/run.html",
+    "lines": 2,
+    "sha256": "88705dace6845dc339c5aa06c46a6f8efaf3ce5960cab3130df2fcff688e8fb8",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/salaries.html",
+    "lines": 28,
+    "sha256": "4952a39fa74b529b1c2adec031209434ddf0eb6b24a67628acbe3539dcb15183",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/schedule.html",
+    "lines": 3,
+    "sha256": "efe8b4770b0cf856785da6406b7740aac08029e1f4c6b2c4438dd5c3c1e48363",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/simulate.html",
+    "lines": 5,
+    "sha256": "727c1e2efbcbd80ad25f4c5c1e5e356c55a54ee6a9062e120a8b703c78cf4fbd",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/templates/payroll/voucher.html",
+    "lines": 7,
+    "sha256": "fe6e1887eefcf5df90d3ef726c7b0acf8fed13fc00fb027b2911c5640665cc9b",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/tests/test_engine.py",
+    "lines": 49,
+    "sha256": "531f4ee9ada8832a0134528d61e0f0384a7bdf415ea11ab3ec22a23a7033a9b8",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/tests/test_flows.py",
+    "lines": 237,
+    "sha256": "4557caaa3ba66046bc596f45994beed04a6b45d5a538c486a40da08ff540406f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/tests/test_payment_replays.py",
+    "lines": 39,
+    "sha256": "64d5f26ea223a1627a2315cff7fa283a72c3aaf24dd99a29930f1545adeb98ef",
+    "review": "scoped review complete",
+    "review_scope": "Both new payroll replay regressions",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/tests/test_review_regressions.py",
+    "lines": 237,
+    "sha256": "9755af7e3d2dc556efab824984bb36bcc744e0a047532cb83cc81ff76dab3397",
+    "review": "scoped review complete",
+    "review_scope": "Existing review regressions, including import and uninstall isolation",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/urls.py",
+    "lines": 15,
+    "sha256": "e28c2e99ca5775c905eff233e827173e9dbfb8d12e14161ee11ae72e5a632f1d",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/payroll/views.py",
+    "lines": 308,
+    "sha256": "3bfcdceaa74c291cc9579f363156d4c29049899b9cd39c122e75846f905a175e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/apps.py",
+    "lines": 7,
+    "sha256": "88be99cbd98914ad93a3215a2ff360c2e3b1c410fd943530031b7284e921968b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/forms.py",
+    "lines": 40,
+    "sha256": "dfb8386e3b0dbe572d29de4bda3e566f89e604a1a69a0bf4fcab519058e8349f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/legacy_catalog.json",
+    "lines": 334,
+    "sha256": "4c44c5166aa301748ee2e4ae15d109580de0aef525c0fa7c56dcdabfbe1f066f",
+    "review": "pending"
+  },
+  {
+    "path": "erp/apps/plateforme/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/manifests.py",
+    "lines": 166,
+    "sha256": "620d02c28e8d0d7f748482088c0809ae4fffb66b17a3c6fe26feb1b9b8a3c95c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/middleware.py",
+    "lines": 26,
+    "sha256": "6b63ad11507b91a62d343672b4391cc119a452070c85a9e93ec66a07d9827efe",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/migrations/0001_initial.py",
+    "lines": 125,
+    "sha256": "5f465d51a163423aa823fabd72826217e821a4b8339f86a010d0bd5aa7e99d21",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/models.py",
+    "lines": 151,
+    "sha256": "28042ef32c73b80d1e39958c444b8c60697c39224da173ddbf9e98bab9b132a1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/screens.py",
+    "lines": 144,
+    "sha256": "896802cd53e177a4a325b11d91db1fae66adc757e55ad9b78f91432b41ce5ebc",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/services/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/services/archive.py",
+    "lines": 68,
+    "sha256": "6275f38262e414f38442b69ba157c13935cd3576d90adbb63525cdfbe7d29908",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/services/backups.py",
+    "lines": 360,
+    "sha256": "3233b86c540b97d4f8daf42f09fd52a76d58e850f2969276007788d4cedce733",
+    "review": "scoped review complete",
+    "audit_start_sha256": "84e47d928ca44c265dc1766cff2f2c0633febc40257776dad6312e457b85de10",
+    "review_scope": "Archive path protections, scoped payload/file handling and restore boundaries",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/services/catalogue.py",
+    "lines": 45,
+    "sha256": "6d11e0662a16980835f5d7710a27a9cfc7df442afecd1892e570aecb324152d1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/services/dashboard.py",
+    "lines": 69,
+    "sha256": "cb2d852fc9c32f0d2755a8ffe6d4462feacb5254741597c8e64d4c6fed728ed1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/services/licences.py",
+    "lines": 60,
+    "sha256": "fc61f3d7377891239051254de2f7c897ce30411c4c3f59e9d0253c96e84db2ae",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/services/maintenance.py",
+    "lines": 87,
+    "sha256": "fd069e41cb490127e1ec591e45c1db096a6430c5481b9cacb5997c62fe0ee553",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/services/modules.py",
+    "lines": 270,
+    "sha256": "82ad009fcafb009059fc26943e4773cc2e32257b8987f78e3ab8c048542a36d4",
+    "review": "scoped review complete",
+    "audit_start_sha256": "cc419c8144d967621f5d6caa7e16aeeef4bc1140333a18f512627e05d2b459d0",
+    "review_scope": "Uninstall tenant isolation; shared catalogue retention",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/templates/plateforme/_backup_extra.html",
+    "lines": 1,
+    "sha256": "6e6fff00aa726a1854ffd8d7b759e993e03273dd5a4b33174d8de9a5f46ef1bd",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/templates/plateforme/backup_import.html",
+    "lines": 3,
+    "sha256": "fe1a9054a33498d62d6734bcfb2e61686f731ff678fdf681aa20a23fb4a89c60",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/templates/plateforme/dashboard.html",
+    "lines": 27,
+    "sha256": "19ae96e67d93093e504fa0693cac6b71722256ee1a6d99c03e1bafa45c875bf4",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/templates/plateforme/module_catalog.html",
+    "lines": 2,
+    "sha256": "93744844cf66147831209fc97c10a0d85694fdfbb0d7ab362ddeae1667a75807",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/templates/plateforme/module_config.html",
+    "lines": 3,
+    "sha256": "37e3641e1561341763de846824270c6a6a6f6dd24912e5f73e0a649597507f5a",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/templates/plateforme/module_install.html",
+    "lines": 13,
+    "sha256": "8565280bfe5fffe68e0c04f2e5ad9750527f501386dd9d7f29995d214c4fb452",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/templates/plateforme/modules.html",
+    "lines": 17,
+    "sha256": "58d4d0f0bc5b666446ef9ca0ee4b5a7a428a47dc348374264f60d36bef431ef1",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/tests/test_platform.py",
+    "lines": 110,
+    "sha256": "254fedd7faaf5735612fab97f55afdffb8b04560f6035d10902480f280a95e39",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/urls.py",
+    "lines": 15,
+    "sha256": "201a340541bafb683360e72779e095a04fce5f21924174bee154cbc6e4006a60",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/plateforme/views.py",
+    "lines": 126,
+    "sha256": "1a65b623c49923c48990bf4826f752504053887f6a8699fb828da8200ead5f0b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/apps.py",
+    "lines": 7,
+    "sha256": "41c83f33186c5df9476b856fe35db983db75fae748baf4599777d1d7dcfa3680",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/migrations/0001_initial.py",
+    "lines": 148,
+    "sha256": "2c0c7cffb65338438c45596d49676efc4a289b3ad96a79941be615842ce5d0a9",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/models.py",
+    "lines": 131,
+    "sha256": "04acd8686ab5df8a0d8527530912ea452a6b49035b0c1047d29c89f6445710dc",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/screens.py",
+    "lines": 145,
+    "sha256": "3a67890ec87bc4cdef8a9bce52f2be25728f341df4a8d16cd8b2f47dcfd96b79",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/services.py",
+    "lines": 193,
+    "sha256": "4df118dc6041acb95c06cc3aeb80833665b38a593b5b3df5b080b78a785ba2e8",
+    "review": "scoped review complete",
+    "audit_start_sha256": "e5dbfc92204caf3f5213c2af6ce8b54d4168a007b296af5df1e1d9c55f8d010a",
+    "review_scope": "Encoded SMS segment counting and concurrent credit update",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/templates/sms/account.html",
+    "lines": 17,
+    "sha256": "e785b52b7022f3534ed0d17df4713e7d91b0fb4529128f497f5c13ef0e1c3981",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/templates/sms/send.html",
+    "lines": 13,
+    "sha256": "7c738694660370d5f6cb6aab48a2bd43977a2bf911e7b2dc920cbff6a036ac5d",
+    "review": "scoped review complete",
+    "audit_start_sha256": "20d9e840e9efb3807f4872837fc273b9fd6786109671b3a356f06b537f770898",
+    "review_scope": "Inline encoded-segment counter; four executed JavaScript cases",
+    "review_date": "2026-12-02",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/urls.py",
+    "lines": 7,
+    "sha256": "e4e7986eec275b9871de77f19ff94c897d88f42603a54ad5c76f575793019df4",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sms/views.py",
+    "lines": 85,
+    "sha256": "5da8d52626bd993affc384a623dd7d72ddacbad6350183455d17ef3b75f6d5a5",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/apps.py",
+    "lines": 7,
+    "sha256": "92bd5bfb36ce46933e6bbfcd0580e6ba0735aa66fe3c2dec956a533b503a007c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/reports.py",
+    "lines": 200,
+    "sha256": "d45a5d48254686d86981554574cac7f096dcedb6b0b73f4467740e9cd8a30bfe",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/templates/stats/dashboard.html",
+    "lines": 16,
+    "sha256": "8e04ed366a89b3352b52e7e335b97bd04e08fe04e4f32b06266ea8291ff2df99",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/templates/stats/report.html",
+    "lines": 9,
+    "sha256": "0d9b5cabd9b3002b635c9a49f79dc46c7c569ff74a2ce2135c1befa4fba03c83",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/urls.py",
+    "lines": 6,
+    "sha256": "225df4af042da91c1737a26410f5eac08864641234ee99343c1ec9f8c017951a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/stats/views.py",
+    "lines": 122,
+    "sha256": "dbd21ed867b281626285da11a7b979d1a4d810104d69bdce7372dc01d9ca1ba1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/apply.py",
+    "lines": 184,
+    "sha256": "cc3abb5bbeb6089dacb4a73f91c364183e51d15870e25926a37974ffe305f888",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/apps.py",
+    "lines": 13,
+    "sha256": "98611c23fd8e10e6d402a33859513a40a7f87cfbdd78117fa40bf6e7c56b9641",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/capture.py",
+    "lines": 189,
+    "sha256": "569dcbf84f90c6be226c7d27f46219c28f6c0ee493d4f1b758603f40cbede8df",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/client.py",
+    "lines": 18,
+    "sha256": "553db4852e386f7c8c3242576d2aca9d523133c4e75425cf54fc28a21cab65e7",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/guard.py",
+    "lines": 45,
+    "sha256": "b657ff2c96d373cc3858dbc2da275551d5ed88a5b7b8a6bf4bc763f4b064a15f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/management/commands/bootstrap_from_master.py",
+    "lines": 15,
+    "sha256": "85023fa02ba2ff6c7512c1a6e1b860a49909edad7148d4ad30c1cdcf572f602b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/management/commands/sync_loop.py",
+    "lines": 18,
+    "sha256": "0b61df720db6977110aca4f716ffbe008292e290f45c05109a96decdddba1f31",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/management/commands/sync_once.py",
+    "lines": 18,
+    "sha256": "da8e6f87343967483c10b43df3a451c798559abc79320daf7474103030efd379",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/membership.py",
+    "lines": 88,
+    "sha256": "ba3fbcb293c0afb11c85042f42fef0517b89c298c1621a4ae620663be7acaa2a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/migrations/0001_initial.py",
+    "lines": 123,
+    "sha256": "596fc1be905ce0dfa9a9afef50a65fe9ebe24c1efdec867f145fcddc4fd37bee",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/models.py",
+    "lines": 142,
+    "sha256": "8f0c0aebaec4be6fdef5d665ef3c21b9378f39ca1870315149585bc5cf94e2ae",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/presence.py",
+    "lines": 20,
+    "sha256": "b4c32d8db7250653c4d3a31fa05867cd6ba47679f5eaa6278614cf023fc25b2a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/registrations.py",
+    "lines": 32,
+    "sha256": "5d06ee27f766d820c336b0b41582d50211fbe59c4e17c77b3474f9d6288badc1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/registry.py",
+    "lines": 50,
+    "sha256": "b08f746b517982eed8557c34b430d9bb7bb02f4d755e2f4d1f8e5cfebf2ac61f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/schema.py",
+    "lines": 18,
+    "sha256": "8f183e22d7243f05d68fb6980297bc5ecb093550e1fab9b630fd714cda97757c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/serializers.py",
+    "lines": 11,
+    "sha256": "2593a279b390fc19238c5b810e756bff811451462c6612a98b2ef905d9eaee40",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/services.py",
+    "lines": 210,
+    "sha256": "426d9b3e0f6e9fb018e5d90255f038110172b460e53f45c75ecb4f7636e2a30a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/snapshot.py",
+    "lines": 65,
+    "sha256": "b394efe386ae6f39bddef65d4fd9be5941ac5f4639f6c86b19c9ad9ed74128a4",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/templates/sync/replication.html",
+    "lines": 17,
+    "sha256": "5e9366ff35fa65abadbf83b7398a14f6368bdf3826fe5819d5f9249ead88fbdb",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/tests/test_sync.py",
+    "lines": 43,
+    "sha256": "40d88fc7f8b2c4c55a54a4c0bf5a88edd4f00ea11a98e3292e13f3d2906dc57f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/ui_views.py",
+    "lines": 64,
+    "sha256": "77244c56e0ff2e2a4ec3c59c1fd5f8be5d887f84d9f3253e5cc2870e78d448f0",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/urls.py",
+    "lines": 14,
+    "sha256": "0139e92eb1c90098d0e2be729017e578224bfbe7b5594a8f3348691c895afe44",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/sync/views.py",
+    "lines": 143,
+    "sha256": "ef60447bc8639696cdf98fb7b49d52717d12fe930313b6ebf1e83ca0275c0727",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/apps.py",
+    "lines": 7,
+    "sha256": "72750d14fdc0b2ac3041912124a68d7fd9d3137b358110176e5d72b012976b48",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/migrations/0001_initial.py",
+    "lines": 109,
+    "sha256": "cf16f9fd104a17d64a06678e6bb452fd0c3d5fca2e649ea30e2005f773998730",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/migrations/0002_initial.py",
+    "lines": 126,
+    "sha256": "43a9e2d1d31836f0b82a70d4d1430360271093d7378ab1a4140c83a5370b9185",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/models.py",
+    "lines": 129,
+    "sha256": "88658130fe102ae5026a53b47122bfe9977ba9f3831cb165e42ee5374a93924a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/screens.py",
+    "lines": 212,
+    "sha256": "b8766059215200fb954cad24c9a718d3fa626fdad3f6016252f652c9597ae24e",
+    "review": "scoped review complete",
+    "audit_start_sha256": "0de29cd302a8ac006cadf7112686530bd5a6f54f9a71f0488415d4445170b7d0",
+    "review_scope": "Loyalty POST wrappers and customer-history read permission",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/services.py",
+    "lines": 323,
+    "sha256": "82f966ceef0c8fa7b0544ac609f8ea2fff2b2b51c62b69abac6c891cd0983371",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/templates/ticketing/_ticket_extra.html",
+    "lines": 2,
+    "sha256": "be7c36c402461b66d9e4c32bb0a2e02a36ed5b43a2f797ed83d7dbf5f055b2aa",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/templates/ticketing/change.html",
+    "lines": 3,
+    "sha256": "ef9c790a3861831c974bcdae4b9be435e66aeb6ee586eacfabefc84200bc1f00",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/templates/ticketing/history.html",
+    "lines": 3,
+    "sha256": "c9883914e4ac3b56e3c0fa869612afa25cf2c68887366eebf6119651fbddf1e6",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/templates/ticketing/sale.html",
+    "lines": 50,
+    "sha256": "8349952ecc1dcdada290b6c5b1be09593f62eb9bc730225dca4a36bac70bd6a5",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/templates/ticketing/ticket_print.html",
+    "lines": 8,
+    "sha256": "96be8548cb57afcb8cf2a43d847f1ab49a7e4f684898849d16241a9fd95c966b",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/urls.py",
+    "lines": 13,
+    "sha256": "5e9fa4487f30283fec7834d8bbf6c385fc9ca22f83532b0c640ca2632153ec19",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ticketing/views.py",
+    "lines": 143,
+    "sha256": "283d7489ddba86c8fd80bbccb32f49c294ea5e29b3b4b8328a8900124497359f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/apps.py",
+    "lines": 7,
+    "sha256": "fdf0a366bf4180b758ceaf9efff95f7cc476bd413e3c0c5b2d992066aec9230c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/forms.py",
+    "lines": 234,
+    "sha256": "4cbdf2016fc74282d8bbc09b64f4b0bb9e4dfe3ce891732c08ab731406f4c044",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/management/commands/booking_tick.py",
+    "lines": 36,
+    "sha256": "e568ba148c955d818f7a520996ff5bb41814c7e5be2e30ceac3839e67539f11a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/management/commands/enable_booking.py",
+    "lines": 41,
+    "sha256": "ea04811e79117d30aa7998f59ed5fede3e99d8cc069ca3649344ee504189e5be",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/manifest.py",
+    "lines": 68,
+    "sha256": "b6fab0c17b04a81af06f22e11a2840f601778525de575747f7e37bac2615ecd6",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/migrations/0001_initial.py",
+    "lines": 340,
+    "sha256": "22b05ffc4381ecaa7d7400c329748b40b06cfbb6c123f4f71372ac16b496f20a",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/models.py",
+    "lines": 296,
+    "sha256": "fe10135d0f9aad076fc991f3ff2a27b9cea88bb70c2cbf7491fed5c05606443e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/scope.py",
+    "lines": 15,
+    "sha256": "84215f7e13337fa352766a53af0ca2af4df9ebc8e9dead185fb4fbfa268706a2",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/screens.py",
+    "lines": 321,
+    "sha256": "6efb7f9ee72845136fbfc480b3cf3fb84bf8e5e23eea2274f3fa2391d2d210b5",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/seeds.py",
+    "lines": 36,
+    "sha256": "b765503911947d94dd5115a6ed084ec9d00c4dc05abb882524ec356a82d530d7",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/services.py",
+    "lines": 174,
+    "sha256": "3460392f1bd6d9255b3e34714f1655ef77d19359675126a7905bf40dccc1f742",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/templates/transport/route_form.html",
+    "lines": 3,
+    "sha256": "73158508b9c77c2d6955390b78c3a5283211d39a2ecb72cf278aa5b572e4b0fe",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/templates/transport/seat_editor.html",
+    "lines": 21,
+    "sha256": "7eaf69069075c8610355515ec1605042fa780be47799408eb34509990ead1db3",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/templates/transport/settings.html",
+    "lines": 10,
+    "sha256": "d4a5975d12101a7ef903d82311d9233a7c1839c516534a8f7771865ac6164624",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/tests/test_flows.py",
+    "lines": 258,
+    "sha256": "54397307a3be9251b1ac8a61e81ff02de2ab71f04382ae0ac9ee3734a4a99730",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/tests/test_integrity_review.py",
+    "lines": 228,
+    "sha256": "4d6cc6f13cca7e9c9bbd56157b5c9eb8cd5beff7b73cc2fd5f33e68145e4dd1f",
+    "review": "scoped review complete",
+    "review_scope": "Transport financial replay, permissions and SMS regressions",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/tests/test_qa_regressions.py",
+    "lines": 62,
+    "sha256": "ab92e538a2f3ace0d8cdc61750330f7f9726cc6a6daa3c059734f1d3f9b37558",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/tests/test_smoke.py",
+    "lines": 50,
+    "sha256": "e210ce84bee5c5009c0f2ff3504c0415d1f60b3ca1396c5964d62812b11be061",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/urls.py",
+    "lines": 8,
+    "sha256": "43d184873eec988e25de6b34ded16d428a6a42ae1fe9183a8e1eb997bc4267da",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/transport/views.py",
+    "lines": 43,
+    "sha256": "7ff6af05188b7a564b404249336e1478c14dbf336005eaf85f7c5025362ea18b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/apps.py",
+    "lines": 7,
+    "sha256": "0c17a8f055b868163e6638af7514d7c34fd7adb3359d2dd040d7d07fc90c22ae",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/migrations/0001_initial.py",
+    "lines": 158,
+    "sha256": "f6a1beb34098efa22f87d2a64ce7bf345566c2da921161440a394760f3484046",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/migrations/0002_initial.py",
+    "lines": 155,
+    "sha256": "2af849153930a26d691380e58695d12cc2c14d61aa4656467aed21d9c13260d5",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/migrations/0003_alter_operation_group_alter_operation_source.py",
+    "lines": 23,
+    "sha256": "80b331660bcb8e0787c3e25234e9a18743294726284d34938ae1bc3e71d72b2e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/migrations/0004_treasury_account_number_treasury_account_type_and_more.py",
+    "lines": 103,
+    "sha256": "efd3ea604a978ec56c2b7a851c84a12cb08d940c61968f0d9390a8c4618a7caa",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/migrations/0005_alter_explanationrequest_addressed_to_and_more.py",
+    "lines": 32,
+    "sha256": "e1e20dd4e7a53bd3aba3ec440028d5ab351c0aa12be8add99e157de6aeb441d1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/models.py",
+    "lines": 199,
+    "sha256": "8dc73acddc25e8c615aabdf1f2696b6de2cf6d5ed0d494e5d290dc2fee5a00f2",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/screens.py",
+    "lines": 350,
+    "sha256": "b52359aa507c47903aff2a3bd0bd88b7156d7c9eb8768fadb94a89fd3c937a81",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/services.py",
+    "lines": 282,
+    "sha256": "8868d1c2e1e7321b4fb0d1bdbb79b52dd1f96dac5d4b167ab3c7d3cec3c10f7e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/templates/treasury/journal.html",
+    "lines": 7,
+    "sha256": "245492c6fe24e92403578850bd514ffa7cadf9af4bacd72e28e793564802ff13",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/templates/treasury/till.html",
+    "lines": 20,
+    "sha256": "3c23595d26d8b7990231d5f380834082fba88de713707b367a23e5b3c9a238d7",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/urls.py",
+    "lines": 6,
+    "sha256": "df92b1f3e5b209855e75a884336371d4dd5461e042a16ee211124b6280787127",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/treasury/views.py",
+    "lines": 49,
+    "sha256": "c3e9793e7598d7f100c45b2c83517ab4adde781d763c84a07695c8cd71f9973b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/apps.py",
+    "lines": 7,
+    "sha256": "ea176cf9e45fe6d73f57509ece5bf78806c91f8f3bcd7dfa9d4dfd073647c372",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/forms.py",
+    "lines": 107,
+    "sha256": "67431b16640bc22983de78727e1cf63282e19f5d765f7737add8bc54d11578ac",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/migrations/0001_initial.py",
+    "lines": 193,
+    "sha256": "0b0a168ffadb6356afd846525bdea797e2c5c24c48df3086a84d250eb09f1dd2",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/migrations/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/models.py",
+    "lines": 184,
+    "sha256": "d49745106d755817a022cdace88f3eac68489ef909663137ca7dc80bf403b5f5",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/screens.py",
+    "lines": 291,
+    "sha256": "d03392c791e08f2c0f96024893100f75d0afaeb8edc5d48ff966302bd3df11e1",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/services.py",
+    "lines": 568,
+    "sha256": "9d783f36025a93ee35fb0eef21d2600d36a14bfa47600bffc4badff64073c48f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/_seatmap.html",
+    "lines": 2,
+    "sha256": "fce663a0275f78be62418adec71b51a7d63a96dbc73268fd5dd6a77f3d59b5c9",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/_trip_extra.html",
+    "lines": 2,
+    "sha256": "6548843dc8570bc525ba07e8e7774ee4d1b808ad5c4da8d1564de155cf232333",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/control.html",
+    "lines": 18,
+    "sha256": "779527d883b49aa6f602daeaf8d550c0b830b46ab406e3f17e52ebab4bb4c160",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/generate.html",
+    "lines": 4,
+    "sha256": "974ce087a7bbe10107cccc96b04e7f654abe08ee0c615afa645e17f1efa37333",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/latecomers.html",
+    "lines": 4,
+    "sha256": "a5e9c4861453bbd01e7c136edad830b26db123af4c005592dc68dc10411873be",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/ledger.html",
+    "lines": 5,
+    "sha256": "979fa4049384e8c958a0b193ad822811bc170146324eca4c8f26d2180b7861ec",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/manifest.html",
+    "lines": 4,
+    "sha256": "4d440e3a81a9f8d9f51b8341ab69eae7d585b69f7cc7a470b280a69e83686aa4",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/seats.html",
+    "lines": 3,
+    "sha256": "088cd6e0eaf386f245ba78180749fa0f2feb765f01e0ba2dec16403732ed4ba8",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/templates/trips/transfer.html",
+    "lines": 7,
+    "sha256": "34c265d5d156d26775141aee905de4e88274f284d4f3ef3df0202d0e98ee5c03",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/urls.py",
+    "lines": 6,
+    "sha256": "565cbcd1980c63e681934a0203f2320601f0cb7b663a8ccdb6c239de7bff9b52",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/trips/views.py",
+    "lines": 56,
+    "sha256": "ed4cd19644415adcc8e389565d80892b50deb358b06ed9ff3d2d41faa647f652",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/apps.py",
+    "lines": 7,
+    "sha256": "cb99884843b75a96b4b8d50f1ea8fa0bd2a2faebe55aa3429daaa1be6eefbe2f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/context_processors.py",
+    "lines": 88,
+    "sha256": "bd0aab55531db0d66caa96befaf1d44ead1dc289fdf6c05ac765e4efb54b908c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/crud.py",
+    "lines": 592,
+    "sha256": "b36c4947485606d2029e1a5af11a2eb33eea4e8e59179993d91af311b354268e",
+    "review": "scoped review complete",
+    "audit_start_sha256": "4a3c64948afc123705fefd3f941d38e6160d9b873a1490a0ed5372e3bd44d615",
+    "review_scope": "Shared CRUD permission, object scope, form/transition/bulk boundaries",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/forms.py",
+    "lines": 66,
+    "sha256": "a76fcd1e23235767c462a5390819818a6ebcd680e333a1c4677ed901a655c42c",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/i18n.py",
+    "lines": 363,
+    "sha256": "eedda5f7783e496d227987c2b4d0c567e4ea13d3f9aa0b9776dff3c21a20bf05",
+    "review": "scoped review complete",
+    "review_scope": "Translation matching, context and document/UI language handling",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/i18n_middleware.py",
+    "lines": 70,
+    "sha256": "b1b1af5962ca52b29c060cdd58d7fe3be27e59086e6da47192b749001eb474f8",
+    "review": "scoped review complete",
+    "review_scope": "Language preference and HTML/JSON/CSV response boundaries",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/management/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/management/commands/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/management/commands/i18n_collect.py",
+    "lines": 171,
+    "sha256": "278b4ad85917e76c00c4016cec1a87a7307280ba7812c79011ad7512e495af4b",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/registry.py",
+    "lines": 410,
+    "sha256": "5bacac970603abd066b860d42b3f0f61aa77855ef036d4863d9b2e2506c8ac6e",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/static/ui/app.css",
+    "lines": 905,
+    "sha256": "091bd5066bfd916fcb1812711f8ce49ed128c2cf58ef54e59dd8157632a248ed",
+    "review": "pending"
+  },
+  {
+    "path": "erp/apps/ui/static/ui/ui.js",
+    "lines": 435,
+    "sha256": "d4e3660b712950626750bde33365ec528adade8afb60ae0f2cfca1633c9c0955",
+    "review": "pending"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/403.html",
+    "lines": 1,
+    "sha256": "7043406ec1c976404fc58f4a8966e67a6a83a5413695d77a95be65ea09d51d93",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/404.html",
+    "lines": 1,
+    "sha256": "1d79a8602cbbbd19741972d24f40f18b857ce16e83d744a319b81a398b958c0e",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/_menu.html",
+    "lines": 1,
+    "sha256": "bb1523333e5f361eed36c0a7a266d1a48c8b81d7215f02286daaee60a96fcf15",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/_ph.html",
+    "lines": 1,
+    "sha256": "794a3a9e60340b0565f6cc68578c423e6788e5335e641053432b6b493aca64e2",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/base.html",
+    "lines": 64,
+    "sha256": "5eff4e90675a22e3c773ef6b7298a6d7be889c6d4a27b8a17eb405e4f9910e37",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/crud/_calc.html",
+    "lines": 1,
+    "sha256": "46716b53ca236f1862aa5c7976e818436c2980ce952ed731d3d05a1dd96db699",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/crud/_cell.html",
+    "lines": 1,
+    "sha256": "03d67a6305072fa0fbd2772335229e2fa5ccbf471acb9f7020913db4fe35b3d3",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/crud/detail.html",
+    "lines": 19,
+    "sha256": "ad6a6ee46e94687de758fc6cff55c6ecf47d583105c59c70de9bcc1ac13e9d24",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/crud/form.html",
+    "lines": 18,
+    "sha256": "b48f513225dd13c8f66decdf39be9315c5a62ece48b8e3eaba742c26158503a4",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/crud/list.html",
+    "lines": 35,
+    "sha256": "9d2970aedcb5ef083f47e3c46d1e5428d4d9b2620f2fdfdd0690480e2211804f",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/maintenance.html",
+    "lines": 1,
+    "sha256": "7fd18a80e328c46db0a94ae8be5fc912b5650a3ac75e2d5217caf46a607f3809",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templates/ui/notifications.html",
+    "lines": 1,
+    "sha256": "e590e3ab0acc00bf9bf5437fce234cef4846b2c8c9ca8f03130c6607299cdde6",
+    "review": "pending",
+    "syntax_validation": "Django template compilation passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templatetags/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/templatetags/ui.py",
+    "lines": 405,
+    "sha256": "52e4289a90a0f2bf75a0319727266bc4fbcabf9c7321d82303748ba81f953eb0",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/tests/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/tests/test_e2e_regressions.py",
+    "lines": 125,
+    "sha256": "f5958714e65bcca39bb9f055721be74c49e3f2496407947092f2c21949e2d8fb",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/tests/test_i18n.py",
+    "lines": 168,
+    "sha256": "9713107e8d7a2f08959446174c21584306db1c3e1a2c0f8a784fc19453bccc62",
+    "review": "scoped review complete",
+    "audit_start_sha256": "f07224e5731a64aa14064a779ca62bd64673941952f146c872e209d6343b734d",
+    "review_scope": "Existing locale tests plus complete DIPE singular/plural warning",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/tests/test_qa_regressions.py",
+    "lines": 70,
+    "sha256": "5c4997bd32827c2bdbe8acd396cf0dd0f1f1ac54a17f8fc101ca1d8d6effebad",
+    "review": "scoped review complete",
+    "review_scope": "Original six QA regression cases",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/tests/test_review_security.py",
+    "lines": 71,
+    "sha256": "3e96ed2bda07bd54c2aa578124ef7411ee0b16c6e13c37a3b6ccf15af5f6178d",
+    "review": "scoped review complete",
+    "review_scope": "Shared request and attachment security regressions",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/urls.py",
+    "lines": 13,
+    "sha256": "c09d8984aa66b5c74821650b20a4cc2d96e23c76597ced93f239335e79bfd740",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/apps/ui/views.py",
+    "lines": 166,
+    "sha256": "e25404bf800b452e57e43efeaff47a037a70c58808af2ff5e5de1d7c4a7ef8f9",
+    "review": "scoped review complete",
+    "audit_start_sha256": "152b1ab709379db24f0c11007aeaa909ea63e0305fccdd5ddb4e45dd5835211c",
+    "review_scope": "Palette translation, attachment parent authorization and language redirects",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/asgi.py",
+    "lines": 5,
+    "sha256": "165a7cb0cf00fbe276513c1941ea57ca7eacabc802db562ff7d0df3eee82a5fe",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/settings/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/settings/base.py",
+    "lines": 204,
+    "sha256": "23cc5cb53672ac2b92de9b9cf67f055da24988b74923979cc5489d2ac90341da",
+    "review": "scoped review complete",
+    "review_scope": "App/middleware configuration, production defaults and file roots",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/settings/local.py",
+    "lines": 5,
+    "sha256": "4fa828e1d9e806b6512001dacc736e0a56fc9dd9e81ccc78d2edb715d785a7f5",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/settings/production.py",
+    "lines": 12,
+    "sha256": "6a33248bc9b23fab20065b30b873fd2d70bb7399a1a6ca416f20440de76c4ea9",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/settings/test.py",
+    "lines": 14,
+    "sha256": "7bde7ac11be0cc01d69fe6b534c2f5cdec82081398734ad00cff4caa75ab37a8",
+    "review": "scoped review complete",
+    "review_scope": "Isolated in-memory test database and temporary file roots",
+    "review_date": "2026-12-02",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/urls.py",
+    "lines": 71,
+    "sha256": "75ae5aafe297c13d9a596d9cb5453ac75774ccab96a6c2351d714e77d8a1db64",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/config/wsgi.py",
+    "lines": 5,
+    "sha256": "20bf4d052f6d901299b0a69b2399ff99c7d6cdeedbe43b872d4019300cf53726",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/locale/en.json",
+    "lines": 4541,
+    "sha256": "86fe71002291c8932b774c887a38967aca2907cc77456475431c0d023735fffe",
+    "review": "scoped review complete",
+    "review_scope": "298 literal audit probes and complete DIPE-warning patterns",
+    "review_date": "2026-12-02"
+  },
+  {
+    "path": "erp/tests_support/__init__.py",
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/tests_support/accounting.py",
+    "lines": 26,
+    "sha256": "151a407415824f20f1cae375d8e5729551889f4190b7a5d0a0c6a148de96eb38",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/tests_support/booking.py",
+    "lines": 52,
+    "sha256": "88f56c066c6d52aaa8bf3327ac17fb4f6befacfaacb5d13958765e42b5aab546",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/tests_support/business.py",
+    "lines": 42,
+    "sha256": "723e4315bc562a79b95fa2557122822ef2af94b88d1d9e465473980f6cfaedaa",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/tests_support/demo.json",
+    "lines": 3427,
+    "sha256": "b821e1784d4b1068b112694f0104368e904b8bd0f1d1910a104185d062759633",
+    "review": "pending"
+  },
+  {
+    "path": "erp/tests_support/demo_seed.py",
+    "lines": 275,
+    "sha256": "5409462d4f78135f9fa2e866a0fbe49ef7c16947206318c0ff43aee9fe46eb6f",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  },
+  {
+    "path": "erp/tests_support/hr.py",
+    "lines": 33,
+    "sha256": "ae6001a1b80b0fef3cbd7d47e03c14ff014e4bedfc15dda914bf47faaffc46e3",
+    "review": "pending",
+    "syntax_validation": "AST parse passed 2026-12-02"
+  }
+]

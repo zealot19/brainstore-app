@@ -36,9 +36,14 @@ def profile(request):
     if request.method == "POST":
         what = request.POST.get("what")
         if what == "prefs":
-            u.language = request.POST.get("language", u.language)
-            u.preferred_module = request.POST.get("preferred_module", "")
-            u.timezone = request.POST.get("timezone", "")
+            language = request.POST.get("language", u.language)
+            module = request.POST.get("preferred_module", "")
+            tz = request.POST.get("timezone", "")
+            if (language not in dict(LANGUAGES) or (tz and tz not in dict(TIMEZONES))
+                    or (module and not InstalledModule.objects.filter(company=u.company, code=module).exclude(
+                        status=InstalledModule.UNINSTALLED).exists())):
+                return fail(request, "Préférences invalides", reverse("espace:profile"), status=422)
+            u.language, u.preferred_module, u.timezone = language, module, tz
             u.save(update_fields=["language", "preferred_module", "timezone"])
             return done(request, reverse("espace:profile"), "Préférences enregistrées")
         if what == "signature":
@@ -99,7 +104,9 @@ def _items(user, folder, q=""):
 def _message(user, mid):
     if not mid:
         return None
-    kind, pk = mid[0], mid[1:]
+    kind, pk = mid[0], uid(mid[1:])
+    if pk is None or kind not in ("m", "i"):
+        return None
     if kind == "m":
         m = MailMessage.objects.filter(pk=pk, account__user=user).first()
         if m is None:
@@ -111,7 +118,8 @@ def _message(user, mid):
                 "cc": m.cc_addrs, "bcc": m.bcc_addrs, "at": m.sent_at, "body": m.body or m.snippet,
                 "draft": m.folder == "DRAFTS", "account": str(m.account_id),
                 "attachments": [a.file_name for a in m.attachments.all()]}
-    m = InternalMessage.objects.filter(pk=pk).filter(Q(sender=user) | Q(recipients__user=user)).distinct().first()
+    m = InternalMessage.objects.filter(pk=pk).filter(
+        Q(sender=user) | Q(recipients__user=user, is_draft=False, recipients__deleted_at__isnull=True)).distinct().first()
     if m is None:
         return None
     InternalRecipient.objects.filter(message=m, user=user, read_at__isnull=True).update(read_at=timezone.now())
@@ -192,9 +200,9 @@ def _drop_draft(user, mid):
     if not mid:
         return
     if mid.startswith("m"):
-        MailMessage.objects.filter(pk=mid[1:], account__user=user, folder="DRAFTS").delete()
+        MailMessage.objects.filter(pk=uid(mid[1:]), account__user=user, folder="DRAFTS").delete()
     elif mid.startswith("i"):
-        InternalMessage.objects.filter(pk=mid[1:], sender=user, is_draft=True).delete()
+        InternalMessage.objects.filter(pk=uid(mid[1:]), sender=user, is_draft=True).delete()
 
 
 @login_required
@@ -202,9 +210,9 @@ def _drop_draft(user, mid):
 def mail_delete(request, mid):
     u = request.user
     if mid.startswith("m"):
-        MailMessage.objects.filter(pk=mid[1:], account__user=u).delete()
+        MailMessage.objects.filter(pk=uid(mid[1:]), account__user=u).delete()
     else:
-        m = InternalMessage.objects.filter(pk=mid[1:]).first()
+        m = InternalMessage.objects.filter(pk=uid(mid[1:])).first()
         if m is not None:
             if m.sender_id == u.pk:
                 if m.is_draft:
@@ -244,8 +252,12 @@ def calendar(request):
         day = date.fromisoformat(request.GET.get("day", "")) if request.GET.get("day") else today
     except ValueError:
         day = today
-    y, m = int(request.GET.get("y", day.year)), int(request.GET.get("m", day.month))
-    if not 1 <= m <= 12:
+    try:
+        y, m = int(request.GET.get("y", day.year)), int(request.GET.get("m", day.month))
+    except (ValueError, TypeError):
+        y, m = today.year, today.month
+    # The grid and navigation need dates on both sides of the selected month.
+    if not (2 <= y <= 9998 and 1 <= m <= 12):
         y, m = today.year, today.month
     first = date(y, m, 1)
     start = first - timedelta(days=first.weekday())
@@ -304,3 +316,83 @@ def task_delete(request, pk):
     d = t.due_date
     t.soft_delete()
     return done(request, reverse("espace:calendar") + f"?day={d}", "Tâche supprimée", "trash")
+
+
+# ─── Mes bulletins, Mes congés (libre-service RH) ───────────────────────────
+def my_person(user):
+    """Fiche RH de l'utilisateur : lien explicite, sinon matricule, sinon e-mail professionnel (s'il est unique)."""
+    from apps.hr.models import Person
+    qs = Person.objects.filter(company=user.company)
+    if user.person_id:
+        p = qs.filter(pk=user.person_id).first()
+        if p:
+            return p
+    if user.employee_no.strip():
+        p = qs.filter(matricule__iexact=user.employee_no.strip()).first()
+        if p:
+            return p
+    same = list(qs.filter(email__iexact=user.work_email)[:2]) if user.work_email else []
+    return same[0] if len(same) == 1 else None
+
+
+@login_required
+def my_payslips(request):
+    from apps.payroll.models import Payslip
+    p = my_person(request.user)
+    rows = (Payslip.objects.filter(company=request.company, person=p, status__in=[Payslip.VALIDATED, Payslip.CLOSED])
+            .select_related("period").order_by("-period__period") if p else [])
+    return render(request, "espace/my_payslips.html", {"person": p, "rows": rows})
+
+
+@login_required
+def my_payslip(request, pk):
+    from apps.hr.services import settings_for
+    from apps.payroll.models import Payslip
+    from apps.payroll.views import year_to_date
+    p = my_person(request.user)
+    ps = get_object_or_404(Payslip.objects.select_related("person", "contract", "position", "branch", "category", "grade",
+                                                          "period", "contract_type"),
+                           company=request.company, person=p, pk=pk, status__in=[Payslip.VALIDATED, Payslip.CLOSED])
+    if not is_fetch(request):
+        return redirect(reverse("espace:my_payslips") + f"?open={request.get_full_path()}")
+    lines = list(ps.lines.all())
+    return render(request, "payroll/payslip.html", {
+        "ps": ps, "gains": [l for l in lines if l.section == "GAIN"],
+        "deds": sorted((l for l in lines if l.section in ("DEDUCTION", "CHARGE")), key=lambda l: l.sort_order),
+        "company": request.company, "settings": settings_for(request.company), "ytd": year_to_date(ps), "print_all": False})
+
+
+@login_required
+def my_leaves(request):
+    from apps.hr import services as hrs
+    from apps.hr.models import LEAVE_TYPES, LeaveRequest
+    p = my_person(request.user)
+    contract = p.contracts.filter(status="ACTIVE").order_by("-hired_on").first() if p else None
+    if request.method == "POST":
+        if contract is None:
+            return fail(request, "Aucun contrat actif relié à votre compte : adressez-vous aux RH", reverse("espace:my_leaves"))
+        from apps.payroll.services import current_key
+        P = request.POST
+        try:
+            start, end = date.fromisoformat(P.get("start_date", "")), date.fromisoformat(P.get("end_date", ""))
+        except ValueError:
+            return fail(request, "Dates invalides", reverse("espace:my_leaves"), status=422)
+        kind = P.get("leave_type") if P.get("leave_type") in dict(LEAVE_TYPES) else "ANNUAL"
+        leave = LeaveRequest(company=request.company, contract=contract, leave_type=kind, start_date=start, end_date=end,
+                             comments=P.get("comments", "").strip()[:1000], pay_mode="PAYROLL", pay_period=current_key())
+        try:
+            if end >= start:
+                leave.days = hrs.working_days(request.company, start, end)
+                if kind not in ("MATERNITY", "UNPAID", "SICK", "ACCIDENT"):
+                    leave.allowance = hrs.leave_allowance(contract, leave.days)
+            warnings = hrs.check_leave(leave)
+        except BusinessError as e:
+            return fail(request, e.message, reverse("espace:my_leaves"), status=422)
+        leave.save()
+        hrs.hr_emit("conges", "create", obj=leave, label=f"Demande de congé en libre-service · {leave.days} j")
+        return done(request, reverse("espace:my_leaves"),
+                    f"Demande envoyée aux RH · {leave.days} j" + (" · ⚠ " + " ; ".join(warnings) if warnings else ""))
+    rows = LeaveRequest.objects.filter(company=request.company, contract__person=p).order_by("-start_date") if p else []
+    return render(request, "espace/my_leaves.html", {
+        "person": p, "contract": contract, "rows": rows, "types": LEAVE_TYPES,
+        "balance": hrs.leave_balance(contract) if contract else None, "today": timezone.localdate()})

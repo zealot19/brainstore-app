@@ -124,3 +124,25 @@ def module_install(request):
         from django.shortcuts import redirect
         return redirect(reverse("plateforme:modules") + f"?open={request.path}")
     return render(request, "plateforme/module_install.html", {"job": job, "err": err, "steps": ModuleUpdateJob.STEPS})
+
+
+@require_priv("ADMIN.sauvegardes.read")
+def background_jobs(request):
+    from apps.plateforme.models import BackgroundJob
+    return render(request, "plateforme/background_jobs.html", {
+        "jobs": BackgroundJob.objects.filter(company=request.company).order_by('-created_at')[:100],
+        "can_retry": request.user.has_priv("ADMIN.sauvegardes.create"),
+    })
+
+
+@require_POST
+@require_priv("ADMIN.sauvegardes.read", "ADMIN.sauvegardes.create")
+def retry_background_job(request, pk):
+    from django.http import HttpResponse
+    from django.shortcuts import redirect
+    from apps.plateforme.models import BackgroundJob
+    from apps.plateforme.services.jobs import retry_failed
+    job = get_object_or_404(BackgroundJob, pk=pk, company=request.company, task_kind='BACKUP')
+    if not retry_failed(job):
+        return HttpResponse("Seule une tâche échouée sans doublon actif peut être relancée.", status=409)
+    return redirect('plateforme:jobs')

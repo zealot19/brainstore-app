@@ -822,6 +822,9 @@ class EventScreen(HrScreen):
             return False, "Période de paie clôturée"
         return True, ""
 
+    def row_editable(self, obj):
+        return not any(S.is_closed(obj.company, k) for k in self.locked_periods(obj))
+
     def edit_view(self, request, pk):
         o = self.get_object(request, pk)
         if any(S.is_closed(o.company, k) for k in self.locked_periods(o)):
@@ -853,7 +856,7 @@ class LeaveScreen(EventScreen):
         return f"{o.get_leave_type_display()} · {o.contract.person.full_name}"
 
     def locked_periods(self, o):
-        return [o.pay_period] if o.pay_mode == "PAYROLL" else []
+        return S.periods_between(o.start_date, o.end_date) + ([o.pay_period] if o.pay_mode == "PAYROLL" else [])
 
     def new_initial(self, request):
         d = super().new_initial(request)
@@ -1025,6 +1028,9 @@ class CareerMoveScreen(EventScreen):
     def label(self, o):
         return f"{o.get_kind_display()} · {o.contract.person.full_name}"
 
+    def locked_periods(self, o):
+        return [M.period_key(o.effective_date)]
+
     def new_initial(self, request):
         c = self.get_object_contract(request)
         d = {"effective_date": timezone.localdate(), "kind": "PROMOTION"}
@@ -1075,6 +1081,12 @@ class TransferScreen(EventScreen):
     def label(self, o):
         return f"{o.get_kind_display()} · {o.contract.person.full_name}"
 
+    def locked_periods(self, o):
+        return [M.period_key(o.transfer_date)]
+
+    def before_save(self, request, obj, form, is_new):
+        S.assert_open(obj.company, *self.locked_periods(obj))
+
     def new_initial(self, request):
         d = super().new_initial(request)
         d.update(transfer_date=timezone.localdate(), kind="MUTATION")
@@ -1103,7 +1115,7 @@ class MissionScreen(EventScreen):
         return f"{o.order_no} · {o.contract.person.full_name}"
 
     def locked_periods(self, o):
-        return [o.pay_period] if o.pay_mode == "PAYROLL" else []
+        return S.periods_between(o.start_date, o.end_date) + ([o.pay_period] if o.pay_mode == "PAYROLL" else [])
 
     def new_initial(self, request):
         from apps.payroll.services import current_key

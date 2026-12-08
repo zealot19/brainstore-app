@@ -71,6 +71,7 @@ class Settings(models.Model):
     default_transit_fee = models.PositiveIntegerField("Frais de transit par défaut (XAF)", default=500)
     free_baggage_kg = models.PositiveSmallIntegerField("Franchise bagage (kg)", default=20)
     predeparture_check_required = models.BooleanField("Contrôle avant départ obligatoire", default=True)
+    driver_required = models.BooleanField("Chauffeur affecté obligatoire au départ", default=True)
     courier_vat_rate = models.DecimalField("Taux de TVA messagerie (%)", max_digits=6, decimal_places=3, default=19.25)
     # Annulation (pénalités) — grille par délai avant départ
     penalty_over_24h = models.DecimalField("Pénalité d'annulation ≥ 24 h avant départ (%)", max_digits=6, decimal_places=3, default=0)

@@ -153,13 +153,13 @@ def sync_account(account: MailAccount, limit=50):
     try:
         conn.select("INBOX", readonly=True)
         typ, data = conn.uid("search", None, f"UID {account.last_uid + 1}:*")
-        uids = [int(x) for x in (data[0] or b"").split() if int(x) > account.last_uid][-limit:]
+        uids = sorted(int(x) for x in (data[0] or b"").split() if int(x) > account.last_uid)[:limit]
         n = 0
         for uid in uids:
             typ, parts = conn.uid("fetch", str(uid), "(BODY.PEEK[] FLAGS)")
             raw = next((p[1] for p in parts if isinstance(p, tuple)), None)
             if not raw:
-                continue
+                break  # Ne jamais avancer au-delà d'un message non récupéré.
             m = email.message_from_bytes(raw)
             body = _text_of(m)
             try:
@@ -174,8 +174,7 @@ def sync_account(account: MailAccount, limit=50):
                           "snippet": body.strip().replace("\n", " ")[:200],
                           "has_attachments": any(p.get_filename() for p in m.walk())})
             n += 1
-        if uids:
-            account.last_uid = max(uids)
+            account.last_uid = uid
         account.last_sync_at = timezone.now()
         account.save(update_fields=["last_uid", "last_sync_at"])
         return n

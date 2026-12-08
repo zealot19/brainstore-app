@@ -8,7 +8,7 @@ from apps.core.errors import BusinessError
 from apps.courier import services as svc
 from apps.courier.models import Baggage, Parcel
 from apps.iam.decorators import require_priv
-from apps.transport.scope import scope
+from apps.transport.scope import arrival_scope, scope
 from apps.treasury.models import Treasury
 from apps.treasury.services import user_desks
 from apps.trips.models import Trip
@@ -28,7 +28,7 @@ def _q(qs, q, fields):
 @require_priv("BOOKING.bagages.read")
 def bag_lookup(request):
     q = request.GET.get("q", "")
-    qs = Baggage.objects.filter(company=request.company).select_related("trip", "trip__route", "type")
+    qs = scope(Baggage.objects.filter(company=request.company), request).select_related("trip", "trip__route", "type")
     qs = _q(qs, q, ["number", "owner_name", "phone", "ticket__number"]) if q.strip() else qs.filter(status=Baggage.ARRIVED)
     return render(request, "courier/bag_lookup.html", {"rows": qs.order_by("-created_at")[:24], "q": q})
 
@@ -36,7 +36,7 @@ def bag_lookup(request):
 @require_POST
 @require_priv("BOOKING.bagages.withdraw")
 def bag_withdraw(request, pk):
-    b = get_object_or_404(Baggage, company=request.company, pk=pk)
+    b = get_object_or_404(scope(Baggage.objects.filter(company=request.company), request), pk=pk)
     try:
         svc.withdraw_baggage(b, request.POST.get("id_number", ""), request.user)
     except BusinessError as e:
@@ -53,7 +53,12 @@ def ship(request):
         ids = request.POST.getlist("parcels")
         if not ids:
             return fail(request, "Sélectionnez au moins un colis")
-        parcels = list(Parcel.objects.filter(company=request.company, pk__in=ids))
+        ids = [uid(value) for value in ids]
+        if any(value is None for value in ids):
+            return fail(request, "Sélection de colis invalide")
+        parcels = list(scope(Parcel.objects.filter(company=request.company, pk__in=ids), request))
+        if len(parcels) != len(set(ids)):
+            return fail(request, "Sélection de colis invalide")
         try:
             if request.POST.get("op") == "unship":
                 for p in parcels:
@@ -66,15 +71,15 @@ def ship(request):
         return done(request, reverse("courier:ship") + f"?trip={trip.pk}", text, "box")
     ctx = {"trips": trips, "trip": trip}
     if trip:
-        ctx.update(waiting=list(svc.shippable(trip).select_related("to_station", "type")),
-                   loaded=list(trip.parcels.filter(status=Parcel.SHIPPED).select_related("to_station")))
+        ctx.update(waiting=list(scope(svc.shippable(trip), request).select_related("to_station", "type")),
+                   loaded=list(scope(trip.parcels.filter(status=Parcel.SHIPPED), request).select_related("to_station")))
     return render(request, "courier/ship.html", ctx)
 
 
 @require_priv("BOOKING.colis.receive")
 def receive(request):
     if request.method == "POST":
-        p = get_object_or_404(Parcel, company=request.company, pk=uid(request.POST.get("parcel")))
+        p = get_object_or_404(arrival_scope(Parcel.objects.filter(company=request.company), request), pk=uid(request.POST.get("parcel")))
         try:
             svc.receive(p, request.POST.get("received"), request.POST.get("lost"), request.POST.get("damaged"), request.user,
                         getattr(request, "branch", None))
@@ -82,7 +87,7 @@ def receive(request):
             return fail(request, e.message)
         return done(request, reverse("courier:receive"), f"Colis {p.number} réceptionné", "check")
     q = request.GET.get("q", "")
-    qs = Parcel.objects.filter(company=request.company, status=Parcel.SHIPPED, trip__status=Trip.ARRIVED) \
+    qs = arrival_scope(Parcel.objects.filter(company=request.company, status=Parcel.SHIPPED, trip__status=Trip.ARRIVED), request) \
         .select_related("trip", "to_station")
     return render(request, "courier/receive.html", {"rows": list(_q(qs, q, ["number", "trip__number", "recipient_name"])[:100]),
                                                     "q": q})
@@ -91,7 +96,7 @@ def receive(request):
 @require_priv("BOOKING.colis.deliver")
 def deliver(request):
     if request.method == "POST":
-        p = get_object_or_404(Parcel, company=request.company, pk=uid(request.POST.get("parcel")))
+        p = get_object_or_404(arrival_scope(Parcel.objects.filter(company=request.company), request), pk=uid(request.POST.get("parcel")))
         desk = Treasury.objects.filter(company=request.company, pk=uid(request.POST.get("desk"))).first()
         home = request.POST.get("home") == "on"
         try:
@@ -102,7 +107,7 @@ def deliver(request):
             return fail(request, getattr(e, "message", "Montant invalide"))
         return done(request, reverse("courier:deliver"), f"Colis {p.number} remis", "check")
     q = request.GET.get("q", "")
-    qs = Parcel.objects.filter(company=request.company).select_related("to_station")
+    qs = arrival_scope(Parcel.objects.filter(company=request.company), request).select_related("to_station")
     qs = _q(qs, q, ["number", "recipient_name", "recipient_phone"]) if q.strip() else qs.filter(status=Parcel.RECEIVED)
     return render(request, "courier/deliver.html", {"rows": list(qs.order_by("-created_at")[:24]), "q": q,
                                                     "desks": user_desks(request.user)})

@@ -30,6 +30,8 @@ def control(request):
             return fail(request, "Vous n'avez pas le droit de contrôler ce départ")
         items = {k[5:]: v for k, v in request.POST.items() if k.startswith("item_")}
         action = request.POST.get("action")
+        if action == "start" and not request.user.has_priv("BOOKING.voyages.start"):
+            return fail(request, "Vous n'avez pas le droit de démarrer ce voyage")
         try:
             c = svc.save_check(trip, items, request.user, then_start=(action == "start"))
         except BusinessError as e:

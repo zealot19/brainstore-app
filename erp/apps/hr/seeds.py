@@ -109,6 +109,8 @@ DEDUCTIONS = [
     ("LOAN", "AUTO", "LOYER", "Retenue loyer", "", "", "", "", "", 0, 0, "421", 91),
     ("SOCIAL", "MANUAL", "MUTUELLE", "Mutuelle solidarité", "SYND", "SALBASE", "", "MUTUELLE", "", 0, 0, "438", 40),
 ]
+# Part patronale : charges sociales (664) ; impôts et taxes assis sur les salaires — Crédit foncier, FNE… (6413)
+CHARGE_ACCOUNT = {"SOCIAL": "664", "TAX": "6413", "LEVY": "6413"}
 LEGAL_HOLIDAYS = [((1, 1), "Jour de l'An"), ((2, 11), "Fête de la Jeunesse"), ((5, 1), "Fête du Travail"),
                   ((5, 20), "Fête nationale"), ((8, 15), "Assomption"), ((12, 25), "Noël")]
 
@@ -170,7 +172,8 @@ def seed_company(company):
         Deduction.objects.get_or_create(company=company, code=code, defaults={
             "kind": kind, "attribution": attr, "label": label, "beneficiary": partners.get(partner), "base": bases.get(base),
             "depends_on": dep, "scale": scales.get(scale), "rule": rules.get(rule), "rate_employee": emp,
-            "rate_employer": pat, "gl_third": gl, "gl_charge1": "664", "sort_order": order, "is_system": True})
+            "rate_employer": pat, "gl_third": gl, "gl_charge1": CHARGE_ACCOUNT.get(kind, "664"), "sort_order": order,
+            "is_system": True})
     y = timezone.localdate().year
     seed_holidays(company, y)
     seed_holidays(company, y + 1)

@@ -11,7 +11,7 @@ from apps.courier.models import Baggage, Parcel
 from apps.ticketing.models import Ticket
 from apps.transport.models import ParcelNature, ParcelType, Route, Station
 from apps.transport.screens import BkScreen
-from apps.transport.scope import scope
+from apps.transport.scope import arrival_scope, scope
 from apps.treasury.models import Treasury
 from apps.treasury.services import user_desks
 from apps.trips.models import Trip
@@ -51,6 +51,12 @@ class BaggageForm(UiForm):
         if not self.instance._state.adding:
             for f in ("trip", "ticket", "type", "count", "price", "payment_mode", "treasury"):
                 self.fields.pop(f, None)
+
+    def clean_count(self):
+        v = self.cleaned_data.get("count")
+        if v is not None and v < 1:
+            raise forms.ValidationError("Au moins 1 pièce")
+        return v
 
 
 def _bag(fn):
@@ -112,6 +118,7 @@ class BaggageScreen(BkScreen):
         return [path(f"{self.base}/<uuid:pk>/etiquette/", login_required(self.label_view), name=f"{self.id}-label")]
 
     def label_view(self, request, pk):
+        self.need(request, ".read")
         b = self.get_object(request, pk)
         if not is_fetch(request):
             return self.sheet_or_list(request, request.path)
@@ -149,8 +156,21 @@ class ParcelForm(UiForm):
                       "declared_value"):
                 self.fields.pop(f, None)
 
+    def clean_count(self):
+        v = self.cleaned_data.get("count")
+        if v is not None and v < 1:
+            raise forms.ValidationError("Au moins 1 pièce")
+        return v
+
+    def clean_weight(self):
+        v = self.cleaned_data.get("weight")
+        if v is not None and v <= 0:
+            raise forms.ValidationError("Le poids doit être supérieur à 0")
+        return v
+
 
 class ParcelScreen(BkScreen):
+    i18n_ctx = "parcel"  # « Reçu » = statut (Received), pas un reçu de paiement
     id, menu, title, base, function = "bk-colis", "col", "Colis", "transport/colisage/colis", "colis"
     model, form_class = Parcel, ParcelForm
     can_duplicate = False
@@ -184,7 +204,7 @@ class ParcelScreen(BkScreen):
                    Action("track", "Suivi du colis", "clock", "sheet", lambda s, o: reverse("bk-colis-track", args=[o.pk]))]
 
     def get_queryset(self, request):
-        return scope(Parcel.objects.filter(company=request.company), request).select_related("type", "to_station", "trip")
+        return arrival_scope(Parcel.objects.filter(company=request.company), request).select_related("type", "to_station", "trip")
 
     def label(self, o):
         return f"{o.number} · {o.recipient_name}"
@@ -221,12 +241,14 @@ class ParcelScreen(BkScreen):
                 path(f"{self.base}/<uuid:pk>/suivi/", v(self.track_view), name=f"{self.id}-track")]
 
     def receipt_view(self, request, pk):
+        self.need(request, ".read")
         p = self.get_object(request, pk)
         if not is_fetch(request):
             return self.sheet_or_list(request, request.path)
         return render(request, "courier/parcel_receipt.html", {"p": p, "settings": request.company.settings})
 
     def track_view(self, request, pk):
+        self.need(request, ".read")
         p = self.get_object(request, pk)
         if not is_fetch(request):
             return self.sheet_or_list(request, request.path)

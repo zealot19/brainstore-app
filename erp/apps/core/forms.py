@@ -3,7 +3,7 @@ from decimal import Decimal
 from django import forms
 
 from apps.core.models import Branch, CompanySettings, Currency
-from apps.ui.forms import UiForm
+from apps.ui.forms import NonNegative, UiForm
 
 
 class CurrencyForm(UiForm):
@@ -58,7 +58,7 @@ SETTINGS_SECTIONS = [
 ]
 
 
-class SettingsForm(forms.ModelForm):
+class SettingsForm(NonNegative, forms.ModelForm):
     replication_token = forms.CharField(label="Jeton de synchronisation", required=False, widget=forms.PasswordInput,
                                         help_text="Chiffré ; laissé vide = inchangé.")
     local_currency_code = forms.ChoiceField(label="Devise locale")

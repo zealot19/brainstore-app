@@ -13,6 +13,15 @@ from apps.treasury.models import DENOMINATIONS, OTHER_VALUES, CashSession, Expla
 CASH_MODES = ("CASH",)
 
 
+def lock_treasuries(company, *accounts):
+    """Serialize balance writers; callers hold an atomic transaction."""
+    ids = {account.pk for account in accounts if account is not None}
+    rows = list(Treasury.objects.select_for_update().filter(company=company, pk__in=ids).order_by('pk'))
+    if len(rows) != len(ids):
+        raise BusinessError('FORBIDDEN')
+    return {row.pk: row for row in rows}
+
+
 def _sum(qs, field="amount"):
     return qs.aggregate(s=Sum(field))["s"] or 0
 
@@ -26,7 +35,7 @@ def balance(t: Treasury):
     expenses = _sum(ops.filter(treasury=t, kind=Operation.EXPENSE))
     out_ = _sum(ops.filter(treasury=t, kind=Operation.TRANSFER))
     in_ = _sum(ops.filter(counter_treasury=t, kind=Operation.TRANSFER))
-    return cash_in + non_cash + receipts - expenses - out_ + in_
+    return (t.opening_balance or 0) + cash_in + non_cash + receipts - expenses - out_ + in_
 
 
 # ─── Caisses de l'utilisateur ───────────────────────────────────────────────
@@ -45,23 +54,28 @@ def open_session(t: Treasury):
     return CashSession.objects.filter(treasury=t, status=CashSession.OPEN).first()
 
 
+@transaction.atomic
 def require_session(user, t: Treasury):
     """Session ouverte sur la caisse choisie (l'utilisateur doit en être gestionnaire)."""
     if t is None:
         raise BusinessError("NO_DESK")
+    t = Treasury.objects.select_for_update().get(pk=t.pk)
     if not is_manager(user, t):
         raise BusinessError("NOT_A_MANAGER", caisse=t.code)
-    s = open_session(t)
+    s = CashSession.objects.select_for_update().filter(treasury=t, status=CashSession.OPEN).first()
     if s is None:
         raise BusinessError("NO_OPEN_SESSION", caisse=t.code)
     return s
 
 
+@transaction.atomic
 def record_payment(company, source, obj, amount, mode, treasury, user, session=None, reference=""):
     if amount <= 0 or mode == "GIFT":
         return None
-    if session is None and treasury is not None:
-        session = open_session(treasury)
+    current = require_session(user, treasury)
+    if session is not None and session.pk != current.pk:
+        raise BusinessError("NO_OPEN_SESSION", caisse=treasury.code)
+    session = current
     kw = {"ticket": obj} if source == "TICKET" else {"baggage": obj} if source == "BAGGAGE" else {"parcel": obj}
     return Payment.objects.create(company=company, source=source, session=session, treasury=treasury, amount=amount,
                                   mode=mode, reference=reference, user=user, **kw)
@@ -112,14 +126,22 @@ def open_cash_session(t: Treasury, user, opening_float=None, cashier=None):
 def count_total(lines):
     total = 0
     vals = {k: v for k, _l, v in DENOMINATIONS}
+    allowed = set(vals) | {k for k, _label in OTHER_VALUES}
     for k, q in (lines or {}).items():
-        q = int(q or 0)
+        try:
+            q = int(q or 0)
+        except (ValueError, TypeError, OverflowError):
+            raise BusinessError("AMOUNT_POSITIVE")
+        if k not in allowed or q < 0:
+            raise BusinessError("AMOUNT_POSITIVE")
         total += q * vals[k] if k in vals else q
     return total
 
 
+@transaction.atomic
 def make_operation(company, *, kind, group, treasury, amount, label, user, source="MANUAL", source_ref="", session=None,
                    trip=None, vehicle=None, type=None, counter=None, status=Operation.VALIDATED, detail=""):
+    lock_treasuries(company, treasury, counter)
     prefix = {"EXPENSE": "EXP", "RECEIPT": "REC", "TRANSFER": "TRF"}[kind]
     op = Operation.objects.create(
         company=company, kind=kind, group=group, treasury=treasury, counter_treasury=counter, amount=amount, label=label,
@@ -137,6 +159,8 @@ def _op_number(company, prefix):
 
 @transaction.atomic
 def close_cash_session(s: CashSession, user, lines, transfer_to=None, observation=""):
+    lock_treasuries(s.company, s.treasury, transfer_to)
+    s.refresh_from_db(from_queryset=CashSession.objects.select_for_update())
     if s.status != CashSession.OPEN:
         raise BusinessError("STATUS_INCOMPATIBLE")
     if transfer_to is not None and transfer_to.pk == s.treasury_id:
@@ -206,6 +230,9 @@ def has_receipt(op):
 
 @transaction.atomic
 def validate_operation(op: Operation, user, check_manager=True):
+    op.refresh_from_db(from_queryset=Operation.objects.select_for_update())
+    accounts = lock_treasuries(op.company, op.treasury, op.counter_treasury)
+    op.treasury = accounts[op.treasury_id]
     if op.status != Operation.DRAFT:
         raise BusinessError("STATUS_INCOMPATIBLE")
     if op.amount <= 0:
@@ -227,6 +254,8 @@ def validate_operation(op: Operation, user, check_manager=True):
 
 @transaction.atomic
 def invalidate_operation(op: Operation, user, reason, check_manager=True):
+    op.refresh_from_db(from_queryset=Operation.objects.select_for_update())
+    lock_treasuries(op.company, op.treasury, op.counter_treasury)
     if op.status != Operation.VALIDATED:
         raise BusinessError("STATUS_INCOMPATIBLE")
     if check_manager and not is_manager(user, op.treasury):

@@ -62,6 +62,7 @@ class Col:
     value: Callable = None   # obj -> valeur ; défaut getattr(obj, key)
     sort: str = None          # champ ORM de tri (None = non triable)
     sub: Callable = None     # sous-titre (kind="user")
+    optional: bool = False   # colonne secondaire, masquée sur les écrans moyens pour garder Statut / Actions visibles
 
     def get(self, obj):
         if self.value:
@@ -114,6 +115,7 @@ class CrudScreen:
     form_class = None
     base = ""                       # préfixe d'URL, ex. "securite/utilisateurs"
     module = "ADMIN"
+    i18n_ctx = ""                   # contexte de traduction (data-ctx) pour lever une ambiguïté propre à l'écran
     function = ""                   # code de fonction du catalogue (utilisateurs…)
     columns: list = []
     search_fields: list = []
@@ -252,10 +254,14 @@ class CrudScreen:
         st = self.status_of(obj)
         return [t for t in self.transitions if st in t.from_states and self.has(request, t.priv)]
 
+    def row_editable(self, obj):
+        """Ligne modifiable (ex. une opération validée ne l'est plus) : masque le crayon et l'entrée « Modifier »."""
+        return True
+
     def row_menu(self, request, obj):
         items = [{"h": self.label(obj)},
                  {"label": "Détail", "icon": "eye", "sheet": self.url("detail", obj)}]
-        if self.can_edit and self.has(request, ".edit"):
+        if self.can_edit and self.row_editable(obj) and self.has(request, ".edit"):
             items.append({"label": "Modifier", "icon": "edit", "sheet": self.url("edit", obj)})
         for a in self.row_actions:
             if a.priv and not self.has(request, a.priv):
@@ -354,17 +360,25 @@ class CrudScreen:
                 v = c.get(obj)
                 cells.append({"col": c, "v": v, "sub": c.sub(obj) if c.sub else "",
                               "style": self.status_styles.get(self.status_of(obj), "out") if c.kind == "status" else ""})
-            rows.append({"obj": obj, "cells": cells, "menu": self.row_menu(request, obj)})
+            rows.append({"obj": obj, "cells": cells, "menu": self.row_menu(request, obj),
+                         "editable": self.can_edit and self.row_editable(obj)})
         filters = [{"v": "", "label": "Tout", "n": None, "on": cur == ""}] + [
             {"v": str(v), "label": lab, "n": counts.get(str(v), 0), "on": cur == str(v)} for v, lab in fvals] if fkey else []
         params = {k: v for k, v in request.GET.items() if k not in ("page",)}
+        selects = self.list_selects(request)
+        keep = urlencode({x["name"]: request.GET[x["name"]] for x in selects if request.GET.get(x["name"])})
         return {
+            "selects": selects, "keep": keep + "&" if keep else "",
             "screen": self, "entry_id": self.id, "rows": rows, "page": page, "pager": pager, "filters": filters,
             "q": q, "cur_filter": cur, "sort": sort, "per": per, "per_options": PER_PAGE, "params": params,
             "can_new": self.can_create and self.has(request, ".create"),
             "toolbar": self.toolbar_items(request), "bulk": self.bulk_actions(request),
             "flash": request.GET.get("flash", ""), "page_range": list(pager.page_range)[:12],
         }
+
+    def list_selects(self, request):
+        """Listes déroulantes de filtre en plus du filtre segmenté : [{name, label, value, blank, options}]."""
+        return []
 
     def list_view(self, request):
         return render(request, self.list_template, self.list_context(request))
@@ -425,6 +439,7 @@ class CrudScreen:
 
     def calc_view(self, request):
         """Encart calculé (aperçu en direct, rien n'est enregistré)."""
+        self.need(request, ".edit" if request.GET.get("pk") else ".create")
         obj = self.get_object(request, request.GET["pk"]) if request.GET.get("pk") else None
         form = self._form(request, obj, request.POST)
         form.is_valid()
@@ -452,7 +467,11 @@ class CrudScreen:
 
     def edit_view(self, request, pk):
         self.need(request, ".edit")
+        if not self.can_edit:
+            raise PermissionDenied(msg("FORBIDDEN"))
         obj = self.get_object(request, pk)
+        if not self.row_editable(obj):
+            raise PermissionDenied(msg("FORBIDDEN"))
         if request.method == "POST":
             return self._save(request, obj)
         if not is_fetch(request):
@@ -475,7 +494,8 @@ class CrudScreen:
                                 for t in self.transitions_for(request, obj)],
                 "menu": [x for x in self.row_menu(request, obj) if not (isinstance(x, dict) and x.get("label") == "Détail")],
                 "can_delete": ok and self.has(request, ".delete"), "delete_reason": reason,
-                "can_edit": self.can_edit and self.has(request, ".edit"),
+                "can_edit": self.can_edit and self.row_editable(obj) and self.has(request, ".edit"),
+                "can_attach": self.has(request, ".edit"),
                 "attachments": Attachment.objects.filter(object_type=obj._meta.label_lower, object_id=obj.pk),
                 "extra": self.detail_extra(request, obj)}
 
@@ -531,7 +551,9 @@ class CrudScreen:
         if request.method != "POST":
             raise Http404
         action = request.POST.get("action", "")
-        ids = request.POST.getlist("ids")
+        ids = [uid(value) for value in request.POST.getlist("ids")]
+        if any(value is None for value in ids):
+            return fail(request, "Identifiant invalide", self.url("list"))
         objs = list(self.get_queryset(request).filter(pk__in=ids))
         done_n, skipped = 0, []
         if action == "__del":

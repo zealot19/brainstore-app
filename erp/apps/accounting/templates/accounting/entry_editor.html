@@ -1,0 +1,76 @@
+{% load ui %}<form class="sheet wide entry" role="dialog" aria-modal="true" aria-label="Saisie d'écriture" novalidate method="post" action="{{ action }}" data-ajax id="ee" style="width:min(1180px,100%)">{% csrf_token %}
+<input type="hidden" name="template" value="{{ tpl.pk|default:'' }}">
+<div class="sh-h"><div class="h"><div class="eyebrow">Saisie comptable · {% if is_new %}Nouvelle écriture{% else %}{{ entry.number }}{% endif %}</div><h2 class="sh-t" id="ee-title">{{ h.label|default:"Écriture sans libellé" }}</h2><div class="sh-s">{% if entry.reversal_of_id %}Contre-passation de {{ entry.reversal_of.number }} · {% endif %}{% if tpl %}{{ tpl.get_edit_mode_display }} · modèle {{ tpl.code }}{% else %}Saisie libre{% endif %}{% if entry.status == "VALIDATED" %} · <b>écriture validée : l'enregistrement l'invalide puis la revalide</b>{% endif %}</div></div><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="sh-b">
+<datalist id="acc-dl">{% for a in accounts %}<option value="{{ a.number }}">{{ a.number }} · {{ a.label }}</option>{% endfor %}</datalist>
+<div class="fg ehead">
+  <div class="f s1"><label for="e-ag">Agence <span class="req">*</span></label><select class="in" id="e-ag" name="branch">{% for b in branches %}<option value="{{ b.pk }}" {% if h.branch and b.pk == h.branch.pk %}selected{% endif %}>{{ b.code }}</option>{% endfor %}</select></div>
+  <div class="f s1"><label for="e-jr">Journal <span class="req">*</span></label><select class="in" id="e-jr" name="journal">{% for j in journals %}<option value="{{ j.pk }}" data-pre="{{ j.allowed_accounts }}" {% if h.journal and j.pk == h.journal.pk %}selected{% endif %}>{{ j.code }} · {{ j.label }}</option>{% endfor %}</select></div>
+  <div class="f s1"><label for="e-md">Modèle</label><select class="in" id="e-md" {% if not is_new %}disabled{% endif %} data-reload="{{ reload_url }}"><option value="">Aucun modèle</option>{% for t in templates %}<option value="{{ t.pk }}" {% if tpl and t.pk == tpl.pk %}selected{% endif %}>{{ t.label }}</option>{% endfor %}{% if tpl and tpl not in templates %}<option value="{{ tpl.pk }}" selected>{{ tpl.label }}</option>{% endif %}</select></div>
+  <div class="f s1"><label for="e-dt">Date <span class="req">*</span></label><input class="in" type="date" id="e-dt" name="date" value="{{ h.date|date:'Y-m-d' }}"></div>
+  <div class="f s2"><label for="e-lb">Libellé <span class="req">*</span></label><input class="in" id="e-lb" name="label" value="{{ h.label }}" maxlength="200"></div>
+  <div class="f s6"><label for="e-de">Détail</label><input class="in" id="e-de" name="detail" value="{{ h.detail }}" placeholder="Référence de la pièce, observation…"></div>
+</div>
+<div class="tw elines"><table class="t"><thead><tr><th style="width:34px">#</th><th style="width:230px">Compte</th><th>Libellé</th><th class="r" style="width:150px">Débit</th><th class="r" style="width:150px">Crédit</th><th style="width:104px"></th></tr></thead>
+<tbody id="ee-rows">{% for r in rows %}<tr class="{% if r.err %}lerr{% endif %}" data-allowed="{{ r.allowed }}" {% if r.balance %}data-balance="{{ r.balance_side }}"{% endif %}><td class="tiny num" data-n>{{ forloop.counter }}</td>
+<td><input class="in mono" list="acc-dl" name="acc" value="{{ r.account }}" aria-label="Compte ligne {{ forloop.counter }}" autocomplete="off"><div class="acc-n">{% if r.err %}{{ r.err }}{% elif r.account_label %}{{ r.account_label }}{% elif r.allowed %}Autorisés : {{ r.allowed }}{% endif %}</div></td>
+<td><input class="in" name="lbl" value="{{ r.label }}" aria-label="Libellé ligne {{ forloop.counter }}"></td>
+<td><input class="in num r" name="deb" inputmode="numeric" value="{% if r.debit %}{{ r.debit|money }}{% endif %}" aria-label="Débit ligne {{ forloop.counter }}"></td>
+<td><input class="in num r" name="cre" inputmode="numeric" value="{% if r.credit %}{{ r.credit|money }}{% endif %}" aria-label="Crédit ligne {{ forloop.counter }}"></td>
+<td><div class="ra"><button type="button" class="icon-btn" data-up aria-label="Monter">▲</button><button type="button" class="icon-btn" data-dn aria-label="Descendre">▼</button><button type="button" class="icon-btn" data-rm aria-label="Supprimer la ligne" {% if controlled %}disabled{% endif %}>{% ic "x" %}</button></div></td></tr>{% endfor %}</tbody>
+<tfoot><tr><td></td><td colspan="2"><button type="button" class="btn btn-s btn-sm" id="ee-add" {% if controlled %}disabled title="Édition contrôlée : lignes imposées par le modèle"{% endif %}>{% ic "plus" %}Ajouter une ligne <kbd class="kbd">Alt A</kbd></button> <button type="button" class="btn btn-l btn-sm" id="ee-bal">{% ic "scale" %}Équilibrer <kbd class="kbd">Alt E</kbd></button></td><td class="r num"><b id="ee-td">0</b></td><td class="r num"><b id="ee-tc">0</b></td><td></td></tr></tfoot></table></div>
+<div class="egap" id="ee-gapbox"><span id="ee-gap">Écriture équilibrée</span>{% if errors %}<div class="eerr" role="alert">{% for x in errors %}<span>{{ x }}</span>{% endfor %}</div>{% endif %}</div>
+{% if tpl and tpl.required_documents %}<p class="tiny" style="margin-top:10px">{% ic "clip" "" "width:12px;height:12px" %} Pièces attendues : {{ tpl.required_documents|linebreaksbr }} — à joindre depuis la fiche de l'écriture avant validation.</p>{% elif st.require_attachment %}<p class="tiny" style="margin-top:10px">Une pièce jointe est exigée pour valider : enregistrez le brouillon, joignez la pièce depuis la fiche, puis validez.</p>{% endif %}
+</div>
+<div class="sh-f"><button type="button" class="btn btn-s" data-close>Annuler</button><div class="sp"></div>
+{% if entry.status != "VALIDATED" %}<button type="submit" class="btn btn-o" name="_action" value="draft" id="ee-save">{% ic "check" %}Enregistrer le brouillon <kbd class="kbd">Alt S</kbd></button>{% endif %}
+{% if can_validate %}<button type="submit" class="btn btn-p" name="_action" value="validate" id="ee-val">{% ic "check" %}Enregistrer et valider <kbd class="kbd">Alt V</kbd></button>{% endif %}</div>
+{{ names_json|json_script:"ee-names" }}
+<script>(function(){
+const F=document.getElementById("ee"),body=document.getElementById("ee-rows"),NAMES=JSON.parse(document.getElementById("ee-names").textContent),CTL={{ controlled|yesno:"true,false" }};
+/* le signe moins est conservé : un montant négatif est signalé, jamais converti en silence */
+const num=v=>{const t=String(v||""),n=+t.replace(/[^\d]/g,"")||0;return /[-−]/.test(t)?-n:n;}, fmt=n=>n?n.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g," ").replace("-","−"):"";
+const NEG="Montant négatif : saisissez un montant positif dans l'autre colonne";
+const rows=()=>[...body.querySelectorAll("tr")], inp=(tr,n)=>tr.querySelector(`[name=${n}]`);
+function renum(){rows().forEach((tr,i)=>{tr.querySelector("[data-n]").textContent=i+1;tr.querySelector("[data-up]").disabled=!i;tr.querySelector("[data-dn]").disabled=i===rows().length-1;const rm=tr.querySelector("[data-rm]");rm.disabled=CTL||rows().length<=2;});}
+function tot(){let d=0,c=0;rows().forEach(tr=>{d+=num(inp(tr,"deb").value);c+=num(inp(tr,"cre").value);});
+  document.getElementById("ee-td").textContent=fmt(d)||"0";document.getElementById("ee-tc").textContent=fmt(c)||"0";
+  const e=d-c,g=document.getElementById("ee-gap");g.textContent=e?(e>0?"Débit > crédit de ":"Crédit > débit de ")+fmt(Math.abs(e))+" XAF":(d?"Écriture équilibrée":"Saisissez les montants");
+  const neg=rows().some(tr=>num(inp(tr,"deb").value)<0||num(inp(tr,"cre").value)<0);if(neg)g.textContent=NEG;
+  document.getElementById("ee-gapbox").classList.toggle("ok",!e&&d>0&&!neg);const v=document.getElementById("ee-val");if(v)v.disabled=!!e||!d||neg;}
+function label(tr){const a=inp(tr,"acc"),n=tr.querySelector(".acc-n"),v=a.value.trim();tr.classList.remove("lerr");
+  n.textContent=NAMES[v]||(v?"Compte inconnu ou non imputable":(tr.dataset.allowed?"Autorisés : "+tr.dataset.allowed:""));}
+/* saisie libre : on ne retient un compte que s'il est le seul à correspondre ; sinon on demande de choisir */
+function resolve(tr){const a=inp(tr,"acc"),v=a.value.trim();if(!v||NAMES[v])return;const lv=v.toLowerCase(),keys=Object.keys(NAMES);
+  const hits=/^\d+$/.test(v)?keys.filter(k=>k.startsWith(v)):keys.filter(k=>NAMES[k].toLowerCase().includes(lv));
+  if(hits.length===1){a.value=hits[0];label(tr);return;}
+  tr.classList.add("lerr");tr.querySelector(".acc-n").textContent=hits.length?hits.length+" comptes correspondent ("+hits.slice(0,3).join(", ")+(hits.length>3?"…":"")+") : choisissez dans la liste":"Aucun compte imputable ne correspond";}
+const sums=skip=>{let d=0,c=0;rows().forEach(tr=>{if(tr===skip)return;d+=num(inp(tr,"deb").value);c+=num(inp(tr,"cre").value);});return [d,c];};
+/* Équilibrer : la différence va sur la ligne d'équilibre du modèle, sinon sur la dernière ligne avec un compte et sans montant, sinon sur une nouvelle ligne */
+function balance(){let t=rows().find(tr=>tr.dataset.balance);
+  if(!t){const [d,c]=sums(null);if(d===c)return;t=rows().slice().reverse().find(tr=>inp(tr,"acc").value.trim()&&!num(inp(tr,"deb").value)&&!num(inp(tr,"cre").value));
+    if(!t){if(CTL)return;t=add();}}
+  const [d,c]=sums(t),e=d-c;inp(t,"deb").value=e<0?fmt(-e):"";inp(t,"cre").value=e>0?fmt(e):"";tot();}
+function add(){const src=rows()[rows().length-1],tr=src.cloneNode(true);tr.classList.remove("lerr");delete tr.dataset.balance;tr.dataset.allowed="";
+  tr.querySelectorAll("input").forEach(i=>i.value="");inp(tr,"lbl").value=document.getElementById("e-lb").value;tr.querySelector(".acc-n").textContent="";
+  body.appendChild(tr);renum();inp(tr,"acc").focus();return tr;}
+body.addEventListener("input",e=>{const tr=e.target.closest("tr");if(!tr)return;const n=e.target.name;
+  if(n==="deb"||n==="cre"){const x=num(e.target.value);if(x>0){const o=inp(tr,n==="deb"?"cre":"deb");o.value="";}
+    const msg=tr.querySelector(".acc-n");if(x<0){tr.classList.add("lerr");msg.textContent=NEG;}else if(msg.textContent===NEG)label(tr);tot();}
+  if(n==="acc")label(tr);});
+body.addEventListener("focusout",e=>{const tr=e.target.closest("tr");if(!tr)return;const n=e.target.name;
+  if(n==="deb"||n==="cre"){e.target.value=fmt(num(e.target.value));if(rows().some(x=>x.dataset.balance)&&tr.dataset.balance===undefined)balance();}
+  if(n==="acc"){resolve(tr);const l=inp(tr,"lbl");if(!l.value)l.value=document.getElementById("e-lb").value;}});
+body.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const tr=b.closest("tr");
+  if(b.dataset.up!==undefined&&tr.previousElementSibling)body.insertBefore(tr,tr.previousElementSibling);
+  else if(b.dataset.dn!==undefined&&tr.nextElementSibling)body.insertBefore(tr.nextElementSibling,tr);
+  else if(b.dataset.rm!==undefined){tr.remove();tot();}renum();});
+document.getElementById("ee-add").onclick=()=>add();document.getElementById("ee-bal").onclick=()=>balance();
+document.getElementById("e-lb").addEventListener("input",e=>document.getElementById("ee-title").textContent=e.target.value||"Écriture sans libellé");
+const md=document.getElementById("e-md");md.addEventListener("change",()=>{const v=n=>F.elements[n].value,p=new URLSearchParams({template:md.value,date:v("date"),journal:v("journal"),branch:v("branch"),label:md.value?"":v("label"),detail:v("detail")});
+  BS.openSheet(md.dataset.reload+"?"+p.toString(),F.closest(".scrim"));});
+F.addEventListener("keydown",e=>{if(!e.altKey)return;const k=e.key.toLowerCase(),id={a:"ee-add",e:"ee-bal",s:"ee-save",v:"ee-val"}[k];if(!id)return;e.preventDefault();
+  const b=document.getElementById(id);if(!b||b.disabled)return;if(k==="s"||k==="v")F.requestSubmit(b);else b.click();});
+renum();tot();rows().forEach(tr=>{if(!tr.classList.contains("lerr")&&inp(tr,"acc").value)label(tr);});
+})();</script>
+</form>

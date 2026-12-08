@@ -3,6 +3,7 @@ from django import forms
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, render
 from django.urls import path, reverse
+from django.views.decorators.http import require_POST
 
 from apps.core.errors import BusinessError
 from apps.ticketing import services as svc
@@ -116,9 +117,12 @@ class TicketScreen(BkScreen):
     def change_view(self, request, pk):
         self.need(request, ".change")
         t = self.get_object(request, pk)
-        targets = svc.return_targets(t) if t.is_open_return else svc.change_targets(t)
+        allowed = scope(Trip.objects.filter(company=t.company), request)
+        allowed_ids = set(allowed.values_list("pk", flat=True))
+        targets = [target for target in (svc.return_targets(t) if t.is_open_return else svc.change_targets(t))
+                   if target.pk in allowed_ids]
         if request.method == "POST":
-            tgt = Trip.objects.filter(company=t.company, pk=uid(request.POST.get("target"))).first()
+            tgt = allowed.filter(pk=uid(request.POST.get("target"))).first()
             if tgt is None:
                 return fail(request, "Choisissez un voyage")
             try:
@@ -177,8 +181,8 @@ class CustomerScreen(BkScreen):
 
     def extra_urls(self):
         v = login_required
-        return [path(f"{self.base}/<uuid:pk>/cadeau/", v(self.gift_view), name=f"{self.id}-gift"),
-                path(f"{self.base}/<uuid:pk>/points/", v(self.reset_view), name=f"{self.id}-reset"),
+        return [path(f"{self.base}/<uuid:pk>/cadeau/", v(require_POST(self.gift_view)), name=f"{self.id}-gift"),
+                path(f"{self.base}/<uuid:pk>/points/", v(require_POST(self.reset_view)), name=f"{self.id}-reset"),
                 path(f"{self.base}/<uuid:pk>/historique/", v(self.history_view), name=f"{self.id}-history")]
 
     def gift_view(self, request, pk):
@@ -197,6 +201,7 @@ class CustomerScreen(BkScreen):
         return done(request, self.url("list", flash=c.pk), "Points réinitialisés", "refresh")
 
     def history_view(self, request, pk):
+        self.need(request, ".read")
         c = self.get_object(request, pk)
         rows = Ticket.objects.filter(company=c.company, phone=c.phone).select_related("trip", "to_station", "route")
         if not is_fetch(request):

@@ -72,7 +72,9 @@ class CompanySettings(models.Model):
     max_concurrent_sessions = models.PositiveSmallIntegerField("Sessions simultanées par utilisateur", default=3,
                                                                validators=[MinValueValidator(1)])
     # Régionalisation
-    default_language = models.CharField("Langue par défaut", max_length=5, choices=LANGUAGES, default="fr-FR")
+    default_language = models.CharField("Langue des documents imprimés", max_length=5, choices=LANGUAGES, default="fr-FR",
+                                        help_text="Factures, bulletins, reçus, tickets et états imprimés sont édités dans cette "
+                                                  "langue, quelle que soit la langue d'interface de l'utilisateur.")
     timezone = models.CharField("Fuseau horaire", max_length=40, choices=TIMEZONES, default="Africa/Douala")
     date_format = models.CharField("Format de date", max_length=12, choices=DATE_FORMATS, default="DD/MM/YYYY")
     # Réplication
@@ -223,7 +225,7 @@ class Attachment(models.Model):
     company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="+")
     object_type = models.CharField(max_length=60, db_index=True)
     object_id = models.UUIDField(db_index=True)
-    file = models.FileField(upload_to=attachment_path)
+    file = models.FileField(upload_to=attachment_path, max_length=500)
     file_name = models.CharField(max_length=200)
     size = models.BigIntegerField(default=0)
     mime = models.CharField(max_length=100, blank=True)

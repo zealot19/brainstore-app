@@ -1,8 +1,9 @@
-# BrainStore ERP — module Administration (Django)
+# BrainStore ERP (Django)
 
-Reconstruction en Django « tout serveur » du module **Administration** décrit dans
-`../Administration-Build-Reference/` (écrans, spécification backend) et
-`../architecture-and-sync.md` (architecture hub-and-spoke, synchronisation).
+Application Django rendue côté serveur : Administration, Transport, RH/Paie,
+Comptabilité et Gestion commerciale. Les références de construction sont dans
+les dossiers voisins `*-Build-Reference/`; l'architecture de synchronisation est
+décrite dans `../architecture-and-sync.md`.
 
 L'interface reprend le prototype à l'identique (`app.css` + balisage du moteur
 `engine.js`), rendue par des gabarits Django. Seule différence visuelle : le thème
@@ -22,7 +23,23 @@ La base ne contient aucune donnée fictive : seulement la société, la devise l
 l'agence siège, le module Administration, le profil ADMINISTRATEUR et le premier
 administrateur. Le jeu de démonstration de la référence sert uniquement aux tests
 automatisés (`tests_support/`).
-Tests : `.venv/bin/python -m pytest`.
+Tests SQLite : `.venv/bin/python -m pytest`.
+Tests PostgreSQL : installer `requirements-postgres.txt`, puis utiliser
+`--ds=config.settings.test_postgres` avec un serveur de test dédié. Voir
+[`docs/app-improvements.md`](docs/app-improvements.md) pour les variables et les
+vérifications. Le dossier `erp/` est un dépôt Git local indépendant; aucun commit
+ni envoi distant n'est effectué automatiquement.
+
+## Nouveaux outils de gestion
+
+- Balance âgée clients/fournisseurs : `/commerce/balance-agee/`.
+- Rapprochement bancaire : `/commerce/rapprochement/` (import CSV,
+  prévisualisation, rapprochement explicite et réouverture; aucune écriture créée).
+- Liens de traçabilité dans les détails des documents commerciaux.
+- Sauvegardes en file et suivi des tâches : `/securite/sauvegardes/taches/`.
+  Un worker doit être lancé pour exécuter les demandes :
+  `.venv/bin/python manage.py run_background_jobs --max-seconds 60`.
+  Déploiement et reprise : [`docs/operations.md`](docs/operations.md).
 
 ## Organisation
 
@@ -52,11 +69,8 @@ transaction et rendent. Erreurs métier : catalogue de l'annexe B (`core/errors.
 
 ## Limites connues
 
-- Les autres modules (G-HR, G-Booking…) ne sont pas construits ni installés ; leur catalogue
-  de droits (`plateforme/legacy_catalog.json`) servira de manifeste par défaut à leur installation.
-  Les routines qui ciblent leurs tables contrôlent l'en-tête et l'aperçu mais n'importent pas.
-- Pas de file de tâches (Celery) : sauvegardes, imports et installations s'exécutent
-  dans la requête. Les tâches planifiées (sauvegardes, licences, rappels) sont à brancher
-  sur cron / le planificateur Windows.
+- La file persistante gère les sauvegardes. Les imports, installations et envois
+  externes conservent leur cycle existant. Le worker et la planification des
+  sauvegardes doivent être configurés par l'exploitant.
 - Les clés de développement de l'éditeur (`var/publisher/`) sont générées localement ;
   en production, fournir la clé publique de l'éditeur et des secrets explicites.

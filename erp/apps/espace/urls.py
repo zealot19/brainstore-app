@@ -13,4 +13,7 @@ urlpatterns = [
     path("moi/calendrier/nouvelle/", views.task_new, name="task_new"),
     path("moi/calendrier/<uuid:pk>/supprimer/", views.task_delete, name="task_delete"),
     path("moi/calendrier/<uuid:pk>/<str:action>/", views.task_state, name="task_state"),
+    path("moi/bulletins/", views.my_payslips, name="my_payslips"),
+    path("moi/bulletins/<uuid:pk>/", views.my_payslip, name="my_payslip"),
+    path("moi/conges/", views.my_leaves, name="my_leaves"),
 ]

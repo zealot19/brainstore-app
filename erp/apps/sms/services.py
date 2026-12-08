@@ -8,6 +8,7 @@ import re
 import urllib.request
 
 from django.db import transaction
+from django.db.models import F
 from django.utils import timezone
 
 from apps.core.errors import BusinessError
@@ -16,6 +17,7 @@ from apps.sms.models import VARIABLES, SmsAccount, SmsCampaign, SmsList, SmsMess
 GSM7 = set("@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿"
            "abcdefghijklmnopqrstuvwxyzäöñüà^{}\\[~]|€")
 VAR_RE = re.compile(r"\{(\w+)\}")
+GSM7_EXT = set("\f^{}\\[~]|€")
 
 
 def account_for(company):
@@ -25,9 +27,13 @@ def account_for(company):
 
 def segments(text):
     text = text or ""
-    if all(c in GSM7 for c in text):
-        return 1 if len(text) <= 160 else math.ceil(len(text) / 153)
-    return 1 if len(text) <= 70 else math.ceil(len(text) / 67)
+    if not text:
+        return 0
+    if all(c in GSM7 or c in GSM7_EXT for c in text):
+        length = sum(2 if c in GSM7_EXT else 1 for c in text)
+        return 1 if length <= 160 else math.ceil(length / 153)
+    length = sum(2 if ord(c) > 0xFFFF else 1 for c in text)
+    return 1 if length <= 70 else math.ceil(length / 67)
 
 
 def check_variables(body):
@@ -156,7 +162,7 @@ def dispatch(ids):
         ok, info = _provider_send(acc, m)
         if ok:
             m.status, m.sent_at, m.provider_message_id, m.error = SmsMessage.SENT, timezone.now(), info, ""
-            SmsAccount.objects.filter(pk=acc.pk).update(balance=acc.balance - m.segments)
+            SmsAccount.objects.filter(pk=acc.pk).update(balance=F("balance") - m.segments)
         else:
             m.status, m.error = SmsMessage.FAILED, info
         m.save(update_fields=["status", "sent_at", "provider_message_id", "error"])

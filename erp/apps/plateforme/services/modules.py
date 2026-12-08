@@ -247,7 +247,8 @@ def uninstall(mod: InstalledModule, confirm_name, user=None):
     with transaction.atomic():
         mod.status = InstalledModule.UNINSTALLED
         mod.save(update_fields=["status"])
-        catalogue.disable_module_catalog(mod.code)
+        # The catalogue is shared. Effective permissions already exclude this
+        # company's uninstalled module without disabling other companies.
     invalidate(mod.company_id)
     emit("ADMIN", "modules", "update", obj=mod, label=f"{mod.name} désinstallé (données archivées)", user=user)
 

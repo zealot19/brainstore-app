@@ -15,7 +15,8 @@ def setup_hr(company):
     admin = User.objects.get(company=company, username="admin")
     branch = Branch.objects.filter(company=company).first()
     bank = Treasury.objects.create(company=company, branch=branch, kind="BANK", code="BQ01", label="Afriland First Bank",
-                                   gl_account="521", rib="10005 00001 12345678901 11", nature="MAIN")
+                                   gl_account="521", rib="10005 00001 12345678901 11", nature="MAIN",
+                                   opening_balance=10_000_000)
     cash = Treasury.objects.create(company=company, branch=branch, kind="CASH", code="CS01", label="Caisse siège",
                                    gl_account="571", nature="MAIN", is_main=True)
     dept = Department.objects.create(company=company, code="RH", name="Ressources humaines")

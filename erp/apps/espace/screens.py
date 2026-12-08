@@ -62,6 +62,7 @@ class ContactScreen(CrudScreen):
         return c
 
     def perform_delete(self, request, o):
+        self._guard(request, o)
         o.soft_delete()
 
 

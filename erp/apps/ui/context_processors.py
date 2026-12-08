@@ -27,6 +27,10 @@ def current_module(request, cur=None):
         return "BOOKING"
     if request.path.startswith(("/rh/", "/paie/")):
         return "HRPAYROLL"
+    if request.path.startswith("/comptabilite/"):
+        return "ACCOUNTING"
+    if request.path.startswith("/commerce/"):
+        return "BUSINESS"
     return "ADMIN"
 
 
@@ -73,3 +77,12 @@ def shell(request):
         "user_branches": list(user.branches.filter(status="ACTIVE").order_by("code")) if user.branches.exists() else [],
         "agency_node": getattr(settings, "NODE_ROLE", "master") == "agency" and getattr(settings, "SYNC_ENABLED", False),
     }
+
+
+def languages(request):
+    """Langue de l'interface et sélecteur de la barre du haut."""
+    from apps.ui import i18n
+    lang = getattr(request, "ui_lang", i18n.SOURCE)
+    module_ctx = "m-" + current_module(request).lower()
+    p = i18n.LOCALE_DIR / f"{lang}.json"
+    return {"ui_module_ctx": module_ctx, "ui_lang": lang, "ui_langs": i18n.LANGS, "i18n_v": int(p.stat().st_mtime) if p.exists() else 0}

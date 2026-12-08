@@ -3,6 +3,8 @@ import json
 import logging
 
 from django.conf import settings
+from django.core.exceptions import BadRequest
+from django.db import transaction
 from django.http import JsonResponse
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
@@ -38,9 +40,12 @@ def peer_view(fn):
 
 def _body(request):
     try:
-        return json.loads(request.body.decode() or "{}")
+        data = json.loads(request.body.decode() or "{}")
     except ValueError:
-        return {}
+        raise BadRequest("Corps JSON invalide.")
+    if not isinstance(data, dict):
+        raise BadRequest("Un objet JSON est requis.")
+    return data
 
 
 def _relog(entry):
@@ -64,13 +69,16 @@ def ping(request):
 @require_POST
 @peer_view
 def push(request):
-    changes = _body(request).get("changes", []) or []
+    changes = _body(request).get("changes", [])
+    if not isinstance(changes, list) or any(not isinstance(entry, dict) for entry in changes):
+        raise BadRequest("La liste des changements est invalide.")
     applied = failed = 0
     for entry in changes:
         try:
-            if apply_change(entry) == "applied":
-                applied += 1
-                _relog(entry)   # fan-out vers les autres agences
+            with transaction.atomic():
+                if apply_change(entry) == "applied":
+                    _relog(entry)   # fan-out vers les autres agences
+                    applied += 1
         except Exception:      # une entrée défaillante ne doit pas bloquer le lot
             failed += 1
             log.exception("sync push apply failed: %s", entry.get("entity"))

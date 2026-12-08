@@ -7,9 +7,11 @@ last-write-wins conflict resolution stay coherent.
 """
 import base64
 import os
+from pathlib import Path
 
 from django.apps import apps as django_apps
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import DateField, DateTimeField, ForeignKey
 from django.utils.dateparse import parse_datetime
@@ -30,7 +32,11 @@ def _write_media(payload):
         name, b64 = info.get("name"), info.get("b64")
         if not name or not b64:
             continue
-        path = os.path.join(str(root), name)
+        root_path = Path(root).resolve()
+        relative = Path(name)
+        path = (root_path / relative).resolve()
+        if relative.is_absolute() or not path.is_relative_to(root_path) or path == root_path:
+            raise ValidationError("Chemin de fichier de synchronisation invalide.")
         if os.path.exists(path):
             continue
         try:
@@ -118,7 +124,11 @@ def apply_change(entry) -> str:
     """Apply one change entry. Returns 'applied' | 'skipped' | 'ignored'."""
     model = django_apps.get_model(entry["entity"])
     if getattr(model._meta, "auto_created", False):   # M2M through table
+        if not membership.is_syncable_m2m(model):
+            raise ValidationError("Modèle non synchronisable.")
         return _apply_m2m(model, entry)
+    if not membership.is_syncable_model(model):
+        raise ValidationError("Modèle non synchronisable.")
     pk = entry["object_id"]
     op = entry["op"]
     manager = getattr(model, "all_objects", None) or model._default_manager
@@ -128,6 +138,10 @@ def apply_change(entry) -> str:
             local = manager.filter(pk=pk).first()
             if local is None:
                 return "ignored"
+            incoming = _incoming_dt(entry)
+            local_v = getattr(local, "updated_at", None)
+            if incoming and local_v and local_v > incoming:
+                return "skipped"
             if hasattr(local, "is_deleted"):
                 manager.filter(pk=pk).update(is_deleted=True)
             else:

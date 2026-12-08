@@ -71,6 +71,7 @@ def withdraw_baggage(b, id_number, user=None):
 @transaction.atomic
 def cancel_baggage(b, user, refund_now=True):
     from apps.treasury.services import refund
+    b.refresh_from_db(from_queryset=Baggage.objects.select_for_update())
     if b.status != Baggage.REGISTERED:
         raise BusinessError("STATUS_INCOMPATIBLE")
     b.status = Baggage.CANCELLED
@@ -143,6 +144,7 @@ def ship(parcels, trip, user):
 
 @transaction.atomic
 def unship(p, user):
+    p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
     if p.status != Parcel.SHIPPED or (p.trip and p.trip.status != Trip.SCHEDULED):
         raise BusinessError("STATUS_INCOMPATIBLE")
     trip = p.trip
@@ -154,11 +156,15 @@ def unship(p, user):
 
 @transaction.atomic
 def receive(p, received, lost, damaged, user, branch=None):
+    p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
     if p.status != Parcel.SHIPPED:
         raise BusinessError("STATUS_INCOMPATIBLE")
     if not p.trip or p.trip.status != Trip.ARRIVED:
         raise BusinessError("PARCEL_NOT_READY")
-    received, lost, damaged = int(received or 0), int(lost or 0), int(damaged or 0)
+    try:
+        received, lost, damaged = int(received or 0), int(lost or 0), int(damaged or 0)
+    except (ValueError, TypeError, OverflowError):
+        raise BusinessError("RECEIVE_COUNTS", n=p.count)
     if received + lost + damaged != p.count or min(received, lost, damaged) < 0:
         raise BusinessError("RECEIVE_COUNTS", n=p.count)
     p.received_count, p.lost_count, p.damaged_count = received, lost, damaged
@@ -182,11 +188,17 @@ def receive(p, received, lost, damaged, user, branch=None):
 @transaction.atomic
 def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name=""):
     from apps.treasury.services import record_payment, require_session
+    p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
     if p.status != Parcel.RECEIVED:
         raise BusinessError("PARCEL_NOT_READY")
     if not (id_number or "").strip():
         raise BusinessError("ID_REQUIRED")
-    home_fee = int(home_fee or 0)
+    try:
+        home_fee = int(home_fee or 0)
+    except (ValueError, TypeError, OverflowError):
+        raise BusinessError("AMOUNT_POSITIVE")
+    if home_fee < 0:
+        raise BusinessError("AMOUNT_POSITIVE")
     if p.payment_mode == "ON_ARRIVAL" or home_fee:
         session = require_session(user, treasury)
         if p.payment_mode == "ON_ARRIVAL" and p.price:
@@ -208,6 +220,7 @@ def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name
 @transaction.atomic
 def cancel_parcel(p, note, user):
     from apps.treasury.services import refund
+    p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
     if p.status != Parcel.REGISTERED:
         raise BusinessError("STATUS_INCOMPATIBLE")
     p.status = Parcel.CANCELLED

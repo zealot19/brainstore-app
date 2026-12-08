@@ -4,7 +4,7 @@ from apps.core.models import Branch
 from apps.fleet.models import Partner, Vehicle
 from apps.transport.models import Fare, FareClass, OperationType, ParcelNature, ParcelType, Route, SeatMap, Settings, Station
 from apps.trips.models import CommissionRule, RoadFeeRule
-from apps.ui.forms import UiForm
+from apps.ui.forms import NonNegative, UiForm
 
 
 def company_qs(form, model, **kw):
@@ -188,7 +188,7 @@ SETTINGS_SECTIONS = [
       "max_pending_explanations", "subject_surplus", "subject_shortage"]),
     ("Vente", "", ["auto_print_ticket", "auto_sms", "late_tolerance_minutes", "release_unpaid_minutes",
                    "unpaid_reservations_per_trip", "default_transit_fee", "free_baggage_kg", "predeparture_check_required",
-                   "courier_vat_rate"]),
+                   "driver_required", "courier_vat_rate"]),
     ("Annulation des billets", "Pénalité retenue sur le montant payé ; un voyage annulé par la compagnie est remboursé sans pénalité.",
      ["penalty_over_24h", "penalty_under_24h", "penalty_after_departure"]),
     ("Tarification des colis et bagages", "Prix proposé = minimum du type + kg supplémentaires + part de la valeur, "
@@ -198,7 +198,7 @@ SETTINGS_SECTIONS = [
 ]
 
 
-class SettingsForm(forms.ModelForm):
+class SettingsForm(NonNegative, forms.ModelForm):
     last_ticket = forms.IntegerField(label="Dernier n° billet", min_value=0, required=False)
     last_baggage = forms.IntegerField(label="Dernier n° bagage", min_value=0, required=False)
     last_parcel = forms.IntegerField(label="Dernier n° colis", min_value=0, required=False)

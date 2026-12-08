@@ -175,7 +175,8 @@ class User(AbstractBaseUser, BaseModel):
     failed_logins = models.PositiveSmallIntegerField(default=0)
     last_login_at = models.DateTimeField("Dernière connexion", null=True, blank=True)
     # Préférences
-    language = models.CharField("Langue favorite", max_length=5, choices=LANGUAGES, default="fr-FR")
+    language = models.CharField("Langue de l'interface", max_length=5, choices=LANGUAGES, default="fr-FR",
+                                help_text="Modifiable à tout moment depuis le sélecteur de la barre du haut.")
     timezone = models.CharField("Fuseau horaire", max_length=40, choices=TIMEZONES, blank=True)
     preferred_module = models.CharField("Module ouvert à la connexion", max_length=20, blank=True)
     email_signature = models.TextField("Signature e-mail", blank=True)

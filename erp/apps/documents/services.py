@@ -8,6 +8,8 @@ courante prime sur « toutes les agences », puis le plus récent.
 import base64
 import logging
 import re
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 from django.db import transaction
 from django.db.models import Q
@@ -60,13 +62,59 @@ def _env(preview):
     return env
 
 
-_STRIP = [(re.compile(r"<script[\s\S]*?</script>", re.I), ""), (re.compile(r"\son\w+\s*=", re.I), " data-x=")]
+class _DocumentHTML(HTMLParser):
+    """Keep document formatting while excluding executable browser content."""
+    tags = set("div span p br hr h1 h2 h3 h4 h5 h6 b strong i em u s small sup sub blockquote pre code mark "
+               "table thead tbody tfoot tr th td caption colgroup col ul ol li dl dt dd img a style".split())
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.parts = []
+        self.blocked = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "iframe", "object", "embed", "svg", "math"):
+            self.blocked += 1
+            return
+        if self.blocked or tag not in self.tags:
+            return
+        safe = []
+        for name, value in attrs:
+            if name.startswith("on") or name in ("srcdoc", "formaction", "action"):
+                continue
+            if name in ("href", "src", "xlink:href"):
+                url = re.sub(r"[\x00-\x20]", "", value or "")
+                scheme = urlsplit(url).scheme.lower()
+                if scheme not in ("", "http", "https", "mailto", "tel") and not (
+                        tag == "img" and name == "src" and re.match(r"^data:image/(png|jpeg|gif|webp);base64,", url, re.I)):
+                    continue
+            safe.append(f' {name}="{escape(value or "")}"')
+        self.parts.append(f'<{tag}{"".join(safe)}>')
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "iframe", "object", "embed", "svg", "math"):
+            self.blocked = max(0, self.blocked - 1)
+        elif not self.blocked and tag in self.tags:
+            self.parts.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.blocked:
+            self.parts.append(data)
+
+    def handle_entityref(self, name):
+        if not self.blocked:
+            self.parts.append(f"&{name};")
+
+    def handle_charref(self, name):
+        if not self.blocked:
+            self.parts.append(f"&#{name};")
 
 
 def _clean(src):
-    for rx, rep in _STRIP:
-        src = rx.sub(rep, src or "")
-    return src
+    parser = _DocumentHTML()
+    parser.feed(src or "")
+    parser.close()
+    return "".join(parser.parts)
 
 
 def company_context(company, branch=None, user=None):
@@ -100,7 +148,7 @@ def check_syntax(source):
 def render_source(source, ctx, preview=False):
     env = _env(preview)
     try:
-        return env.from_string(_clean(source)).render(**ctx)
+        return _clean(env.from_string(source or "").render(**ctx))
     except TemplateSyntaxError as e:
         if preview:
             return str(Markup('<div class="tpl-err">Erreur ligne %s : %s</div>') % (e.lineno, e.message))

@@ -8,9 +8,9 @@ from django.utils import timezone
 
 from apps.core.models_base import BaseModel
 
-DENOMINATIONS = [("B10000", "Billet 10 000", 10000), ("B5000", "Billet 5 000", 5000), ("B2000", "Billet 2 000", 2000),
-                 ("B1000", "Billet 1 000", 1000), ("B500", "Billet 500", 500), ("P500", "Pièce 500", 500),
-                 ("P100", "Pièce 100", 100), ("P50", "Pièce 50", 50), ("P25", "Pièce 25", 25)]
+DENOMINATIONS = [("B10000", "Billet de 10 000", 10000), ("B5000", "Billet de 5 000", 5000), ("B2000", "Billet de 2 000", 2000),
+                 ("B1000", "Billet de 1 000", 1000), ("B500", "Billet de 500", 500), ("P500", "Pièce de 500", 500),
+                 ("P100", "Pièce de 100", 100), ("P50", "Pièce de 50", 50), ("P25", "Pièce de 25", 25)]
 OTHER_VALUES = [("VOUCHER", "Bons de caisse"), ("FOREIGN", "Monnaie étrangère (contre-valeur)"),
                 ("DIGITAL", "Monnaie électronique"), ("OTHER", "Autres valeurs")]
 
@@ -27,13 +27,32 @@ class Treasury(BaseModel):
     label = models.CharField("Désignation", max_length=120)
     gl_account = models.CharField("Compte", max_length=20, blank=True)
     min_balance = models.BigIntegerField("Solde minimum", default=0)
-    partner = models.ForeignKey("fleet.Partner", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    partner = models.ForeignKey("fleet.Partner", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
+                                verbose_name="Partenaire")
     rib = models.CharField("RIB", max_length=40, blank=True)
     merchant_number = models.CharField("N° marchand", max_length=40, blank=True)
     is_main = models.BooleanField("Principale", default=False)
     active = models.BooleanField("Active", default=True)
     managers = models.ManyToManyField(settings.AUTH_USER_MODEL, blank=True, related_name="managed_treasuries",
                                       verbose_name="Gestionnaires")
+    # ── G-Business : usages, coordonnées bancaires, solde d'ouverture, caisse fermée
+    account_type = models.CharField("Type de compte", max_length=8, default="CURRENT",
+                                    choices=[("CURRENT", "Courant"), ("SAVINGS", "Épargne")])
+    currency = models.CharField("Devise", max_length=3, default="XAF")
+    opening_balance = models.BigIntegerField("Solde d'ouverture", default=0)
+    use_deposit = models.BooleanField("Dépôts", default=True)
+    use_sale = models.BooleanField("Ventes", default=True)
+    use_purchase = models.BooleanField("Achats", default=True)
+    use_misc = models.BooleanField("Opérations diverses", default=True)
+    bank_code = models.CharField("Code banque", max_length=5, blank=True)
+    agency_code = models.CharField("Code agence", max_length=5, blank=True)
+    account_number = models.CharField("N° de compte", max_length=11, blank=True)
+    rib_key = models.CharField("Clé RIB", max_length=2, blank=True)
+    swift = models.CharField("SWIFT", max_length=11, blank=True)
+    iban = models.CharField("IBAN", max_length=34, blank=True)
+    phone = models.CharField("Téléphone", max_length=20, blank=True)
+    email = models.EmailField("E-mail", max_length=120, blank=True)
+    closed = models.BooleanField("Caisse fermée", default=False, editable=False)
 
     class Meta:
         ordering = ["kind", "code"]
@@ -97,6 +116,7 @@ class ExplanationRequest(BaseModel):
     answer = models.TextField("Réponse", blank=True)
     answered_on = models.DateTimeField(null=True, blank=True)
     addressed_to = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                     verbose_name="Destinataire",
                                      related_name="explanation_requests")
     status = models.CharField("Statut", max_length=8, choices=[(PENDING, "En attente"), (ANSWERED, "Répondue"), (FILED, "Classée")],
                               default=PENDING)
@@ -112,10 +132,11 @@ class Operation(BaseModel):
     EXPENSE, RECEIPT, TRANSFER = "EXPENSE", "RECEIPT", "TRANSFER"
     KINDS = [(EXPENSE, "Dépense"), (RECEIPT, "Recette"), (TRANSFER, "Transfert")]
     GROUPS = [("VEHICLE", "Véhicule"), ("BRANCH", "Agence"), ("COURIER", "Messagerie"), ("TRIP", "Voyage"),
-              ("REFUND", "Remboursement"), ("TRANSFER", "Transfert"), ("PAYROLL", "Paie et personnel")]
+              ("REFUND", "Remboursement"), ("TRANSFER", "Transfert"), ("PAYROLL", "Paie et personnel"),
+              ("BUSINESS", "Gestion commerciale")]
     SOURCES = [("MANUAL", "Saisie"), ("ROAD_FEE_AUTO", "Frais de route automatiques"), ("REFUND", "Remboursement"),
                ("CASH_GAP", "Écart de caisse"), ("SESSION_TRANSFER", "Fermeture de caisse"), ("REVERSAL", "Contre-passation"),
-               ("PAYROLL", "Paiement G-HR")]
+               ("PAYROLL", "Paiement G-HR"), ("BUSINESS", "G-Business")]
     DRAFT, VALIDATED, INVALIDATED = "DRAFT", "VALIDATED", "INVALIDATED"
     number = models.CharField("Pièce", max_length=20, blank=True)
     kind = models.CharField("Nature", max_length=8, choices=KINDS, default=EXPENSE)
@@ -129,7 +150,8 @@ class Operation(BaseModel):
                                 verbose_name="Véhicule")
     trip = models.ForeignKey("trips.Trip", null=True, blank=True, on_delete=models.SET_NULL, related_name="operations",
                              verbose_name="Voyage")
-    partner = models.ForeignKey("fleet.Partner", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    partner = models.ForeignKey("fleet.Partner", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
+                                verbose_name="Partenaire")
     session = models.ForeignKey(CashSession, null=True, blank=True, on_delete=models.SET_NULL, related_name="operations")
     date = models.DateField("Date", default=timezone.localdate)
     amount = models.BigIntegerField("Montant")

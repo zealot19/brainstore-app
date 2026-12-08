@@ -1,0 +1,19 @@
+{% load ui %}<div class="sheet wide" role="dialog" aria-modal="true" aria-label="Écriture" style="width:min(1020px,100%)">
+<div class="sh-h"><div class="h"><div class="eyebrow">Opération · {{ obj.number }}</div><h2 class="sh-t">{{ obj.label }}</h2><div class="sh-s"><span class="st st-{{ status_style }}">{{ status_label }}</span> {{ obj.date|fdate }} · {{ obj.journal.code }} · {{ obj.branch.code }}{% if obj.system_kind %} · générée par la clôture{% endif %}{% if obj.reversal_of_id %} · contre-passation de {{ obj.reversal_of.number }}{% endif %}{% if reversal %} · contre-passée par {{ reversal.number }}{% endif %}</div></div>
+<button class="btn btn-o btn-sm" data-menu="m-detail">{% ic "more" %}Actions</button><button class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<template id="m-detail">{% include "ui/_menu.html" with items=menu %}</template>
+<div class="sh-b">{% if notice %}<div class="err-box" style="margin-bottom:12px">{{ notice }}</div>{% endif %}
+<div class="grid2" style="grid-template-columns:1.7fr 1fr"><div class="paper" style="padding:24px">{% with e=obj %}{% include "accounting/_entry_paper.html" %}{% endwith %}</div>
+<div>{% if missing %}<h4 class="eyebrow" style="margin:4px 0 8px">Avant de valider</h4><div class="eerr">{% for m in missing %}<span>{{ m }}</span>{% endfor %}</div>{% endif %}
+<h4 class="eyebrow" style="margin:14px 0 8px">Historique</h4>
+<div class="tl">{% for h in history %}<div class="tl-i">{{ h.label }}<span>{{ h.at|fdt }} · {{ h.username }}</span></div>{% empty %}<div class="tl-i">Aucune action tracée<span>—</span></div>{% endfor %}</div>
+<h4 class="eyebrow" style="margin:14px 0 8px">Pièces jointes</h4>
+<div class="att">{% for a in attachments %}<a class="chip" href="{% url 'ui:attachment' a.pk %}">{% ic "clip" "" "width:12px;height:12px" %}{{ a.file_name }}</a>{% empty %}<span class="tiny">Aucune</span>{% endfor %}</div>
+{% if can_attach %}<form method="post" action="{% url 'ui:attach' 'accounting.entry' obj.pk %}" enctype="multipart/form-data" data-ajax style="margin-top:8px">{% csrf_token %}<label class="btn btn-s btn-sm" style="cursor:pointer">{% ic "clip" %}Envoyer une pièce jointe<input type="file" name="file" hidden data-autosubmit accept=".pdf,.jpg,.jpeg,.png"></label></form>{% endif %}
+</div></div></div>
+<div class="sh-f">{% if can_delete %}<button class="btn btn-l" data-post="{% url 'acc-operations-delete' obj.pk %}" data-confirm="Supprimer le brouillon {{ obj.number }} ?" data-text="Cette action est définitive." data-ok="Supprimer">{% ic "trash" %}Supprimer</button>{% endif %}
+<a class="btn btn-l" href="{% url 'acc-operations-print' obj.pk %}" target="_blank" style="text-decoration:none">{% ic "doc" %}Imprimer</a><div class="sp"></div>
+{% if can_reverse %}<button class="btn btn-o" data-post="{% url 'acc-operations-reverse' obj.pk %}" data-confirm="Contre-passer l'écriture ?" data-text="Une écriture inverse est créée en brouillon, datée du jour, dans le même journal." data-ok="Contre-passer">{% ic "undo" %}Contre-passer</button>{% endif %}
+{% for t in transitions %}<button class="btn {% if t.primary %}btn-p{% else %}btn-o{% endif %}" data-post="{{ t.post }}"{% if t.confirm %} data-confirm="{{ t.confirm }}"{% endif %}{% if t.text %} data-text="{{ t.text }}"{% endif %}{% if t.ask %} data-ask="{{ t.ask }}"{% endif %} data-ok="{{ t.ok }}" {% if t.primary and missing %}disabled title="{{ missing.0 }}"{% endif %}>{% ic t.icon %}{{ t.label }}</button>{% endfor %}
+{% if editable %}<button class="btn {% if transitions %}btn-s{% else %}btn-p{% endif %}" data-sheet="{% url 'acc-operations-edit' obj.pk %}">{% ic "edit" %}Modifier</button>{% endif %}</div>
+</div>

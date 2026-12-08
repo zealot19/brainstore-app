@@ -8,7 +8,7 @@ def test_contact_requires_channel_and_privacy(admin_client, seeded):
     client = Client()
     r = admin_client.post("/moi/contacts/nouveau/", {"scope": "PRIVATE", "last_name": "test"}, **H)
     assert r.status_code == 422 and "au moins un e-mail" in r.content.decode()
-    r = admin_client.post("/moi/contacts/nouveau/", {"scope": "PRIVATE", "last_name": "test", "work_phone": "1"}, **H)
+    r = admin_client.post("/moi/contacts/nouveau/", {"scope": "PRIVATE", "last_name": "test", "work_phone": "690000001"}, **H)
     assert r.status_code == 200 and Contact.objects.get(last_name="TEST").scope == "PRIVATE"
     login(client, "samsam")
     html = client.get("/moi/contacts/?per=50").content.decode()

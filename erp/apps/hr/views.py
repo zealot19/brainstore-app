@@ -186,7 +186,7 @@ def dashboard(request):
         k = f"{year}-{m:02d}"
         q = Payslip.objects.filter(company=c, period__period=k)
         agg = q.aggregate(g=Sum("gross"), n=Sum("net"))
-        series.append({"k": k, "m": M.MONTHS[m - 1][:3], "gross": agg["g"] or 0, "net": agg["n"] or 0,
+        series.append({"k": k, "m": M.MONTHS_SHORT[m - 1], "gross": agg["g"] or 0, "net": agg["n"] or 0,
                        "sim": q.filter(status="SIMULATED").exists()})
     vmax = max([1] + [x["gross"] for x in series])
     bw = 590 / max(1, len(series))
@@ -203,7 +203,8 @@ def dashboard(request):
     for b in branches:
         b["pct"] = round(100 * b["n"] / bmax)
     alerts = S.alerts(c, today)
-    agg = slips.aggregate(n=Sum("net"), k=Count("pk"))
+    agg = slips.aggregate(n=Sum("net"), k=Count("pk"), v=Count("pk", filter=Q(status__in=["VALIDATED", "CLOSED"])),
+                          p=Count("pk", filter=Q(settlement_status="PAID")), np=Sum("net", filter=Q(settlement_status="PAID")))
     from apps.hr.models import ExternalStaff, Internship
     ctx = {"key": key, "label": S.period_label(key), "period": period, "today": today,
            "permanents": live.filter(contract_type__kind="PERMANENT").count(),
@@ -212,7 +213,8 @@ def dashboard(request):
            "externals": ExternalStaff.objects.filter(company=c, status="ACTIVE").count(),
            "mass": Payslip.objects.filter(company=c, period__year=int(year), status__in=["VALIDATED", "CLOSED"])
            .aggregate(s=Sum("gross"))["s"] or 0,
-           "net": agg["n"] or 0, "n_slips": agg["k"] or 0, "series": series, "vmax": vmax, "branches": branches,
+           "net": (agg["n"] or 0) - (agg["np"] or 0), "n_slips": agg["k"] or 0, "n_validated": agg["v"] or 0,
+           "n_paid": agg["p"] or 0, "series": series, "vmax": vmax, "branches": branches,
            "vmax_label": f"{vmax / 1e6:.1f} M".replace(".", ",") if vmax >= 1e6 else f"{vmax / 1e3:.0f} k",
            "payments": Payment.objects.filter(company=c).select_related("expense_type", "person", "partner")[:7],
            "alerts": alerts[:8], "n_alerts": len(alerts), "n_live": live.count()}

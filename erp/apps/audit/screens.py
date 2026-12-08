@@ -2,6 +2,7 @@
 from apps.audit.forms import TriggerForm
 from apps.audit.models import AuditTrigger
 from apps.audit.services import emit
+from apps.audit.templatetags.audit import screen_label, verbs_label
 from apps.core.errors import BusinessError
 from apps.plateforme.models import InstalledModule
 from apps.ui.crud import Col, CrudScreen, Transition
@@ -20,8 +21,9 @@ class TriggerScreen(CrudScreen):
     model, form_class = AuditTrigger, TriggerForm
     status_styles = {"ACTIVE": "solid", "INACTIVE": "mute"}
     search_fields = ["module_code", "action", "label"]
-    columns = [Col("module_code", "Module", sort="module_code"), Col("action", "Action", "code", sort="action"),
-               Col("functions", "Fonctions", "wrap", value=lambda o: ", ".join(o.functions or [])),
+    columns = [Col("module_code", "Module", sort="module_code"),
+               Col("action", "Action", sort="action", value=lambda o: screen_label(o.action, o.module_code)),
+               Col("functions", "Fonctions", "wrap", value=lambda o: verbs_label(o.functions)),
                Col("label", "Libellé", "wrap", sort="label"), Col("replication", "Réplication", "chip"),
                Col("status", "Statut", "status")]
     transitions = [Transition("off", "Désactiver", "x", ["ACTIVE"], _set("INACTIVE"), ".edit"),

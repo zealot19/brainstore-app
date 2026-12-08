@@ -255,7 +255,10 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .row-l{min-width:0}
 .row-l b{font-weight:400;display:block}
 .row-l span{font-size:12px;color:var(--fg3)}
-.row .in{width:200px;height:36px;text-align:right;background:var(--fill)}
+.row .in,.row .in.wide{width:min(360px,52%);height:36px;text-align:left;background:var(--fill);flex:none}
+.row .in.num{text-align:right}
+.row textarea.in{height:auto;min-height:72px}
+.row input[type=file].in{padding:5px 8px;font-size:12.5px}
 .row select.in{text-align:left}
 .group p.foot{font-size:12px;color:var(--fg3);margin:8px 16px 0}
 
@@ -288,7 +291,7 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .dr-b li{margin:4px 0}
 .dr-b code,.code{font-family:var(--mono);font-size:12px;background:var(--fill);border-radius:6px;padding:1px 5px}
 pre.code{display:block;padding:12px 14px;overflow:auto;white-space:pre;line-height:1.5;border-radius:12px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+.kv{display:grid;grid-template-columns:minmax(96px,170px) minmax(0,1fr);gap:6px 14px;font-size:13px}
 .kv dt{color:var(--fg3)}
 .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .flowline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -636,8 +639,7 @@ tr.hx > td{background:var(--fill);white-space:normal}
 .mapline{display:flex;gap:8px;align-items:center}
 .mapline .in{min-width:0}
 .mapline .in.tr{flex:0 0 150px}
-.sheet .err-box{grid-column:span 6;background:var(--fill);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:inset 0 0 0 1.5px var(--fg)}
-.row .in.wide{width:280px}
+.err-box{grid-column:span 6;background:var(--fill);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:inset 0 0 0 1.5px var(--fg)}
 .row .ro{font-size:13.5px;color:var(--fg2)}
 .side-foot .icon-btn{flex:none}
 .sf-btn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:left;border-radius:10px}
@@ -778,3 +780,158 @@ button.seat.sold:not(:disabled),button.seat.res:not(:disabled){cursor:pointer}
 .pv-frame{border:0;width:100%;height:0;position:absolute;left:-9999px}
 .fcalc .warn{color:var(--fg)}.fcalc .warn b{text-decoration:underline;text-decoration-style:dotted}.fcalc .ok b{font-weight:700}
 .job-steps li{color:var(--fg3);transition:color .2s}.job-steps li.on{color:var(--fg);font-weight:600}
+
+/* ── G-Accounting : éditeur d'écriture, états ─────────────────────────────── */
+.entry .sh-b{padding-top:6px}
+.ehead{margin-bottom:16px}
+.ehead .f.s1{grid-column:span 1}
+@media (max-width:900px){.ehead .f.s1{grid-column:span 3}}
+@media (max-width:640px){.ehead .f.s1{grid-column:span 6}}
+.elines .t td{vertical-align:top;padding-top:8px;padding-bottom:8px}
+.elines .in{height:36px}
+.elines .in.r{text-align:right}
+.elines tr.lerr .in{box-shadow:inset 0 0 0 1.5px var(--fg)}
+.elines tr.lerr .acc-n{color:var(--fg);font-weight:600}
+.acc-n{font-size:11.5px;color:var(--fg3);margin-top:4px;min-height:14px;max-width:220px;line-height:1.35}
+.elines tfoot td{border-top:1px solid var(--line2);padding-top:12px}
+.egap{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.egap>span{align-self:flex-end;font-size:13px;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--fg);font-weight:600}
+.egap.ok>span{background:var(--ink);color:var(--ink-fg);box-shadow:none}
+.eerr{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--r);background:var(--fill);font-size:13px}
+.eerr span::before{content:"— ";color:var(--fg3)}
+.bil{display:grid;grid-template-columns:1fr;gap:24px}
+.bil h3{font-size:15px;margin:6px 0 8px}
+.rep-f{position:sticky;top:120px;align-self:start}
+@media (max-width:900px){.rep-f{position:static}}
+@media print{.rep-f,.rep-empty{display:none!important}.rep-grid{display:block}}
+/* Pied de feuille sur mobile : les actions passent à la ligne, l'action principale prend toute la largeur */
+@media (max-width:640px){.sh-f{flex-wrap:wrap;padding:12px 16px}.sh-f .sp{display:none}.sh-f .btn{flex:1 1 auto;justify-content:center}
+.sh-f .btn-p{flex-basis:100%;order:9}.kbd{display:none}}
+/* Éditeur d'écriture sur mobile : chaque ligne devient une carte (compte, libellé, débit | crédit, actions) */
+@media (max-width:640px){
+.elines .t,.elines .t tbody,.elines .t tfoot{display:block;width:100%}
+.elines .t thead{display:none}
+.elines .t tbody tr,.elines .t tfoot tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.elines .t td{display:block;padding:0;border:0}
+.elines .t tbody td:nth-child(1){grid-column:1/-1;font-weight:600}.elines .t tbody td:nth-child(1)::before{content:"Ligne "}
+.elines .t tbody td:nth-child(2),.elines .t tbody td:nth-child(3){grid-column:1/-1}
+.elines .t tbody td:nth-child(4)::before{content:"Débit";display:block;font-size:11.5px;color:var(--fg3);margin-bottom:4px}
+.elines .t tbody td:nth-child(5)::before{content:"Crédit";display:block;font-size:11.5px;color:var(--fg3);margin-bottom:4px}
+.elines .t tbody td:nth-child(6){grid-column:1/-1}.elines .t tbody td:nth-child(6) .ra{justify-content:flex-end}
+.elines .acc-n{max-width:none;white-space:normal}
+.elines .t tfoot td:first-child,.elines .t tfoot td:last-child{display:none}
+.elines .t tfoot td:nth-child(2){grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.elines .t tfoot td:nth-child(3)::before{content:"Total débit ";font-weight:400;color:var(--fg3)}
+.elines .t tfoot td:nth-child(4)::before{content:"Total crédit ";font-weight:400;color:var(--fg3)}
+.elines .t tfoot td.r{text-align:left}
+}
+
+/* ── G-Business : éditeur de document, point de vente, ticket 80 mm ─────────── */
+.dedit .sh-b{padding-top:14px}
+.dhead{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.dhead.one{grid-template-columns:1fr 1fr;gap:10px}
+.dbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.dlines .t td{padding:6px 8px;vertical-align:top}
+.dlines .t .in{height:34px}
+.dlines tr.lerr .acc-n{color:var(--fg);font-weight:600}
+.dlines tr.lerr .in{border-color:var(--fg)}
+.dside{background:var(--fill2);border-radius:var(--r);padding:14px;position:sticky;top:0}
+.dtot{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.dtot div{display:flex;justify-content:space-between;gap:10px}
+.dtot span{color:var(--fg3)}
+.dtot b{font-variant-numeric:tabular-nums;font-weight:600}
+.dtot .ttc{margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:15px}
+.dtot .ttc span{color:var(--fg);font-weight:600}
+.dtot .ttc b{font-size:19px;letter-spacing:-.02em}
+.dtot small{font-size:11px;color:var(--fg3);font-weight:500}
+.dmore{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.dmore summary{cursor:pointer;font-weight:600;font-size:13.5px}
+.dmore .dhead{margin:12px 0 4px}
+.posb{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px;min-height:118px;cursor:pointer;transition:transform .15s var(--ease),border-color .15s}
+.tile:hover:not(:disabled){border-color:var(--fg);transform:translateY(-1px)}
+.tile:active:not(:disabled){transform:scale(.98)}
+.tile:disabled{opacity:.45;cursor:not-allowed}
+.tile b{font-size:13.5px;line-height:1.25;font-weight:600;flex:1}
+.tile-r{font-family:var(--mono);font-size:11px;color:var(--fg3)}
+.tile-p{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile-p small{font-size:11px;font-weight:500;color:var(--fg3)}
+.tile-s{font-size:11.5px;color:var(--fg3)}
+.cart{position:sticky;top:120px}
+.cart-l{display:flex;flex-direction:column;max-height:300px;overflow:auto}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto 90px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.cl > div:first-child b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl > div:first-child span{font-size:11.5px;color:var(--fg3)}
+.cl > b{text-align:right}
+.qty{display:flex;align-items:center;gap:4px}
+.qty b{min-width:24px;text-align:center}
+.qty .icon-btn{width:28px;height:28px}
+.cart .due{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.cart .due > div:first-child{display:flex;flex-direction:column;gap:2px}
+.cart .due > div:first-child span{font-size:12px;color:var(--fg3)}
+.cart .due > div:first-child b{font-size:28px;letter-spacing:-.03em;font-weight:700}
+.cart .due small{font-size:13px;color:var(--fg3);font-weight:500}
+.tkt80{width:300px;margin:0 auto;font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:3px;text-align:center}
+.tkt80 hr{border:0;border-top:1px dashed #999;width:100%;margin:6px 0}
+.tl2{display:flex;justify-content:space-between;gap:10px;text-align:left}
+.tl2.big{font-size:14px;font-weight:700}
+@media (max-width:1100px){.dbody,.posb{grid-template-columns:1fr}.dside,.cart{position:static}}
+@media (max-width:640px){.dhead{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}.cl{grid-template-columns:minmax(0,1fr) auto}.cl > b{grid-column:1/-1;text-align:left}.dlines{overflow-x:auto}}
+@media (max-width:640px){.dlines .t{min-width:680px}}
+.dhead .f{grid-column:auto}
+.flowline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flowline button{border:0;background:var(--fill);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}.flowline button:hover,.flowline button.on{background:var(--ink);color:var(--ink-fg)}
+@media print{.tkt80{width:72mm}}
+/* Sélecteur de langue (barre du haut) */
+.lang-f{margin:0}.lang-sel{height:34px;border:0;border-radius:999px;background:var(--fill);color:var(--fg);font:inherit;font-size:12.5px;font-weight:600;padding:0 26px 0 12px;cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 15px,calc(100% - 10px) 15px;background-size:4px 4px;background-repeat:no-repeat}
+.lang-sel:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (max-width:640px){.lang-sel{padding:0 20px 0 8px;font-size:11.5px}}
+/* Zones de document : écran dans la langue de l'interface, impression dans la langue des documents */
+@media screen{.i18n-prt{display:none!important}}
+@media print{.i18n-scr{display:none!important}}
+/* Icône posée dans un titre de carte / feuille sans taille propre */
+.card-t>svg,.sh-t>svg{width:18px;height:18px;flex:none;vertical-align:-3px}
+/* Étiquettes CSS (éditeur d'écriture, mobile) : version anglaise */
+@media (max-width:760px){
+html[lang=en] .elines .t tbody td:nth-child(1)::before{content:"Line "}
+html[lang=en] .elines .t tbody td:nth-child(4)::before{content:"Debit"}
+html[lang=en] .elines .t tbody td:nth-child(5)::before{content:"Credit"}
+html[lang=en] .elines .t tfoot td:nth-child(3)::before{content:"Total debit "}
+html[lang=en] .elines .t tfoot td:nth-child(4)::before{content:"Total credit "}
+}
+/* Colonnes secondaires (Col(optional=True)) : masquées sur écran moyen */
+@media (max-width:1500px){table.t [data-opt]{display:none}}
+/* Documents : les libellés longs passent à la ligne, les montants restent sur une ligne et visibles */
+.paper td{white-space:normal;overflow-wrap:break-word}.paper td.r,.paper td.num,.paper td.c{white-space:nowrap;overflow-wrap:normal}
+@media screen{.paper{overflow-x:auto}}
+/* Tableau dans une carte étroite : en-têtes sur plusieurs lignes, marges réduites */
+.t.t-compact th,.t.t-compact td{padding:8px 8px;white-space:normal}.t.t-compact td.num{white-space:nowrap}
+
+/* Keep financial detail and document grids inside narrow content and sheets. */
+.dbody > *, .dhead > *, .posb > *, .grid3 > *{min-width:0}
+.tw{max-width:100%}
+.sh-b{min-height:0}
+[aria-busy="true"]{cursor:progress}
+form[aria-busy="true"] [type="submit"]{opacity:.6}
+[data-calc-box][aria-busy="true"]{opacity:.6}
+@media (max-width:900px){
+  /* Screen-specific inline proportions apply only while two columns fit. */
+  .grid2[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:640px){
+  .dhead,.dhead.one{grid-template-columns:minmax(0,1fr)}
+  .sh-h{padding:18px 16px 12px;gap:8px;flex-wrap:wrap}
+  .sh-b{padding-left:16px;padding-right:16px}
+  .kv-wide{grid-template-columns:minmax(0,1fr)}
+}
+/* Lignes d'un document : les cellules de texte (total de ligne) s'alignent sur le centre des champs */
+.dlines .t td.num{line-height:34px;white-space:nowrap}
+/* Interrupteur suivi d'une phrase (confirmation, droit spécifique) : interrupteur puis texte, à gauche */
+.tg.tg-l{justify-content:flex-start;gap:10px;height:auto;min-height:42px;padding:9px 14px;line-height:1.4}
+.tg.tg-l .sw{flex:none}
+/* En-têtes d'état sur deux lignes si besoin : la colonne des libellés garde de la place */
+.paper th{white-space:normal;vertical-align:bottom}.paper th.r{text-align:right}
+/* Étapes d'un formulaire : séparées du contenu par un filet, les libellés d'étape ne se confondent plus avec les champs */
+.steps{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+/* Un petit bouton dans un en-tête de carte ne doit pas en augmenter la hauteur (cartes voisines alignées) */
+.card-h .btn-sm,.card-h .icon-btn{margin-top:-4px;margin-bottom:-4px}

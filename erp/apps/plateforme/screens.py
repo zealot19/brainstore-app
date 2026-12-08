@@ -9,7 +9,7 @@ from django.urls import path, reverse
 from apps.core.errors import BusinessError, msg
 from apps.plateforme.forms import BackupForm
 from apps.plateforme.models import Backup, InstalledModule
-from apps.plateforme.services import backups
+from apps.plateforme.services import backups, jobs
 from apps.ui.crud import Action, Col, CrudScreen, done, fail, is_fetch
 
 ORIGIN = dict(Backup.ORIGINS)
@@ -32,7 +32,8 @@ class BackupScreen(CrudScreen):
                    sort="size_bytes"),
                Col("origin", "Origine"),
                Col("status", "Statut", "status", value=lambda o: "Restaurée" if o.status_ui == "RESTORED" else o.get_status_display())]
-    toolbar = [Action("imp", "Importer", "up", "sheet", lambda s, o: reverse("sec-sauvegardes-import"), priv=".import")]
+    toolbar = [Action("jobs", "Tâches en arrière-plan", "hdd", "link", lambda s, o: reverse("plateforme:jobs"), priv=".read"),
+               Action("imp", "Importer", "up", "sheet", lambda s, o: reverse("sec-sauvegardes-import"), priv=".import")]
     row_actions = [
         Action("dl", "Télécharger", "down", "download", lambda s, o: reverse("sec-sauvegardes-download", args=[o.pk]),
                priv=".download", disabled=lambda o: "" if o.status == Backup.DONE else "non terminée"),
@@ -77,14 +78,11 @@ class BackupScreen(CrudScreen):
         return {"kind": Backup.DATA, "module_code": "ADMIN"}
 
     def perform_save(self, request, form, is_new):
-        b = backups.run_backup(request.company, form.cleaned_data["module_code"], form.cleaned_data["kind"],
-                               "MANUAL", request.user)
-        if b.status == Backup.FAILED:
-            raise BusinessError("BACKUP_CORRUPT", detail=b.error)
-        return b
+        return jobs.enqueue_backup(request.company, form.cleaned_data["module_code"], form.cleaned_data["kind"],
+                                   user=request.user)
 
     def saved_toast(self, o, is_new):
-        return f"Sauvegarde terminée · {o.module_code} · {o.size_mb:.1f} Mo".replace(".", ",")
+        return "Sauvegarde en attente · consulter les tâches en arrière-plan"
 
     def detail_view(self, request, pk):
         self.get_queryset(request)

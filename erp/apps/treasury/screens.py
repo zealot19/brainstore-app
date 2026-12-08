@@ -223,11 +223,8 @@ class OperationScreen(BkScreen):
     def label(self, o):
         return f"{o.number} · {o.label}"
 
-    def row_menu(self, request, obj):
-        items = super().row_menu(request, obj)
-        if obj.status != Operation.DRAFT:  # une écriture validée ne se modifie plus : on l'invalide
-            items = [x for x in items if not (isinstance(x, dict) and x.get("label") in ("Modifier",))]
-        return items
+    def row_editable(self, obj):
+        return obj.status == Operation.DRAFT  # une opération validée ne se modifie plus : on l'invalide
 
     def edit_view(self, request, pk):
         o = self.get_object(request, pk)

@@ -15,6 +15,7 @@ from apps.core.models_base import BaseModel
 
 MONTHS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre",
           "Décembre"]
+MONTHS_SHORT = ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"]
 PAY_MODES = [("CASH", "Paiement espèce"), ("TRANSFER", "Virement bancaire"), ("CHEQUE", "Chèque bancaire")]
 PAY_MODES_PAYROLL = PAY_MODES + [("PAYROLL", "Élément de salaire")]
 SEXES = [("M", "Masculin"), ("F", "Féminin")]
@@ -140,7 +141,7 @@ class SalaryCategory(BaseModel):
     code = models.CharField("Catégorie", max_length=10)
     min_salary = models.BigIntegerField("Salaire minimum")
     sector = models.CharField("Convention", max_length=40, blank=True, default="Transport")
-    sort_order = models.PositiveSmallIntegerField(default=0)
+    sort_order = models.PositiveSmallIntegerField("Ordre d'affichage", default=0)
 
     class Meta:
         ordering = ["sort_order", "code"]
@@ -222,7 +223,7 @@ class ContractType(BaseModel):
                             default="PERMANENT")
     months = models.PositiveSmallIntegerField("Nombre de mois", null=True, blank=True)
     renewals = models.CharField("Renouvellement", max_length=10, default="NONE",
-                                choices=[("NONE", "Aucun"), ("ONCE", "1 fois"), ("TWICE", "2 fois"), ("UNLIMITED", "Illimité")])
+                                choices=[("NONE", "Non renouvelable"), ("ONCE", "1 fois"), ("TWICE", "2 fois"), ("UNLIMITED", "Illimité")])
     max_total_months = models.PositiveSmallIntegerField("Durée maximale cumulée (mois)", null=True, blank=True)
 
     class Meta:

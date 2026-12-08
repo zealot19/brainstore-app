@@ -28,7 +28,13 @@ class RequestContextMiddleware:
             tz_name = user.timezone or getattr(getattr(user.company, "settings", None), "timezone", None)
         try:
             if tz_name:
-                timezone.activate(zoneinfo.ZoneInfo(tz_name))
+                try:
+                    tz = zoneinfo.ZoneInfo(tz_name)
+                except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+                    # Old/imported preferences must not prevent account recovery.
+                    timezone.deactivate()
+                else:
+                    timezone.activate(tz)
             else:
                 timezone.deactivate()
             return self.get_response(request)

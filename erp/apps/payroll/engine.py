@@ -207,7 +207,9 @@ def compute(ctx: Context, c: Contract, period):
     # Prêts et avances
     loans = []
     for ln in Loan.objects.filter(contract=c, status="APPROVED", to_repay=True, start_period__lte=period.period):
-        amt = min(ln.remaining, ln.installment)
+        final = c.status == "STOPPED" and c.stopped_on and period.start_date <= c.stopped_on <= period.end_date
+        scheduled = ln.installments.filter(period=period.period, status="PLANNED").first()
+        amt = min(ln.remaining, ln.remaining if final else scheduled.planned_amount if scheduled else ln.installment)
         if amt > 0:
             code = LOAN_CODE.get(ln.reason, "PRET")
             loans.append({"code": code, "label": f"{ln.get_reason_display()}", "base": ln.total_due,

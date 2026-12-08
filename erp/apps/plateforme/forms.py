@@ -1,7 +1,7 @@
 from django import forms
 
 from apps.plateforme.models import BACKUP_FREQ, Backup, InstalledModule
-from apps.ui.forms import UiForm
+from apps.ui.forms import NonNegative, UiForm
 
 
 class BackupForm(UiForm):
@@ -18,7 +18,7 @@ class BackupForm(UiForm):
             company=self.company).exclude(status=InstalledModule.UNINSTALLED)]
 
 
-class ModuleConfigForm(forms.ModelForm):
+class ModuleConfigForm(NonNegative, forms.ModelForm):
     class Meta:
         model = InstalledModule
         fields = ["backup_data_every", "backup_files_every", "quota_max_mb", "quota_alert_mb"]

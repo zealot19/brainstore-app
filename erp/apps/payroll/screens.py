@@ -105,7 +105,7 @@ class PaymentScreen(HrScreen):
                Col("expense_type", "Type de dépense", value=lambda o: o.expense_type.label),
                Col("beneficiary", "Bénéficiaire", value=lambda o: o.beneficiary_name), Col("amount", "Montant", "money", sort="amount"),
                Col("status", "Statut", "status")]
-    transitions = [Transition("validate", "Valider", "check", ["DRAFT"], lambda o, n, r: _validate(o, r), ".validate", primary=True,
+    transitions = [Transition("validate", "Valider", "check", ["DRAFT"], lambda o, n, r: P.validate_payment(o, r.user), ".validate", primary=True,
                               confirm="Le paiement sera comptabilisé en trésorerie et les bulletins concernés marqués « Réglé »."),
                    Transition("reset", "Invalider", "undo", ["VALIDATED"], lambda o, n, r: P.invalidate_payment(o, r.user, n),
                               ".invalidate", ask="Motif (l'écriture de trésorerie est contre-passée)", bulk=False),
@@ -134,6 +134,9 @@ class PaymentScreen(HrScreen):
 
     def can_delete(self, o):
         return (True, "") if o.status == "DRAFT" and not o.payslips.exists() else (False, "Seul un brouillon libre se supprime")
+
+    def row_editable(self, obj):
+        return obj.status == "DRAFT"
 
     def edit_view(self, request, pk):
         o = self.get_object(request, pk)
@@ -172,13 +175,6 @@ class PaymentScreen(HrScreen):
             return self.sheet_or_list(request, request.path)
         return render(request, "payroll/voucher.html", {"p": o, "company": request.company,
                                                         "slips": o.payslips.select_related("person").order_by("person__last_name")})
-
-
-def _validate(o, request):
-    warn = P.validate_payment(o, request.user)
-    if warn:
-        from django.contrib import messages
-        messages.warning(request, warn, extra_tags="x")
 
 
 SCREENS = [LoanScreen(), PaymentScreen()]
