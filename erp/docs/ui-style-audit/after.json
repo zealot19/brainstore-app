@@ -1,0 +1,123 @@
+[
+  {
+    "path": "/transport/tresorerie/planification/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/transport/tresorerie/remboursements/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/transport/colisage/domicile/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/transport/statistique/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/transport/statistique/annuel/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/commerce/balance-agee/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/commerce/rapprochement/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/configuration/imprimantes/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/configuration/impression/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/plateforme/offres/nouvelle/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  },
+  {
+    "path": "/plateforme/institutions/nouvelle/",
+    "status": 200,
+    "theme": "dark",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "rawTables": 0,
+      "paperForms": 0
+    }
+  }
+]
