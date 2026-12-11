@@ -60,5 +60,7 @@
 <div id="layer"></div>
 {% if ui_lang != "fr" %}<script src="{% url 'ui:i18n_js' ui_lang %}?v={{ i18n_v }}"></script>{% endif %}
 <script src="{% static 'ui/ui.js' %}?v={% asset_v 'ui/ui.js' %}"></script>
+<script src="{% static 'ui/printing.js' %}?v={% asset_v 'ui/printing.js' %}" data-print-company="{{ request.company.pk }}" data-print-config="{% url 'documents:print_config' %}"></script>
+<script src="{% static 'ui/courier-entry.js' %}?v={% asset_v 'ui/courier-entry.js' %}"></script>
 {% block scripts %}{% endblock %}
 </body></html>

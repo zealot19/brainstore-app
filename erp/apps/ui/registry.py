@@ -70,6 +70,8 @@ class Entry:
     needs_module: str = ""   # module installé requis (entrée de l'espace personnel liée à un module)
     keywords: list = field(default_factory=list)
     url_args: tuple = ()
+    any_privs: tuple = ()
+    platform_only: bool = False
 
     @property
     def module(self):
@@ -83,6 +85,8 @@ class Entry:
     def allowed(self, user):
         if not user.is_authenticated:
             return False
+        if self.platform_only:
+            return bool(getattr(user,'is_platform_operator',False))
         if self.module != "ADMIN" and not module_installed(user, self.module):
             return False
         if self.needs_module and not module_installed(user, self.needs_module):
@@ -90,6 +94,8 @@ class Entry:
         if self.any_prefix:
             from apps.iam.services.privileges import has_any
             return has_any(user, self.any_prefix)
+        if self.any_privs:
+            return any(user.has_priv(code) for code in self.any_privs)
         return not self.priv or user.has_priv(self.priv)
 
 
@@ -388,6 +394,31 @@ ENTRIES += [Entry(i, m, t, u, d, B + f + (".sell" if f == "point_de_vente" else 
 from apps.business.reports import REPORTS as BIZ_REPORTS  # noqa: E402
 ENTRIES += [Entry(f"biz-stat-{k}", "biz-stat", t, "business:report", d, B + f"statistiques.{k}", url_args=(k,))
             for k, t, d in BIZ_REPORTS]
+
+# The adopted editors use the same scoped screens/privileges as their direct URLs.
+from apps.fleet.catalog_screens import SCREENS as _FLEET_CATALOGS
+ENTRIES += [Entry(s.id,'t-conf',s.title,s.id+'-list','Référentiel de la flotte.',T+s.function+'.read') for s in _FLEET_CATALOGS]
+ENTRIES += [
+    Entry('conf-imprimantes','conf','Imprimantes de ce poste','documents:workstation','Routage local par document.','ADMIN.modeles.read'),
+    Entry('conf-impression','conf','Configuration des documents','documents:appearance','Présentation, papier et signatures.','ADMIN.modeles.read'),
+    Entry('bk-imprimantes','t-conf','Imprimantes de ce poste','documents:workstation','Routage local par document.',
+          any_privs=('BOOKING.vente.sell','BOOKING.bagages.read','BOOKING.colis.read')),
+    Entry('bk-plages','t-conf','Plages horaires','bk-plages-list','Heures et ordre d’affichage.',T+'plages.read'),
+    Entry('bk-typesvoyage','t-conf','Types de voyage','bk-typesvoyage-list','Départ, complément et additif.',T+'typesvoyage.read'),
+    Entry('bk-reglesfidelite','t-conf','Règles de fidélité','bk-reglesfidelite-list','Règles avec dates d’application.',T+'reglesfidelite.read'),
+    Entry('bk-planification-caisse','tres','Planification des caisses','treasury:planning','Préparer les horaires de service.',T+'sessions.read'),
+    Entry('bk-remboursements','tres','Remboursements','treasury:refund_lookup','Retrouver une référence transport.',
+          any_privs=(T+'billets.read',T+'bagages.read',T+'colis.read')),
+    Entry('bk-domicile','col','Livraison à domicile','courier:home_delivery','Colis à livrer et livraisons effectuées.',T+'colis.deliver'),
+    Entry('bk-rapports','stat','Rapports','stats:launcher','Choisir un état et son format.',T+'statistique.read'),
+    Entry('bk-annuel','stat','Activité annuelle','stats:annual','Billets, bagages, colis et voyageurs.',T+'statistique.read'),
+    Entry('platform-institutions','secu','Institutions','plateforme:institutions','Administration des institutions.',platform_only=True),
+    Entry('platform-packages','secu','Offres commerciales','plateforme:packages','Tarifs et limites commerciales.',platform_only=True),
+]
+for _i,_title in [('bk-denominations','Coupures monétaires'),('bk-value-types','Autres valeurs'),
+                  ('bk-payment-methods','Modes de paiement'),('bk-refund-policies','Politiques de remboursement'),
+                  ('bk-treasury-settings','Règles de caisse et retrait')]:
+    ENTRIES.append(Entry(_i,'tres',_title,_i+'-list','Configuration de trésorerie.',T+'tresoreries.read'))
 
 MENU_MODULE = {m["id"]: m["module"] for m in MENUS}
 URL_ALIASES = {"hr:dossier": "hr:dossier_pick"}  # pages qui appartiennent à une entrée de menu sans en être l'URL

@@ -287,6 +287,15 @@ class CrewForm(FleetForm):
         fields = ["name", "sex", "crew_type", "branch", "role", "phone", "id_number", "licence_number", "status", "address"]
         widgets = {"address": forms.Textarea(attrs={"rows": 2})}
 
+    def __init__(self, *args, **kwargs):
+        # Driver type IDs belong to this form's company, never the shared class hints.
+        self.ui = {name: dict(hint) for name, hint in self.ui.items()}
+        super().__init__(*args, **kwargs)
+        driver_ids = self.fields["crew_type"].queryset.filter(is_driver=True).values_list("pk", flat=True)
+        conditions = ["crew_type=" + "|".join(str(pk) for pk in driver_ids)] if driver_ids else []
+        conditions.append("crew_type=&&role=DRIVER")
+        self.ui["licence_number"]["req_if"] = "||".join(conditions)
+
     def clean(self):
         d = super().clean()
         if ((d["crew_type"].is_driver if d.get("crew_type") else d.get("role") == CrewMember.DRIVER) and not d.get("licence_number")):

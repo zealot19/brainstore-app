@@ -208,6 +208,9 @@
       }
       buttons.forEach(b => b.disabled = true); f.setAttribute("aria-busy", "true");
       const result = await E.post(f.getAttribute("action") || location.href, fd, f.closest(".scrim"));
+      const inlineError = $("[data-form-error]", f);
+      if(inlineError)inlineError.textContent = result && typeof result === "object" ? (result.error || result.message || "") :
+        result === undefined ? "Réponse indisponible. Vérifiez le résultat avant de réessayer." : "";
       if (result && typeof result === "object" && (result.error || result.errors)) delete f._requestKey;
     } finally {
       f._busy = false; states.forEach(([b, disabled]) => b.disabled = disabled);
@@ -236,6 +239,8 @@
 
   /* ---------------- widgets ---------------- */
   function initWidgets(root) {
+    if(window.BSPrint)window.BSPrint.init(root);
+    if(window.initCourierEntry)window.initCourierEntry(root);
     $$("[data-seg]", root).forEach(seg => {
       const hid = seg.nextElementSibling;
       $$("button", seg).forEach(b => b.onclick = () => { $$("button", seg).forEach(x => x.classList.toggle("on", x === b)); hid.value = b.dataset.v; hid.dispatchEvent(new Event("change", { bubbles: true })); });
@@ -245,7 +250,15 @@
       $$("button", ch).forEach(b => b.onclick = () => { const box = boxes.find(x => x.value === b.dataset.v); box.checked = !box.checked; b.classList.toggle("on", box.checked); box.dispatchEvent(new Event("change", { bubbles: true })); });
     });
     $$("label.tg input.sw", root).forEach(sw => sw.addEventListener("change", () => { const l = $("[data-tg-label]", sw.closest("label")); if (l) l.textContent = sw.checked ? "Oui" : "Non"; }));
-    const condOn = (form, expr) => { const [k, v] = expr.split("="); const inp = $$(`[name="${k}"]`, form).find(x => x.type !== "checkbox" || x.checked) || $(`[name="${k}"]`, form); const cur = inp ? (inp.type === "checkbox" ? (inp.checked ? "on" : "") : inp.value) : ""; return v.split("|").includes(cur); };
+    // OR groups contain AND conditions; a single pipe remains a value alternative.
+    const condOn = (form, expr) => expr.split("||").some(group => group.split("&&").every(condition => {
+      const eq = condition.indexOf("=");
+      if (eq < 1) return false;
+      const k = condition.slice(0, eq), v = condition.slice(eq + 1);
+      const inp = $$(`[name="${k}"]`, form).find(x => x.type !== "checkbox" || x.checked) || $(`[name="${k}"]`, form);
+      const cur = inp ? (inp.type === "checkbox" ? (inp.checked ? "on" : "") : inp.value) : "";
+      return v.split("|").includes(cur);
+    }));
     $$("[data-show-if]", root).forEach(el => {
       const form = el.closest("form") || root;
       const upd = () => { el.hidden = !condOn(form, el.dataset.showIf); };
@@ -362,7 +375,7 @@
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-sheet],[data-post],[data-href],[data-download],[data-menu],[data-close],[data-soft-href],[data-lock-now],[data-reset],tr[data-detail],[data-exp],[data-print]");
     if (!t || t.disabled) return;
-    if (t.dataset.print !== undefined) { e.preventDefault(); window.print(); return; }
+    if (t.dataset.print !== undefined) { e.preventDefault(); if (window.BSPrint) window.BSPrint.printElement(t); else window.print(); return; }
     if (t.matches("tr[data-detail]")) { if (e.target.closest("input,button,a,label")) return; openSheet(t.dataset.detail); return; }
     if (t.dataset.exp !== undefined && t.dataset.exp) { const app = $(".app"); if (app.classList.contains("mini") && !matchMedia("(max-width:900px)").matches) { location.href = t.dataset.first; return; } const sg = t.closest(".sg"); const on = !sg.classList.contains("exp"); sg.classList.toggle("exp", on); t.setAttribute("aria-expanded", on); return; }
     if (t.dataset.menu) { e.stopPropagation(); const tpl = document.getElementById(t.dataset.menu); if (tpl) popMenu(t, tpl.innerHTML); return; }

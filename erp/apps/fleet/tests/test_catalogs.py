@@ -184,3 +184,29 @@ def test_legacy_catalog_adoption_preserves_vehicle_document_and_courier_data():
     assert not doc.document_type.requires_expiration
     assert crew.role == 'COURIER' and crew.crew_type.code == 'COURIER'
     assert set(M.FuelType.objects.filter(company=a).values_list('code', flat=True)) >= {'DIESEL', 'PETROL', 'HYBRID', 'ELECTRIC', 'LPG', 'CNG'}
+
+
+def test_crew_licence_marker_scopes_driver_types_and_preserves_legacy_fallback():
+    from apps.ui.templatetags.ui import field
+    a, b = Company.objects.create(code='A'), Company.objects.create(code='B')
+    driver = M.CrewType.objects.create(company=a, code='D', label='Driver', is_driver=True)
+    helper = M.CrewType.objects.create(company=a, code='H', label='Helper', is_driver=False)
+    foreign = M.CrewType.objects.create(company=b, code='D', label='Foreign driver', is_driver=True)
+    inactive = M.CrewType.objects.create(company=a, code='OLD', label='Old driver', is_driver=True, active=False)
+    form = CrewForm(request=SimpleNamespace(company=a))
+    expr = form.ui['licence_number'].get('req_if', '')
+    assert expr == f'crew_type={driver.pk}||crew_type=&&role=DRIVER'
+    html = str(field(form['licence_number']))
+    assert 'data-req-if=' in html and str(driver.pk) in html
+    assert all(str(kind.pk) not in expr for kind in [helper, foreign, inactive])
+    assert 'req_if' not in CrewForm.ui['licence_number'], 'Do not share tenant UUIDs between form instances'
+    other_form = CrewForm(request=SimpleNamespace(company=b))
+    assert str(driver.pk) not in other_form.ui['licence_number']['req_if']
+
+
+def test_crew_non_driver_type_overrides_legacy_driver_licence_requirement():
+    a = Company.objects.create(code='A')
+    helper = M.CrewType.objects.create(company=a, code='H', label='Helper', is_driver=False)
+    form = CrewForm(data={'name': 'Helper', 'sex': 'M', 'role': 'DRIVER', 'phone': '690000001',
+                          'status': 'ACTIVE', 'crew_type': helper.pk}, request=SimpleNamespace(company=a))
+    assert form.is_valid(), form.errors

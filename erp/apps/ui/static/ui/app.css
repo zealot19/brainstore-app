@@ -621,6 +621,14 @@ tr.hx > td{background:var(--fill);white-space:normal}
 .banner svg{width:16px;height:16px;flex:none}
 [hidden]{display:none!important}
 .sheet-loading{display:grid;place-items:center;min-height:180px;color:var(--fg3);font-size:13px}
+.transport-entry.sheet{width:min(980px,100%);max-height:calc(100dvh - 48px)}
+.transport-entry .sh-b{overflow-y:auto;overscroll-behavior:contain}
+.transaction-section{border:0;border-bottom:1px solid var(--line);padding:0 0 20px;margin:0 0 20px;min-width:0}
+.transaction-section legend{font-weight:650;font-size:14px;margin-bottom:14px;padding:0}
+.transaction-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.transaction-buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.transaction-form output{display:block;min-height:40px}
+@media(max-width:640px){.transport-entry.sheet{max-height:calc(100dvh - 24px)}.transaction-form .fg>[class*="s"]{grid-column:1/-1}.transaction-buttons{width:100%}.transaction-buttons .btn{flex:1}.transaction-actions{align-items:stretch}.transport-entry .sh-f{flex-wrap:wrap}}
 .tpl-err{background:#111;color:#fff;border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:11.5px;margin:6px 0}
 .notif-btn{position:relative}
 .notif-btn em{position:absolute;top:2px;right:1px;font-style:normal;font-size:9.5px;font-weight:700;background:var(--ink);color:var(--ink-fg);border-radius:999px;padding:0 4px;line-height:1.45;min-width:15px;text-align:center}

@@ -2,6 +2,7 @@
 from django import forms
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
+from django.http import JsonResponse
 from django.urls import path, reverse
 from django.utils import timezone
 
@@ -13,44 +14,73 @@ from apps.transport.models import ParcelNature, ParcelType, Route, Station
 from apps.transport.screens import BkScreen
 from apps.transport.scope import arrival_scope, scope
 from apps.treasury.models import Treasury
-from apps.treasury.services import user_desks
+from apps.treasury.services import user_desks, open_session, payment_choices, requires_payment
 from apps.trips.models import Trip
-from apps.ui.crud import Action, Col, Transition, is_fetch
+from apps.ui.crud import Action, Col, Transition, is_fetch, uid
 from apps.ui.forms import UiForm
 
 MODES = [("CASH", "Espèces"), ("MOMO", "Mobile Money"), ("TRANSFER", "Virement"), ("GIFT", "Gratuit")]
 
 
+class PassengerSelect(forms.Select):
+    def create_option(self, name, value, label, selected, index, subindex=None, attrs=None):
+        option = super().create_option(name, value, label, selected, index, subindex, attrs)
+        if hasattr(value, "instance"):
+            option["attrs"].update({"data-owner": value.instance.passenger_name, "data-phone": value.instance.phone})
+        return option
+
+
 class BaggageForm(UiForm):
+    payment_mode = forms.ChoiceField(label="Mode de paiement")
     price = forms.IntegerField(label="Montant", required=False, min_value=0,
                                help_text="Vide = calculé (franchise avec billet, puis prix par pièce).")
     ui = {"trip": {"span": 3}, "ticket": {"span": 3, "empty": "Sans billet"}, "owner_name": {"span": 3, "upper": True},
-          "phone": {"span": 3}, "type": {"span": 2}, "count": {"span": 1}, "declared_value": {"span": 1},
+          "phone": {"span": 3}, "type": {"span": 2}, "weight_kg": {"span": 2}, "count": {"span": 1}, "declared_value": {"span": 1},
           "price": {"span": 2, "unit": "XAF"}, "description": {"span": 6}, "payment_mode": {"span": 3},
           "treasury": {"span": 3}}
 
     class Meta:
         model = Baggage
-        fields = ["trip", "ticket", "owner_name", "phone", "type", "count", "declared_value", "description", "payment_mode",
+        fields = ["trip", "ticket", "owner_name", "phone", "type", "count", "weight_kg", "declared_value", "description", "payment_mode",
                   "treasury"]
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         c = self.company
         trips = Trip.objects.filter(company=c, status=Trip.SCHEDULED).select_related("route").order_by("departs_at")
+        if self.request:
+            trips = scope(trips, self.request)
         self.fields["trip"].queryset = trips
         self.fields["trip"].label_from_instance = lambda t: f"{t.number} · {t.route.code} · {timezone.localtime(t.departs_at):%d/%m %H:%M}"
         self.fields["ticket"].queryset = Ticket.objects.filter(company=c, trip__in=trips, status__in=["PAID", "RESERVED", "BOARDED"])
+        selected_trip = self.data.get("trip") if self.is_bound else self.initial.get("trip")
+        self.fields["ticket"].queryset = self.fields["ticket"].queryset.filter(trip_id=uid(selected_trip))
+        self.fields["owner_name"].required = False
+        self.fields["phone"].required = False
+        self.fields["ticket"].widget = PassengerSelect(choices=self.fields["ticket"].choices, attrs={"class": "in", "id": "f-ticket"})
         self.fields["ticket"].label_from_instance = lambda t: f"{t.number} · {t.passenger_name} · siège {t.seat_number}"
         self.fields["type"].queryset = ParcelType.objects.filter(company=c, active=True, applies_to__in=["ALL", "BAGGAGE"])
-        self.fields["payment_mode"].choices = MODES
+        self.fields["payment_mode"].choices = payment_choices(c)
         self.fields["treasury"].queryset = user_desks(self.request.user) if self.request else Treasury.objects.none()
         self.fields["treasury"].required = False
-        self.order_fields(["trip", "ticket", "owner_name", "phone", "type", "count", "declared_value", "price", "description",
+        self.order_fields(["trip", "ticket", "owner_name", "phone", "type", "count", "weight_kg", "declared_value", "price", "description",
                            "payment_mode", "treasury"])
         if not self.instance._state.adding:
-            for f in ("trip", "ticket", "type", "count", "price", "payment_mode", "treasury"):
+            for f in ("trip", "ticket", "type", "count", "weight_kg", "price", "payment_mode", "treasury"):
                 self.fields.pop(f, None)
+
+    def clean(self):
+        data = super().clean()
+        if self.instance._state.adding:
+            ticket = data.get("ticket")
+            if ticket:
+                data["owner_name"] = data.get("owner_name") or ticket.passenger_name
+                data["phone"] = data.get("phone") or ticket.phone
+            else:
+                for name in ("owner_name", "phone"):
+                    if not data.get(name) and name not in self.errors:
+                        self.add_error(name, "Ce champ est requis sans billet")
+        return data
 
     def clean_count(self):
         v = self.cleaned_data.get("count")
@@ -63,7 +93,61 @@ def _bag(fn):
     return lambda o, note, request: fn(o, note, request.user)
 
 
-class BaggageScreen(BkScreen):
+class RegistrationScreen(BkScreen):
+    form_template = "courier/registration_form.html"
+    has_calc = True
+    entry_sections = ()
+
+    def form_context(self, request, form, obj):
+        ctx = super().form_context(request, form, obj)
+        ctx["panes"] = [{"title": title, "fields": [form[name] for name in names if name in form.fields]}
+                        for title, names in self.entry_sections]
+        ctx["entry_kind"] = "baggage" if self.id == "bk-bagages" else "parcel"
+        ctx["choices_url"] = reverse("bk-bagages-choices") if ctx["entry_kind"] == "baggage" else ""
+        return ctx
+
+    def initial_desk(self, request):
+        desks = list(user_desks(request.user))
+        desk = next((d for d in desks if (session := open_session(d)) and session.cashier_id == request.user.pk), None)
+        return (desk or (desks[0] if desks else None))
+
+    def calc(self, request, form, obj):
+        if obj:
+            return [("Montant enregistré", f"{obj.price:,} XAF".replace(",", " "), "")]
+        from apps.transport.services import baggage_price, parcel_price, check_price_in_range
+        data = form.cleaned_data
+        kind = data.get("type")
+        if not kind:
+            return [("Total à payer", "Choisissez le type", "")]
+        if self.id == "bk-bagages":
+            proposed = baggage_price(request.company, kind, data.get("count") or 1, bool(data.get("ticket")))
+        else:
+            weight = data.get("weight") or 1
+            if data.get("weight_unit") == "g":
+                weight /= 1000
+            proposed = parcel_price(request.company, kind, data.get("route"), weight, data.get("declared_value") or 0)
+        price = proposed
+        mode = data.get("payment_mode", "CASH")
+        if not requires_payment(request.company, mode):
+            price = 0
+        elif self.id == "bk-bagages":
+            if kind.price_editable and data.get("price") is not None and data["price"] != proposed:
+                price = check_price_in_range(kind, data["price"]) if data["price"] else 0
+        elif data.get("price"):
+            price = check_price_in_range(kind, data["price"])
+        rows = [("Total à payer", f"{price:,} XAF".replace(",", " "), "")]
+        if price and mode != "ON_ARRIVAL":
+            desk = data.get("treasury")
+            session = open_session(desk) if desk else None
+            if not session or session.cashier_id != request.user.pk:
+                rows.append(("Caisse", "Ouvrez votre session avant l’encaissement", "warn"))
+        return rows
+
+
+class BaggageScreen(RegistrationScreen):
+    entry_sections = [("Voyage et voyageur", ["trip", "ticket", "owner_name", "phone"]),
+                      ("Bagage", ["type", "weight_kg", "count", "declared_value", "description"]),
+                      ("Paiement", ["payment_mode", "price", "treasury"])]
     id, menu, title, base, function = "bk-bagages", "bag", "Bagages", "transport/bagages/bagages", "bagages"
     model, form_class = Baggage, BaggageForm
     can_duplicate = False
@@ -95,8 +179,8 @@ class BaggageScreen(BkScreen):
         return False, "Un bagage ne se supprime pas : annulez-le"
 
     def initial(self, request, source=None):
-        desks = user_desks(request.user)
-        return {"count": 1, "payment_mode": "CASH", "treasury": desks[0].pk if desks else None,
+        desk = self.initial_desk(request)
+        return {"count": 1, "payment_mode": "CASH", "treasury": desk.pk if desk else None,
                 "type": ParcelType.objects.filter(company=request.company, applies_to__in=["ALL", "BAGGAGE"], is_default=True)
                 .values_list("pk", flat=True).first()}
 
@@ -115,7 +199,16 @@ class BaggageScreen(BkScreen):
         return f"Bagage {o.number} enregistré · {o.price:,} XAF".replace(",", " ") if is_new else "Enregistré"
 
     def extra_urls(self):
-        return [path(f"{self.base}/<uuid:pk>/etiquette/", login_required(self.label_view), name=f"{self.id}-label")]
+        return [path("transport/bagages/choix/", login_required(self.choices_view), name=f"{self.id}-choices"),
+                path(f"{self.base}/<uuid:pk>/etiquette/", login_required(self.label_view), name=f"{self.id}-label")]
+
+    def choices_view(self, request):
+        self.need(request, ".create")
+        trips = scope(Trip.objects.filter(company=request.company, status=Trip.SCHEDULED), request)
+        tickets = Ticket.objects.filter(company=request.company, trip__in=trips,
+                                       trip_id=uid(request.GET.get("trip")), status__in=["PAID", "RESERVED", "BOARDED"])
+        return JsonResponse({"tickets": [{"id": str(t.pk), "label": f"{t.number} · {t.passenger_name} · siège {t.seat_number}",
+                                          "owner_name": t.passenger_name, "phone": t.phone} for t in tickets]})
 
     def label_view(self, request, pk):
         self.need(request, ".read")
@@ -126,6 +219,7 @@ class BaggageScreen(BkScreen):
 
 
 class ParcelForm(UiForm):
+    payment_mode = forms.ChoiceField(label="Mode de paiement")
     price = forms.IntegerField(label="Montant", required=False, min_value=0,
                                help_text="Vide = prix proposé selon le type, le poids, la valeur et la distance.")
     ui = {"route": {"span": 3}, "to_station": {"span": 3}, "type": {"span": 3}, "nature": {"span": 3},
@@ -148,6 +242,7 @@ class ParcelForm(UiForm):
         self.fields["to_station"].queryset = Station.objects.filter(company=c, active=True)
         self.fields["type"].queryset = ParcelType.objects.filter(company=c, active=True, applies_to__in=["ALL", "PARCEL"])
         self.fields["nature"].queryset = ParcelNature.objects.filter(company=c, active=True)
+        self.fields["payment_mode"].choices = payment_choices(c, include_arrival=True)
         self.fields["treasury"].queryset = user_desks(self.request.user) if self.request else Treasury.objects.none()
         self.fields["treasury"].required = False
         self.order_fields(list(self.Meta.fields[:-2]) + ["price", "payment_mode", "treasury"])
@@ -169,7 +264,12 @@ class ParcelForm(UiForm):
         return v
 
 
-class ParcelScreen(BkScreen):
+class ParcelScreen(RegistrationScreen):
+    entry_sections = [("Envoi", ["route", "to_station"]),
+                      ("Expéditeur", ["sender_phone", "sender_name", "sender_id_number"]),
+                      ("Destinataire", ["recipient_phone", "recipient_name", "recipient_id_number"]),
+                      ("Colis", ["type", "nature", "count", "declared_value", "weight", "weight_unit", "description", "content"]),
+                      ("Paiement", ["payment_mode", "price", "treasury"])]
     i18n_ctx = "parcel"  # « Reçu » = statut (Received), pas un reçu de paiement
     id, menu, title, base, function = "bk-colis", "col", "Colis", "transport/colisage/colis", "colis"
     model, form_class = Parcel, ParcelForm
@@ -180,11 +280,6 @@ class ParcelScreen(BkScreen):
     filter_values = [("REGISTERED", "Enregistré"), ("SHIPPED", "Expédié"), ("RECEIVED", "Reçu"), ("DELIVERED", "Livré"),
                      ("CANCELLED", "Annulé")]
     search_fields = ["number", "sender_name", "sender_phone", "recipient_name", "recipient_phone"]
-    steps = [("Envoi", ["route", "to_station", "type", "nature"]),
-             ("Expéditeur", ["sender_phone", "sender_name", "sender_id_number"]),
-             ("Destinataire", ["recipient_phone", "recipient_name", "recipient_id_number"]),
-             ("Colis et paiement", ["count", "declared_value", "weight", "weight_unit", "description", "content", "price",
-                                    "payment_mode", "treasury"])]
     columns = [Col("number", "N° colis", "code", sort="number"), Col("sender_name", "Expéditeur", sort="sender_name"),
                Col("recipient_name", "Destinataire"), Col("type", "Type", "code", value=lambda o: o.type.code),
                Col("to_station", "Destination", value=lambda o: o.to_station.short),
@@ -213,9 +308,9 @@ class ParcelScreen(BkScreen):
         return False, "Un colis ne se supprime pas : annulez-le"
 
     def initial(self, request, source=None):
-        desks = user_desks(request.user)
+        desk = self.initial_desk(request)
         return {"count": 1, "weight": 1, "weight_unit": "kg", "payment_mode": "CASH",
-                "treasury": desks[0].pk if desks else None,
+                "treasury": desk.pk if desk else None,
                 "type": ParcelType.objects.filter(company=request.company, applies_to__in=["ALL", "PARCEL"], is_default=True)
                 .values_list("pk", flat=True).first()}
 

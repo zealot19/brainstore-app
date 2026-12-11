@@ -57,6 +57,8 @@ def test_tr03_delivery_fields_have_labels(seeded, admin_client):
 def test_tr04_conditional_required_markers(seeded, admin_client):
     setup_booking(seeded)
     html = admin_client.get(reverse("bk-personnels-new"), **H).content.decode()
-    assert 'data-req-if="role=DRIVER"' in html
+    from html import unescape
+    assert 'data-req-if="crew_type=' in html
+    assert 'crew_type=&&role=DRIVER' in unescape(html)
     html = admin_client.get(reverse("bk-smslistes-new"), **H).content.decode()
     assert 'data-req-if="type=MANUAL"' in html

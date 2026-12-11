@@ -1,5 +1,5 @@
 """G-Booking › Billetterie › Vente de billets (guichet), verrous de siège, recherche client."""
-from datetime import timedelta
+from datetime import timedelta, date as Date
 
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
@@ -34,17 +34,27 @@ def sale(request):
     cls = next((x for x in classes if str(x.pk) == g.get("cls")), classes[0] if classes else None)
     tt = g.get("tt", "ONE_WAY") if g.get("tt") in ("ONE_WAY", "RETURN") else "ONE_WAY"
     day = int(g.get("day", 0)) if g.get("day", "0").isdigit() and int(g.get("day", 0)) < 3 else 0
+    try:
+        travel_date = Date.fromisoformat(g.get('date',''))
+    except ValueError:
+        travel_date = timezone.localdate() + timedelta(days=day)
     desks = list(user_desks(request.user))
     desk = next((d for d in desks if str(d.pk) == g.get("desk")), None) or \
         next((d for d in desks if open_session(d) and open_session(d).cashier_id == request.user.pk), None) or \
         (desks[0] if desks else None)
     ctx = {"routes": routes, "classes": classes, "route": route, "cls": cls, "tt": tt, "day": day, "days": DAYS,
            "desks": desks, "desk": desk, "id_types": ID_TYPES, "settings": st}
+    from apps.treasury.services import payment_choices, payment_method, requires_payment
+    ctx['payment_methods'] = [{'code':code,'label':label,'required':requires_payment(c,code),
+                             'mode':getattr(payment_method(c,code),'mode',code)} for code,label in payment_choices(c)]
+    ctx['date'] = travel_date
     if route is None or cls is None:
+        if g.get('format') == 'json':
+            return JsonResponse({'trip':'','trips':[],'seats':[],'destinations':[],'price':0,'error':'Configuration incomplète'})
         return render(request, "ticketing/sale.html", ctx)
     dests = route.destinations()
     dest = next((s for s in dests if str(s.pk) == g.get("dest")), route.to_station)
-    date = timezone.localdate() + timedelta(days=day)
+    date = travel_date
     trips = list(scope(Trip.objects.filter(company=c, route=route, fare_class=cls, departs_at__date=date), request)
                  .select_related("vehicle").order_by("departs_at"))
     for t in trips:
@@ -66,6 +76,18 @@ def sale(request):
                reserved=live_tickets(trip).filter(status="RESERVED").count() if trip else 0,
                printed=scope(Ticket.objects.filter(company=c), request).filter(pk=uid(g.get("printed"))).first() if g.get("printed") else None,
                change=g.get("change"))
+    from apps.documents.models import PrintSettings
+    ctx['appearance'] = PrintSettings.objects.filter(company=c).first()
+    data = {'trip':str(trip.pk) if trip else '',
+            'trips':[{'id':str(t.pk),'label':f'{t.hour} · {t.vehicle.plate if t.vehicle_id else "Véhicule à affecter"} · {t.number} · {t.free_n} places',
+                      'disabled':not t.sellable} for t in trips],
+            'destinations':[{'id':str(s.pk),'label':s.short} for s in dests],
+            'destination':str(dest.pk),'seats':free_seats(trip,request.user)[:max(0,remaining_on_sale(trip))] if trip else [],
+            'price':price,'error':fare_error,'session':session.number if session else '',
+            'hold_url':reverse('ticketing:hold',args=[trip.pk]) if trip else ''}
+    ctx['sale_data'] = data
+    if g.get('format') == 'json':
+        return JsonResponse(data)
     return render(request, "ticketing/sale.html", ctx)
 
 
@@ -102,7 +124,9 @@ def sell(request):
     from urllib.parse import urlencode, urlparse, parse_qsl, urlunparse
     u = urlparse(back)
     q = dict(parse_qsl(u.query))
-    q.update(trip=str(trip.pk), desk=str(desk.pk) if desk else "")
+    q.update(trip=str(trip.pk), desk=str(desk.pk) if desk else "", route=str(trip.route_id),
+             cls=str(trip.fare_class_id), dest=str(t.to_station_id), tt=t.trip_type,
+             date=trip.local_departure.date().isoformat())
     q.pop("change", None)
     q.pop("printed", None)
     if p.get("print") == "on":
@@ -145,8 +169,9 @@ def ticket_print(request, pk):
         raise Http404
     t = get_object_or_404(scope(Ticket.objects.select_related("trip", "trip__vehicle", "from_station", "to_station", "fare_class"), request),
                           company=request.company, pk=pk)
+    from apps.documents.printing import print_settings
     session = t.payments.order_by("at").first()
     return render(request, "ticketing/ticket_print.html", {"t": t, "settings": request.company.settings,
-                                                           "bk": settings_for(request.company),
+                                                           "bk": settings_for(request.company), "appearance": print_settings(request.company),
                                                            "session": session.session if session else None,
                                                            "duplicate": request.GET.get("dup") == "1"})

@@ -49,6 +49,12 @@ function form(r) {
   f.reportValidity = ()=>true;
   return {f, buttons, event:{target:f,submitter:buttons[1],preventDefault(){}}};
 }
+test('transaction forms show server errors inline after rejected submission',async()=>{
+  const r=runtime(),{f,event}=form(r),error=new r.Element();f.noValidate=true;
+  f.querySelector=s=>s==='[data-form-error]'?error:null;
+  r.E.post=async()=>({error:'Le siège vient d’être vendu.'});
+  await r.submit(event);assert.equal(error.textContent,'Le siège vient d’être vendu.');assert.equal(f._busy,false);
+});
 test('form confirmation blocks concurrent submits and restores all submit buttons', async()=>{
   const r=runtime(), {f,buttons,event}=form(r); f.dataset.submitConfirm='Save?';
   let confirm, finish; let dialogs=0, posts=0;
@@ -162,4 +168,29 @@ test('a late sheet response cannot replace a more recent customer selection',asy
   requests[1](response('<form>Second customer</form>')); await second;
   requests[0](response('<form>First customer</form>')); await first;
   assert.equal(sheet.innerHTML,'<form>Second customer</form>');
+});
+
+test('conditional licence marker follows driver types and blank-type legacy fallback',()=>{
+  const r=runtime(), root=new r.Element(), f=new r.Element(), star=new r.Element();
+  const fields={crew_type:{value:'',type:'select-one'},role:{value:'ATTENDANT',type:'select-one'}};
+  star.dataset.reqIf='crew_type=driver-1|driver-2||crew_type=&&role=DRIVER';
+  star.closest=()=>f;
+  f.querySelectorAll=s=>{const m=s.match(/^\[name="([^"]+)"\]$/);return m&&fields[m[1]]?[fields[m[1]]]:[];};
+  root.querySelectorAll=s=>s==='[data-req-if]'?[star]:[];
+  r.E.initWidgets(root);
+  assert.equal(star.hidden,true);
+  fields.crew_type.value='driver-2';f.listeners.change();assert.equal(star.hidden,false);
+  fields.crew_type.value='assistant';fields.role.value='DRIVER';f.listeners.change();assert.equal(star.hidden,true);
+  fields.crew_type.value='';f.listeners.change();assert.equal(star.hidden,false);
+  fields.role.value='ATTENDANT';f.listeners.change();assert.equal(star.hidden,true);
+});
+
+test('single-field conditional markers retain pipe-separated alternatives',()=>{
+  const r=runtime(),root=new r.Element(),f=new r.Element(),star=new r.Element(),field={value:'MANUAL',type:'select-one'};
+  star.dataset.reqIf='type=MANUAL|CUSTOM';star.closest=()=>f;
+  f.querySelectorAll=s=>s==='[name="type"]'?[field]:[];
+  root.querySelectorAll=s=>s==='[data-req-if]'?[star]:[];
+  r.E.initWidgets(root);assert.equal(star.hidden,false);
+  field.value='CUSTOM';f.listeners.change();assert.equal(star.hidden,false);
+  field.value='AUTO';f.listeners.change();assert.equal(star.hidden,true);
 });
