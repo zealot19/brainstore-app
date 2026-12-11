@@ -943,3 +943,16 @@ form[aria-busy="true"] [type="submit"]{opacity:.6}
 .steps{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
 /* Un petit bouton dans un en-tête de carte ne doit pas en augmenter la hauteur (cartes voisines alignées) */
 .card-h .btn-sm,.card-h .icon-btn{margin-top:-4px;margin-bottom:-4px}
+
+/* Shared spacing for full-page forms and operational workspaces. */
+.page-stack{display:grid;gap:20px;min-width:0}.page-stack>*{min-width:0}
+.form-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.form-actions .btn{text-decoration:none;white-space:normal;text-align:center}
+.filter-grid{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.filter-grid>.f{flex:1 1 240px;max-width:520px}.filter-grid>.btn{min-height:42px}
+.charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.annual-chart{display:block;width:100%;height:auto;overflow:visible}.annual-chart text{fill:var(--fg2)}
+.handover-history{margin-top:20px}.handover-history summary{font-size:13px;font-weight:600;cursor:pointer;padding:8px 0}.handover-history table{margin-top:8px}
+@media screen{.paper.annual-report{padding:0;background:transparent;color:var(--fg);box-shadow:none;overflow:visible}.annual-report .card-t{font-size:17px}.annual-report table{margin-top:0}.annual-report th{padding:10px 14px;background:var(--surface);color:var(--fg3);border-bottom:1px solid var(--line);font-size:12px;letter-spacing:normal;text-transform:none}.annual-report td{padding:12px 14px;border-bottom:1px solid var(--line)}}
+@media(max-width:640px){.charts-grid{grid-template-columns:minmax(0,1fr)}.form-actions>.btn{flex:1 1 100%}.filter-grid>.f{max-width:none;flex-basis:100%}.filter-grid>.btn{flex:1}.page-stack{gap:16px}}
+@media print{.annual-report .card{background:#fff;color:#111;border-radius:0;box-shadow:none;break-inside:avoid}.annual-report .annual-chart text{fill:#555}.annual-report .card-h{padding:8px 0 0}.annual-report .card-b{padding:8px 0}.annual-report .tw{overflow:visible}.annual-report .t th{background:white;color:#555}.annual-report .charts-grid{grid-template-columns:1fr 1fr}}
+.file-input{height:auto;min-height:42px;padding:8px 12px}.file-input::file-selector-button{font:inherit;border:0;border-radius:6px;padding:3px 8px;margin-right:8px;background:var(--surface);color:var(--fg);cursor:pointer}.match-action{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:220px}.match-action select{max-width:420px}
+a.btn{text-decoration:none}
