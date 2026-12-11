@@ -1,0 +1,9 @@
+{
+  "requests": [],
+  "text": "Safe receipt",
+  "scripts": 1,
+  "styles": [
+    "@page{size:80mm 22mm;margin:4mm}",
+    "p{background-image:url(http://127.0.0.1:9/probe)}"
+  ]
+}

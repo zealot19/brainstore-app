@@ -1,0 +1,164 @@
+[
+  {
+    "name": "Marques",
+    "href": "/transport/configuration/flotte/marques/",
+    "status": 200,
+    "heading": "Marques"
+  },
+  {
+    "name": "Modèles de véhicules",
+    "href": "/transport/configuration/flotte/modeles/",
+    "status": 200,
+    "heading": "Modèles de véhicules"
+  },
+  {
+    "name": "Catégories de véhicules",
+    "href": "/transport/configuration/flotte/categories/",
+    "status": 200,
+    "heading": "Catégories de véhicules"
+  },
+  {
+    "name": "Carburants",
+    "href": "/transport/configuration/flotte/carburants/",
+    "status": 200,
+    "heading": "Carburants"
+  },
+  {
+    "name": "Transmissions",
+    "href": "/transport/configuration/flotte/transmissions/",
+    "status": 200,
+    "heading": "Transmissions"
+  },
+  {
+    "name": "Tractions",
+    "href": "/transport/configuration/flotte/tractions/",
+    "status": 200,
+    "heading": "Tractions"
+  },
+  {
+    "name": "Étiquettes de véhicules",
+    "href": "/transport/configuration/flotte/etiquettes/",
+    "status": 200,
+    "heading": "Étiquettes de véhicules"
+  },
+  {
+    "name": "Types de documents",
+    "href": "/transport/configuration/flotte/types-documents/",
+    "status": 200,
+    "heading": "Types de documents"
+  },
+  {
+    "name": "Types d'interventions",
+    "href": "/transport/configuration/flotte/types-interventions/",
+    "status": 200,
+    "heading": "Types d'interventions"
+  },
+  {
+    "name": "Parkings",
+    "href": "/transport/configuration/flotte/parkings/",
+    "status": 200,
+    "heading": "Parkings"
+  },
+  {
+    "name": "Types de personnels",
+    "href": "/transport/configuration/flotte/types-personnels/",
+    "status": 200,
+    "heading": "Types de personnels"
+  },
+  {
+    "name": "Alertes de la flotte",
+    "href": "/transport/configuration/flotte/parametres/",
+    "status": 200,
+    "heading": "Alertes de la flotte"
+  },
+  {
+    "name": "Interventions",
+    "href": "/transport/configuration/flotte/interventions/",
+    "status": 200,
+    "heading": "Interventions"
+  },
+  {
+    "name": "Plages horaires",
+    "href": "/transport/configuration/plages-horaires/",
+    "status": 200,
+    "heading": "Plages horaires"
+  },
+  {
+    "name": "Types de voyage",
+    "href": "/transport/configuration/types-voyage/",
+    "status": 200,
+    "heading": "Types de voyage"
+  },
+  {
+    "name": "Règles de fidélité",
+    "href": "/transport/configuration/regles-fidelite/",
+    "status": 200,
+    "heading": "Règles de fidélité"
+  },
+  {
+    "name": "Planification",
+    "href": "/transport/voyages/planification/",
+    "status": 200,
+    "heading": "Planification"
+  },
+  {
+    "name": "Livraison à domicile",
+    "href": "/transport/colisage/domicile/",
+    "status": 200,
+    "heading": "Livraisons à domicile"
+  },
+  {
+    "name": "Planification des caisses",
+    "href": "/transport/tresorerie/planification/",
+    "status": 200,
+    "heading": "Planification des sessions"
+  },
+  {
+    "name": "Remboursements",
+    "href": "/transport/tresorerie/remboursements/",
+    "status": 200,
+    "heading": "Remboursements transport"
+  },
+  {
+    "name": "Coupures monétaires",
+    "href": "/transport/tresorerie/coupures/",
+    "status": 200,
+    "heading": "Coupures monétaires"
+  },
+  {
+    "name": "Autres valeurs",
+    "href": "/transport/tresorerie/valeurs/",
+    "status": 200,
+    "heading": "Autres valeurs"
+  },
+  {
+    "name": "Modes de paiement",
+    "href": "/transport/tresorerie/modes-paiement/",
+    "status": 200,
+    "heading": "Modes de paiement"
+  },
+  {
+    "name": "Politiques de remboursement",
+    "href": "/transport/tresorerie/remboursements-regles/",
+    "status": 200,
+    "heading": "Politiques de remboursement"
+  },
+  {
+    "name": "Règles de caisse et retrait",
+    "href": "/transport/tresorerie/regles/",
+    "status": 200,
+    "heading": "Règles de caisse et retrait"
+  },
+  {
+    "name": "Rapports",
+    "href": "/transport/statistique/",
+    "status": 200,
+    "heading": "Rapports transport"
+  },
+  {
+    "name": "Activité annuelle",
+    "href": "/transport/statistique/annuel/",
+    "status": 200,
+    "heading": "Activité annuelle · 2026"
+  }
+]

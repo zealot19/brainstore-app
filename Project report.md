@@ -6,6 +6,8 @@ Report saved: 11 December 2026 (Africa/Douala). Reference inspection: 10 Decembe
 
 **Recovery checkpoint:** the related [implementation plan](erp/docs/superpowers/plans/2026-12-11-reference-adoption.md) and [progress ledger](erp/docs/superpowers/plans/2026-12-11-reference-adoption-progress.md) were recovered. Implementation had already started, so the tables below are the original comparison baseline, not an up-to-date list of absent features. Recovery validation found **44 passing tests and 3 failures** in baggage entry and the refund error path. Django checks passed and no migration drift was detected. The ledger records what exists, what remains incomplete, and the exact continuation point; this recovery did not change application code.
 
+**Implementation update — 11 December 2026:** continuation and fixes are implemented on `codex/reference-adoption-20261211`. The [current decision matrix](erp/docs/reference-adoption-checks/decisions.md) reconciles every inventory ID and the three accepted forms. [Verification evidence and deployment notes](erp/docs/reference-adoption-checks/README.md) record 473 passing tests, four PostgreSQL-only skips, browser transactions, exports, and physical-printer limitations. The tables below preserve the original comparison; they are not the current backlog.
+
 Reference application: http://localhost:4200, inspected using the supplied administrator account. Credentials are deliberately excluded from this document.
 
 Comparison baseline: the Django ERP in `erp/`, including its models, forms, templates, screens, services, and transport report catalogue.
