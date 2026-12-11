@@ -428,6 +428,10 @@ def activate_planned_session(session, user, opening_float=None):
     session.refresh_from_db(from_queryset=CashSession.objects.select_for_update())
     if session.status != CashSession.PLANNED:
         raise BusinessError('STATUS_INCOMPATIBLE')
+    now = timezone.now()
+    if ((session.scheduled_start is not None and now < session.scheduled_start)
+            or (session.scheduled_end is not None and now > session.scheduled_end)):
+        raise BusinessError('STATUS_INCOMPATIBLE')
     return open_cash_session(session.treasury, user, opening_float, cashier=session.cashier, planned=session)
 
 

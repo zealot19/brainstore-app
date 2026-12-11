@@ -67,3 +67,19 @@ def test_render_failure_is_not_retried_implicitly(tmp_path):
         store.submit('job-x','Printer','receipt',fail)
     with pytest.raises(module.JobConflict):
         store.submit('job-x','Printer','receipt',lambda p,h: pytest.fail('must not retry'))
+
+
+def test_renderer_isolates_untrusted_document_resources():
+    module = helper()
+    html = module.isolated_html('''<html><head><base href="file:///etc/"><meta http-equiv="refresh" content="0;url=http://127.0.0.1/action"></head><body onload="fetch('/action')"><script>fetch('http://127.0.0.1/action')</script><iframe src="file:///etc/passwd"></iframe><img src="http://127.0.0.1/action"><img src="data:image/png;base64,AAA"><style>p{color:red}</style><p>Receipt</p></body></html>''')
+    assert "default-src &#x27;none&#x27;" in html
+    assert "img-src data:" in html
+    assert '127.0.0.1' not in html
+    assert 'file:' not in html
+    assert 'fetch(' not in html
+    assert 'onload="' not in html
+    assert '<iframe' not in html
+    assert '<meta http-equiv="refresh"' not in html
+    assert 'data:image/png;base64,AAA' in html
+    assert '<p>Receipt</p>' in html
+    assert '<style>p{color:red}</style>' in html

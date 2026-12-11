@@ -2,6 +2,9 @@
 """Per-workstation HTML/PDF printer. Standard library only; never runs on the ERP server."""
 import argparse
 import hashlib
+import base64
+from html import escape
+from html.parser import HTMLParser
 import hmac
 import json
 import os
@@ -74,13 +77,65 @@ def find_browser():
     raise RuntimeError('Chrome/Edge introuvable. Définissez CHROME_PATH ou EDGE_PATH sur ce poste.')
 
 
+# Only this helper-owned layout script may execute; submitted scripts are discarded.
+THERMAL_LAYOUT = """(function(){const b=document.querySelector('[data-auto-paper-width]'),p=document.querySelector('.print-page');if(!b||!p)return;const w=Number(b.dataset.autoPaperWidth);if(!Number.isFinite(w)||w<20||w>500)return;p.style.width=(w-8)+'mm';const s=document.createElement('style');document.head.appendChild(s);function size(){const h=Math.min(1000,Math.max(20,Math.ceil(p.getBoundingClientRect().height*25.4/96+8)));s.textContent='@page{size:'+w+'mm '+h+'mm;margin:4mm}';}window.addEventListener('beforeprint',size);Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),...Array.from(document.images).map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r;}))]).then(size);})();"""
+
+
+def isolated_html(document):
+    """Render printable markup without granting access to workstation resources."""
+    class Printable(HTMLParser):
+        tags = set('div span p br hr main header footer section article h1 h2 h3 h4 strong b em i small table thead tbody tfoot tr th td ul ol li dl dt dd pre blockquote style img svg path rect circle g text title'.split())
+        attrs = set('class id style width height colspan rowspan alt viewbox d fill stroke stroke-width x y x1 y1 x2 y2 cx cy r transform xmlns data-auto-paper-width'.split())
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.parts=[]
+            self.suppressed=0
+        def handle_starttag(self, tag, attrs):
+            if tag in ('script', 'iframe', 'object', 'embed'):
+                self.suppressed += 1
+                return
+            if self.suppressed:
+                return
+            if tag == 'body':
+                tag='div'
+            if tag not in self.tags:
+                return
+            clean=[]
+            for key,value in attrs:
+                if value is None:
+                    continue
+                if key == 'src' and tag == 'img' and value.lower().startswith(('data:image/png;', 'data:image/jpeg;', 'data:image/gif;', 'data:image/webp;')):
+                    clean.append((key,value))
+                elif key in self.attrs:
+                    clean.append((key,value))
+            self.parts.append('<'+tag+''.join(' '+k+'="'+escape(v, quote=True)+'"' for k,v in clean)+'>')
+        def handle_endtag(self, tag):
+            if tag in ('script','iframe','object','embed'):
+                self.suppressed=max(0,self.suppressed-1)
+                return
+            if not self.suppressed:
+                if tag == 'body': tag='div'
+                if tag in self.tags: self.parts.append('</'+tag+'>')
+        def handle_data(self, data):
+            if not self.suppressed: self.parts.append(data)
+        def handle_entityref(self, name):
+            if not self.suppressed: self.parts.append('&'+name+';')
+        def handle_charref(self, name):
+            if not self.suppressed: self.parts.append('&#'+name+';')
+    parser=Printable()
+    parser.feed(document)
+    digest=base64.b64encode(hashlib.sha256(THERMAL_LAYOUT.encode()).digest()).decode()
+    policy="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-"+digest+"'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; connect-src 'none'"
+    return '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+escape(policy, quote=True)+'"></head><body>'+''.join(parser.parts)+'<script>'+THERMAL_LAYOUT+'</script></body></html>'
+
+
 def print_document(printer, html):
     browser = find_browser()
     with tempfile.TemporaryDirectory(prefix='brainstore-print-') as folder:
         path = Path(folder)
         source, pdf = path/'document.html', path/'document.pdf'
         # Canonical ERP documents inline assets. No external navigation is needed for printing.
-        source.write_text(html, encoding='utf-8')
+        source.write_text(isolated_html(html), encoding='utf-8')
         subprocess.run([browser, '--headless', '--disable-gpu', '--disable-extensions',
                         '--no-pdf-header-footer', '--disable-background-networking',
                         '--host-resolver-rules=MAP * ~NOTFOUND',

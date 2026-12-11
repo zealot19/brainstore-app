@@ -201,6 +201,70 @@ def test_shift_end_bounds_preserve_legacy_sessions_and_closure(seeded, booking, 
     assert session.status == CashSession.CLOSED
 
 
+@pytest.mark.parametrize('at', ['before', 'start', 'end', 'after'])
+def test_planned_session_activation_window(seeded, booking, monkeypatch, at):
+    from apps.treasury.models import CashSession
+    start = timezone.now() + timedelta(days=30)
+    end = start + timedelta(hours=8)
+    session = S.plan_session(booking['desk'], booking['admin'], start, end)
+    now = {'before': start - timedelta(microseconds=1), 'start': start,
+           'end': end, 'after': end + timedelta(microseconds=1)}[at]
+    monkeypatch.setattr(timezone, 'now', lambda: now)
+    if at in ('before', 'after'):
+        with pytest.raises(BusinessError):
+            S.activate_planned_session(session, booking['admin'], 0)
+        session.refresh_from_db()
+        assert session.status == CashSession.PLANNED
+        assert not CashSession.objects.filter(treasury=booking['desk'], status=CashSession.OPEN).exists()
+    else:
+        S.activate_planned_session(session, booking['admin'], 0)
+        assert S.require_session(booking['admin'], booking['desk']).pk == session.pk
+
+
+def test_configured_paid_gift_parcel_requires_session_and_can_refund(seeded, booking):
+    from apps.courier.models import Parcel
+    from apps.courier.services import register_parcel, cancel_parcel
+    from apps.treasury.models import PaymentMethod, Payment, Operation
+    from apps.transport.models import ParcelType
+    PaymentMethod.objects.update_or_create(company=seeded, code='GIFT',
+        defaults={'label': 'Paid gift', 'requires_payment': True, 'mode': 'CASH'})
+
+    def parcel():
+        return Parcel(company=seeded, route=booking['route'], to_station=booking['route'].to_station,
+            type=ParcelType.objects.get(company=seeded, code='STD'), sender_name='Sender', recipient_name='Recipient',
+            count=1, weight=1, payment_mode='GIFT', treasury=booking['desk'])
+
+    refused = parcel()
+    with pytest.raises(BusinessError) as failure:
+        register_parcel(refused, booking['admin'], branch=booking['branch'], price=500)
+    assert failure.value.code == 'NO_OPEN_SESSION'
+    assert not Parcel.objects.filter(pk=refused.pk).exists()
+    S.open_cash_session(booking['desk'], booking['admin'], 0)
+    accepted = register_parcel(parcel(), booking['admin'], branch=booking['branch'], price=500)
+    payment = Payment.objects.get(parcel=accepted)
+    assert payment.amount == 500 and payment.mode == 'CASH'
+    cancel_parcel(accepted, 'Refund paid gift', booking['admin'])
+    assert Operation.objects.get(company=seeded, source='REFUND', source_ref=accepted.number).amount == 500
+
+
+def test_configured_paid_gift_baggage_can_refund(seeded, booking):
+    from apps.courier.models import Baggage
+    from apps.courier.services import register_baggage, cancel_baggage
+    from apps.treasury.models import PaymentMethod, Payment, Operation
+    from apps.transport.models import ParcelType
+    PaymentMethod.objects.update_or_create(company=seeded, code='GIFT',
+        defaults={'label': 'Paid gift', 'requires_payment': True, 'mode': 'CASH'})
+    S.open_cash_session(booking['desk'], booking['admin'], 0)
+    baggage = Baggage(company=seeded, trip=booking['trip'],
+        type=ParcelType.objects.get(company=seeded, code='STD'), owner_name='Owner', phone='677000001',
+        count=1, weight_kg=1, payment_mode='GIFT', treasury=booking['desk'])
+    register_baggage(baggage, booking['admin'], branch=booking['branch'], price=500)
+    collected = Payment.objects.get(baggage=baggage).amount
+    assert collected > 0
+    cancel_baggage(baggage, booking['admin'])
+    assert Operation.objects.get(company=seeded, source='REFUND', source_ref=baggage.number).amount == collected
+
+
 def test_failed_arrival_payment_leaves_no_partial_handover(seeded, booking):
     from apps.courier.models import Parcel
     from apps.courier.services import deliver

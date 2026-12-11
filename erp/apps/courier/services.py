@@ -78,7 +78,7 @@ def cancel_baggage(b, user, refund_now=True):
         raise BusinessError("STATUS_INCOMPATIBLE")
     b.status = Baggage.CANCELLED
     b.save(update_fields=["status"])
-    if refund_now and b.price and b.payment_mode != "GIFT":
+    if refund_now and b.price:
         refund(b.company, treasury=b.treasury, user=user, amount=policy_amount(b.company, "BAGGAGE", b.price), label=f"Remboursement bagage {b.number}",
                source_ref=b.number, code="REMBBAG", trip=b.trip)
     bk_emit("bagages", "cancel", obj=b, label="Annulé")
@@ -105,7 +105,7 @@ def register_parcel(p: Parcel, user, branch=None, price=None):
         p.price = check_price_in_range(p.type, price)
     else:
         p.price = proposed
-    pay_now = p.price > 0 and p.payment_mode not in ("ON_ARRIVAL", "GIFT")
+    pay_now = p.price > 0 and p.payment_mode != "ON_ARRIVAL"
     session = require_session(user, p.treasury) if pay_now else None
     p.branch = branch
     p.number = next_number(p.company, "parcel", branch)
@@ -247,7 +247,7 @@ def cancel_parcel(p, note, user):
         raise BusinessError("STATUS_INCOMPATIBLE")
     p.status = Parcel.CANCELLED
     p.save(update_fields=["status"])
-    if p.price and p.payment_mode not in ("ON_ARRIVAL", "GIFT"):
+    if p.price and p.payment_mode != "ON_ARRIVAL":
         refund(p.company, treasury=p.treasury, user=user, amount=policy_amount(p.company, "PARCEL", p.price), label=f"Remboursement colis {p.number}",
                source_ref=p.number, code="REMBCOL")
     parcel_event(p, "CANCELLED", note, user)

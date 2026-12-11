@@ -175,8 +175,10 @@ def save_trip(trip: Trip, is_new, user=None, crew=None, branch=None):
         raise BusinessError("SEATS_ON_SALE_MAX", field="seats_on_sale", n=cap)
     if trip.seats_on_sale < sold:
         raise BusinessError("SEATS_BELOW_SOLD", field="seats_on_sale", n=sold)
+    vehicle_first_assigned = False
     if trip.vehicle_id:
         prev = None if is_new else Trip.objects.filter(pk=trip.pk).values_list("vehicle_id", flat=True).first()
+        vehicle_first_assigned = prev is None and not trip.revenue_rates
         if prev != trip.vehicle_id:
             check_vehicle(trip, trip.vehicle)
     if trip.road_fee_mode == "AUTO" and not trip.road_fee_treasury_id:
@@ -191,7 +193,7 @@ def save_trip(trip: Trip, is_new, user=None, crew=None, branch=None):
     retention_changed = (not is_new and Trip.objects.filter(pk=trip.pk).exclude(retention_rate=trip.retention_rate).exists())
     if retention_changed:
         trip.revenue_rates = {}
-    if (is_new or retention_changed) and trip.vehicle_id:
+    if (is_new or retention_changed or vehicle_first_assigned) and trip.vehicle_id:
         trip.revenue_rates = {kind: str(category_commission_rate(trip, kind)) for kind in ("TICKET", "PARCEL", "BAGGAGE")}
     if trip.vehicle_id and trip.retention_rate is None:
         trip.retention_rate = trip.vehicle.retention_rate
