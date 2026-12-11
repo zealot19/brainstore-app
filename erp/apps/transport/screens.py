@@ -9,7 +9,7 @@ from django.urls import path, reverse
 
 from apps.core.errors import BusinessError
 from apps.transport import forms as F
-from apps.transport.models import Fare, FareClass, OperationType, ParcelNature, ParcelType, Route, RouteStop, SeatMap, Station
+from apps.transport.models import Fare, FareClass, OperationType, ParcelNature, ParcelType, Route, RouteStop, SeatMap, Station, TimeBand, VoyageType, LoyaltyRule
 from apps.transport.services import bk_emit, check_fare, default_layout, save_layout
 from apps.trips.models import CommissionRule, RoadFeeRule
 from apps.ui.crud import Action, Col, CrudScreen, done, is_fetch
@@ -225,6 +225,7 @@ class FareScreen(BkScreen):
                Col("to_station", "Destination", value=lambda o: o.to_station.short, sort="to_station__label"),
                Col("fare_class", "Catégorie", "chip", value=lambda o: o.fare_class.code),
                Col("trip_type", "Type"), Col("price", "Tarif", "money", sort="price"),
+               Col("currency", "Devise"), Col("valid_from", "Du", "date"), Col("valid_to", "Au", "date"),
                Col("transit_fee", "Transit", "money"), Col("active", "Actif", "bool")]
 
     def get_queryset(self, request):
@@ -319,3 +320,40 @@ class OperationTypeScreen(BkScreen):
 
 SCREENS = [SeatMapScreen(), StationScreen(), FareClassScreen(), NatureScreen(), ParcelTypeScreen(), RouteScreen(),
            FareScreen(), CommissionScreen(), RoadFeeScreen(), OperationTypeScreen()]
+
+
+class TimeBandScreen(SimpleCodeScreen):
+    id, menu, title, base, function = "bk-plages", "t-conf", "Plages horaires", "transport/configuration/plages-horaires", "plages"
+    model, form_class = TimeBand, F.TimeBandForm
+    columns = SimpleCodeScreen.columns + [Col("start_time", "Début"), Col("end_time", "Fin"), Col("display_order", "Ordre", "num")]
+
+
+class VoyageTypeScreen(SimpleCodeScreen):
+    id, menu, title, base, function = "bk-typesvoyage", "t-conf", "Types de voyage", "transport/configuration/types-voyage", "typesvoyage"
+    model, form_class = VoyageType, F.VoyageTypeForm
+    columns = SimpleCodeScreen.columns + [Col("is_default", "Par défaut", "bool"), Col("active", "Actif", "bool")]
+
+    def perform_save(self, request, form, is_new):
+        from django.db import transaction
+        with transaction.atomic():
+            # Lock company to serialize simultaneous changes to the default.
+            from apps.core.models import Company
+            Company.objects.select_for_update().get(pk=request.company.pk)
+            if form.cleaned_data.get("is_default"):
+                VoyageType.objects.filter(company=request.company, is_default=True).exclude(pk=form.instance.pk).update(is_default=False)
+            return super().perform_save(request, form, is_new)
+
+
+class LoyaltyRuleScreen(BkScreen):
+    id, menu, title, base, function = "bk-reglesfidelite", "t-conf", "Règles de fidélité", "transport/configuration/regles-fidelite", "reglesfidelite"
+    model, form_class = LoyaltyRule, F.LoyaltyRuleForm
+    search_fields = ["label", "gift_label"]
+    columns = [Col("label", "Libellé"), Col("valid_from", "Du", "date"), Col("valid_to", "Au", "date"),
+               Col("points_one_way", "Aller simple", "num"), Col("points_return", "Aller-retour", "num"),
+               Col("points_for_gift", "Seuil cadeau", "num"), Col("priority", "Priorité", "num"), Col("active", "Actif", "bool")]
+
+    def label(self, obj):
+        return obj.label
+
+
+SCREENS += [TimeBandScreen(), VoyageTypeScreen(), LoyaltyRuleScreen()]

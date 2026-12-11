@@ -13,6 +13,8 @@ def _p(*pairs):
 
 
 REFS = [("plans", "Plans des bus"), ("stations", "Stations"), ("partenaires", "Partenaires"), ("vehicules", "Véhicules"),
+        ("flotte-config", "Référentiels de flotte"), ("plages", "Plages horaires"),
+        ("typesvoyage", "Types de voyage"), ("reglesfidelite", "Règles de fidélité"),
         ("documents", "Documents"), ("pannes", "Pannes"), ("personnels", "Personnels navigants"),
         ("categories", "Catégories tarifaires"), ("natures", "Natures des colis"), ("typescolis", "Types de colis et bagages"),
         ("trajets", "Trajets"), ("tarifs", "Tarification"), ("commissions", "Commissions"), ("fraisroute", "Frais de route"),

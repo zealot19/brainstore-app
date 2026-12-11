@@ -100,6 +100,7 @@ MESSAGES = {
     "TRIP_FULL": _("Plus de place en vente sur ce départ"),
     "RESERVATION_QUOTA": _("Le nombre de réservations sans paiement autorisées sur ce départ ({n}) est atteint."),
     "NO_OPEN_SESSION": _("Aucune session ouverte sur la caisse {caisse} : ouvrez-la dans Trésorerie › Ma caisse."),
+    "SESSION_EXPIRED": _("La session {numero} a atteint sa fin prévue. Fermez-la dans Trésorerie › Ma caisse avant d’en ouvrir une nouvelle."),
     "NO_DESK": _("Aucune caisse sélectionnée : faites-vous désigner gestionnaire d'une caisse (Trésorerie › Caisses "
                  "et banques), puis ouvrez une session dans Ma caisse."),
     "NOT_A_MANAGER": _("Vous n'êtes pas gestionnaire de la caisse {caisse}."),

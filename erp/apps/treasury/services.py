@@ -59,19 +59,31 @@ def require_session(user, t: Treasury):
     """Session ouverte sur la caisse choisie (l'utilisateur doit en être gestionnaire)."""
     if t is None:
         raise BusinessError("NO_DESK")
-    t = Treasury.objects.select_for_update().get(pk=t.pk)
+    t = Treasury.objects.select_for_update().filter(pk=t.pk, company=user.company).first()
+    if t is None:
+        raise BusinessError("FORBIDDEN")
+    if not t.active or t.closed:
+        raise BusinessError("STATUS_INCOMPATIBLE")
     if not is_manager(user, t):
         raise BusinessError("NOT_A_MANAGER", caisse=t.code)
     s = CashSession.objects.select_for_update().filter(treasury=t, status=CashSession.OPEN).first()
     if s is None:
         raise BusinessError("NO_OPEN_SESSION", caisse=t.code)
+    if s.scheduled_end is not None and s.scheduled_end < timezone.now():
+        raise BusinessError('SESSION_EXPIRED', numero=s.number)
     return s
 
 
 @transaction.atomic
 def record_payment(company, source, obj, amount, mode, treasury, user, session=None, reference=""):
-    if amount <= 0 or mode == "GIFT":
+    if obj.company_id != company.pk or user.company_id != company.pk or (treasury and treasury.company_id != company.pk):
+        raise BusinessError("FORBIDDEN")
+    if amount <= 0:
         return None
+    if not requires_payment(company, mode):
+        raise BusinessError("STATUS_INCOMPATIBLE")
+    method = payment_method(company, mode)
+    mode = method.mode if method else mode
     current = require_session(user, treasury)
     if session is not None and session.pk != current.pk:
         raise BusinessError("NO_OPEN_SESSION", caisse=treasury.code)
@@ -100,10 +112,13 @@ def totals(s: CashSession):
 
 # ─── Cycle de session (§13.5) ───────────────────────────────────────────────
 @transaction.atomic
-def open_cash_session(t: Treasury, user, opening_float=None, cashier=None):
+def open_cash_session(t: Treasury, user, opening_float=None, cashier=None, title="", planned=None):
     cashier = cashier or user
+    t = lock_treasuries(t.company, t)[t.pk]
+    if cashier.company_id != t.company_id or user.company_id != t.company_id:
+        raise BusinessError("FORBIDDEN")
     st = settings_for(t.company)
-    if not t.active or t.kind != Treasury.CASH:
+    if not t.active or t.closed or t.kind != Treasury.CASH:
         raise BusinessError("STATUS_INCOMPATIBLE")
     if not is_manager(cashier, t):
         raise BusinessError("NOT_A_MANAGER", caisse=t.code)
@@ -117,16 +132,27 @@ def open_cash_session(t: Treasury, user, opening_float=None, cashier=None):
         raise BusinessError("DESK_BLOCKED", n=pending, max=st.max_pending_explanations)
     if opening_float is None:
         opening_float = max(0, balance(t))
-    s = CashSession.objects.create(company=t.company, treasury=t, cashier=cashier, opening_float=opening_float,
-                                   number=next_number(t.company, "session", t.branch))
+    from datetime import timedelta
+    from apps.treasury.models import TreasurySettings
+    config = TreasurySettings.objects.filter(company=t.company).first()
+    now = timezone.now()
+    if planned is None:
+        s = CashSession.objects.create(company=t.company, treasury=t, cashier=cashier, opening_float=opening_float,
+            title=title, scheduled_start=now, scheduled_end=now + timedelta(hours=config.shift_hours if config else 8),
+            number=next_number(t.company, "session", t.branch))
+    else:
+        s = planned
+        s.opening_float, s.opened_at, s.status = opening_float, now, CashSession.OPEN
+        s.save(update_fields=['opening_float', 'opened_at', 'status'])
     bk_emit("macaisse", "open", obj=s, label=f"{st.label_session_open} · {s.number} · fond {opening_float}")
     return s
 
 
-def count_total(lines):
+def count_total(lines, company=None, snapshot=None):
     total = 0
-    vals = {k: v for k, _l, v in DENOMINATIONS}
-    allowed = set(vals) | {k for k, _label in OTHER_VALUES}
+    snapshot = counting_catalog(company) if snapshot is None else snapshot
+    vals = {k: v[1] for k, v in snapshot.items()}
+    allowed = set(vals)
     for k, q in (lines or {}).items():
         try:
             q = int(q or 0)
@@ -134,7 +160,7 @@ def count_total(lines):
             raise BusinessError("AMOUNT_POSITIVE")
         if k not in allowed or q < 0:
             raise BusinessError("AMOUNT_POSITIVE")
-        total += q * vals[k] if k in vals else q
+        total += q * vals[k]
     return total
 
 
@@ -143,6 +169,12 @@ def make_operation(company, *, kind, group, treasury, amount, label, user, sourc
                    trip=None, vehicle=None, type=None, counter=None, status=Operation.VALIDATED, detail=""):
     lock_treasuries(company, treasury, counter)
     prefix = {"EXPENSE": "EXP", "RECEIPT": "REC", "TRANSFER": "TRF"}[kind]
+    if amount <= 0:
+        raise BusinessError("AMOUNT_POSITIVE")
+    if status == Operation.VALIDATED and kind in (Operation.EXPENSE, Operation.TRANSFER) and source not in ("CASH_GAP", "SESSION_TRANSFER"):
+        current = Treasury.objects.get(pk=treasury.pk)
+        if not current.allow_negative_balance and balance(current) - amount < max(0, current.min_balance):
+            raise BusinessError("INSUFFICIENT_BALANCE", tresorerie=current.label, solde=str(balance(current)))
     op = Operation.objects.create(
         company=company, kind=kind, group=group, treasury=treasury, counter_treasury=counter, amount=amount, label=label,
         detail=detail, source=source, source_ref=source_ref, session=session, trip=trip, vehicle=vehicle, type=type,
@@ -167,7 +199,8 @@ def close_cash_session(s: CashSession, user, lines, transfer_to=None, observatio
         raise BusinessError("SAME_TREASURY")
     st = settings_for(s.company)
     t = totals(s)
-    counted = count_total(lines)
+    s.count_snapshot = counting_catalog(s.company)
+    counted = count_total(lines, snapshot=s.count_snapshot)
     gap = counted - t["theoretical"]
     s.count_lines = {k: int(v or 0) for k, v in (lines or {}).items() if int(v or 0)}
     s.counted_balance, s.theoretical_balance, s.gap = counted, t["theoretical"], gap
@@ -202,6 +235,8 @@ def close_cash_session(s: CashSession, user, lines, transfer_to=None, observatio
 
 @transaction.atomic
 def settle_session(s: CashSession, user):
+    lock_treasuries(s.company, s.treasury)
+    s.refresh_from_db(from_queryset=CashSession.objects.select_for_update())
     if s.status != CashSession.CLOSED:
         raise BusinessError("STATUS_INCOMPATIBLE")
     s.status, s.settled_at, s.settled_by = CashSession.SETTLED, timezone.now(), user
@@ -211,6 +246,8 @@ def settle_session(s: CashSession, user):
 
 @transaction.atomic
 def reopen_session(s: CashSession, user, reason):
+    lock_treasuries(s.company, s.treasury)
+    s.refresh_from_db(from_queryset=CashSession.objects.select_for_update())
     if s.status not in (CashSession.CLOSED, CashSession.SETTLED):
         raise BusinessError("STATUS_INCOMPATIBLE")
     if open_session(s.treasury):
@@ -245,7 +282,7 @@ def validate_operation(op: Operation, user, check_manager=True):
         raise BusinessError("NOT_A_MANAGER", caisse=op.treasury.code)
     if op.kind in (Operation.EXPENSE, Operation.TRANSFER):
         bal = balance(op.treasury)
-        if bal - op.amount < op.treasury.min_balance:
+        if not op.treasury.allow_negative_balance and bal - op.amount < max(0, op.treasury.min_balance):
             raise BusinessError("INSUFFICIENT_BALANCE", tresorerie=op.treasury.label, solde=f"{bal:,}".replace(",", " "))
     op.status, op.validated_at, op.validated_by = Operation.VALIDATED, timezone.now(), user
     op.save(update_fields=["status", "validated_at", "validated_by"])
@@ -309,3 +346,99 @@ def reopen_request(req, user):
     req.status = ExplanationRequest.PENDING
     req.save(update_fields=["status"])
     bk_emit("demandes", "invalid", obj=req, label=f"Demande invalidée · {req.number}")
+
+
+def counting_catalog(company=None):
+    from apps.treasury.models import Denomination, ValueType
+    result = {k: [label, value] for k, label, value in DENOMINATIONS}
+    result.update({k: [label, 1] for k, label in OTHER_VALUES})
+    if company is not None:
+        for cls, denominator in ((Denomination, True), (ValueType, False)):
+            for row in cls.objects.filter(company=company):
+                result.pop(row.code, None)
+                if row.active:
+                    result[row.code] = [row.label, row.value if denominator else 1]
+    return result
+
+
+def payment_choices(company, include_arrival=False):
+    from apps.treasury.models import PaymentMethod
+    result = dict([('CASH', 'Espèces'), ('MOMO', 'Mobile Money'), ('TRANSFER', 'Virement'), ('GIFT', 'Gratuit')])
+    for row in PaymentMethod.objects.filter(company=company):
+        result.pop(row.code, None)
+        if row.active:
+            result[row.code] = row.label
+    if include_arrival:
+        result['ON_ARRIVAL'] = "Payé à l'arrivée"
+    return list(result.items())
+
+
+def payment_method(company, code):
+    from apps.treasury.models import PaymentMethod
+    row = PaymentMethod.objects.filter(company=company, code=code).first()
+    if row is not None and not row.active:
+        raise BusinessError('STATUS_INCOMPATIBLE')
+    if row is None and code not in {'CASH', 'MOMO', 'TRANSFER', 'GIFT', 'ON_ARRIVAL'}:
+        raise BusinessError('STATUS_INCOMPATIBLE')
+    return row
+
+
+def requires_payment(company, code):
+    row = payment_method(company, code)
+    return row.requires_payment if row else code != 'GIFT'
+
+
+def policy_amount(company, category, paid, default=None):
+    from apps.treasury.models import RefundPolicy
+    row = RefundPolicy.objects.filter(company=company, category=category, active=True).first()
+    if row is None:
+        return paid if default is None else default
+    from decimal import Decimal, ROUND_HALF_UP
+    amount = row.value if row.kind == 'FIXED' else int((Decimal(paid) * min(row.value, 100) / 100).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    return max(0, min(paid, amount))
+
+
+@transaction.atomic
+def plan_session(t, user, start, end=None, title='', cashier=None):
+    from datetime import timedelta
+    from apps.treasury.models import TreasurySettings
+    t = lock_treasuries(t.company, t)[t.pk]
+    cashier = cashier or user
+    if user.company_id != t.company_id or cashier.company_id != t.company_id or not is_manager(cashier, t):
+        raise BusinessError('FORBIDDEN')
+    if not t.active or t.closed or t.kind != Treasury.CASH:
+        raise BusinessError('STATUS_INCOMPATIBLE')
+    config = TreasurySettings.objects.filter(company=t.company).first()
+    end = end or start + timedelta(hours=config.shift_hours if config else 8)
+    if end <= start:
+        raise BusinessError('STATUS_INCOMPATIBLE')
+    # Lock cashier as well, so schedules on two desks cannot race.
+    type(cashier).objects.select_for_update().get(pk=cashier.pk)
+    if CashSession.objects.filter(company=t.company, status__in=[CashSession.PLANNED, CashSession.OPEN], scheduled_start__lt=end,
+                                  scheduled_end__gt=start).filter(Q(treasury=t) | Q(cashier=cashier)).exists():
+        raise BusinessError('SESSION_ALREADY_OPEN', caisse=t.code)
+    return CashSession.objects.create(company=t.company, treasury=t, cashier=cashier, title=title,
+        scheduled_start=start, scheduled_end=end, status=CashSession.PLANNED,
+        number=next_number(t.company, 'session', t.branch))
+
+
+@transaction.atomic
+def activate_planned_session(session, user, opening_float=None):
+    lock_treasuries(session.company, session.treasury)
+    session.refresh_from_db(from_queryset=CashSession.objects.select_for_update())
+    if session.status != CashSession.PLANNED:
+        raise BusinessError('STATUS_INCOMPATIBLE')
+    return open_cash_session(session.treasury, user, opening_float, cashier=session.cashier, planned=session)
+
+
+def ensure_catalogs(company):
+    """Make compatibility defaults visible and editable in configuration lists."""
+    from apps.treasury.models import Denomination, ValueType, PaymentMethod
+    for code, label, value in DENOMINATIONS:
+        Denomination.objects.get_or_create(company=company, code=code, defaults={'label': label, 'value': value})
+    for code, label in OTHER_VALUES:
+        ValueType.objects.get_or_create(company=company, code=code, defaults={'label': label})
+    for code, label in [('CASH', 'Espèces'), ('MOMO', 'Mobile Money'), ('TRANSFER', 'Virement'), ('GIFT', 'Gratuit')]:
+        PaymentMethod.objects.get_or_create(company=company, code=code,
+            defaults={'label': label, 'mode': code if code in ('CASH', 'MOMO', 'TRANSFER') else 'CASH',
+                      'requires_payment': code != 'GIFT'})

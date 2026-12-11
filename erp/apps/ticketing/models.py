@@ -52,6 +52,14 @@ class LoyaltyMove(models.Model):
 
 
 class Ticket(BaseModel):
+    def get_payment_mode_display(self):
+        from apps.treasury.services import payment_choices
+        return dict(payment_choices(self.company)).get(self.payment_mode, self.payment_mode)
+
+    expires_at = models.DateTimeField("Valide jusqu'au", null=True, blank=True)
+    fare_currency = models.CharField("Devise du tarif", max_length=3, default="XAF")
+    fare_exchange_rate = models.DecimalField("Taux appliqué", max_digits=18, decimal_places=6, default=1)
+
     RESERVED, PAID, BOARDED, NO_SHOW, CANCELLED, REFUNDED = "RESERVED", "PAID", "BOARDED", "NO_SHOW", "CANCELLED", "REFUNDED"
     STATUS = [(RESERVED, "Réservé"), (PAID, "Payé"), (BOARDED, "Embarqué"), (NO_SHOW, "Non-partant"), (CANCELLED, "Annulé"),
               (REFUNDED, "Remboursé")]
@@ -84,7 +92,7 @@ class Ticket(BaseModel):
     paid_amount = models.PositiveIntegerField("Payé", default=0)
     refunded_amount = models.PositiveIntegerField(default=0)
     penalty_amount = models.PositiveIntegerField(default=0)
-    payment_mode = models.CharField("Mode", max_length=10, choices=PAYMENT_MODES, default="CASH")
+    payment_mode = models.CharField("Mode", max_length=20, default="CASH")
     payment_ref = models.CharField(max_length=60, blank=True)
     treasury = models.ForeignKey("treasury.Treasury", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
                                  verbose_name="Caisse")

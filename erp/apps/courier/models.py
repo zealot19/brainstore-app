@@ -21,12 +21,13 @@ class Baggage(BaseModel):
     owner_name = models.CharField("Voyageur", max_length=160)
     phone = models.CharField("Téléphone", max_length=20)
     type = models.ForeignKey("transport.ParcelType", on_delete=models.PROTECT, related_name="+", verbose_name="Type")
+    volume_m3 = models.DecimalField('Volume (m³)', max_digits=12, decimal_places=3, null=True, blank=True)
     count = models.PositiveSmallIntegerField("Nombre", default=1)
     weight_kg = models.DecimalField("Poids (kg)", max_digits=9, decimal_places=3, null=True, blank=True)
     declared_value = models.PositiveIntegerField("Valeur déclarée", default=0)
     price = models.PositiveIntegerField("Montant", default=0)
     description = models.CharField("Description", max_length=200, blank=True)
-    payment_mode = models.CharField("Mode", max_length=10, choices=PAYMENT_MODES, default="CASH")
+    payment_mode = models.CharField("Mode", max_length=10, default="CASH")
     treasury = models.ForeignKey("treasury.Treasury", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
                                  verbose_name="Caisse")
     status = models.CharField("Statut", max_length=10, choices=STATUS, default=REGISTERED)
@@ -36,6 +37,10 @@ class Baggage(BaseModel):
     class Meta:
         ordering = ["-created_at"]
         constraints = [models.UniqueConstraint(fields=["company", "number"], name="uniq_baggage_number")]
+
+    def get_payment_mode_display(self):
+        from apps.treasury.services import payment_choices
+        return dict(payment_choices(self.company, include_arrival=True)).get(self.payment_mode, self.payment_mode)
 
     def __str__(self):
         return self.number
@@ -60,6 +65,7 @@ class Parcel(BaseModel):
     recipient_name = models.CharField("Destinataire", max_length=160)
     recipient_phone = models.CharField("Téléphone destinataire", max_length=20)
     recipient_id_number = models.CharField("CNI du destinataire", max_length=40, blank=True)
+    volume_m3 = models.DecimalField('Volume (m³)', max_digits=12, decimal_places=3, null=True, blank=True)
     count = models.PositiveSmallIntegerField("Nombre", default=1)
     declared_value = models.PositiveIntegerField("Valeur déclarée", default=0)
     weight = models.DecimalField("Poids", max_digits=9, decimal_places=3, default=1)
@@ -68,11 +74,12 @@ class Parcel(BaseModel):
     description = models.CharField("Description", max_length=200)
     content = models.CharField("Contenu", max_length=200, blank=True)
     price = models.PositiveIntegerField("Montant", default=0)
-    payment_mode = models.CharField("Mode", max_length=10, choices=MODES, default="CASH")
+    payment_mode = models.CharField("Mode", max_length=10, default="CASH")
     treasury = models.ForeignKey("treasury.Treasury", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
                                  verbose_name="Caisse")
     trip = models.ForeignKey("trips.Trip", null=True, blank=True, on_delete=models.SET_NULL, related_name="parcels",
                              verbose_name="Voyage")
+    delivered_count = models.PositiveSmallIntegerField(default=0)
     received_count = models.PositiveSmallIntegerField(default=0)
     lost_count = models.PositiveSmallIntegerField(default=0)
     damaged_count = models.PositiveSmallIntegerField(default=0)
@@ -87,6 +94,10 @@ class Parcel(BaseModel):
     class Meta:
         ordering = ["-created_at"]
         constraints = [models.UniqueConstraint(fields=["company", "number"], name="uniq_parcel_number")]
+
+    def get_payment_mode_display(self):
+        from apps.treasury.services import payment_choices
+        return dict(payment_choices(self.company, include_arrival=True)).get(self.payment_mode, self.payment_mode)
 
     def __str__(self):
         return self.number
@@ -107,3 +118,18 @@ class ParcelEvent(models.Model):
 
     class Meta:
         ordering = ["at"]
+
+
+class ParcelHandover(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    parcel = models.ForeignKey(Parcel, on_delete=models.PROTECT, related_name='handovers')
+    quantity = models.PositiveSmallIntegerField()
+    recipient_name = models.CharField(max_length=160)
+    id_number = models.CharField(max_length=40)
+    home_address = models.CharField(max_length=200, blank=True)
+    home_fee = models.PositiveIntegerField(default=0)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+    at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['at']

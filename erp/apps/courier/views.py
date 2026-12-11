@@ -102,12 +102,43 @@ def deliver(request):
         try:
             svc.deliver(p, request.POST.get("id_number", ""), request.user, desk,
                         request.POST.get("home_address", "") if home else "",
-                        (request.POST.get("home_fee") or 0) if home else 0, request.POST.get("name", ""))
+                        (request.POST.get("home_fee") or 0) if home else 0, request.POST.get("name", ""), quantity=request.POST.get("quantity") or None)
         except (BusinessError, ValueError) as e:
             return fail(request, getattr(e, "message", "Montant invalide"))
         return done(request, reverse("courier:deliver"), f"Colis {p.number} remis", "check")
     q = request.GET.get("q", "")
     qs = arrival_scope(Parcel.objects.filter(company=request.company), request).select_related("to_station")
     qs = _q(qs, q, ["number", "recipient_name", "recipient_phone"]) if q.strip() else qs.filter(status=Parcel.RECEIVED)
-    return render(request, "courier/deliver.html", {"rows": list(qs.order_by("-created_at")[:24]), "q": q,
+    return render(request, "courier/deliver.html", {"rows": list(qs.prefetch_related("handovers").order_by("-created_at")[:24]), "q": q,
                                                     "desks": user_desks(request.user)})
+
+
+@require_priv('BOOKING.colis.deliver')
+def home_delivery(request):
+    if request.method == 'POST' and request.POST.get('op') == 'schedule':
+        from django.db import transaction
+        with transaction.atomic():
+            p = get_object_or_404(arrival_scope(Parcel.objects.select_for_update().filter(company=request.company,
+                status=Parcel.RECEIVED), request), number=request.POST.get('number', '').strip())
+            address = request.POST.get('address', '').strip()
+            if not address:
+                return fail(request, 'Indiquez une adresse de livraison')
+            p.home_delivery_address = address[:200]
+            p.save(update_fields=['home_delivery_address'])
+            svc.parcel_event(p, 'RECEIVED', 'Livraison à domicile planifiée · ' + address[:150], request.user)
+        return done(request, reverse('courier:home_delivery'), 'Colis ajouté à la file de livraison')
+    rows = arrival_scope(Parcel.objects.filter(company=request.company), request).exclude(home_delivery_address='')
+    delivered = request.GET.get('status') == 'delivered'
+    rows = rows.filter(status=Parcel.DELIVERED if delivered else Parcel.RECEIVED)
+    if request.method == 'POST':
+        p = get_object_or_404(rows, pk=uid(request.POST.get('parcel')))
+        try:
+            svc.deliver(p, request.POST.get('id_number', ''), request.user,
+                Treasury.objects.filter(company=request.company, pk=uid(request.POST.get('desk'))).first(),
+                p.home_delivery_address, request.POST.get('home_fee', 0), request.POST.get('name', ''),
+                request.POST.get('quantity') or None)
+        except BusinessError as e:
+            return fail(request, e.message)
+        return done(request, reverse('courier:home_delivery'), 'Livraison enregistrée')
+    return render(request, 'courier/home_delivery.html', {'rows': rows.select_related('to_station').prefetch_related('handovers'),
+        'delivered': delivered, 'desks': user_desks(request.user)})

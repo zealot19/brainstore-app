@@ -8,7 +8,7 @@ from django.utils import timezone
 
 from apps.core.errors import BusinessError
 from apps.ticketing.models import Customer, LoyaltyMove, SeatHold, Ticket
-from apps.transport.services import bk_emit, fare_amount, next_number, resolve_fare, settings_for
+from apps.transport.services import bk_emit, fare_amount, next_number, resolve_fare, settings_for, loyalty_for, fare_exchange_rate
 from apps.trips.models import Trip
 
 HOLD_SECONDS = 120
@@ -61,8 +61,9 @@ def add_points(customer, points, reason, user=None, ticket=None, note=""):
 
 
 def earn_points(t, user=None):
-    st = settings_for(t.company)
-    if not st.loyalty_enabled or t.customer_id is None or t.payment_mode == "GIFT" or t.is_return_leg or t.points:
+    st = loyalty_for(t.company, timezone.localtime(t.created_at).date())
+    from apps.treasury.services import requires_payment
+    if not settings_for(t.company).loyalty_enabled or t.customer_id is None or not requires_payment(t.company, t.payment_mode) or t.is_return_leg or t.points:
         return
     t.points = st.points_return if t.trip_type == "RETURN" else st.points_one_way
     t.save(update_fields=["points"])
@@ -79,7 +80,7 @@ def reverse_points(t, user=None):
 @transaction.atomic
 def give_gift(customer, user):
     customer.refresh_from_db(from_queryset=Customer.objects.select_for_update())
-    st = settings_for(customer.company)
+    st = loyalty_for(customer.company)
     if customer.points < st.points_for_gift:
         raise BusinessError("GIFT_NOT_REACHED", nom=customer.name, points=customer.points, requis=st.points_for_gift)
     add_points(customer, -st.points_for_gift, "GIFT", user, note=st.gift_label)
@@ -100,10 +101,13 @@ def reset_points(customer, reason, user):
 @transaction.atomic
 def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, treasury, amount_received=None,
          reserve=False, advance=0, payment_ref="", branch=None):
-    from apps.treasury.services import record_payment, require_session
+    from apps.treasury.services import record_payment, require_session, requires_payment, payment_method
     from apps.trips.services import free_seats, live_tickets, remaining_on_sale
     company = trip.company
     st = settings_for(company)
+    collect_payment = requires_payment(company, payment_mode)
+    method = payment_method(company, payment_mode)
+    cash_payment = (method.mode if method else payment_mode) == "CASH"
     trip = Trip.objects.select_for_update().get(pk=trip.pk)
     if trip.status != Trip.SCHEDULED or trip.departs_at < timezone.now() - timedelta(minutes=st.late_tolerance_minutes):
         raise BusinessError("TRIP_NOT_OPEN", statut=trip.display_status_label.lower())
@@ -121,7 +125,9 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
     if to_station.pk not in {s.pk for s in trip.route.destinations()}:
         raise BusinessError("FARE_DESTINATION")
     fare = resolve_fare(trip.route, to_station, trip.fare_class, trip_type, on=trip.local_departure.date())
-    price, transit = fare_amount(fare, trip.route, to_station)
+    exchange_rate = fare_exchange_rate(fare)
+    price, transit = fare_amount(fare, trip.route, to_station, rate=exchange_rate)
+    loyalty = loyalty_for(company)
     name = (passenger.get("name") or "").strip().upper()
     if not name:
         raise BusinessError("REQUIRED", field="name")
@@ -129,15 +135,17 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
     if st.loyalty_enabled and passenger.get("phone"):
         customer = upsert_customer(company, name, passenger["phone"], passenger.get("id_type", "CNI"),
                                    passenger.get("id_number", ""), branch)
-    if payment_mode == "GIFT":
-        if customer is None or customer.points < st.points_for_gift:
+    if payment_mode == "GIFT" and not collect_payment:
+        if customer is None or customer.points < loyalty.points_for_gift:
             if not user.has_priv("BOOKING.vente.free"):
                 raise BusinessError("GIFT_NEEDS_CUSTOMER")
         else:
             give_gift(customer, user)
         amount = 0
     else:
-        amount = price
+        if not collect_payment and not user.has_priv("BOOKING.vente.free"):
+            raise BusinessError("GIFT_NEEDS_CUSTOMER")
+        amount = price if collect_payment else 0
     if reserve:
         n_res = live_tickets(trip).filter(status=Ticket.RESERVED).count()
         if n_res >= trip.reservations_allowed:
@@ -148,14 +156,16 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
     session = None
     if paid > 0:
         session = require_session(user, treasury)
-        if payment_mode == "CASH" and amount_received not in (None, "") and int(amount_received) < paid:
+        if cash_payment and amount_received not in (None, "") and int(amount_received) < paid:
             raise BusinessError("AMOUNT_RECEIVED_LOW", field="amount_received")
     from apps.sms.services import normalize_phone
     t = Ticket(company=company, branch=branch, number=next_number(company, "ticket", branch), trip=trip, seat_number=seat,
                customer=customer, passenger_name=name, phone=normalize_phone(passenger.get("phone", "")),
                id_type=passenger.get("id_type", "CNI"), id_number=passenger.get("id_number", ""), route=trip.route,
                from_station=trip.route.from_station, to_station=to_station, fare_class=trip.fare_class, trip_type=trip_type,
-               fare=fare, fare_amount=fare.price, transit_fee=transit, amount=amount, vat_rate=fare.vat_rate,
+               fare=fare, fare_amount=price-transit, transit_fee=transit,
+               fare_currency=fare.currency, fare_exchange_rate=exchange_rate,
+               expires_at=(trip.departs_at + timedelta(days=st.ticket_expiry_days)) if st.ticket_expiry_days else None, amount=amount, vat_rate=fare.vat_rate,
                paid_amount=paid, payment_mode=payment_mode, payment_ref=payment_ref, treasury=treasury,
                status=Ticket.RESERVED if (reserve and paid < amount) else Ticket.PAID)
     try:
@@ -173,7 +183,8 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
                               customer=customer, passenger_name=name, phone=t.phone, id_type=t.id_type, id_number=t.id_number,
                               route=trip.route, from_station=to_station, to_station=trip.route.from_station,
                               fare_class=trip.fare_class, trip_type="RETURN", is_return_leg=True, return_of=t, amount=0,
-                              paid_amount=0, payment_mode=payment_mode, treasury=treasury, status=t.status)
+                              paid_amount=0, payment_mode=payment_mode, treasury=treasury, status=t.status,
+                              expires_at=t.expires_at, fare_currency=t.fare_currency, fare_exchange_rate=t.fare_exchange_rate)
     bk_emit("vente", "create", obj=t, label=("Réservé" if t.status == Ticket.RESERVED else "Vendu") +
             f" au guichet · siège {seat} · {payment_mode}")
     from apps.sms.services import queue_event
@@ -182,12 +193,17 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
                                                        "siege": seat, "voyage": trip.number,
                                                        "agence": getattr(branch, "name", "")}, t.number)
     change = None
-    if payment_mode == "CASH" and amount_received not in (None, ""):
+    if cash_payment and amount_received not in (None, ""):
         change = int(amount_received) - paid
     return t, change
 
 
 # ─── Transitions du billet (§13.2) ──────────────────────────────────────────
+def require_valid_ticket(t, at=None):
+    if t.expires_at and (at or timezone.now()) > t.expires_at:
+        raise BusinessError("PACKAGE_INVALID", detail="Ce billet a expiré")
+
+
 def _need(t, *states):
     if t.status not in states:
         raise BusinessError("STATUS_INCOMPATIBLE")
@@ -198,6 +214,7 @@ def pay_balance(t, user, treasury=None, mode="CASH"):
     from apps.treasury.services import record_payment, require_session
     t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
     _need(t, Ticket.RESERVED)
+    require_valid_ticket(t)
     treasury = treasury or t.treasury
     session = require_session(user, treasury)
     due = t.amount - t.paid_amount
@@ -213,6 +230,7 @@ def pay_balance(t, user, treasury=None, mode="CASH"):
 @transaction.atomic
 def board(t, user):
     _need(t, Ticket.PAID)
+    require_valid_ticket(t)
     if t.trip is None or t.trip.status not in (Trip.SCHEDULED, Trip.DEPARTED):
         raise BusinessError("TRIP_NOT_OPEN", statut=t.trip.display_status_label.lower() if t.trip else "non affecté")
     t.status = Ticket.BOARDED
@@ -238,7 +256,9 @@ def penalty_for(t, reason):
         rate = st.penalty_over_24h
     else:
         rate = st.penalty_under_24h
-    return round(t.paid_amount * float(rate) / 100)
+    from apps.treasury.services import policy_amount
+    legacy_penalty = round(t.paid_amount * float(rate) / 100)
+    return t.paid_amount - policy_amount(t.company, "TICKET", t.paid_amount, default=t.paid_amount - legacy_penalty)
 
 
 @transaction.atomic
@@ -290,6 +310,7 @@ def change_trip(t, target, user, seat=None):
     from apps.trips.services import free_seats, remaining_on_sale
     t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
     target = Trip.objects.select_for_update().get(pk=target.pk)
+    require_valid_ticket(t, max(timezone.now(), target.departs_at))
     if t.status not in (Ticket.RESERVED, Ticket.PAID, Ticket.NO_SHOW):
         raise BusinessError("STATUS_INCOMPATIBLE")
     if t.trip and t.trip.status != Trip.SCHEDULED:
@@ -315,6 +336,7 @@ def assign_return(t, target, user, seat=None):
     from apps.trips.services import free_seats, remaining_on_sale
     t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
     target = Trip.objects.select_for_update().get(pk=target.pk)
+    require_valid_ticket(t, max(timezone.now(), target.departs_at))
     if not t.is_open_return or t.status not in (Ticket.PAID, Ticket.RESERVED):
         raise BusinessError("STATUS_INCOMPATIBLE")
     if (target.company_id != t.company_id or target.fare_class_id != t.fare_class_id

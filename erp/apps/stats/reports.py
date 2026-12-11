@@ -7,6 +7,7 @@ from collections import defaultdict
 from decimal import Decimal
 
 from django.db.models import Count, Q, Sum
+from django.utils import timezone
 
 from apps.courier.models import Baggage, Parcel
 from apps.ticketing.models import Ticket
@@ -198,3 +199,25 @@ def fiscal(rq, d1, d2):
 
 REPORTS = {"voyages": voyages, "billets": billets, "bagages": bagages, "colis": colis, "recettes": recettes,
            "depenses": depenses, "flux": flux, "sessions": sessions, "recap": recap, "analyse": analyse, "fiscal": fiscal}
+
+
+def agency_month(rq, d1, d2):
+    by = defaultdict(lambda: {'billets': 0, 'bagages': 0, 'colis': 0, 'livraison': 0})
+    labels = {None: 'Sans agence'}
+    for p in _payments(rq, d1, d2).select_related('treasury__branch'):
+        branch = p.treasury.branch if p.treasury_id and p.treasury.branch_id else None
+        branch_id = branch.pk if branch else None
+        if branch:
+            labels[branch_id] = f'{branch.code} · {branch.name}'
+        key = (branch_id, timezone.localtime(p.at).strftime('%Y-%m'))
+        by[key][{'TICKET': 'billets', 'BAGGAGE': 'bagages', 'PARCEL': 'colis', 'DELIVERY': 'livraison'}[p.source]] += p.amount
+    rows = sorted([{'agence': labels[k[0]], 'mois': k[1], **v, 'total': sum(v.values())} for k, v in by.items()],
+                  key=lambda row: (row['agence'], row['mois']))
+    return [('agence', 'Agence', T), ('mois', 'Mois', T), ('billets', 'Billets', M), ('bagages', 'Bagages', M),
+            ('colis', 'Colis', M), ('livraison', 'Livraison', M), ('total', 'Production encaissée', M)], rows, \
+        _tot(rows, ['billets', 'bagages', 'colis', 'livraison', 'total'])
+
+
+REPORTS['production-agences'] = agency_month
+REPORT_LABELS = dict(zip(REPORTS, ['Voyages', 'Billets', 'Bagages', 'Colis', 'Recettes', 'Dépenses', 'Flux de trésorerie',
+    'Sessions de caisse', 'Récapitulatif', 'Analyse financière', 'Fiscalité', 'Production par agence et mois']))

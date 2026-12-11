@@ -10,7 +10,8 @@ from django.utils import timezone
 from apps.courier.models import Baggage, Parcel
 from apps.fleet.models import Breakdown, VehicleDocument
 from apps.iam.decorators import require_priv
-from apps.stats.reports import RECAP_AXES, REPORTS
+from apps.stats.reports import RECAP_AXES, REPORTS, REPORT_LABELS
+from apps.stats.exports import safe_cell, pdf_report
 from apps.transport.scope import scope
 from apps.treasury.models import CashSession, ExplanationRequest, Payment
 from apps.trips.models import Trip
@@ -96,7 +97,42 @@ def report(request, key):
         raise Http404
     d1, d2 = _period(request)
     cols, rows, total = fn(request, d1, d2)
-    if request.GET.get("fmt") == "csv":
+    fmt = request.GET.get('fmt', 'html')
+    if fmt not in ('html', 'csv', 'xlsx', 'pdf'):
+        raise Http404
+    if fmt in ('csv', 'xlsx', 'pdf'):
+        if not request.user.has_priv('BOOKING.statistique.export'):
+            raise Http404
+        from apps.transport.services import bk_emit
+        bk_emit('statistique', 'export', label=f'Export {key} ({fmt}) · {d1} → {d2}')
+    if fmt == 'pdf':
+        printable = [{c[0]: _csv(r.get(c[0])) for c in cols} for r in rows]
+        if total:
+            printable.append({c[0]: ('Total' if i == 0 else total.get(c[0], '')) for i, c in enumerate(cols)})
+        response = HttpResponse(pdf_report(f'{REPORT_LABELS[key]} · {d1} / {d2}', cols, printable), content_type='application/pdf')
+        response['Content-Disposition'] = f'attachment; filename="{key}-{d1}-{d2}.pdf"'
+        return response
+    if fmt == 'xlsx':
+        from io import BytesIO
+        from openpyxl import Workbook
+        from openpyxl.styles import Font
+        from openpyxl.utils import get_column_letter
+        book = Workbook(); sheet = book.active; sheet.title = 'Rapport'
+        sheet.append([c[1] for c in cols])
+        for cell in sheet[1]:
+            cell.font = Font(bold=True)
+        for r in rows:
+            sheet.append([safe_cell(_csv(r.get(c[0]))) for c in cols])
+        if total:
+            sheet.append(['Total'] + [total.get(c[0], '') for c in cols[1:]])
+        sheet.freeze_panes = 'A2'; sheet.auto_filter.ref = sheet.dimensions
+        for i, c in enumerate(cols, 1):
+            sheet.column_dimensions[get_column_letter(i)].width = max(16, min(40, len(c[1])+4))
+        output = BytesIO(); book.save(output)
+        response = HttpResponse(output.getvalue(), content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        response['Content-Disposition'] = f'attachment; filename="{key}-{d1}-{d2}.xlsx"'
+        return response
+    if fmt == "csv":
         if not request.user.has_priv("BOOKING.statistique.export"):
             raise Http404
         from apps.transport.services import bk_emit
@@ -107,7 +143,7 @@ def report(request, key):
         w = csv.writer(resp, delimiter=";")
         w.writerow([c[1] for c in cols])
         for r in rows:
-            w.writerow([_csv(r.get(c[0])) for c in cols])
+            w.writerow([safe_cell(_csv(r.get(c[0]))) for c in cols])
         if total:
             w.writerow(["Total"] + [total.get(c[0], "") for c in cols[1:]])
         return resp
@@ -122,3 +158,33 @@ def _csv(v):
     if hasattr(v, "strftime"):
         return v.strftime("%d/%m/%Y")
     return "" if v is None else v
+
+
+@require_priv('BOOKING.statistique.read')
+def launcher(request):
+    return render(request, 'stats/launcher.html', {'reports': REPORT_LABELS, 'today': timezone.localdate()})
+
+
+@require_priv('BOOKING.statistique.read')
+def annual(request):
+    from apps.ticketing.models import Ticket
+    try:
+        year = int(request.GET.get('year', timezone.localdate().year))
+        if not 1900 <= year <= 9998:
+            raise ValueError()
+    except (ValueError, TypeError):
+        raise Http404
+    rows = []
+    tickets = scope(Ticket.objects.filter(company=request.company, sold_at__year=year), request)
+    bags = scope(Baggage.objects.filter(company=request.company, created_at__year=year), request)
+    parcels = scope(Parcel.objects.filter(company=request.company, created_at__year=year), request)
+    for month in range(1, 13):
+        tq = tickets.filter(sold_at__month=month)
+        rows.append({'month': month, 'tickets': tq.count(), 'baggage': bags.filter(created_at__month=month).count(),
+            'parcels': parcels.filter(created_at__month=month).count(), 'clients': tq.values('customer_id').exclude(customer_id=None).distinct().count()})
+    charts = []
+    for key, label in [('tickets', 'Billets'), ('baggage', 'Bagages'), ('parcels', 'Colis'), ('clients', 'Clients distincts')]:
+        maximum = max(1, max(row[key] for row in rows))
+        charts.append({'label': label, 'bars': [{'month': r['month'], 'value': r[key], 'x': 30+(r['month']-1)*44,
+            'height': r[key]/maximum*130, 'y': 150-r[key]/maximum*130} for r in rows]})
+    return render(request, 'stats/annual.html', {'year': year, 'rows': rows, 'charts': charts})

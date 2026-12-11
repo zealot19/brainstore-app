@@ -3,6 +3,7 @@ catégories, natures et types de colis, types d'opération, trajets et tarifs.""
 import re
 import uuid
 
+from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
@@ -65,6 +66,9 @@ class Settings(models.Model):
     # Vente
     auto_print_ticket = models.BooleanField("Impression automatique du ticket", default=True)
     auto_sms = models.BooleanField("SMS automatique au client", default=False)
+    ticket_expiry_days = models.PositiveSmallIntegerField("Validité du billet (jours, 0 = illimitée)", default=0)
+    departure_delay_hours = models.DecimalField("Délai de démarrage automatique (h)", max_digits=7, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0)], help_text="Vide : utiliser le retard toléré en minutes.")
+    arrival_delay_hours = models.DecimalField("Délai d'arrêt automatique (h)", max_digits=7, decimal_places=3, default=0, validators=[MinValueValidator(0)])
     late_tolerance_minutes = models.PositiveSmallIntegerField("Retard toléré (min)", default=15)
     release_unpaid_minutes = models.PositiveSmallIntegerField("Libération des sièges non payés (min avant départ)", default=30)
     unpaid_reservations_per_trip = models.PositiveSmallIntegerField("Réservations sans paiement par voyage", default=5)
@@ -188,6 +192,9 @@ class ParcelType(BaseModel):
     APPLIES = [(ALL, "Tous"), (PARCEL, "Colis"), (BAGGAGE, "Bagage")]
     code = models.CharField("Code", max_length=20)
     label = models.CharField("Libellé", max_length=120)
+    label_en = models.CharField("Libellé anglais", max_length=120, blank=True)
+    max_weight_kg = models.DecimalField("Poids maximal (kg)", max_digits=12, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0.001)])
+    max_volume_m3 = models.DecimalField("Volume maximal (m³)", max_digits=12, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0.001)])
     applies_to = models.CharField("S'applique à", max_length=8, choices=APPLIES, default=ALL)
     min_price = models.PositiveIntegerField("Prix minimum", default=0)
     max_price = models.PositiveIntegerField("Prix maximum", default=0)
@@ -283,6 +290,7 @@ class Fare(BaseModel):
     to_station = models.ForeignKey(Station, on_delete=models.PROTECT, related_name="+", verbose_name="Destination")
     fare_class = models.ForeignKey(FareClass, on_delete=models.PROTECT, related_name="+", verbose_name="Catégorie")
     trip_type = models.CharField("Type de voyage", max_length=8, choices=TRIP_TYPES, default="ONE_WAY")
+    currency = models.CharField("Devise", max_length=3, default="XAF")
     price = models.PositiveIntegerField("Tarif (TTC)", validators=[MinValueValidator(1)])
     vat_rate = models.DecimalField("TVA (%)", max_digits=6, decimal_places=3, default=0)
     transit_fee = models.PositiveIntegerField("Frais de transit", default=0)
@@ -295,3 +303,76 @@ class Fare(BaseModel):
 
     def __str__(self):
         return f"{self.route.code} → {self.to_station.code} · {self.fare_class.code} · {self.price}"
+
+
+class DatedRule(BaseModel):
+    valid_from = models.DateField("Valide à partir du", null=True, blank=True)
+    valid_to = models.DateField("Valide jusqu'au", null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+    def clean(self):
+        super().clean()
+        if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
+            raise ValidationError({"valid_to": "La fin doit suivre le début"})
+
+
+class TimeBand(BaseModel):
+    code = models.CharField("Code", max_length=20)
+    label = models.CharField("Libellé", max_length=120)
+    start_time = models.TimeField("Début")
+    end_time = models.TimeField("Fin")
+    display_order = models.PositiveSmallIntegerField("Ordre", default=0)
+    active = models.BooleanField("Actif", default=True)
+
+    class Meta:
+        ordering = ["display_order", "start_time", "code"]
+        constraints = [models.UniqueConstraint(fields=["company", "code"], condition=models.Q(is_deleted=False), name="uniq_timeband_code")]
+
+    def __str__(self):
+        return self.label
+
+    def contains(self, value):
+        if self.start_time <= self.end_time:
+            return self.start_time <= value <= self.end_time
+        return value >= self.start_time or value <= self.end_time
+
+
+class VoyageType(BaseModel):
+    code = models.CharField("Code", max_length=20)
+    label = models.CharField("Libellé", max_length=120)
+    is_default = models.BooleanField("Par défaut", default=False)
+    active = models.BooleanField("Actif", default=True)
+
+    class Meta:
+        ordering = ["code"]
+        constraints = [models.UniqueConstraint(fields=["company", "code"], condition=models.Q(is_deleted=False), name="uniq_voyagetype_code")]
+
+    def __str__(self):
+        return self.label
+
+    def save(self, *args, **kwargs):
+        from django.db import transaction
+        from apps.core.models import Company
+        with transaction.atomic():
+            if self.company_id and self.is_default:
+                Company.objects.select_for_update().get(pk=self.company_id)
+                VoyageType.objects.filter(company_id=self.company_id, is_default=True).exclude(pk=self.pk).update(is_default=False)
+            super().save(*args, **kwargs)
+
+
+class LoyaltyRule(DatedRule):
+    label = models.CharField("Libellé", max_length=120)
+    points_one_way = models.PositiveSmallIntegerField("Points aller simple", default=2)
+    points_return = models.PositiveSmallIntegerField("Points aller-retour", default=5)
+    points_for_gift = models.PositiveSmallIntegerField("Seuil cadeau", default=100, validators=[MinValueValidator(1)])
+    gift_label = models.CharField("Cadeau", max_length=120, default="Billet aller simple offert")
+    priority = models.PositiveSmallIntegerField("Priorité", default=1, help_text="La plus petite priorité gagne, puis le début le plus récent.")
+    active = models.BooleanField("Actif", default=True)
+
+    class Meta:
+        ordering = ["priority", "-valid_from", "label", "id"]
+
+    def __str__(self):
+        return self.label

@@ -5,7 +5,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.core.errors import BusinessError
-from apps.courier.models import Baggage, Parcel, ParcelEvent
+from apps.courier.models import Baggage, Parcel, ParcelEvent, ParcelHandover
 from apps.transport.services import (baggage_price, bk_emit, check_price_in_range, next_number, parcel_price,
                                      settings_for)
 from apps.trips.models import Trip
@@ -23,8 +23,10 @@ def register_baggage(b: Baggage, user, branch=None, price=None):
         raise BusinessError("TRIP_NOT_OPEN", statut=b.trip.display_status_label.lower())
     if b.ticket_id and (b.ticket.trip_id != b.trip_id or b.ticket.status not in ("RESERVED", "PAID", "BOARDED")):
         raise BusinessError("TICKET_TRIP_MISMATCH", field="ticket")
+    validate_limits(b, b.weight_kg)
     proposed = baggage_price(b.company, b.type, b.count, bool(b.ticket_id))
-    if b.payment_mode == "GIFT":
+    from apps.treasury.services import requires_payment
+    if not requires_payment(b.company, b.payment_mode):
         b.price = 0
     elif price is not None and price != proposed and b.type.price_editable:
         b.price = check_price_in_range(b.type, price) if price else 0
@@ -70,14 +72,14 @@ def withdraw_baggage(b, id_number, user=None):
 
 @transaction.atomic
 def cancel_baggage(b, user, refund_now=True):
-    from apps.treasury.services import refund
+    from apps.treasury.services import refund, policy_amount
     b.refresh_from_db(from_queryset=Baggage.objects.select_for_update())
     if b.status != Baggage.REGISTERED:
         raise BusinessError("STATUS_INCOMPATIBLE")
     b.status = Baggage.CANCELLED
     b.save(update_fields=["status"])
     if refund_now and b.price and b.payment_mode != "GIFT":
-        refund(b.company, treasury=b.treasury, user=user, amount=b.price, label=f"Remboursement bagage {b.number}",
+        refund(b.company, treasury=b.treasury, user=user, amount=policy_amount(b.company, "BAGGAGE", b.price), label=f"Remboursement bagage {b.number}",
                source_ref=b.number, code="REMBBAG", trip=b.trip)
     bk_emit("bagages", "cancel", obj=b, label="Annulé")
 
@@ -94,8 +96,10 @@ def register_parcel(p: Parcel, user, branch=None, price=None):
     if p.to_station_id not in {s.pk for s in p.route.destinations()}:
         raise BusinessError("FARE_DESTINATION", field="to_station")
     p.weight_kg = weight_in_kg(p.weight, p.weight_unit)
+    validate_limits(p, p.weight_kg)
     proposed = parcel_price(p.company, p.type, p.route, p.weight_kg, p.declared_value)
-    if p.payment_mode == "GIFT":
+    from apps.treasury.services import requires_payment
+    if not requires_payment(p.company, p.payment_mode):
         p.price = 0
     elif price:
         p.price = check_price_in_range(p.type, price)
@@ -186,13 +190,26 @@ def receive(p, received, lost, damaged, user, branch=None):
 
 
 @transaction.atomic
-def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name=""):
+def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name="", quantity=None):
     from apps.treasury.services import record_payment, require_session
     p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
     if p.status != Parcel.RECEIVED:
         raise BusinessError("PARCEL_NOT_READY")
+    if user.company_id != p.company_id:
+        raise BusinessError('FORBIDDEN')
     if not (id_number or "").strip():
         raise BusinessError("ID_REQUIRED")
+    from apps.treasury.models import TreasurySettings
+    if p.received_count == 0:
+        p.received_count = p.count - p.lost_count - p.damaged_count
+    remaining = p.received_count - p.delivered_count
+    try:
+        quantity = remaining if quantity is None or quantity == '' else int(quantity)
+    except (ValueError, TypeError, OverflowError):
+        raise BusinessError('RECEIVE_COUNTS', n=remaining)
+    config = TreasurySettings.objects.filter(company=p.company).first()
+    if quantity <= 0 or quantity > remaining or (quantity != remaining and not (config and config.partial_withdrawal)):
+        raise BusinessError('RECEIVE_COUNTS', n=remaining)
     try:
         home_fee = int(home_fee or 0)
     except (ValueError, TypeError, OverflowError):
@@ -201,32 +218,37 @@ def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name
         raise BusinessError("AMOUNT_POSITIVE")
     if p.payment_mode == "ON_ARRIVAL" or home_fee:
         session = require_session(user, treasury)
-        if p.payment_mode == "ON_ARRIVAL" and p.price:
+        if p.payment_mode == "ON_ARRIVAL" and p.price and p.delivered_count == 0:
             record_payment(p.company, "PARCEL", p, p.price, "CASH", treasury, user, session)
         if home_fee:
             from apps.treasury.models import Payment
             Payment.objects.create(company=p.company, source="DELIVERY", parcel=p, session=session, treasury=treasury,
                                    amount=home_fee, mode="CASH", user=user)
-    p.status, p.delivered_at = Parcel.DELIVERED, timezone.now()
+    p.delivered_count += quantity
+    p.status = Parcel.DELIVERED if p.delivered_count == p.received_count else Parcel.RECEIVED
+    p.delivered_at = timezone.now() if p.status == Parcel.DELIVERED else None
+    ParcelHandover.objects.create(parcel=p, quantity=quantity, recipient_name=(name or p.recipient_name).upper(),
+        id_number=id_number.strip(), home_address=home_address, home_fee=home_fee, user=user)
     p.delivered_to_id_number, p.delivered_to_name = id_number.strip(), (name or p.recipient_name).upper()
-    p.home_delivery_address, p.home_delivery_fee = home_address, home_fee
-    p.save(update_fields=["status", "delivered_at", "delivered_to_id_number", "delivered_to_name",
+    p.home_delivery_address = home_address or p.home_delivery_address
+    p.home_delivery_fee += home_fee
+    p.save(update_fields=["received_count", "delivered_count", "status", "delivered_at", "delivered_to_id_number", "delivered_to_name",
                           "home_delivery_address", "home_delivery_fee"])
-    parcel_event(p, "DELIVERED", ("Livré à domicile · " + home_address if home_address else "Remis") + f" · pièce {id_number}",
+    parcel_event(p, "DELIVERED", (f"{quantity} pièce(s) · " + ("Livré à domicile · " + home_address if home_address else "Remis")) + f" · pièce {id_number}",
                  user)
     bk_emit("colis", "deliver", obj=p, label=f"Livré · pièce {id_number}")
 
 
 @transaction.atomic
 def cancel_parcel(p, note, user):
-    from apps.treasury.services import refund
+    from apps.treasury.services import refund, policy_amount
     p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
     if p.status != Parcel.REGISTERED:
         raise BusinessError("STATUS_INCOMPATIBLE")
     p.status = Parcel.CANCELLED
     p.save(update_fields=["status"])
     if p.price and p.payment_mode not in ("ON_ARRIVAL", "GIFT"):
-        refund(p.company, treasury=p.treasury, user=user, amount=p.price, label=f"Remboursement colis {p.number}",
+        refund(p.company, treasury=p.treasury, user=user, amount=policy_amount(p.company, "PARCEL", p.price), label=f"Remboursement colis {p.number}",
                source_ref=p.number, code="REMBCOL")
     parcel_event(p, "CANCELLED", note, user)
     bk_emit("colis", "cancel", obj=p, label="Annulé")
@@ -253,3 +275,18 @@ def lookup(company, model, q, ready_status, fields):
     for f in fields:
         cond |= Q(**{f"{f}__icontains": q})
     return list(qs.filter(cond)[:12])
+
+
+def validate_limits(obj, weight):
+    errors = {}
+    if obj.count <= 0:
+        errors['count'] = 'Le nombre doit être positif.'
+    for field, value, maximum in [('weight_kg', weight, getattr(obj.type, 'max_weight_kg', None)),
+                                   ('volume_m3', obj.volume_m3, getattr(obj.type, 'max_volume_m3', None))]:
+        if value is not None and (value < 0 or (maximum is not None and value > maximum)):
+            errors[field] = 'Valeur négative ou limite du type dépassée.'
+    if obj.type.company_id != obj.company_id:
+        raise BusinessError('FORBIDDEN')
+    if errors:
+        field = next(iter(errors))
+        raise BusinessError(errors[field], field=field)

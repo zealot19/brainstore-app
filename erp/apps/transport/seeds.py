@@ -1,6 +1,6 @@
 """Données de référence système du module (pas de données fictives) : types
 d'opération système, modèles des SMS automatiques (inactifs), plan de bus 2+2."""
-from apps.transport.models import FareClass, OperationType, SeatMap, Settings
+from apps.transport.models import FareClass, OperationType, SeatMap, Settings, VoyageType
 
 SYSTEM_TYPES = [
     ("EXPENSE", "TRIP", "CARBU", "Carburant"), ("EXPENSE", "TRIP", "RATION", "Ration équipage"),
@@ -26,6 +26,10 @@ def seed_company(company):
     from apps.sms.models import SmsTemplate
     from apps.sms.services import account_for
     Settings.objects.get_or_create(company=company)
+    has_default = VoyageType.objects.filter(company=company, is_default=True).exists()
+    for code, label in [("DEPART", "Départ"), ("COMPLEMENT", "Complément"), ("ADDITIF", "Additif")]:
+        VoyageType.objects.get_or_create(company=company, code=code,
+            defaults={"label": label, "is_default": code == "DEPART" and not has_default})
     account_for(company)
     for kind, group, code, label in SYSTEM_TYPES:
         OperationType.objects.get_or_create(company=company, group=group, code=code,

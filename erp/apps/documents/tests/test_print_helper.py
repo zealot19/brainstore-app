@@ -1,0 +1,69 @@
+import importlib.util
+import json
+from pathlib import Path
+from threading import Thread
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+import pytest
+
+
+def helper():
+    path = Path(__file__).resolve().parents[3] / 'tools' / 'print-helper' / 'print_helper.py'
+    spec = importlib.util.spec_from_file_location('brainstore_print_helper', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture
+def agent(tmp_path):
+    module = helper()
+    printed = []
+    server = module.make_server(port=0, token='paired-token', origins={'http://localhost:8001'},
+                                state_path=tmp_path/'jobs.sqlite3',
+                                printers=lambda: ['Label Printer'],
+                                spool=lambda printer, html: printed.append((printer, html)))
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    yield f'http://127.0.0.1:{server.server_port}', printed
+    server.shutdown()
+    server.server_close()
+    thread.join(timeout=2)
+
+
+def call(agent, path, body=None, origin='http://localhost:8001', token='paired-token'):
+    url, printed = agent
+    headers = {'Origin':origin, 'X-Print-Token':token, 'Content-Type':'application/json'}
+    request = Request(url+path, data=json.dumps(body).encode() if body is not None else None, headers=headers)
+    try:
+        with urlopen(request, timeout=3) as response:
+            return response.status, json.load(response)
+    except HTTPError as error:
+        return error.code, json.load(error)
+
+
+def test_pairing_and_origin_required_before_exposing_printers(agent):
+    assert call(agent, '/printers', token='wrong')[0] == 403
+    assert call(agent, '/printers', origin='https://untrusted.example')[0] == 403
+    assert call(agent, '/printers') == (200, {'printers':['Label Printer']})
+
+
+def test_duplicate_job_prints_once_and_cannot_change_payload(agent):
+    job = {'job_id':'job-1', 'printer':'Label Printer','html':'<p>Receipt</p>'}
+    assert call(agent, '/print', job)[0] == 200
+    assert call(agent, '/print', job)[1]['printed'] is True
+    assert agent[1] == [('Label Printer','<p>Receipt</p>')]
+    assert call(agent, '/print', {**job,'html':'different'})[0] == 409
+    assert call(agent, '/print', {**job,'job_id':'job-2','printer':'Unknown'})[0] == 400
+    assert len(agent[1]) == 1
+
+
+def test_render_failure_is_not_retried_implicitly(tmp_path):
+    module = helper()
+    def fail(printer, html):
+        raise RuntimeError('Printer unavailable')
+    store = module.JobStore(tmp_path/'jobs.sqlite3')
+    with pytest.raises(RuntimeError):
+        store.submit('job-x','Printer','receipt',fail)
+    with pytest.raises(module.JobConflict):
+        store.submit('job-x','Printer','receipt',lambda p,h: pytest.fail('must not retry'))

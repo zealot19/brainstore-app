@@ -26,6 +26,8 @@ class Treasury(BaseModel):
     code = models.CharField("Code", max_length=20)
     label = models.CharField("Désignation", max_length=120)
     gl_account = models.CharField("Compte", max_length=20, blank=True)
+    journal = models.ForeignKey('accounting.Journal', verbose_name='Journal comptable', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    allow_negative_balance = models.BooleanField('Autoriser un solde négatif', default=False)
     min_balance = models.BigIntegerField("Solde minimum", default=0)
     partner = models.ForeignKey("fleet.Partner", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
                                 verbose_name="Partenaire")
@@ -64,8 +66,13 @@ class Treasury(BaseModel):
 
 
 class CashSession(BaseModel):
+    PLANNED = "PLANNED"
     OPEN, CLOSED, SETTLED = "OPEN", "CLOSED", "SETTLED"
-    STATUS = [(OPEN, "Ouverte"), (CLOSED, "Fermée"), (SETTLED, "Clôturée")]
+    STATUS = [(PLANNED, "Planifiée"), (OPEN, "Ouverte"), (CLOSED, "Fermée"), (SETTLED, "Clôturée")]
+    title = models.CharField("Titre", max_length=120, blank=True)
+    scheduled_start = models.DateTimeField("Début prévu", null=True, blank=True)
+    scheduled_end = models.DateTimeField("Fin prévue", null=True, blank=True)
+    count_snapshot = models.JSONField(default=dict, blank=True)
     number = models.CharField("N° session", max_length=30)
     treasury = models.ForeignKey(Treasury, on_delete=models.PROTECT, related_name="sessions", verbose_name="Caisse")
     cashier = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="cash_sessions",
@@ -197,3 +204,71 @@ class Payment(models.Model):
     class Meta:
         ordering = ["-at"]
         indexes = [models.Index(fields=["session", "source"])]
+
+
+class TreasurySettings(BaseModel):
+    shift_hours = models.PositiveSmallIntegerField('Durée de session (heures)', default=8)
+    partial_withdrawal = models.BooleanField('Retrait partiel des colis', default=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['company'], name='uniq_treasury_settings')]
+
+
+class Denomination(BaseModel):
+    code = models.CharField('Code', max_length=20)
+    label = models.CharField('Libellé', max_length=100)
+    value = models.PositiveIntegerField('Valeur', default=1)
+    active = models.BooleanField('Actif', default=True)
+
+    class Meta:
+        ordering = ['-value']
+        constraints = [models.UniqueConstraint(fields=['company', 'code'], name='uniq_cash_denomination')]
+
+    def __str__(self):
+        return self.label
+
+
+class ValueType(BaseModel):
+    code = models.CharField('Code', max_length=20)
+    label = models.CharField('Libellé', max_length=100)
+    active = models.BooleanField('Actif', default=True)
+
+    class Meta:
+        ordering = ['label']
+        constraints = [models.UniqueConstraint(fields=['company', 'code'], name='uniq_cash_value_type')]
+
+    def __str__(self):
+        return self.label
+
+
+class PaymentMethod(BaseModel):
+    mode = models.CharField('Mode trésorerie', max_length=10, choices=[('CASH', 'Espèces'), ('MOMO', 'Mobile Money'), ('TRANSFER', 'Virement')], default='CASH')
+    code = models.CharField('Code', max_length=10)
+    label = models.CharField('Libellé', max_length=100)
+    requires_payment = models.BooleanField('Exige un paiement', default=True)
+    active = models.BooleanField('Actif', default=True)
+
+    class Meta:
+        ordering = ['label']
+        constraints = [models.UniqueConstraint(fields=['company', 'code'], name='uniq_transport_payment_method')]
+
+    def __str__(self):
+        return self.label
+
+
+class RefundPolicy(BaseModel):
+    category = models.CharField('Catégorie', max_length=10, choices=[('TICKET', 'Billets'), ('BAGGAGE', 'Bagages'), ('PARCEL', 'Colis')])
+    kind = models.CharField('Calcul', max_length=8, choices=[('PERCENT', 'Pourcentage remboursé'), ('FIXED', 'Montant remboursé')], default='PERCENT')
+    value = models.PositiveIntegerField('Valeur', default=100)
+    active = models.BooleanField('Actif', default=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['company', 'category'], name='uniq_transport_refund_policy')]
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.kind == 'PERCENT' and self.value > 100:
+            raise ValidationError({'value': 'Le pourcentage doit être compris entre 0 et 100.'})
+
+    def __str__(self):
+        return self.get_category_display()

@@ -93,6 +93,23 @@ def commission_rate(trip):
     return 0
 
 
+def category_commission_rate(trip, kind):
+    if kind in trip.revenue_rates:
+        return float(trip.revenue_rates[kind])
+    v = trip.vehicle
+    if not v or v.partner.is_own_fleet:
+        return 0
+    rules = _best(CommissionRule.objects.filter(company=trip.company), trip)
+    if rules:
+        return float(rules[0].rate)
+    if trip.retention_rate is not None:
+        return float(trip.retention_rate)
+    specific = getattr(v, {"TICKET": "ticket_retention_rate", "PARCEL": "parcel_retention_rate", "BAGGAGE": "baggage_retention_rate"}[kind], None)
+    if specific is not None:
+        return float(specific)
+    return commission_rate(trip)
+
+
 def road_fees(trip):
     out = {}
     for r in _best(RoadFeeRule.objects.filter(company=trip.company).select_related("fee_type"), trip):
@@ -162,10 +179,22 @@ def save_trip(trip: Trip, is_new, user=None, crew=None, branch=None):
         prev = None if is_new else Trip.objects.filter(pk=trip.pk).values_list("vehicle_id", flat=True).first()
         if prev != trip.vehicle_id:
             check_vehicle(trip, trip.vehicle)
-            if trip.retention_rate is None:
-                trip.retention_rate = trip.vehicle.retention_rate
     if trip.road_fee_mode == "AUTO" and not trip.road_fee_treasury_id:
         raise BusinessError("REQUIRED", field="road_fee_treasury")
+    for field in ("time_band", "voyage_type"):
+        value = getattr(trip, field)
+        if value and value.company_id != trip.company_id:
+            raise BusinessError("PACKAGE_INVALID", detail="Configuration d'une autre société")
+    if not trip.voyage_type_id:
+        from apps.transport.models import VoyageType
+        trip.voyage_type = VoyageType.objects.filter(company=trip.company, active=True, is_default=True).first()
+    retention_changed = (not is_new and Trip.objects.filter(pk=trip.pk).exclude(retention_rate=trip.retention_rate).exists())
+    if retention_changed:
+        trip.revenue_rates = {}
+    if (is_new or retention_changed) and trip.vehicle_id:
+        trip.revenue_rates = {kind: str(category_commission_rate(trip, kind)) for kind in ("TICKET", "PARCEL", "BAGGAGE")}
+    if trip.vehicle_id and trip.retention_rate is None:
+        trip.retention_rate = trip.vehicle.retention_rate
     if is_new:
         trip.branch = branch or trip.route.from_station.branch
         trip.number = next_number(trip.company, "trip", trip.branch)
@@ -233,7 +262,7 @@ def start_guards(trip):
         raise BusinessError("NO_VEHICLE")
     if trip.vehicle.status != trip.vehicle.IN_SERVICE:
         raise BusinessError("VEHICLE_OUT_OF_SERVICE")
-    if st.driver_required and not trip.crew.filter(role="DRIVER", status="ACTIVE").exists():
+    if st.driver_required and not any(c.is_driver for c in trip.crew.filter(status="ACTIVE").select_related("crew_type")):
         raise BusinessError("NO_DRIVER")
     expired = trip.vehicle.expired_documents()
     if expired:
@@ -252,6 +281,9 @@ def start(trip, note="", user=None):
     from apps.treasury.services import validate_operation
     _need(trip, Trip.SCHEDULED)
     start_guards(trip)
+    from apps.ticketing.services import require_valid_ticket
+    for ticket in live_tickets(trip).filter(status="PAID"):
+        require_valid_ticket(ticket)
     boarded = live_tickets(trip).filter(status="PAID").update(status="BOARDED")
     no_show = 0
     for t in live_tickets(trip).filter(status="RESERVED"):
@@ -340,6 +372,8 @@ def generation_plan(company, date_from, date_to, route=None, fare_class=None):
     d = date_from
     while d <= date_to:
         for s in slots:
+            if (s.valid_from and d < s.valid_from) or (s.valid_to and d > s.valid_to):
+                continue
             if d.isoweekday() not in [int(x) for x in s.weekdays or []]:
                 continue
             dep = timezone.make_aware(datetime.combine(d, s.departs_at), tz)
@@ -361,7 +395,7 @@ def generate(company, date_from, date_to, user, route=None, fare_class=None, sta
     created, warnings = [], []
     for s, dep, arr in plan:
         t = Trip(company=company, route=s.route, fare_class=s.fare_class, schedule_slot=s, seat_map=s.seat_map,
-                 departs_at=dep, arrives_at=arr, status_mode=status_mode,
+                 departs_at=dep, arrives_at=arr, time_band=s.time_band, voyage_type=s.voyage_type, status_mode=status_mode,
                  reservations_allowed=st.unpaid_reservations_per_trip)
         if s.vehicle_id:
             try:
@@ -391,10 +425,12 @@ def ledger(trip):
                and o.status in ("VALIDATED", "DRAFT"))
     gross = tickets + baggage + parcels + other
     rate = commission_rate(trip)
-    commission = round(gross * rate / 100)
+    commission = round((tickets * category_commission_rate(trip, "TICKET") +
+                        baggage * category_commission_rate(trip, "BAGGAGE") +
+                        parcels * category_commission_rate(trip, "PARCEL") + other * rate) / 100)
     own = trip.vehicle is None or trip.vehicle.partner.is_own_fleet
     return {"tickets": tickets, "baggage": baggage, "parcels": parcels, "other": other, "gross": gross, "fees": fees,
-            "rate": rate, "commission": commission, "own_fleet": own,
+            "rate": rate, "category_rates": {kind: category_commission_rate(trip, kind) for kind in ("TICKET", "BAGGAGE", "PARCEL")}, "commission": commission, "own_fleet": own,
             "partner_net": 0 if own else gross - commission - fees, "result": gross - fees if own else commission,
             "ops": ops}
 
@@ -558,7 +594,8 @@ def run_auto_transitions(now=None):
     done = []
     for t in Trip.objects.filter(status_mode="AUTO", status=Trip.SCHEDULED, departs_at__lte=now):
         st = settings_for(t.company)
-        if t.departs_at + timedelta(minutes=st.late_tolerance_minutes) <= now:
+        delay = timedelta(minutes=st.late_tolerance_minutes) if st.departure_delay_hours is None else timedelta(hours=float(st.departure_delay_hours))
+        if t.departs_at + delay <= now:
             try:
                 start(t)
                 done.append((t, "start"))
@@ -568,6 +605,9 @@ def run_auto_transitions(now=None):
                     t.save(update_fields=["delay_minutes", "delay_reason"])
                     done.append((t, "late"))
     for t in Trip.objects.filter(status_mode="AUTO", status=Trip.DEPARTED, arrives_at__lte=now):
+        st = settings_for(t.company)
+        if t.arrives_at + timedelta(hours=float(st.arrival_delay_hours)) > now:
+            continue
         arrive(t)
         done.append((t, "arrive"))
     for t in Trip.objects.filter(status=Trip.SCHEDULED, departs_at__gt=now):

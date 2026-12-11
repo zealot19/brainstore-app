@@ -62,6 +62,11 @@ WEEKDAYS = [(1, "Lundi"), (2, "Mardi"), (3, "Mercredi"), (4, "Jeudi"), (5, "Vend
 
 
 class ScheduleSlot(BaseModel):
+    time_band = models.ForeignKey("transport.TimeBand", null=True, blank=True, on_delete=models.PROTECT, related_name="+", verbose_name="Plage horaire")
+    voyage_type = models.ForeignKey("transport.VoyageType", null=True, blank=True, on_delete=models.PROTECT, related_name="+", verbose_name="Type opérationnel")
+    valid_from = models.DateField("Valide à partir du", null=True, blank=True)
+    valid_to = models.DateField("Valide jusqu'au", null=True, blank=True)
+
     route = models.ForeignKey("transport.Route", on_delete=models.PROTECT, related_name="+", verbose_name="Trajet")
     fare_class = models.ForeignKey("transport.FareClass", on_delete=models.PROTECT, related_name="+", verbose_name="Catégorie")
     seat_map = models.ForeignKey("transport.SeatMap", on_delete=models.PROTECT, related_name="+", verbose_name="Plan")
@@ -86,6 +91,10 @@ class ScheduleSlot(BaseModel):
 
 
 class Trip(BaseModel):
+    time_band = models.ForeignKey("transport.TimeBand", null=True, blank=True, on_delete=models.PROTECT, related_name="+", verbose_name="Plage horaire")
+    voyage_type = models.ForeignKey("transport.VoyageType", null=True, blank=True, on_delete=models.PROTECT, related_name="+", verbose_name="Type opérationnel")
+    revenue_rates = models.JSONField(default=dict, blank=True, editable=False)
+
     SCHEDULED, DEPARTED, ARRIVED, SUSPENDED, CANCELLED = "SCHEDULED", "DEPARTED", "ARRIVED", "SUSPENDED", "CANCELLED"
     STATUS = [(SCHEDULED, "En attente"), (DEPARTED, "Démarré"), (ARRIVED, "Arrivé"), (SUSPENDED, "Suspendu"),
               (CANCELLED, "Annulé")]

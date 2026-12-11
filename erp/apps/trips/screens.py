@@ -27,6 +27,8 @@ class PlanningScreen(BkScreen):
                Col("fare_class", "Catégorie", "chip", value=lambda o: o.fare_class.code),
                Col("seat_map", "Plan", value=lambda o: o.seat_map.code),
                Col("vehicle", "Véhicule", value=lambda o: o.vehicle.plate if o.vehicle_id else "À affecter"),
+               Col("time_band", "Plage horaire"), Col("voyage_type", "Type opérationnel"),
+               Col("valid_from", "Du", "date"), Col("valid_to", "Au", "date"),
                Col("weekdays", "Jours", value=lambda o: o.weekdays_label),
                Col("hours", "Horaire", value=lambda o: f"{o.departs_at:%H:%M} → {o.arrives_at:%H:%M}", sort="departs_at"),
                Col("status", "Statut", "status")]

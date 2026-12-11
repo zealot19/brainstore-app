@@ -37,8 +37,8 @@ class SessionScreen(BkScreen):
     can_create = can_edit = can_duplicate = False
     status_field = "status"
     status_styles = {"OPEN": "solid", "CLOSED": "dash", "SETTLED": "mute"}
-    search_fields = ["number", "treasury__code", "cashier__username", "cashier__last_name"]
-    columns = [Col("number", "N° session", "code", sort="number"), Col("treasury", "Caisse", "code", value=lambda o: o.treasury.code),
+    search_fields = ["number", "title", "treasury__code", "cashier__username", "cashier__last_name"]
+    columns = [Col("number", "N° session", "code", sort="number"), Col("title", "Titre"), Col("scheduled_start", "Début prévu", "datetime"), Col("scheduled_end", "Fin prévue", "datetime"), Col("treasury", "Caisse", "code", value=lambda o: o.treasury.code),
                Col("cashier", "Caissier", value=lambda o: o.cashier.full_name or o.cashier.username),
                Col("opened_at", "Ouverture", "datetime", sort="opened_at"), Col("closed_at", "Fermeture", "datetime"),
                Col("theoretical_balance", "Théorique", "money", value=lambda o: _theoretical(o)),
@@ -72,8 +72,9 @@ class SessionScreen(BkScreen):
         if not is_fetch(request):
             return self.sheet_or_list(request, request.path)
         t = svc.totals(s) if s.status == CashSession.OPEN else None
-        names = {k: l for k, l, _v in DENOMINATIONS} | dict(OTHER_VALUES)
-        vals = {k: v for k, _l, v in DENOMINATIONS}
+        snapshot = s.count_snapshot or ({k: [label, value] for k, label, value in DENOMINATIONS} | {k: [label, 1] for k, label in OTHER_VALUES})
+        names = {k: v[0] for k, v in snapshot.items()}
+        vals = {k: v[1] for k, v in snapshot.items()}
         lines = [(names.get(k, k), q, q * vals.get(k, 1)) for k, q in (s.count_lines or {}).items()]
         return render(request, "treasury/journal.html", {
             "s": s, "t": t, "lines": lines,
@@ -223,6 +224,12 @@ class OperationScreen(BkScreen):
     def label(self, o):
         return f"{o.number} · {o.label}"
 
+    def detail_extra(self, request, o):
+        if o.kind not in ('EXPENSE','RECEIPT'):
+            return ''
+        from django.template.loader import render_to_string
+        return render_to_string('documents/_operation_print.html',{'op':o,'print_code':'expense' if o.kind=='EXPENSE' else 'receipt'})
+
     def row_editable(self, obj):
         return obj.status == Operation.DRAFT  # une opération validée ne se modifie plus : on l'invalide
 
@@ -271,11 +278,14 @@ class TreasuryForm(UiForm):
 
     class Meta:
         model = Treasury
-        fields = ["code", "label", "nature", "branch", "gl_account", "min_balance", "is_main", "managers", "active"]
+        fields = ["code", "label", "nature", "branch", "gl_account", "journal", "allow_negative_balance", "min_balance", "is_main", "managers", "active"]
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         self.fields["branch"].queryset = Branch.objects.filter(company=self.company)
+        if "journal" in self.fields:
+            from apps.accounting.models import Journal
+            self.fields["journal"].queryset = Journal.objects.filter(company=self.company)
         self.fields["managers"].queryset = User.objects.filter(company=self.company, status="ACTIVE")
         self.fields["managers"].required = False
 
@@ -348,3 +358,115 @@ class BankScreen(TreasuryScreen):
 
 
 SCREENS = [SessionScreen(), ExplanationScreen(), OperationScreen(), TreasuryScreen(), BankScreen()]
+
+
+from apps.treasury.models import Denomination, ValueType, PaymentMethod, RefundPolicy, TreasurySettings
+
+
+class DenominationForm(UiForm):
+    class Meta:
+        model = Denomination
+        fields = ['code', 'label', 'value', 'active']
+
+    def clean_value(self):
+        value = self.cleaned_data['value']
+        if value <= 0:
+            raise forms.ValidationError('La valeur doit être positive.')
+        return value
+
+
+class ValueTypeForm(UiForm):
+    class Meta:
+        model = ValueType
+        fields = ['code', 'label', 'active']
+
+
+class PaymentMethodForm(UiForm):
+    class Meta:
+        model = PaymentMethod
+        fields = ['code', 'label', 'mode', 'requires_payment', 'active']
+
+    def clean_code(self):
+        code = self.cleaned_data['code'].upper()
+        if code == 'ON_ARRIVAL':
+            raise forms.ValidationError("Ce code est réservé au paiement à l'arrivée.")
+        return code
+
+
+class RefundPolicyForm(UiForm):
+    class Meta:
+        model = RefundPolicy
+        fields = ['category', 'kind', 'value', 'active']
+
+
+class TreasurySettingsForm(UiForm):
+    class Meta:
+        model = TreasurySettings
+        fields = ['shift_hours', 'partial_withdrawal']
+
+    def clean_shift_hours(self):
+        value = self.cleaned_data['shift_hours']
+        if value < 1 or value > 168:
+            raise forms.ValidationError('Choisissez une durée entre 1 et 168 heures.')
+        return value
+
+
+class TreasuryCatalogScreen(BkScreen):
+    menu, function = 'tres', 'tresoreries'
+
+    def get_queryset(self, request):
+        svc.ensure_catalogs(request.company)
+        return super().get_queryset(request)
+    search_fields = ['code', 'label']
+    columns = [Col('code', 'Code'), Col('label', 'Libellé'), Col('active', 'Actif', 'bool')]
+
+    def perform_save(self, request, form, is_new):
+        obj = form.save(commit=False)
+        obj.company = request.company
+        if hasattr(obj, 'code'):
+            obj.code = obj.code.upper()
+        try:
+            obj.full_clean()
+        except forms.ValidationError as error:
+            raise BusinessError('; '.join(error.messages))
+        obj.save()
+        bk_emit('tresoreries', 'create' if is_new else 'edit', obj=obj, label=str(obj))
+        return obj
+
+    def can_delete(self, obj):
+        return False, 'Désactivez cette configuration pour conserver les références.'
+
+
+class DenominationScreen(TreasuryCatalogScreen):
+    id, title, base = 'bk-denominations', 'Coupures monétaires', 'transport/tresorerie/coupures'
+    model, form_class = Denomination, DenominationForm
+    columns = TreasuryCatalogScreen.columns + [Col('value', 'Valeur', 'money')]
+
+
+class ValueTypeScreen(TreasuryCatalogScreen):
+    id, title, base = 'bk-value-types', 'Autres valeurs', 'transport/tresorerie/valeurs'
+    model, form_class = ValueType, ValueTypeForm
+
+
+class PaymentMethodScreen(TreasuryCatalogScreen):
+    id, title, base = 'bk-payment-methods', 'Modes de paiement', 'transport/tresorerie/modes-paiement'
+    model, form_class = PaymentMethod, PaymentMethodForm
+    columns = TreasuryCatalogScreen.columns + [Col('requires_payment', 'Exige un paiement', 'bool')]
+
+
+class RefundPolicyScreen(TreasuryCatalogScreen):
+    id, title, base = 'bk-refund-policies', 'Politiques de remboursement', 'transport/tresorerie/remboursements-regles'
+    model, form_class = RefundPolicy, RefundPolicyForm
+    search_fields = ['category']
+    columns = [Col('category', 'Catégorie'), Col('kind', 'Calcul'), Col('value', 'Valeur'), Col('active', 'Actif', 'bool')]
+
+
+class TreasurySettingsScreen(TreasuryCatalogScreen):
+    id, title, base = 'bk-treasury-settings', 'Règles de caisse et retrait', 'transport/tresorerie/regles'
+    model, form_class = TreasurySettings, TreasurySettingsForm
+    search_fields = []
+    can_duplicate = False
+    columns = [Col('shift_hours', 'Durée (heures)'), Col('partial_withdrawal', 'Retrait partiel', 'bool')]
+
+
+SCREENS += [DenominationScreen(), ValueTypeScreen(), PaymentMethodScreen(), RefundPolicyScreen(), TreasurySettingsScreen()]

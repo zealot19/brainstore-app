@@ -1,8 +1,8 @@
 from django import forms
 
-from apps.core.models import Branch
+from apps.core.models import Branch, Currency
 from apps.fleet.models import Partner, Vehicle
-from apps.transport.models import Fare, FareClass, OperationType, ParcelNature, ParcelType, Route, SeatMap, Settings, Station
+from apps.transport.models import Fare, FareClass, OperationType, ParcelNature, ParcelType, Route, SeatMap, Settings, Station, TimeBand, VoyageType, LoyaltyRule
 from apps.trips.models import CommissionRule, RoadFeeRule
 from apps.ui.forms import NonNegative, UiForm
 
@@ -66,7 +66,7 @@ class ParcelTypeForm(UiForm):
 
     class Meta:
         model = ParcelType
-        fields = ["code", "label", "applies_to", "min_price", "max_price", "is_default", "price_editable", "description"]
+        fields = ["code", "label", "label_en", "max_weight_kg", "max_volume_m3", "applies_to", "min_price", "max_price", "is_default", "price_editable", "description"]
         widgets = {"description": forms.Textarea(attrs={"rows": 2})}
 
     def clean(self):
@@ -108,13 +108,15 @@ class RouteForm(UiForm):
 
 
 class FareForm(UiForm):
+    currency = forms.ChoiceField(label="Devise")
     ui = {"route": {"span": 2}, "from_station": {"span": 2}, "to_station": {"span": 2}, "fare_class": {"span": 2},
-          "trip_type": {"span": 4, "kind": "seg"}, "price": {"span": 2, "unit": "XAF"}, "vat_rate": {"span": 2, "unit": "%"},
+          "trip_type": {"span": 4, "kind": "seg"}, "price": {"span": 2}, "currency": {"span": 2}, "valid_from": {"span": 2}, "valid_to": {"span": 2}, "vat_rate": {"span": 2, "unit": "%"},
           "transit_fee": {"span": 2, "unit": "XAF"}, "active": {"span": 6}}
 
     class Meta:
         model = Fare
-        fields = ["route", "from_station", "to_station", "fare_class", "trip_type", "price", "vat_rate", "transit_fee", "active"]
+        fields = ["route", "from_station", "to_station", "fare_class", "trip_type", "price", "currency", "vat_rate", "transit_fee", "valid_from", "valid_to", "active"]
+        widgets = {"valid_from": forms.DateInput(attrs={"type": "date"}), "valid_to": forms.DateInput(attrs={"type": "date"})}
         labels = {"from_station": "Départ", "to_station": "Destination"}
 
     def __init__(self, *a, **kw):
@@ -125,6 +127,17 @@ class FareForm(UiForm):
         self.fields["to_station"].queryset = st
         self.fields["fare_class"].queryset = company_qs(self, FareClass)
         self.fields["from_station"].required = False
+        local = getattr(getattr(self.company, "settings", None), "local_currency_code", "XAF") or "XAF"
+        codes = list(Currency.objects.filter(company=self.company, is_active=True).values_list("code", flat=True))
+        self.fields["currency"].choices = [(c, c) for c in dict.fromkeys([local] + codes)]
+        if self.instance._state.adding:
+            self.initial.setdefault("currency", local)
+
+    def clean(self):
+        data = super().clean()
+        if data.get("valid_from") and data.get("valid_to") and data["valid_to"] < data["valid_from"]:
+            self.add_error("valid_to", "La fin doit suivre le début")
+        return data
 
 
 class RuleForm(UiForm):
@@ -186,7 +199,7 @@ SETTINGS_SECTIONS = [
     ("Caisse", "Au-delà des seuils, une demande d'explication est créée à la fermeture.",
      ["label_session_open", "label_session_close", "surplus_tolerance", "shortage_tolerance", "explanation_due_hours",
       "max_pending_explanations", "subject_surplus", "subject_shortage"]),
-    ("Vente", "", ["auto_print_ticket", "auto_sms", "late_tolerance_minutes", "release_unpaid_minutes",
+    ("Vente", "", ["auto_print_ticket", "auto_sms", "ticket_expiry_days", "departure_delay_hours", "arrival_delay_hours", "late_tolerance_minutes", "release_unpaid_minutes",
                    "unpaid_reservations_per_trip", "default_transit_fee", "free_baggage_kg", "predeparture_check_required",
                    "driver_required", "courier_vat_rate"]),
     ("Annulation des billets", "Pénalité retenue sur le montant payé ; un voyage annulé par la compagnie est remboursé sans pénalité.",
@@ -232,3 +245,23 @@ class SettingsForm(NonNegative, forms.ModelForm):
 
     def sections(self):
         return [{"title": t, "foot": d, "rows": [self[f] for f in fs]} for t, d, fs in SETTINGS_SECTIONS]
+
+
+class TimeBandForm(CodeLabelForm):
+    class Meta:
+        model = TimeBand
+        fields = ["code", "label", "start_time", "end_time", "display_order", "active"]
+        widgets = {"start_time": forms.TimeInput(attrs={"type": "time"}), "end_time": forms.TimeInput(attrs={"type": "time"})}
+
+
+class VoyageTypeForm(CodeLabelForm):
+    class Meta:
+        model = VoyageType
+        fields = ["code", "label", "is_default", "active"]
+
+
+class LoyaltyRuleForm(UiForm):
+    class Meta:
+        model = LoyaltyRule
+        fields = ["label", "points_one_way", "points_return", "points_for_gift", "gift_label", "valid_from", "valid_to", "priority", "active"]
+        widgets = {"valid_from": forms.DateInput(attrs={"type": "date"}), "valid_to": forms.DateInput(attrs={"type": "date"})}

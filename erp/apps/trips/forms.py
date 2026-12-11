@@ -4,7 +4,7 @@ from django import forms
 from django.utils import timezone
 
 from apps.fleet.models import CrewMember, Vehicle
-from apps.transport.models import FareClass, Route, SeatMap
+from apps.transport.models import FareClass, Route, SeatMap, TimeBand, VoyageType
 from apps.treasury.models import Treasury
 from apps.trips.models import WEEKDAYS, ScheduleSlot, Trip
 from apps.ui.forms import UiForm
@@ -18,12 +18,14 @@ class ScheduleForm(UiForm):
 
     class Meta:
         model = ScheduleSlot
-        fields = ["route", "fare_class", "seat_map", "vehicle", "weekdays", "departs_at", "arrives_at", "status", "crew"]
-        widgets = {"departs_at": forms.TimeInput(attrs={"type": "time"}), "arrives_at": forms.TimeInput(attrs={"type": "time"})}
+        fields = ["route", "fare_class", "seat_map", "vehicle", "time_band", "voyage_type", "valid_from", "valid_to", "weekdays", "departs_at", "arrives_at", "status", "crew"]
+        widgets = {"valid_from": forms.DateInput(attrs={"type": "date"}), "valid_to": forms.DateInput(attrs={"type": "date"}), "departs_at": forms.TimeInput(attrs={"type": "time"}), "arrives_at": forms.TimeInput(attrs={"type": "time"})}
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         c = self.company
+        self.fields["time_band"].queryset = TimeBand.objects.filter(company=c, active=True)
+        self.fields["voyage_type"].queryset = VoyageType.objects.filter(company=c, active=True)
         self.fields["route"].queryset = Route.objects.filter(company=c, active=True)
         self.fields["fare_class"].queryset = FareClass.objects.filter(company=c, active=True)
         self.fields["seat_map"].queryset = SeatMap.objects.filter(company=c, active=True)
@@ -33,6 +35,15 @@ class ScheduleForm(UiForm):
         self.fields["weekdays"].error_messages["required"] = "Choisissez au moins un jour"
         if not self.instance._state.adding and not self.is_bound:
             self.initial["weekdays"] = [str(x) for x in self.instance.weekdays or []]
+
+    def clean(self):
+        data = super().clean()
+        if data.get("valid_from") and data.get("valid_to") and data["valid_to"] < data["valid_from"]:
+            self.add_error("valid_to", "La fin doit suivre le début")
+        band = data.get("time_band")
+        if band and data.get("departs_at") and not band.contains(data["departs_at"]):
+            self.add_error("departs_at", "Le départ doit appartenir à la plage horaire")
+        return data
 
 
 class TripForm(UiForm):
@@ -51,13 +62,15 @@ class TripForm(UiForm):
 
     class Meta:
         model = Trip
-        fields = ["route", "fare_class", "seat_map", "vehicle", "code", "retention_rate", "status_mode", "road_fee_mode",
+        fields = ["route", "fare_class", "seat_map", "vehicle", "time_band", "voyage_type", "code", "retention_rate", "status_mode", "road_fee_mode",
                   "road_fee_treasury", "seats_on_sale", "reservations_allowed", "seat_assignment", "crew"]
         labels = {"seats_on_sale": "Places en vente", "reservations_allowed": "Réservations sans paiement"}
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         c = self.company
+        self.fields["time_band"].queryset = TimeBand.objects.filter(company=c, active=True)
+        self.fields["voyage_type"].queryset = VoyageType.objects.filter(company=c, active=True)
         self.fields["route"].queryset = Route.objects.filter(company=c, active=True)
         self.fields["fare_class"].queryset = FareClass.objects.filter(company=c, active=True)
         self.fields["seat_map"].queryset = SeatMap.objects.filter(company=c, active=True)
@@ -66,7 +79,7 @@ class TripForm(UiForm):
         self.fields["crew"].queryset = CrewMember.objects.filter(company=c, status="ACTIVE")
         for f in ("crew", "seats_on_sale", "code"):
             self.fields[f].required = False
-        self.order_fields(["route", "fare_class", "seat_map", "vehicle", "dep_date", "dep_time", "arr_date", "arr_time", "code",
+        self.order_fields(["route", "fare_class", "seat_map", "vehicle", "time_band", "voyage_type", "dep_date", "dep_time", "arr_date", "arr_time", "code",
                            "retention_rate", "status_mode", "road_fee_mode", "road_fee_treasury", "seats_on_sale",
                            "reservations_allowed", "blocked", "seat_assignment", "crew"])
         t = self.instance
@@ -82,6 +95,9 @@ class TripForm(UiForm):
     def clean(self):
         d = super().clean()
         tz = timezone.get_current_timezone()
+        band = d.get("time_band")
+        if band and d.get("dep_time") and not band.contains(d["dep_time"]):
+            self.add_error("dep_time", "Le départ doit appartenir à la plage horaire")
         if d.get("dep_date") and d.get("dep_time"):
             d["departs_at"] = timezone.make_aware(datetime.combine(d["dep_date"], d["dep_time"]), tz)
             if d.get("arr_date") and d.get("arr_time"):

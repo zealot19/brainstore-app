@@ -15,9 +15,11 @@ from apps.transport.screens import BkScreen
 from apps.transport.services import bk_emit
 from apps.ui.crud import Action, Col, Transition, is_fetch
 from apps.ui.forms import UiForm
+from apps.fleet.forms import FleetForm
+from apps.fleet.catalog_models import warning_days
 
 
-class PartnerForm(UiForm):
+class PartnerForm(FleetForm):
     ui = {"branch": {"span": 2}, "code": {"span": 2, "upper": True}, "label": {"span": 2}, "kind": {"span": 2, "kind": "seg"},
           "gl_account": {"span": 2}, "retention_rate": {"span": 2, "unit": "%"}, "is_own_fleet": {"span": 6},
           "po_box": {"span": 2}, "phone": {"span": 2}, "email": {"span": 2}, "tax_id": {"span": 2}, "trade_register": {"span": 2},
@@ -82,14 +84,14 @@ def _balance(p):
     return 0 if p.is_own_fleet else partner_balance(p)
 
 
-class VehicleForm(UiForm):
+class VehicleForm(FleetForm):
     ui = {"plate": {"span": 2, "upper": True}, "name": {"span": 2}, "brand": {"span": 2}, "kind": {"span": 2},
           "fuel": {"span": 2, "kind": "seg"}, "tank_litres": {"span": 2, "unit": "L"}, "partner": {"span": 3},
           "seat_map": {"span": 3}, "retention_rate": {"span": 3, "unit": "%"}, "odometer_km": {"span": 3, "unit": "km"}}
 
     class Meta:
         model = Vehicle
-        fields = ["plate", "name", "brand", "kind", "fuel", "tank_litres", "partner", "seat_map", "retention_rate", "odometer_km"]
+        fields = ["plate", "name", "brand", "kind", "fuel", "tank_litres", "partner", "seat_map", "retention_rate", "odometer_km", "code", "color", "vin", "manufacture_year", "registration_date", "brand_catalog", "vehicle_model", "category", "fuel_type", "transmission", "traction", "doors", "horsepower", "payload_kg", "parking", "tags", "catalog_value", "purchase_value", "residual_value", "fiscal_horsepower", "ticket_retention_rate", "parcel_retention_rate", "baggage_retention_rate"]
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
@@ -134,6 +136,7 @@ class VehicleScreen(BkScreen):
             o.company = request.company
         self.check_code(request, o, Vehicle, field="plate")
         o.save()
+        form.save_m2m()
         bk_emit("vehicules", "create" if is_new else "edit", obj=o, label=f"Véhicule {o.plate}")
         return o
 
@@ -150,12 +153,12 @@ def _doc_summary(v):
     return f"{len(states)} à jour" if states else "Aucun"
 
 
-class DocumentForm(UiForm):
+class DocumentForm(FleetForm):
     ui = {"vehicle": {"span": 3}, "kind": {"span": 3}, "number": {"span": 2}, "issued_on": {"span": 2}, "expires_on": {"span": 2}}
 
     class Meta:
         model = VehicleDocument
-        fields = ["vehicle", "kind", "number", "issued_on", "expires_on"]
+        fields = ["vehicle", "document_type", "kind", "number", "issued_on", "expires_on"]
         widgets = {"issued_on": forms.DateInput(attrs={"type": "date"}), "expires_on": forms.DateInput(attrs={"type": "date"})}
 
     def __init__(self, *a, **kw):
@@ -176,17 +179,17 @@ class DocumentScreen(BkScreen):
     status_styles = {"VALID": "solid", "TO_RENEW": "dash", "EXPIRED": "out", "PERMANENT": "mute"}
     search_fields = ["vehicle__plate", "number"]
     columns = [Col("vehicle", "Véhicule", "code", value=lambda o: o.vehicle.plate, sort="vehicle__plate"),
-               Col("kind", "Document"), Col("number", "N°"), Col("issued_on", "Délivré le", "date"),
+               Col("kind", "Document", value=lambda o: str(o.document_type) if o.document_type_id else o.get_kind_display()), Col("number", "N°"), Col("issued_on", "Délivré le", "date"),
                Col("expires_on", "Expire le", "date", sort="expires_on"),
                Col("state", "État", "status", value=lambda o: o.state_label)]
 
-    def _window(self):
+    def _window(self, request):
         today = timezone.localdate()
-        return today, today + timedelta(days=30)
+        return today, today + timedelta(days=warning_days(request.company.pk))
 
     def get_queryset(self, request):
         qs = VehicleDocument.objects.filter(company=request.company).select_related("vehicle").order_by("expires_on")
-        today, soon = self._window()
+        today, soon = self._window(request)
         f = request.GET.get("filter", "")
         if f == "EXPIRED":
             qs = qs.filter(expires_on__lt=today)
@@ -199,7 +202,7 @@ class DocumentScreen(BkScreen):
 
     def list_context(self, request):
         cur = request.GET.get("filter", "")
-        today, soon = self._window()
+        today, soon = self._window(request)
         base = VehicleDocument.objects.filter(company=request.company)
         ctx = super().list_context(request)
         ctx["filters"] = [{"v": "", "label": "Tout", "n": None, "on": cur == ""},
@@ -216,7 +219,7 @@ class DocumentScreen(BkScreen):
         return str(o)
 
 
-class BreakdownForm(UiForm):
+class BreakdownForm(FleetForm):
     ui = {"vehicle": {"span": 2}, "diagnosed_on": {"span": 2}, "fixed_on": {"span": 2}, "description": {"span": 6}}
 
     class Meta:
@@ -274,19 +277,19 @@ class BreakdownScreen(BkScreen):
         return o
 
 
-class CrewForm(UiForm):
+class CrewForm(FleetForm):
     ui = {"name": {"span": 3, "upper": True}, "sex": {"span": 3, "kind": "seg"}, "role": {"span": 2}, "phone": {"span": 2},
-          "id_number": {"span": 2}, "licence_number": {"span": 3, "show_if": "role=DRIVER", "req_if": True, "help": "Obligatoire pour un chauffeur."}, "status": {"span": 3, "kind": "seg"},
+          "id_number": {"span": 2}, "licence_number": {"span": 3, "help": "Obligatoire pour un chauffeur (type ou poste historique)."}, "status": {"span": 3, "kind": "seg"},
           "address": {"span": 6}}
 
     class Meta:
         model = CrewMember
-        fields = ["name", "sex", "role", "phone", "id_number", "licence_number", "status", "address"]
+        fields = ["name", "sex", "crew_type", "branch", "role", "phone", "id_number", "licence_number", "status", "address"]
         widgets = {"address": forms.Textarea(attrs={"rows": 2})}
 
     def clean(self):
         d = super().clean()
-        if d.get("role") == CrewMember.DRIVER and not d.get("licence_number"):
+        if ((d["crew_type"].is_driver if d.get("crew_type") else d.get("role") == CrewMember.DRIVER) and not d.get("licence_number")):
             self.add_error("licence_number", "Permis obligatoire pour un chauffeur")
         return d
 
@@ -299,7 +302,9 @@ class CrewScreen(BkScreen):
     filter_field = "role"
     filter_values = CrewMember.ROLES
     search_fields = ["name", "phone", "licence_number"]
-    columns = [Col("name", "Nom", sort="name"), Col("role", "Poste", "chip"), Col("phone", "Téléphone"),
+    columns = [Col("name", "Nom", sort="name"),
+               Col("role", "Poste", "chip", value=lambda o: str(o.crew_type) if o.crew_type_id else o.get_role_display()),
+               Col("branch", "Agence"), Col("phone", "Téléphone"),
                Col("licence_number", "Permis"), Col("status", "Statut", "status")]
 
     def perform_save(self, request, form, is_new):

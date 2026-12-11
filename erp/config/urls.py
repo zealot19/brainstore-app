@@ -14,6 +14,7 @@ from apps.messagerie.screens import SCREENS as MESSAGERIE
 from apps.plateforme.screens import SCREENS as PLATEFORME
 from apps.courier.screens import SCREENS as COURIER
 from apps.fleet.screens import SCREENS as FLEET
+from apps.fleet.catalog_screens import SCREENS as FLEET_CATALOGS
 from apps.sms.screens import SCREENS as SMS
 from apps.ticketing.screens import SCREENS as TICKETING
 from apps.transport.screens import SCREENS as TRANSPORT
@@ -27,6 +28,7 @@ from apps.business.docscreens import SCREENS as BIZ_DOCS
 
 SCREENS = CORE + DOCUMENTS + IAM + PLATEFORME + DATAIO + MESSAGERIE + AUDIT + ESPACE
 SCREENS += TRANSPORT + FLEET + TRIPS + TICKETING + COURIER + TREASURY + SMS  # G-Booking
+SCREENS += FLEET_CATALOGS
 SCREENS += HR + PAYROLL  # G-HR & Payroll
 SCREENS += ACCOUNTING  # G-Accounting
 SCREENS += BIZ_REF + BIZ_DOCS  # G-Business
@@ -42,6 +44,7 @@ urlpatterns = [
     path("", home, name="home"),
     path("", include("apps.iam.urls")),
     path("", include("apps.core.urls")),
+    path("", include("apps.documents.urls")),
     path("", include("apps.plateforme.urls")),
     path("", include("apps.audit.urls")),
     path("", include("apps.espace.urls")),

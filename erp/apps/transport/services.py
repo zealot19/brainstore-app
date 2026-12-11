@@ -1,8 +1,10 @@
 """G-Booking — services de configuration : paramétrage, numérotation, tarifs,
 prix des colis et bagages, plans de bus."""
 from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
 
 from django.db import transaction
+from django.db.models import Q, F
 from django.utils import timezone
 
 from apps.audit.services import emit
@@ -82,24 +84,54 @@ def resolve_fare(route, to_station, fare_class, trip_type="ONE_WAY", from_statio
     from_station = from_station or route.from_station
     qs = Fare.objects.filter(company=route.company, route=route, from_station=from_station, to_station=to_station,
                              fare_class=fare_class, trip_type=trip_type, active=True)
-    for f in qs.order_by("-valid_from"):
+    for f in qs.order_by(F("valid_from").desc(nulls_last=True), "id"):
         if (f.valid_from is None or f.valid_from <= on) and (f.valid_to is None or f.valid_to >= on):
             return f
     raise BusinessError("FARE_NOT_FOUND")
 
 
-def fare_amount(fare, route, to_station):
+def fare_exchange_rate(fare, at=None):
+    from apps.core.models import Currency
+    local = getattr(getattr(fare.company, "settings", None), "local_currency_code", "XAF") or "XAF"
+    if fare.currency == local:
+        return Decimal(1)
+    currency = Currency.objects.filter(company=fare.company, code=fare.currency, is_active=True).first()
+    rate = currency.rates.filter(valid_from__lte=at or timezone.now()).order_by("-valid_from").first() if currency else None
+    if not rate or rate.rate <= 0:
+        raise BusinessError("PACKAGE_INVALID", detail=f"Taux de change manquant pour {fare.currency}")
+    return rate.rate
+
+
+def fare_amount(fare, route, to_station, rate=None):
+    rate = fare_exchange_rate(fare) if rate is None else rate
     transit = fare.transit_fee if to_station.pk != route.to_station_id else 0
-    return fare.price + transit, transit
+    convert = lambda n: int((Decimal(n) * rate).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    return convert(fare.price + transit), convert(transit)
+
+
+def loyalty_for(company, on=None):
+    from apps.transport.models import LoyaltyRule
+    on = on or timezone.localdate()
+    return LoyaltyRule.objects.filter(company=company, active=True).filter(
+        Q(valid_from__isnull=True) | Q(valid_from__lte=on)).filter(
+        Q(valid_to__isnull=True) | Q(valid_to__gte=on)).order_by(
+        "priority", F("valid_from").desc(nulls_last=True), "id").first() or settings_for(company)
 
 
 def check_fare(fare):
     if fare.to_station_id not in {s.pk for s in fare.route.destinations()}:
         raise BusinessError("FARE_DESTINATION", field="to_station")
-    if fare.active and not fare.valid_to:
+    if fare.valid_from and fare.valid_to and fare.valid_to < fare.valid_from:
+        raise BusinessError("PACKAGE_INVALID", detail="La fin doit suivre le début", field="valid_to")
+    if fare.active:
+
         dup = Fare.objects.filter(company=fare.company, route=fare.route, from_station=fare.from_station,
                                   to_station=fare.to_station, fare_class=fare.fare_class, trip_type=fare.trip_type,
-                                  active=True, valid_to__isnull=True).exclude(pk=fare.pk)
+                                  active=True).exclude(pk=fare.pk)
+        if fare.valid_from:
+            dup = dup.filter(Q(valid_to__isnull=True) | Q(valid_to__gte=fare.valid_from))
+        if fare.valid_to:
+            dup = dup.filter(Q(valid_from__isnull=True) | Q(valid_from__lte=fare.valid_to))
         if dup.exists():
             raise BusinessError("FARE_DUPLICATE")
 
