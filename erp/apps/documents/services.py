@@ -65,7 +65,7 @@ def _env(preview):
 class _DocumentHTML(HTMLParser):
     """Keep document formatting while excluding executable browser content."""
     tags = set("div span p br hr h1 h2 h3 h4 h5 h6 b strong i em u s small sup sub blockquote pre code mark "
-               "table thead tbody tfoot tr th td caption colgroup col ul ol li dl dt dd img a style".split())
+               "table thead tbody tfoot tr th td caption colgroup col ul ol li dl dt dd img a style svg path rect circle g line polygon polyline ellipse text".split())
 
     def __init__(self):
         super().__init__(convert_charrefs=False)
@@ -73,7 +73,7 @@ class _DocumentHTML(HTMLParser):
         self.blocked = 0
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("script", "iframe", "object", "embed", "svg", "math"):
+        if tag in ("script", "iframe", "object", "embed", "math"):
             self.blocked += 1
             return
         if self.blocked or tag not in self.tags:
@@ -92,7 +92,7 @@ class _DocumentHTML(HTMLParser):
         self.parts.append(f'<{tag}{"".join(safe)}>')
 
     def handle_endtag(self, tag):
-        if tag in ("script", "iframe", "object", "embed", "svg", "math"):
+        if tag in ("script", "iframe", "object", "embed", "math"):
             self.blocked = max(0, self.blocked - 1)
         elif not self.blocked and tag in self.tags:
             self.parts.append(f"</{tag}>")
@@ -161,6 +161,9 @@ def render_source(source, ctx, preview=False):
 
 def compose(tpl: DocumentTemplate, ctx, preview=False, source=None):
     """HTML final = en-tête + corps + pied dans la boîte de page."""
+    for related in (tpl.header_template,tpl.footer_template):
+        if related and related.company_id != tpl.company_id:
+            raise BusinessError('FORBIDDEN')
     parts = []
     if tpl.header_template_id and tpl.header_template_id != tpl.pk:
         parts.append(render_source(tpl.header_template.source, ctx, preview))
@@ -176,8 +179,10 @@ def preview(tpl, user, branch=None, source=None):
     return compose(tpl, ctx, preview=True, source=source)
 
 
-def resolve(company, doc_type, branch=None, user=None):
+def resolve(company, doc_type, branch=None, user=None, module_code=None):
     qs = DocumentTemplate.objects.filter(company=company, doc_type=doc_type, is_active=True)
+    if module_code is not None:
+        qs = qs.filter(module_code=module_code)
     if user is not None:
         qs = qs.filter(Q(users__isnull=True) | Q(users=user)).distinct()
     cands = list(qs.order_by("-updated_at"))
