@@ -1,0 +1,4 @@
+<div class="fg">{% for field in fields %}
+{% if field.field.widget.input_type == 'checkbox' %}<div class="f s3"><label class="tg" for="{{ field.id_for_label }}"><span>{{ field.label }}</span>{{ field }}</label>{% if field.help_text %}<span class="fh">{{ field.help_text }}</span>{% endif %}{{ field.errors }}</div>
+{% else %}<div class="f {% if field.field.widget.attrs.rows %}s6{% else %}s3{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>{{ field }}{{ field.errors }}{% if field.help_text %}<span class="fh">{{ field.help_text }}</span>{% endif %}</div>{% endif %}
+{% endfor %}</div>

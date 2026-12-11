@@ -7,7 +7,27 @@ from apps.iam.models import User, USERNAME_RE
 from apps.plateforme.models import CommercialPackage
 
 
-class CommercialPackageForm(forms.ModelForm):
+class ConsoleForm(forms.ModelForm):
+    """Present existing console fields using the application's shared form controls."""
+    field_groups = ()
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'sw' if isinstance(field.widget, forms.CheckboxInput) else 'in'
+
+    @property
+    def sections(self):
+        return [(title, [self[name] for name in names if name in self.fields])
+                for title, names in self.field_groups if any(name in self.fields for name in names)]
+
+
+class CommercialPackageForm(ConsoleForm):
+    field_groups = [
+        ('Identification de l’offre', ['code', 'name', 'currency_code']),
+        ('Tarifs', ['price_monthly', 'price_yearly']),
+        ('Conditions du contrat', ['max_users', 'max_agencies', 'has_api_access', 'is_active']),
+    ]
     class Meta:
         model = CommercialPackage
         fields = ["code", "name", "currency_code", "price_monthly", "price_yearly", "max_users", "max_agencies",
@@ -23,7 +43,14 @@ class CommercialPackageForm(forms.ModelForm):
         return self.cleaned_data["code"].upper()
 
 
-class InstitutionForm(forms.ModelForm):
+class InstitutionForm(ConsoleForm):
+    field_groups = [
+        ('Identité de l’institution', ['name', 'legal_name', 'slogan', 'legal_form', 'code']),
+        ('Informations légales', ['cnps_number', 'vat_number', 'postal_code']),
+        ('Coordonnées', ['phone', 'email', 'address', 'city', 'country_code']),
+        ('Offre et disponibilité', ['package', 'is_active']),
+        ('Administrateur initial', ['admin_username', 'admin_email', 'admin_last_name', 'admin_password']),
+    ]
     code = forms.CharField(label="Code société", max_length=20)
     is_active = forms.BooleanField(label="Société active", required=False)
     package = forms.ModelChoiceField(label="Offre commerciale", queryset=CommercialPackage.objects.all(), required=False)
@@ -51,8 +78,6 @@ class InstitutionForm(forms.ModelForm):
                 self.fields.pop(field)
         else:
             self.initial["is_active"] = True
-        for field in self.fields.values():
-            field.widget.attrs.setdefault("class", "in")
 
     def clean_code(self):
         code = self.cleaned_data["code"].upper()

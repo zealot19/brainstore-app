@@ -1,7 +1,5 @@
-{% extends "ui/base.html" %}
-{% block content %}
-<header class="ph"><div class="ph-txt"><h1 class="h1">Institution</h1><p class="sub">Les licences signées des modules déterminent les droits d’utilisation.</p></div></header>
-<div class="card"><div class="card-b"><form method="post">{% csrf_token %}{{ form.non_field_errors }}
-{% for field in form %}<div style="margin-bottom:16px"><label for="{{ field.id_for_label }}">{{ field.label }}</label><div>{{ field }}</div>{{ field.errors }}{% if field.help_text %}<p class="tiny">{{ field.help_text }}</p>{% endif %}</div>{% endfor %}
-<p>La création initialise la société, son siège, sa devise et son administrateur. Seul le module système Administration est installé. Le compte initial doit changer son mot de passe à la première connexion.</p><div class="ph-act"><a class="btn btn-s" href="{% url 'plateforme:institutions' %}">Annuler</a><button class="btn btn-p" type="submit">Enregistrer</button></div></form></div></div>
-{% endblock %}
+{% extends "ui/base.html" %}{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">Plateforme</div><h1 class="h1">Institution</h1><p class="sub">Identité, coordonnées et accès initial de l’institution.</p></div><a class="btn btn-s" href="{% url 'plateforme:institutions' %}">Institutions</a></header>
+<form method="post" class="page-stack form-sections">{% csrf_token %}{% if form.non_field_errors %}<div class="banner" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+{% for title,fields in form.sections %}<section class="card"><div class="card-h"><h2 class="card-t">{{ title }}</h2></div><div class="card-b">{% include 'ui/form_fields.html' with fields=fields %}</div></section>{% endfor %}
+<section class="card"><div class="card-b"><p class="fh">Les licences signées des modules déterminent les droits d’utilisation. La création initialise la société, son siège, sa devise et son administrateur. Seul le module système Administration est installé. Le compte initial doit changer son mot de passe à la première connexion.</p><div class="form-actions"><a class="btn btn-s" href="{% url 'plateforme:institutions' %}">Annuler</a><button class="btn btn-p" type="submit">Enregistrer</button></div></div></section></form>{% endblock %}

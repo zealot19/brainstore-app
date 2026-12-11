@@ -19,11 +19,26 @@ class PrintSettingsForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         for name, field in self.fields.items():
             field.widget.attrs.update({'class':'sw' if isinstance(field.widget,forms.CheckboxInput) else 'in'})
+            if isinstance(field.widget, forms.Textarea):
+                field.widget.attrs['rows'] = 3
+            if isinstance(field.widget, forms.ClearableFileInput):
+                field.widget.attrs['class'] = 'in file-input'
             if name.endswith('_color'):
                 field.widget = forms.TextInput(attrs={'class':'in','type':'color'})
         for name in ('trip_signatures','courier_signatures'):
             if not self.is_bound:
                 self.initial[name] = '\n'.join(getattr(self.instance, name) or [])
+
+    @property
+    def sections(self):
+        groups = [
+            ('Identité sur les documents', ['display_name', 'slogan', 'phone', 'email', 'address', 'niu', 'rccm']),
+            ('Images et couleurs', ['logo', 'watermark', 'ink_color', 'accent_color', 'band_color', 'show_watermark']),
+            ('Billet voyageur', ['ticket_width_mm', 'ticket_height_mm', 'ticket_reverse', 'detachable_stub', 'show_qr', 'front_note', 'terms']),
+            ('Reçus et signatures', ['parcel_terms', 'baggage_note', 'trip_signatures', 'courier_signatures']),
+            ('Pied de page', ['footer_text', 'show_generated_at', 'show_page_numbers']),
+        ]
+        return [(title, [self[name] for name in names]) for title, names in groups]
 
     def clean(self):
         data = super().clean()
