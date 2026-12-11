@@ -7,6 +7,9 @@ from apps.iam.models import User
 class UsernameOrEmailBackend(ModelBackend):
     """Connexion par identifiant ou e-mail professionnel (insensible à la casse)."""
 
+    def user_can_authenticate(self, user):
+        return super().user_can_authenticate(user) and user.company.is_active
+
     def authenticate(self, request, username=None, password=None, **kwargs):
         user = User.objects.filter(Q(username__iexact=username) | Q(work_email__iexact=username)).first()
         if user and user.check_password(password or "") and self.user_can_authenticate(user):

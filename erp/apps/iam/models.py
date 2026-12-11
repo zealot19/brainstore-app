@@ -196,6 +196,13 @@ class User(AbstractBaseUser, BaseModel):
     def __str__(self):
         return self.full_name or self.username
 
+    @property
+    def is_platform_operator(self):
+        # Local deployment authority, deliberately absent from synchronized user fields.
+        from apps.plateforme.models import PlatformOperatorGrant
+        return self.is_active and self.company.is_active and PlatformOperatorGrant.objects.filter(
+            user_id=self.pk, credential_fingerprint=PlatformOperatorGrant.fingerprint(self)).exists()
+
     # Django auth
     @property
     def is_active(self):

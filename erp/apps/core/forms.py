@@ -46,8 +46,8 @@ class BranchForm(UiForm):
 SETTINGS_SECTIONS = [
     ("Paramétrage de l'entreprise", "Imprimé dans les en-têtes et pieds de page de tous les documents.",
      ["name", "short_name", "legal_name", "business_activity", "share_capital", "rccm", "niu", "local_currency_code",
-      "logo"]),
-    ("Coordonnées", "", ["phone", "fax", "email", "website", "po_box", "address", "city", "country_code"]),
+      "slogan", "legal_form", "cnps_number", "vat_number", "logo"]),
+    ("Coordonnées", "", ["phone", "fax", "email", "website", "po_box", "postal_code", "address", "city", "country_code"]),
     ("Sécurité des sessions", "Remplace le compte à rebours « Verrouiller l'écran » codé en dur.",
      ["lock_after_minutes", "password_min_length", "password_expiry_days", "max_failed_logins",
       "max_concurrent_sessions"]),

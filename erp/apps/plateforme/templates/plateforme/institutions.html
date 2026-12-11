@@ -1,0 +1,7 @@
+{% extends "ui/base.html" %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><h1 class="h1">Institutions</h1><p class="sub">Console globale des opérateurs de plateforme.</p></div><div class="ph-act"><a class="btn btn-s" href="{% url 'plateforme:packages' %}">Offres commerciales</a><a class="btn btn-p" href="{% url 'plateforme:institution-new' %}">Nouvelle institution</a></div></header>
+<div class="card"><div class="card-b"><div class="tw"><table class="t"><thead><tr><th>Code</th><th>Institution</th><th>Offre commerciale</th><th>Statut</th><th></th></tr></thead><tbody>
+{% for institution in institutions %}<tr><td>{{ institution.code }}</td><td>{{ institution.settings.name }}</td><td>{{ institution.commercial_profile.package|default:"—" }}</td><td>{% if institution.is_active %}Active{% else %}Inactive{% endif %}</td><td><a href="{% url 'plateforme:institution-edit' institution.pk %}">Modifier</a></td></tr>{% empty %}<tr><td colspan="5">Aucune institution.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}

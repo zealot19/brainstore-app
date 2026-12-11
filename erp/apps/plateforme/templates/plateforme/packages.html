@@ -1,0 +1,7 @@
+{% extends "ui/base.html" %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><h1 class="h1">Offres commerciales</h1><p class="sub">Prix et engagements contractuels ; les licences signées des modules restent nécessaires.</p></div><div class="ph-act"><a class="btn btn-s" href="{% url 'plateforme:institutions' %}">Institutions</a><a class="btn btn-p" href="{% url 'plateforme:package-new' %}">Nouvelle offre</a></div></header>
+<div class="card"><div class="card-b"><div class="tw"><table class="t"><thead><tr><th>Offre</th><th>Prix mensuel</th><th>Prix annuel</th><th>Utilisateurs</th><th>Agences</th><th>API au contrat</th><th>Disponible</th><th></th></tr></thead><tbody>
+{% for package in packages %}<tr><td>{{ package.code }} · {{ package.name }}</td><td>{{ package.price_monthly }} {{ package.currency_code }}</td><td>{{ package.price_yearly }} {{ package.currency_code }}</td><td>{{ package.max_users }}</td><td>{{ package.max_agencies }}</td><td>{{ package.has_api_access|yesno:"Oui,Non" }}</td><td>{{ package.is_active|yesno:"Oui,Non" }}</td><td><a href="{% url 'plateforme:package-edit' package.pk %}">Modifier</a></td></tr>{% empty %}<tr><td colspan="8">Aucune offre.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}

@@ -65,7 +65,7 @@ def login(request, username, password, branch_code=None):
     if user is None:
         _attempt(username, request, False, "unknown")
         raise BusinessError("LOGIN_FAILED")
-    if user.status == User.INACTIVE:
+    if not user.company.is_active or user.status == User.INACTIVE:
         _attempt(username, request, False, "disabled")
         raise BusinessError("ACCOUNT_DISABLED")
     if user.status == User.LOCKED:

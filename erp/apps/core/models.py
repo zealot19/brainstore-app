@@ -46,6 +46,11 @@ class CompanySettings(models.Model):
     name = models.CharField("Nom de l'entreprise", max_length=120)
     short_name = models.CharField("Sigle", max_length=20, blank=True)
     legal_name = models.CharField("Raison sociale", max_length=150)
+    slogan = models.CharField("Slogan", max_length=255, blank=True)
+    legal_form = models.CharField("Forme juridique", max_length=40, blank=True)
+    cnps_number = models.CharField("Numéro CNPS", max_length=50, blank=True)
+    vat_number = models.CharField("Numéro TVA", max_length=50, blank=True)
+    postal_code = models.CharField("Code postal", max_length=20, blank=True)
     business_activity = models.CharField("Activité", max_length=150, blank=True)
     share_capital = models.DecimalField("Capital social", max_digits=16, decimal_places=0, null=True, blank=True,
                                         validators=[MinValueValidator(0)])

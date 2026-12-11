@@ -1,5 +1,6 @@
 """Modules installés, licences, mises à jour, sauvegardes et maintenance."""
 import uuid
+import hashlib
 
 from django.conf import settings
 from django.core.validators import MinValueValidator
@@ -182,3 +183,55 @@ class BackgroundJob(models.Model):
             models.UniqueConstraint(fields=['company', 'dedupe_key'], condition=models.Q(status__in=['QUEUED', 'RUNNING']), name='unique_active_background_job'),
             models.CheckConstraint(condition=models.Q(max_attempts__gte=1), name='background_job_positive_attempts'),
         ]
+
+
+class PlatformOperatorGrant(models.Model):
+    """Explicit instance-local authority; never registered for tenant synchronization."""
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, primary_key=True, on_delete=models.CASCADE,
+                               related_name="platform_operator_grant")
+    granted_at = models.DateTimeField(default=timezone.now)
+    credential_fingerprint = models.CharField(max_length=64, blank=True, default="", editable=False)
+
+    @staticmethod
+    def fingerprint(user):
+        material = f"{user.pk}:{user.company_id}:{user.username}:{user.work_email}:{user.password}"
+        return hashlib.sha256(material.encode()).hexdigest()
+
+    @classmethod
+    def bind_credentials(cls, user):
+        return cls.objects.update_or_create(user=user, defaults={"credential_fingerprint": cls.fingerprint(user)})
+
+
+class CommercialPackage(models.Model):
+    """Commercial catalogue only. Signed module licences remain access authority."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    code = models.CharField("Code", max_length=20, unique=True)
+    name = models.CharField("Nom", max_length=100)
+    currency_code = models.CharField("Devise", max_length=3, default="XAF")
+    price_monthly = models.DecimalField("Prix mensuel", max_digits=14, decimal_places=2, default=0,
+                                        validators=[MinValueValidator(0)])
+    price_yearly = models.DecimalField("Prix annuel", max_digits=14, decimal_places=2, default=0,
+                                       validators=[MinValueValidator(0)])
+    max_users = models.PositiveIntegerField("Utilisateurs prévus au contrat", default=5, validators=[MinValueValidator(1)])
+    max_agencies = models.PositiveIntegerField("Agences prévues au contrat", default=1, validators=[MinValueValidator(1)])
+    has_api_access = models.BooleanField("Accès API prévu au contrat", default=False)
+    is_active = models.BooleanField("Offre disponible", default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["code"]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(price_monthly__gte=0, price_yearly__gte=0), name="commercial_package_nonnegative_prices"),
+            models.CheckConstraint(condition=models.Q(max_users__gte=1, max_agencies__gte=1), name="commercial_package_positive_limits"),
+        ]
+
+    def __str__(self):
+        return self.name
+
+
+class InstitutionCommercialProfile(models.Model):
+    company = models.OneToOneField("core.Company", primary_key=True, on_delete=models.CASCADE,
+                                   related_name="commercial_profile")
+    package = models.ForeignKey(CommercialPackage, null=True, blank=True, on_delete=models.PROTECT,
+                                related_name="institutions", verbose_name="Offre commerciale")
+    updated_at = models.DateTimeField(auto_now=True)

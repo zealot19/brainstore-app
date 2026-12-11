@@ -23,6 +23,9 @@ BLOCKLIST_MODELS = {
     "iam.usersession",
     "iam.passwordresettoken",
     "iam.passwordhistory",
+    "plateforme.platformoperatorgrant", # autorité locale, jamais transmise entre sociétés
+    "plateforme.commercialpackage",     # catalogue global : console opérateur locale
+    "plateforme.institutioncommercialprofile", # affectations commerciales gérées au centre
     "plateforme.backup",           # points de restauration du site
     "plateforme.moduleupdatejob",
     "plateforme.maintenancerun",

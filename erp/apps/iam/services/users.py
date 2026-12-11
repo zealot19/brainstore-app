@@ -1,5 +1,6 @@
 """Comptes utilisateurs : règles de gestion (§12.4) et transitions d'état (§11.1)."""
 from django.db import transaction
+from django.core.exceptions import PermissionDenied
 
 from apps.audit.services import emit
 from apps.core.errors import BusinessError
@@ -7,6 +8,14 @@ from apps.core.services.numbering import next_number
 from apps.iam.models import PasswordResetToken, User
 from apps.iam.services import passwords, sessions
 from apps.iam.services.privileges import invalidate
+
+
+def _protect_operator_identity(user, actor=None):
+    from apps.core.context import get_user
+    from apps.plateforme.models import PlatformOperatorGrant
+    actor = actor or get_user()
+    if PlatformOperatorGrant.objects.filter(user_id=user.pk).exists() and not getattr(actor, "is_platform_operator", False):
+        raise PermissionDenied("Seul un opérateur de plateforme peut modifier ce compte habilité.")
 
 
 def active_superusers(company, exclude=None):
@@ -41,6 +50,7 @@ def check_user_licence(company, exclude=None):
 def save_user(user: User, *, actor, password="", profiles=None, branches=None, is_new=False, request=None):
     """Crée ou modifie un compte. Mot de passe vide à la création -> lien
     d'activation e-mailé et changement imposé à la première connexion."""
+    _protect_operator_identity(user, actor)
     user.username = (user.username or "").strip().lower()
     user.last_name = (user.last_name or "").upper()
     if User.all_objects.filter(username__iexact=user.username).exclude(pk=user.pk).exists():
@@ -90,6 +100,7 @@ def save_user(user: User, *, actor, password="", profiles=None, branches=None, i
 
 @transaction.atomic
 def lock(user, note, actor=None):
+    _protect_operator_identity(user, actor)
     if user.status != User.ACTIVE:
         raise BusinessError("STATUS_INCOMPATIBLE")
     _ensure_superuser_remains(user)
@@ -103,6 +114,7 @@ def lock(user, note, actor=None):
 
 @transaction.atomic
 def unlock(user, note="", actor=None):
+    _protect_operator_identity(user, actor)
     if user.status != User.LOCKED:
         raise BusinessError("STATUS_INCOMPATIBLE")
     check_user_licence(user.company, exclude=user)
@@ -115,6 +127,7 @@ def unlock(user, note="", actor=None):
 
 @transaction.atomic
 def deactivate(user, note="", actor=None):
+    _protect_operator_identity(user, actor)
     if user.status not in (User.ACTIVE, User.LOCKED):
         raise BusinessError("STATUS_INCOMPATIBLE")
     _ensure_superuser_remains(user)
@@ -130,6 +143,7 @@ def deactivate(user, note="", actor=None):
 
 @transaction.atomic
 def reactivate(user, note="", actor=None):
+    _protect_operator_identity(user, actor)
     if user.status != User.INACTIVE:
         raise BusinessError("STATUS_INCOMPATIBLE")
     check_user_licence(user.company, exclude=user)
@@ -140,6 +154,7 @@ def reactivate(user, note="", actor=None):
 
 
 def reset_password(user, request=None, actor=None):
+    _protect_operator_identity(user, actor)
     if user.status != User.ACTIVE:
         raise BusinessError("STATUS_INCOMPATIBLE")
     user.must_change_password = True
@@ -162,6 +177,7 @@ def deletable(user):
 
 @transaction.atomic
 def delete_user(user):
+    _protect_operator_identity(user)
     ok, reason = deletable(user)
     if not ok:
         raise BusinessError("NOT_DELETABLE")
@@ -177,12 +193,16 @@ def delete_user(user):
 @transaction.atomic
 def change_own_password(request, old, new, confirm):
     user = request.user
+    was_operator = user.is_platform_operator
     if not user.check_password(old or ""):
         raise BusinessError("PASSWORD_WRONG", field="old")
     if new != confirm:
         raise BusinessError("PASSWORD_CONFIRM", field="confirm")
     passwords.validate_policy(user, new, field="new")
     passwords.set_password(user, new)
+    if was_operator:
+        from apps.plateforme.models import PlatformOperatorGrant
+        PlatformOperatorGrant.bind_credentials(user)
     from django.contrib.auth import update_session_auth_hash
     update_session_auth_hash(request, user)
     keep = sessions.current(request)

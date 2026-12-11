@@ -1,0 +1,7 @@
+{% extends "ui/base.html" %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><h1 class="h1">Institution</h1><p class="sub">Les licences signées des modules déterminent les droits d’utilisation.</p></div></header>
+<div class="card"><div class="card-b"><form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div style="margin-bottom:16px"><label for="{{ field.id_for_label }}">{{ field.label }}</label><div>{{ field }}</div>{{ field.errors }}{% if field.help_text %}<p class="tiny">{{ field.help_text }}</p>{% endif %}</div>{% endfor %}
+<p>La création initialise la société, son siège, sa devise et son administrateur. Seul le module système Administration est installé. Le compte initial doit changer son mot de passe à la première connexion.</p><div class="ph-act"><a class="btn btn-s" href="{% url 'plateforme:institutions' %}">Annuler</a><button class="btn btn-p" type="submit">Enregistrer</button></div></form></div></div>
+{% endblock %}
