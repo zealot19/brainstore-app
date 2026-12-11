@@ -68,5 +68,6 @@ def test_thermal_roll_documents_request_content_height_instead_of_a4(seeded):
     from apps.documents.printing import wrap_document
     PrintSettings.objects.create(company=seeded,paper_sizes={'parcel_label':{'width':80,'height':0}})
     html=wrap_document(seeded,'parcel_label','<p>Thermal label</p>')
-    assert 'data-auto-paper-width="80"' in html
+    import re
+    assert re.search(r'data-auto-paper-width="80(?:\.0+)?"', html)
     assert 'beforeprint' in html

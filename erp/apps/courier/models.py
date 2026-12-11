@@ -6,6 +6,7 @@ from django.db import models
 from django.utils import timezone
 
 from apps.core.models_base import BaseModel
+from apps.ticketing.models import ID_TYPES
 
 PAYMENT_MODES = [("CASH", "Espèces"), ("MOMO", "Mobile Money"), ("TRANSFER", "Virement"), ("GIFT", "Gratuit")]
 
@@ -61,6 +62,7 @@ class Parcel(BaseModel):
                                verbose_name="Nature")
     sender_name = models.CharField("Expéditeur", max_length=160)
     sender_phone = models.CharField("Téléphone expéditeur", max_length=20)
+    sender_id_type = models.CharField("Type de pièce de l’expéditeur", max_length=12, choices=ID_TYPES, blank=True, default="")
     sender_id_number = models.CharField("Pièce de l'expéditeur", max_length=40, blank=True)
     recipient_name = models.CharField("Destinataire", max_length=160)
     recipient_phone = models.CharField("Téléphone destinataire", max_length=20)

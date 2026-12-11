@@ -21,7 +21,7 @@ REFS = [("plans", "Plans des bus"), ("stations", "Stations"), ("partenaires", "P
         ("typesop", "Types d'opération")]
 
 MANIFEST = {
-    "code": "BOOKING", "name": "G-Booking · Transport", "version": "3.0.0", "system": False,
+    "code": "BOOKING", "name": "G-Booking · Transport", "version": "3.1.0", "system": False,
     "requires": {"ADMIN": ">=2.0.5"},
     "functions": [
         _f("parametrage", "Paramétrage", _p(("read", "Consulter"), ("edit", "Modifier")), "Configuration"),

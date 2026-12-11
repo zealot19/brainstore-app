@@ -223,7 +223,7 @@ class ParcelForm(UiForm):
     price = forms.IntegerField(label="Montant", required=False, min_value=0,
                                help_text="Vide = prix proposé selon le type, le poids, la valeur et la distance.")
     ui = {"route": {"span": 3}, "to_station": {"span": 3}, "type": {"span": 3}, "nature": {"span": 3},
-          "sender_phone": {"span": 3}, "sender_name": {"span": 3, "upper": True}, "sender_id_number": {"span": 6},
+          "sender_phone": {"span": 3}, "sender_name": {"span": 3, "upper": True}, "sender_id_type": {"span": 3}, "sender_id_number": {"span": 3},
           "recipient_phone": {"span": 3}, "recipient_name": {"span": 3, "upper": True}, "recipient_id_number": {"span": 6},
           "count": {"span": 2}, "declared_value": {"span": 2, "unit": "XAF"}, "weight": {"span": 1}, "weight_unit": {"span": 1},
           "description": {"span": 3}, "content": {"span": 3}, "price": {"span": 2, "unit": "XAF"}, "payment_mode": {"span": 2},
@@ -231,7 +231,7 @@ class ParcelForm(UiForm):
 
     class Meta:
         model = Parcel
-        fields = ["route", "to_station", "type", "nature", "sender_phone", "sender_name", "sender_id_number", "recipient_phone",
+        fields = ["route", "to_station", "type", "nature", "sender_phone", "sender_name", "sender_id_type", "sender_id_number", "recipient_phone",
                   "recipient_name", "recipient_id_number", "count", "declared_value", "weight", "weight_unit", "description",
                   "content", "payment_mode", "treasury"]
 
@@ -266,7 +266,7 @@ class ParcelForm(UiForm):
 
 class ParcelScreen(RegistrationScreen):
     entry_sections = [("Envoi", ["route", "to_station"]),
-                      ("Expéditeur", ["sender_phone", "sender_name", "sender_id_number"]),
+                      ("Expéditeur", ["sender_phone", "sender_name", "sender_id_type", "sender_id_number"]),
                       ("Destinataire", ["recipient_phone", "recipient_name", "recipient_id_number"]),
                       ("Colis", ["type", "nature", "count", "declared_value", "weight", "weight_unit", "description", "content"]),
                       ("Paiement", ["payment_mode", "price", "treasury"])]

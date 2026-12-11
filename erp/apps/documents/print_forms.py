@@ -46,6 +46,7 @@ class PrintSettingsForm(forms.ModelForm):
                 width, height = Decimal(str(dimensions['width'])), Decimal(str(dimensions['height']))
                 if not width.is_finite() or not height.is_finite() or not 1<=width<=1000 or not 0<=height<=1000:
                     raise ValueError
+                dimensions.update(width=float(width), height=float(height))
             data['paper_sizes'] = sizes
         except (ValueError, TypeError, ArithmeticError):
             self.add_error('paper_sizes','Formats invalides : largeur 1–1000 mm, hauteur 0–1000 mm.')

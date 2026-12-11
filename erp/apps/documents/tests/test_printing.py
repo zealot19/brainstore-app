@@ -53,3 +53,25 @@ def test_printable_document_rejects_foreign_ticket(admin_client, seeded):
 def test_printable_unknown_document_returns_404(admin_client):
     response = admin_client.get('/configuration/impression/document/unknown/00000000-0000-0000-0000-000000000001/')
     assert response.status_code == 404
+
+
+def test_ticket_uses_compact_print_layout_not_screen_card(admin_client,seeded):
+    from apps.documents.printing import wrap_document
+    html=wrap_document(seeded,'ticket','<div class="tkt">Ticket</div>')
+    assert 'data-document-code="ticket"' in html
+    assert '.tkt-grid{grid-template-columns:repeat(6,1fr)' in html
+    assert '.tkt-p svg{width:12mm;height:12mm}' in html
+
+
+def test_saved_form_string_zero_keeps_thermal_auto_height(seeded):
+    from apps.documents.models import PrintSettings
+    from apps.documents.printing import print_config,wrap_document
+    from apps.documents.print_forms import PrintSettingsForm
+    obj=PrintSettings.objects.create(company=seeded,paper_sizes={'baggage_label':{'width':'80','height':'0'}})
+    assert print_config(seeded)['paper']['baggage_label']['height']==0
+    html=wrap_document(seeded,'baggage_label','Label')
+    assert 'data-auto-paper-width="80.0"' in html
+    form=PrintSettingsForm({'ink_color':'#000000','accent_color':'#000000','band_color':'#000000','ticket_width_mm':'203','ticket_height_mm':'82.55','paper_sizes':'{"baggage_label":{"width":"80","height":"0"}}'},instance=obj)
+    assert form.is_valid(),form.errors
+    form.save();obj.refresh_from_db()
+    assert obj.paper_sizes['baggage_label']['height']==0

@@ -94,7 +94,9 @@ def paper_content(html):
 def print_config(company):
     obj = print_settings(company)
     paper = {code: dict(DEFAULT_PAPER.get(code, {'width': 210, 'height': 297})) for code in PRINT_DOCUMENTS}
-    paper.update(obj.paper_sizes)
+    # Older form submissions stored numeric strings; normalize before template truth tests.
+    paper.update({code: {axis: float(value) for axis, value in dimensions.items()}
+                  for code, dimensions in obj.paper_sizes.items()})
     paper['ticket'] = {'width': float(obj.ticket_width_mm), 'height': float(obj.ticket_height_mm)}
     return {'paper': paper, 'name': obj.display_name or company.settings.legal_name or company.settings.name,
             'slogan': obj.slogan, 'address': obj.address or company.settings.address, 'phone': obj.phone or company.settings.phone,

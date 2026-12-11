@@ -46,3 +46,7 @@ Les requêtes locales nécessitent une origine autorisée et l’en-tête `X-Pri
 - Une soumission confirmée renvoie `{"printed":true,"job_id":"unique-id"}` (compatibilité protocole ; signifie soumis à la file).
 
 L’agent écoute uniquement sur loopback, limite les documents à 2 Mo, valide les noms d’imprimante, utilise des commandes sans shell et garde les identifiants de travaux dans SQLite. Il ne journalise pas le contenu des documents.
+
+## Isolation du rendu
+
+Le HTML reçu est réduit aux balises de présentation et aux images PNG/JPEG/GIF/WebP embarquées en `data:`. Les scripts fournis, formulaires, cadres, redirections, liens et ressources externes sont retirés ou bloqués par une politique CSP fermée. Un seul script intégré à l’agent, autorisé par son empreinte, ajuste la hauteur des rouleaux thermiques ; aucun script du document n’est exécuté. Les images et polices distantes doivent être incorporées au document par l’ERP. Aucun accès réseau ou fichier supplémentaire n’est requis pour le rendu.

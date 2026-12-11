@@ -155,19 +155,30 @@ def test_ticket_from_another_trip_cannot_register_baggage(seeded, admin_client):
     assert not Baggage.objects.exists()
 
 
-def test_parcel_price_preview_and_collection_match_with_zero_override(seeded, admin_client):
+@pytest.mark.parametrize("sender_id_type", ["PASSPORT", ""])
+def test_parcel_price_preview_and_collection_match_with_zero_override(seeded, admin_client, sender_id_type):
     from apps.transport.models import ParcelType
     from apps.courier.models import Parcel
     b = setup_booking(seeded)
     payload = {'route': b['route'].pk, 'to_station': b['stations']['YDE'].pk,
         'type': ParcelType.objects.get(company=seeded, code='STD').pk, 'sender_name':'Sender',
-        'sender_phone':'677000001', 'recipient_name':'Recipient', 'recipient_phone':'677000002',
+        'sender_phone':'677000001', 'sender_id_type':sender_id_type, 'sender_id_number':'P123456',
+        'recipient_name':'Recipient', 'recipient_phone':'677000002',
         'count':1, 'declared_value':0, 'weight':2, 'weight_unit':'kg', 'description':'Fragile',
         'price':0, 'payment_mode':'CASH', 'treasury':b['desk'].pk}
+    form = admin_client.get("/transport/colisage/colis/nouveau/", **H)
+    assert 'name="sender_id_type"' in form.content.decode()
     preview = admin_client.post('/transport/colisage/colis/calcul/', payload, **H)
     response = admin_client.post('/transport/colisage/colis/nouveau/', payload, **H)
     assert preview.status_code == 200 and response.status_code == 200
     record = Parcel.objects.get()
+    assert record.sender_id_type == sender_id_type
+    assert record.sender_id_number == "P123456"
+    receipt = admin_client.get(f"/transport/colisage/colis/{record.pk}/recu/", **H)
+    assert receipt.status_code == 200
+    assert "P123456" in receipt.content.decode()
+    if sender_id_type:
+        assert "Passeport" in receipt.content.decode()
     expected = f'{record.price:,} XAF'.replace(',', ' ')
     assert expected in preview.content.decode()
     assert record.payments.get().amount == record.price

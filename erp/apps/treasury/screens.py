@@ -458,6 +458,7 @@ class RefundPolicyScreen(TreasuryCatalogScreen):
     id, title, base = 'bk-refund-policies', 'Politiques de remboursement', 'transport/tresorerie/remboursements-regles'
     model, form_class = RefundPolicy, RefundPolicyForm
     search_fields = ['category']
+    default_order = ['category']
     columns = [Col('category', 'Catégorie'), Col('kind', 'Calcul'), Col('value', 'Valeur'), Col('active', 'Actif', 'bool')]
 
 
@@ -466,6 +467,7 @@ class TreasurySettingsScreen(TreasuryCatalogScreen):
     model, form_class = TreasurySettings, TreasurySettingsForm
     search_fields = []
     can_duplicate = False
+    default_order = ['pk']
     columns = [Col('shift_hours', 'Durée (heures)'), Col('partial_withdrawal', 'Retrait partiel', 'bool')]
 
 
