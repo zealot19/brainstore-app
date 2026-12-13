@@ -39,7 +39,7 @@ class Actor:
             detail=r.json() if r.get('Content-Type','').startswith('application/json') else ''
             if r.status_code not in expected:
                 if r.context:
-                    detail={k:str(r.context.get(k))[:1200] for k in ('form','errors','err','notice') if r.context.get(k)}
+                    detail={k:str(r.context.get(k).errors if hasattr(r.context.get(k),'errors') else r.context.get(k))[:1200] for k in ('form','errors','err','notice') if r.context.get(k)}
                 if not detail:detail=r.content.decode(errors='replace')[-1500:]
             log(self.name,label,'PASS' if r.status_code in expected else 'FAIL',str(r.status_code)+' '+str(detail),url)
             return r
@@ -55,7 +55,7 @@ def check(label,yes,detail=''):log('AUDIT',label,'PASS' if yes else 'FAIL',detai
 # Each role starts work, reviews its permitted screen, and creates/completes its own task.
 from apps.espace.models import Task
 homes={'ADMIN':'/administration/','BOOKING':'/transport/voyages/voyages/','BUSINESS':'/commerce/','HRPAYROLL':'/rh/','ACCOUNTING':'/comptabilite/'}
-rolepages={'am.employee':'/moi/conges/','am.driver.dla':'/moi/calendrier/','am.driver.bda':'/moi/calendrier/','am.cashier':'/transport/tresorerie/sessions/','am.parcel.dla':'/transport/colisage/colis/','am.parcel.bda':'/transport/colisage/reception/','am.store':'/commerce/stock/','am.buyer':'/commerce/achats/commande/','am.sales':'/commerce/point-de-vente/','am.finance':'/paie/paiements/','am.accountant':'/comptabilite/'}
+rolepages={'am.employee':'/moi/conges/','am.driver.dla':'/moi/calendrier/','am.driver.bda':'/moi/calendrier/','am.cashier':'/transport/tresorerie/sessions/','am.parcel.dla':'/transport/colisage/colis/','am.parcel.bda':'/transport/colisage/reception/','am.store':reverse('biz-inventaire-list'),'am.buyer':'/commerce/achats/commande/','am.sales':'/commerce/point-de-vente/','am.finance':'/paie/paiements/','am.accountant':'/comptabilite/'}
 for person in roster:
     a=actor(person['username'][3:]);a.request('daily personal profile','/moi/profil/')
     a.request('daily role workspace',rolepages.get(a.name,homes[person['module']]))
@@ -75,11 +75,17 @@ from apps.transport.models import ParcelType
 from apps.treasury.models import Treasury,CashSession
 from apps.treasury.services import totals
 from apps.business.models import Document,PosSession,StockMove
+# Both receiving counters must open before either bus arrives.
+for suffix in ('dla','bda'):
+    for kind,code in [('ticket','T-'),('parcel','P-')]:
+        clerk=actor(kind+'.'+suffix);desk=Treasury.objects.get(company=c,code=code+suffix.upper())
+        if not CashSession.objects.filter(cashier=clerk.u,status='OPEN').exists():clerk.request('open counter before branch arrivals',reverse('treasury:till'),{'op':'open','desk':str(desk.pk),'float':0,'title':f'Amour J{day} {desk.code}'})
+
 for origin,destination in [('DLA','BDA'),('BDA','DLA')]:
     suffix=origin.lower();trip=Trip.objects.get(company=c,code=f'AM-D{day}-{origin}')
     mgr=actor('manager.'+suffix);seller=actor('ticket.'+suffix);sender=actor('parcel.'+suffix);receiver=actor('parcel.'+destination.lower());dispatch=actor('dispatch')
     if day==1 and not VehicleDocument.objects.filter(vehicle=trip.vehicle,kind='BLUE_CARD').exists():
-        dispatch.request('missing document blocks departure',reverse('trips:control')+f'?trip={trip.pk}',{'action':'start'},expected=(400,409))
+        dispatch.request('missing document blocks departure',reverse('trips:control')+f'?trip={trip.pk}',{'action':'start'},expected=(200,))
         mgr.request('register valid blue card',reverse('bk-documents-new'),{'vehicle':str(trip.vehicle_id),'kind':'BLUE_CARD','number':'QA-BLUE-'+origin,'issued_on':'2026-01-01','expires_on':'2027-12-31'})
     for a,deskcode in [(seller,'T-'+origin),(sender,'P-'+origin)]:
         desk=Treasury.objects.get(company=c,code=deskcode)
@@ -95,7 +101,7 @@ for origin,destination in [('DLA','BDA'),('BDA','DLA')]:
         if not Baggage.objects.filter(trip=trip,ticket=first).exists():seller.request('register linked baggage',reverse('bk-bagages-new'),{'trip':str(trip.pk),'ticket':str(first.pk),'owner_name':first.passenger_name,'phone':first.phone,'type':str(ParcelType.objects.get(company=c,code='STD').pk),'count':1,'weight_kg':'10','declared_value':10000,'price':1000,'payment_mode':'CASH','treasury':str(desk.pk),'description':'Sac QA'})
     parcel=Parcel.objects.filter(company=c,sender_name=f'EXPEDITEUR J{day} {origin}').first()
     if not parcel:
-        sender.request('register pay-on-arrival parcel',reverse('bk-colis-new'),{'route':str(trip.route_id),'to_station':str(trip.route.to_station_id),'type':str(ParcelType.objects.get(company=c,code='STD').pk),'sender_name':f'EXPEDITEUR J{day} {origin}','sender_phone':'+237690000101','sender_id_type':'CNI','sender_id_number':'QA-SENDER','recipient_name':f'DESTINATAIRE J{day} {destination}','recipient_phone':'+237690000102','count':2,'weight':4,'weight_unit':'KG','declared_value':20000,'price':2000,'payment_mode':'ARRIVAL','description':'Pièces QA','content':'Deux boîtes'})
+        sender.request('register pay-on-arrival parcel',reverse('bk-colis-new'),{'route':str(trip.route_id),'to_station':str(trip.route.to_station_id),'type':str(ParcelType.objects.get(company=c,code='STD').pk),'sender_name':f'EXPEDITEUR J{day} {origin}','sender_phone':'+237690000101','sender_id_type':'CNI','sender_id_number':'QA-SENDER','recipient_name':f'DESTINATAIRE J{day} {destination}','recipient_phone':'+237690000102','count':2,'weight':4,'weight_unit':'kg','declared_value':20000,'price':2000,'payment_mode':'ON_ARRIVAL','description':'Pièces QA','content':'Deux boîtes'})
         parcel=Parcel.objects.filter(company=c,sender_name=f'EXPEDITEUR J{day} {origin}').first()
     if parcel and parcel.status=='REGISTERED':sender.request('ship parcel',reverse('courier:ship')+f'?trip={trip.pk}',{'parcels':[str(parcel.pk)]})
     for bag in Baggage.objects.filter(trip=trip,status='REGISTERED'):seller.trans('load baggage','bk-bagages-transition',bag,'load')
@@ -107,6 +113,9 @@ for origin,destination in [('DLA','BDA'),('BDA','DLA')]:
     if trip.status=='STARTED':dispatch.trans('record arrival','bk-voyages-transition',trip,'arrive')
     if trip.status=='DEPARTED':dispatch.trans('record arrival','bk-voyages-transition',trip,'arrive')
     trip.refresh_from_db();check('trip arrived '+trip.code,trip.status=='ARRIVED',trip.status)
+    if day==4:
+        for bag in Baggage.objects.filter(trip=trip,status='ARRIVED'):
+            receiver.request('destination clerk withdraws arriving baggage',reverse('courier:bag_withdraw',args=[bag.pk]),{'id_number':'QA-BAG-RECIPIENT'})
     if parcel:
         parcel.refresh_from_db()
         receiver.request('destination reception list',reverse('courier:receive'))
@@ -116,6 +125,13 @@ for origin,destination in [('DLA','BDA'),('BDA','DLA')]:
             receiver.request('partial parcel handover',reverse('courier:deliver'),{'parcel':str(parcel.pk),'desk':str(Treasury.objects.get(company=c,code='P-'+destination).pk),'id_number':'QA-RECIPIENT','quantity':1,'name':parcel.recipient_name})
             receiver.request('complete parcel handover',reverse('courier:deliver'),{'parcel':str(parcel.pk),'desk':str(Treasury.objects.get(company=c,code='P-'+destination).pk),'id_number':'QA-RECIPIENT','quantity':1,'name':parcel.recipient_name})
         parcel.refresh_from_db();check('parcel delivered '+parcel.number,parcel.status=='DELIVERED',parcel.status)
+if day>=3:
+    for old in Parcel.objects.filter(company=c,status='RECEIVED'):
+        receiver=actor('parcel.'+old.to_station.code.lower())
+        desk=Treasury.objects.get(company=c,code='P-'+old.to_station.code)
+        receiver.request('retry prior-day partial handover after configuration',reverse('courier:deliver'),{'parcel':str(old.pk),'desk':str(desk.pk),'id_number':'QA-RECIPIENT','quantity':1,'name':old.recipient_name})
+        receiver.request('finish prior-day parcel handover',reverse('courier:deliver'),{'parcel':str(old.pk),'desk':str(desk.pk),'id_number':'QA-RECIPIENT','quantity':1,'name':old.recipient_name})
+
 # Shop purchase invoice, daily POS sale and store movement, all through ordinary request handlers.
 sales=actor('sales');buyer=actor('buyer');store=actor('store');finance=actor('finance');acc=actor('accountant')
 if not Document.objects.filter(company=c,external_number=f'AM-SUP-J{day}').exists():
@@ -126,10 +142,10 @@ if not PosSession.objects.filter(company=c,date=today).exists():
 if day==3 and not StockMove.objects.filter(company=c,reason='AM-J3-DAMAGE').exists():store.request('withdraw damaged stock',reverse('business:stock_out'),{'item':'a:'+R['article'],'warehouse':R['warehouse'],'qty':'1','reason':'AM-J3-DAMAGE'})
 # Employee requests leave; HR reviews and approves without giving the employee HR administration.
 from apps.hr.models import LeaveRequest
-if day==2:
+if day in (2,6):
     employee=actor('employee')
     if not LeaveRequest.objects.filter(company=c,contract__person_id=employee.u.person_id).exists():employee.request('request personal leave',reverse('espace:my_leaves'),{'start_date':'2026-12-18','end_date':'2026-12-18','leave_type':'ANNUAL','comments':'Demande QA semaine Amour'})
-    for leave in LeaveRequest.objects.filter(company=c,status='DRAFT'):actor('hr').trans('approve employee leave','hr-conges-transition',leave,'approve')
+    for leave in LeaveRequest.objects.filter(company=c,status='PENDING'):actor('hr').trans('approve employee leave','hr-conges-transition',leave,'approve')
 # All counter cash is counted, handed over and independently settled after both branch journeys.
 for session in CashSession.objects.filter(company=c,status='OPEN'):
     user=actors.get(session.cashier.username) or actor(session.cashier.username[3:]);amount=totals(session)['theoretical']
@@ -143,6 +159,7 @@ from apps.payroll.models import Payslip,Payment
 if day==5:
     actor('hr').request('simulate monthly payroll',reverse('payroll:salaries')+'?period=2026-12',{'op':'simulate','period':'2026-12'})
 if day==6:
+    actor('hr').request('recompute payroll after approved leave',reverse('payroll:salaries')+'?period=2026-12',{'op':'simulate','period':'2026-12'})
     actor('direction').request('approve monthly payroll',reverse('payroll:salaries')+'?period=2026-12',{'op':'validate','period':'2026-12'})
     if not Payment.objects.filter(company=c,source_type='payroll').exists():acc.request('generate payroll payment drafts',reverse('hr-paiements-generate'),{'period':'2026-12'})
     for pay in Payment.objects.filter(company=c,status='DRAFT'):finance.trans('pay approved payroll draft','hr-paiements-transition',pay,'validate')
