@@ -26,24 +26,30 @@
 ## Task1 — rendering foundation
 
 Files: documents/layouts.py, layout_context.py, services.py, tests/test_html_layouts.py, templatetags/document_layouts.py.
-- [ ] RED tests for per-type data, scoped resolution, custom layout replacing default, no raw models and safe formatting.
-- [ ] Implement registry, synthetic samples, starter HTML, context builders, full-page shell and isolated preview transport.
-- [ ] GREEN foundation tests; commit/push.
+- [x] RED tests for per-type data, scoped resolution, custom layout replacing default, no raw models and safe formatting.
+- [x] Implement registry, synthetic samples, starter HTML, context builders, full-page shell and isolated preview transport.
+- [x] GREEN foundation tests; commit/push.
 
 ## Task2 — actual document integrations
 
 Files: documents/printing.py; relevant transport/courier/trips/treasury/stats/Business/accounting/HR/payroll templates/views; ui/printing.js.
-- [ ] RED tests proving edited HTML changes real ticket and other-module outputs, including line collections and scope rejection.
-- [ ] Wire every registry type to existing authorized context, including canonical/standalone/batch paths.
-- [ ] Verify default fallback and print protocol tests; commit/push.
+- [x] RED tests proving edited HTML changes real ticket and other-module outputs, including line collections and scope rejection.
+- [x] Wire every registry type to existing authorized context, including canonical/standalone/batch paths.
+- [x] Verify default fallback and print protocol tests; commit/push.
 
 ## Task3 — usable HTML editor and verification
 
 Files: documents/screens.py, forms.py, views.py, urls.py, editor/catalogue templates, HTML editor JS, ui registry/CSS; tests and docs.
-- [ ] RED tests for catalogue permissions, property reference, syntax validation and saved/restored output.
-- [ ] Implement catalogue, starter creation, grouped properties, isolated live preview and history.
-- [ ] Browser: create ticket layout selecting/reordering fields with bold/columns, save/reload, preview/actualPDF, another module, mobile; no hardware.
-- [ ] Relevant Python/Node/system/migration checks; fresh review and fix material findings.
-- [ ] Document usage/evidence, commit/push and verify remote.
+- [x] RED tests for catalogue permissions, property reference, syntax validation and saved/restored output.
+- [x] Implement catalogue, starter creation, grouped properties, isolated live preview and history.
+- [x] Browser: create ticket layout selecting/reordering fields with bold/columns, save/reload, preview/actualPDF, another module, mobile; no hardware.
+- [x] Relevant Python/Node/system/migration checks; fresh review and fix material findings.
+- [x] Document usage/evidence, commit/push and verify remote.
 
 Ruling: the user explicitly selected HTML and has already authorized implementation choices and fixes; proceed without reopening approach approval. Work in the parent-tracked repository, preserving the unrelated dirty MOGHAMO evidence.
+
+## Completion — 13 December 2026
+
+Foundation committed/pushed as `bd5721e`; editor and runtime integrations as `d8b1394`. Tasks 2 and 3 implementation were committed together because the preview transport and actual print routing need the same HTML marker/runtime. One fresh review completed; its six material findings were corrected and regression-tested. No implementer subagents were used.
+
+Full suite at d8b1394: 525 passed, 4 PostgreSQL-only skips. Documents after semantic HTML preservation: 73 passed; final helper/semantic check: 7 passed. JavaScript: 28 passed. Django system check clean; no migration drift. Browser verified MOGHAMO ticket and commercial invoice with real QA properties and PDFs, editor property insertion/reload/local restore, and mobile width. Saved-version restoration also verified through the browser. Final visual correction preserves safe semantic grouping tags in both ERP and helper instead of flattening sections. No physical print or production deployment. See `../../html-document-layouts/README.md` for usage and evidence.

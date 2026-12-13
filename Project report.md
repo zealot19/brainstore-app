@@ -8,6 +8,8 @@ Report saved: 11 December 2026 (Africa/Douala). Reference inspection: 10 Decembe
 
 **Implementation update — 11 December 2026:** continuation and fixes are implemented on `codex/reference-adoption-20261211`. The [current decision matrix](erp/docs/reference-adoption-checks/decisions.md) reconciles every inventory ID and the three accepted forms. [Verification evidence and deployment notes](erp/docs/reference-adoption-checks/README.md) record 473 passing tests, four PostgreSQL-only skips, browser transactions, exports, and physical-printer limitations. The tables below preserve the original comparison; they are not the current backlog.
 
+**HTML document layout update — 13 December 2026:** document-specific properties and HTML/CSS now control actual printed content across 38 document types. The editor includes property insertion, isolated live preview and version history. Browser checks used MOGHAMO QA tickets and an invoice; the complete suite passed 525 tests with four PostgreSQL-only skips. See the [usage guide and evidence](erp/docs/html-document-layouts/README.md).
+
 Reference application: http://localhost:4200, inspected using the supplied administrator account. Credentials are deliberately excluded from this document.
 
 Comparison baseline: the Django ERP in `erp/`, including its models, forms, templates, screens, services, and transport report catalogue.

@@ -84,7 +84,7 @@ THERMAL_LAYOUT = """(function(){const b=document.querySelector('[data-layout-wid
 def isolated_html(document):
     """Render printable markup without granting access to workstation resources."""
     class Printable(HTMLParser):
-        tags = set('div span p br hr main header footer section article h1 h2 h3 h4 strong b em i small table thead tbody tfoot tr th td ul ol li dl dt dd pre blockquote style img svg path rect circle g text title'.split())
+        tags = set('main article section header footer aside nav figure figcaption address time div span p br hr h1 h2 h3 h4 h5 h6 b strong i em u s small sup sub blockquote pre code mark table thead tbody tfoot tr th td caption colgroup col ul ol li dl dt dd img a style svg path rect circle g line polygon polyline ellipse text title'.split())
         attrs = set('class id style width height colspan rowspan alt viewbox d fill stroke stroke-width x y x1 y1 x2 y2 cx cy r transform xmlns data-auto-paper-width data-layout-width data-layout-margin data-layout-auto'.split())
         def __init__(self):
             super().__init__(convert_charrefs=False)

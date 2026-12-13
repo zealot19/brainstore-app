@@ -64,7 +64,7 @@ def _env(preview):
 
 class _DocumentHTML(HTMLParser):
     """Keep document formatting while excluding executable browser content."""
-    tags = set("div span p br hr h1 h2 h3 h4 h5 h6 b strong i em u s small sup sub blockquote pre code mark "
+    tags = set("main article section header footer aside nav figure figcaption address time div span p br hr h1 h2 h3 h4 h5 h6 b strong i em u s small sup sub blockquote pre code mark "
                "table thead tbody tfoot tr th td caption colgroup col ul ol li dl dt dd img a style svg path rect circle g line polygon polyline ellipse text".split())
 
     def __init__(self):

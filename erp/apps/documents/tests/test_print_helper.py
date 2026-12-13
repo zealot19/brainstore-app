@@ -91,3 +91,8 @@ def test_helper_retains_custom_layout_thermal_dimensions():
     assert 'data-layout-width="80"' in html and 'data-layout-margin="3"' in html
     assert 'data-layout-auto="1"' in html
     assert 'layoutWidth' in module.THERMAL_LAYOUT
+
+
+def test_helper_preserves_document_semantic_layout_groups():
+    source='<article><section><h5>Title</h5><u>Underlined</u></section><aside><figure><figcaption>QR</figcaption></figure></aside><footer>Footer</footer></article>'
+    assert source in helper().isolated_html(source)

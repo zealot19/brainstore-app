@@ -163,3 +163,12 @@ def test_every_layout_starter_renders_with_document_sample(seeded,code):
     tpl=DocumentTemplate(company=seeded,module_code=spec.module,doc_type=spec.doc_type,label=code,source=starter_html(code))
     html=render_layout(request_for(seeded),code,{},template=tpl,sample=True)
     assert '<main class="html-document">' in html
+
+
+def test_semantic_html_preserves_column_grouping():
+    from apps.documents.services import render_source
+    source='<style>.columns{display:grid;grid-template-columns:2fr 1fr}</style><article class="columns"><section><header>Client</header><p>A</p></section><aside><figure><figcaption>Place 1</figcaption></figure></aside><footer>Merci</footer></article>'
+    html=render_source(source,{})
+    assert '<section><header>Client</header><p>A</p></section>' in html
+    assert '<article class="columns">' in html and '<figcaption>Place 1</figcaption>' in html
+    assert '<footer>Merci</footer>' in html
