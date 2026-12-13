@@ -24,7 +24,7 @@ class TemplateScreen(CrudScreen):
     search_fields = ["label", "doc_type", "module_code", "source"]
     steps = [("Document", ["branch", "module_code", "doc_type", "label", "copied_from"]),
              ("Mise en page", ["header_template", "footer_template", "params", "width_px", "height_px"]),
-             ("Accès", ["users"])]
+             ("Accès", ["users", "is_active"])]
     columns = [Col("doc_type", "Type", "code", sort="doc_type"), Col("module_code", "Module", sort="module_code"),
                Col("label", "Libellé", "wrap", sort="label"),
                Col("dim", "Dimensions (px)", value=lambda o: f"{o.width_px} × {o.height_px}"),
@@ -102,24 +102,37 @@ class TemplateScreen(CrudScreen):
             return done(request, self.url("list", flash=t.pk), f"Modèle enregistré · version {t.current_version}", "code")
         if not is_fetch(request):
             return self.sheet_or_list(request, request.path)
+        from apps.documents.layouts import layout_for_type,dimensions,Layout
+        from apps.documents.layout_context import property_groups
+        spec=layout_for_type(t.doc_type)
+        paper=dimensions(t,spec or Layout('legacy',t.label,t.module_code))
         return render(request, "documents/editor.html", {"t": t, "vars": tpl_svc.VARIABLES,
-                                                         "versions": t.versions.select_related("user")[:10]})
+            "property_groups":property_groups(spec.key) if spec else [], "layout_spec":spec,
+            "preview_width":paper[0],"preview_height":paper[1] or 297,
+            "versions": t.versions.select_related("user")[:10]})
 
     def render_view(self, request, pk):
         """Rendu d'aperçu (POST source -> HTML) pour l'éditeur en direct."""
         self.need(request, ".read")
         t = self.get_object(request, pk)
         src = request.POST.get("source") if request.method == "POST" else None
-        html = tpl_svc.preview(t, request.user, getattr(request, "branch", None), source=src)
-        return HttpResponse(f'<div class="tpl-doc">{html}</div>')
+        return HttpResponse(self.document_preview(request,t,src),content_type='text/html; charset=utf-8')
 
     def preview_view(self, request, pk):
         self.need(request, ".read")
         t = self.get_object(request, pk)
         if not is_fetch(request):
             return self.sheet_or_list(request, request.path)
-        html = tpl_svc.preview(t, request.user, getattr(request, "branch", None))
-        return render(request, "documents/preview.html", {"t": t, "html": html})
+        from apps.documents.layouts import preview_fragment
+        html=self.document_preview(request,t)
+        return render(request, "documents/preview.html", {"t": t, "html":preview_fragment(html,t.label)})
+
+    def document_preview(self,request,t,source=None):
+        from apps.documents.layouts import layout_for_type,render_layout,page_html,Layout
+        spec=layout_for_type(t.doc_type)
+        if spec:return render_layout(request,spec.key,{},'',template=t,source=source,sample=True)
+        body=tpl_svc.preview(t,request.user,getattr(request,'branch',None),source=source)
+        return page_html(body,t,Layout('legacy',t.label,t.module_code))
 
 
 SCREENS = [TemplateScreen()]

@@ -42,6 +42,8 @@
     const scope=element.closest('.sheet') || document;
     const paper=scope.querySelector('.paper');
     if(!paper) throw new Error('Ouvrez d’abord l’aperçu du document.');
+    const custom=paper.querySelector('[data-html-source]');
+    if(custom) return new TextDecoder().decode(Uint8Array.from(atob(custom.dataset.htmlSource),c=>c.charCodeAt(0)));
     const body=paper.cloneNode(true);
     body.querySelectorAll('script,iframe,object,embed,input,button,select,textarea').forEach(n=>n.remove());
     body.querySelectorAll('*').forEach(n=>Array.from(n.attributes).filter(a=>a.name.startsWith('on')).forEach(a=>n.removeAttribute(a.name)));

@@ -138,7 +138,7 @@ def printable_document(request, code, pk):
         if not request.user.has_priv('BOOKING.bagages.read'):
             raise PermissionDenied
         obj = get_object_or_404(scope(Baggage.objects.filter(company=request.company), request), pk=pk)
-        html = render_to_string('courier/bag_label.html', {'b':obj,'settings':request.company.settings}, request=request)
+        html = render_to_string('courier/bag_label.html', {'b':obj,'settings':request.company.settings,'courier_layout':code}, request=request)
     elif code in ('parcel_receipt','parcel_label'):
         if not request.user.has_priv('BOOKING.colis.read'):
             raise PermissionDenied
@@ -179,7 +179,15 @@ def printable_document(request, code, pk):
             raise PermissionDenied
         obj=get_object_or_404(scope(Operation.objects.filter(company=request.company,
             kind='EXPENSE' if code=='expense' else 'RECEIPT'),request,'treasury__branch'),pk=pk)
-        html=render_to_string('documents/operation_voucher.html',{'op':obj},request=request)
+        html=render_to_string('documents/operation_voucher.html',{'op':obj,'operation_layout':code},request=request)
     else:
         raise Http404
-    return wrap_document(request.company, code, paper_content(html))
+    from apps.documents.layouts import extract_custom_html,render_layout
+    content=paper_content(html)
+    custom=extract_custom_html(content)
+    if custom is not None:return custom
+    # Shared baggage/voucher previews use their default code; the canonical action can select another layout.
+    if code in ('baggage_ticket','receipt'):
+        custom=render_layout(request,code,{'b':obj,'op':obj},content)
+        if custom is not None:return custom
+    return wrap_document(request.company, code, content)

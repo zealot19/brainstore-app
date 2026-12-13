@@ -12,10 +12,11 @@ class LayoutNode(template.Node):
     def render(self,context):
         code=self.code.resolve(context)
         request=context.get('request')
-        default=self.body.render(context)
-        if request is None:return default
+        if request is None:return self.body.render(context)
         tpl=template_for(request,code)
-        if tpl is None:return default
+        if tpl is None:return self.body.render(context)
+        sources=[tpl.source]+[t.source for t in (tpl.header_template,tpl.footer_template) if t]
+        default=self.body.render(context) if any('contenu' in s for s in sources) else ''
         options={key:value.resolve(context) for key,value in self.options.items()}
         html=render_layout(request,code,context.flatten(),default,template=tpl,toolbar=bool(options.get('standalone')))
         if options.get('standalone'):return mark_safe(html)
@@ -40,3 +41,22 @@ def document_layout(parser,token):
 
 
 register.simple_tag(business_layout,name='business_layout')
+
+
+@register.simple_tag
+def layout_batch_assets():
+    from apps.documents.layouts import PRINT_SCRIPT
+    from django.conf import settings
+    from pathlib import Path
+    import hashlib,base64
+    from html import escape
+    digest=base64.b64encode(hashlib.sha256(PRINT_SCRIPT.encode()).digest()).decode()
+    policy="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; script-src 'sha256-"+digest+"'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'"
+    css=(Path(settings.BASE_DIR)/'apps/ui/static/ui/app.css').read_text()
+    return mark_safe('<meta http-equiv="Content-Security-Policy" content="'+escape(policy,quote=True)+'"><style>'+css+'</style>')
+
+
+@register.simple_tag
+def layout_runtime():
+    from apps.documents.layouts import PRINT_SCRIPT
+    return mark_safe('<script>'+PRINT_SCRIPT+'</script>')

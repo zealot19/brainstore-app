@@ -239,6 +239,7 @@
 
   /* ---------------- widgets ---------------- */
   function initWidgets(root) {
+    if(window.initHtmlEditor){if(root.id==='tpl-ed')window.initHtmlEditor(root);const editor=root.querySelector('#tpl-ed');if(editor)window.initHtmlEditor(editor);}
     if(window.BSPrint)window.BSPrint.init(root);
     if(window.initCourierEntry)window.initCourierEntry(root);
     $$("[data-seg]", root).forEach(seg => {

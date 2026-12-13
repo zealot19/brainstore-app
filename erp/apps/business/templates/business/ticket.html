@@ -1,7 +1,8 @@
-{% load ui static %}<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Ticket {{ d.number }}</title><link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}">
+{% load document_layouts %}{% document_layout 'business_ticket' standalone=True %}{% load ui static %}<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Ticket {{ d.number }}</title><link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}">
 <style>@page{size:80mm auto;margin:4mm}body{background:#fff}</style></head><body onload="window.print()">
 <div class="tkt80"><b>{{ company.settings.legal_name|default:company }}</b><span>{{ company.settings.full_address }}</span>{% if company.settings.niu %}<span>NIU {{ company.settings.niu }}</span>{% endif %}<hr>
 <span>Ticket {{ d.number }} · {{ d.date|fdate }}</span><span>Client : {{ d.partner.name }}</span><hr>
 {% for l in lines %}<div class="tl2"><span>{{ l.qty|frnum }} × {{ l.label }}</span><b>{{ l.line_total|money }}</b></div>{% endfor %}<hr>
 <div class="tl2"><span>Total HT</span><b>{{ d.net_ht|money }}</b></div><div class="tl2"><span>TVA {{ d.vat_rate|frnum }} %</span><b>{{ d.vat_amount|money }}</b></div>{% if d.transport_fee %}<div class="tl2"><span>Transport</span><b>{{ d.transport_fee|money }}</b></div>{% endif %}
 <div class="tl2 big"><span>TOTAL TTC</span><b>{{ d.total_ttc|money }}</b></div><div class="tl2"><span>Payé</span><b>{{ d.paid_amount|money }}</b></div>{% if d.rest %}<div class="tl2"><span>Reste dû</span><b>{{ d.rest|money }}</b></div>{% endif %}<hr><span>Merci de votre visite.</span></div></body></html>
+{% enddocument_layout %}

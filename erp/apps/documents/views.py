@@ -4,7 +4,7 @@ import zipfile
 from pathlib import Path
 from django.conf import settings
 from django.http import HttpResponse, JsonResponse, FileResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views.decorators.http import require_GET
 from apps.documents.print_forms import PrintSettingsForm
 from apps.documents.printing import PRINT_DOCUMENTS, print_config, print_settings, printable_document
@@ -84,3 +84,34 @@ def document(request, code, pk):
     if not request.user.is_authenticated:
         return redirect_to_login(request.path)
     return HttpResponse(printable_document(request,code,pk),content_type='text/html; charset=utf-8')
+
+
+@require_priv('ADMIN.modeles.read')
+def html_layouts(request):
+    from django.core.exceptions import PermissionDenied
+    from django.db import transaction
+    from apps.documents.layouts import LAYOUTS,template_for,starter_html
+    from apps.documents.models import DocumentTemplate
+    from apps.documents.services import save_template
+    from apps.plateforme.models import InstalledModule
+    from django.urls import reverse
+    installed=set(InstalledModule.objects.filter(company=request.company).exclude(status=InstalledModule.UNINSTALLED).values_list('code',flat=True))
+    specs=[s for s in LAYOUTS.values() if s.module in installed]
+    if request.method=='POST':
+        if not request.user.has_priv('ADMIN.modeles.create') or not request.user.has_priv('ADMIN.modeles.edit_file'):raise PermissionDenied
+        code=request.POST.get('code');spec=LAYOUTS.get(code)
+        if spec is None or spec.module not in installed:
+            from django.http import Http404
+            raise Http404
+        with transaction.atomic():
+            tpl=template_for(request,code,fallback=False)
+            if tpl is None:
+                tpl=DocumentTemplate(company=request.company,module_code=spec.module,doc_type=spec.doc_type,
+                    label=spec.label+' — HTML',source=starter_html(code),
+                    params=f'largeur_mm={spec.width};hauteur_mm={spec.height};marges=4',
+                    width_px=round(spec.width*96/25.4),height_px=round((spec.height or 297)*96/25.4))
+                save_template(tpl,True,request.user)
+        return redirect(reverse('conf-modeles-source',args=[tpl.pk]))
+    cards=[{'spec':s,'template':template_for(request,s.key,fallback=False)} for s in specs]
+    return render(request,'documents/html_layouts.html',{'cards':cards,'can_create':request.user.has_priv('ADMIN.modeles.create') and request.user.has_priv('ADMIN.modeles.edit_file'),
+        'can_edit':request.user.has_priv('ADMIN.modeles.edit_file')})

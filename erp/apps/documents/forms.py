@@ -21,7 +21,7 @@ class TemplateForm(UiForm):
     class Meta:
         model = DocumentTemplate
         fields = ["branch", "module_code", "doc_type", "label", "copied_from", "header_template", "footer_template",
-                  "params", "width_px", "height_px", "users"]
+                  "params", "width_px", "height_px", "users", "is_active"]
         widgets = {"params": forms.Textarea(attrs={"rows": 2})}
         labels = {"params": "Paramètres (clé=valeur;…)", "width_px": "Largeur", "height_px": "Longueur"}
 

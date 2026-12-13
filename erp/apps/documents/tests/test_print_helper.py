@@ -83,3 +83,11 @@ def test_renderer_isolates_untrusted_document_resources():
     assert 'data:image/png;base64,AAA' in html
     assert '<p>Receipt</p>' in html
     assert '<style>p{color:red}</style>' in html
+
+
+def test_helper_retains_custom_layout_thermal_dimensions():
+    module=helper()
+    html=module.isolated_html('<body data-layout-width="80" data-layout-auto="1" data-layout-margin="3"><main class="html-document">Label</main></body>')
+    assert 'data-layout-width="80"' in html and 'data-layout-margin="3"' in html
+    assert 'data-layout-auto="1"' in html
+    assert 'layoutWidth' in module.THERMAL_LAYOUT

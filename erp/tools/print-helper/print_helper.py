@@ -78,14 +78,14 @@ def find_browser():
 
 
 # Only this helper-owned layout script may execute; submitted scripts are discarded.
-THERMAL_LAYOUT = """(function(){const b=document.querySelector('[data-auto-paper-width]'),p=document.querySelector('.print-page');if(!b||!p)return;const w=Number(b.dataset.autoPaperWidth);if(!Number.isFinite(w)||w<20||w>500)return;p.style.width=(w-8)+'mm';const s=document.createElement('style');document.head.appendChild(s);function size(){const h=Math.min(1000,Math.max(20,Math.ceil(p.getBoundingClientRect().height*25.4/96+8)));s.textContent='@page{size:'+w+'mm '+h+'mm;margin:4mm}';}window.addEventListener('beforeprint',size);Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),...Array.from(document.images).map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r;}))]).then(size);})();"""
+THERMAL_LAYOUT = """(function(){const b=document.querySelector('[data-layout-width],[data-auto-paper-width]'),p=document.querySelector('.html-document,.print-page');if(!b||!p)return;const custom=b.hasAttribute('data-layout-width');if(custom&&b.dataset.layoutAuto!=='1')return;const w=Number(custom?b.dataset.layoutWidth:b.dataset.autoPaperWidth),m=custom?Number(b.dataset.layoutMargin):4;if(!Number.isFinite(w)||w<1||w>1000||!Number.isFinite(m)||m<0||m>250)return;p.style.width=Math.max(1,w-2*m)+'mm';const s=document.createElement('style');document.head.appendChild(s);function size(){const h=Math.min(1000,Math.max(20,Math.ceil(p.getBoundingClientRect().height*25.4/96+2*m)));s.textContent='@page{size:'+w+'mm '+h+'mm;margin:'+m+'mm}';}window.addEventListener('beforeprint',size);Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),...Array.from(document.images).map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r;}))]).then(size);})();"""
 
 
 def isolated_html(document):
     """Render printable markup without granting access to workstation resources."""
     class Printable(HTMLParser):
         tags = set('div span p br hr main header footer section article h1 h2 h3 h4 strong b em i small table thead tbody tfoot tr th td ul ol li dl dt dd pre blockquote style img svg path rect circle g text title'.split())
-        attrs = set('class id style width height colspan rowspan alt viewbox d fill stroke stroke-width x y x1 y1 x2 y2 cx cy r transform xmlns data-auto-paper-width'.split())
+        attrs = set('class id style width height colspan rowspan alt viewbox d fill stroke stroke-width x y x1 y1 x2 y2 cx cy r transform xmlns data-auto-paper-width data-layout-width data-layout-margin data-layout-auto'.split())
         def __init__(self):
             super().__init__(convert_charrefs=False)
             self.parts=[]

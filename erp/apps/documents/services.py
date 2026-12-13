@@ -227,7 +227,9 @@ def restore_version(tpl, version, user):
 
 def doc_types_for(module_code):
     from apps.plateforme import manifests
-    return (manifests.get(module_code) or {}).get("document_types", [])
+    from apps.documents.layouts import LAYOUTS
+    return list(dict.fromkeys(list((manifests.get(module_code) or {}).get("document_types", []))+
+        [spec.doc_type for spec in LAYOUTS.values() if spec.module==module_code]))
 
 
 def deletable(tpl):

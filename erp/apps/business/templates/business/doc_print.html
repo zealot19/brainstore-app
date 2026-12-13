@@ -1,3 +1,4 @@
-{% load ui static %}<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{{ d.number }}</title><link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}"></head>
+{% load document_layouts %}{% business_layout d as document_layout_code %}{% document_layout document_layout_code standalone=True %}{% load ui static %}<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{{ d.number }}</title><link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}"></head>
 <body style="background:#fff"><div style="max-width:900px;margin:24px auto;padding:0 16px"><div class="ph-act" style="justify-content:flex-end;margin-bottom:12px"><button class="btn btn-p" onclick="window.print()">Imprimer</button></div>
 <div class="paper">{% include "business/_doc_paper.html" %}<p style="margin-top:28px;color:#666">Signature et cachet</p><p style="color:#777;margin-top:18px;font-size:11px">Édité le {{ today|fdate }} par {{ request.user.username }}</p></div></div></body></html>
+{% enddocument_layout %}

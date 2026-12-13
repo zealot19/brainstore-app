@@ -40,11 +40,12 @@ _DEFINITIONS=[
 ]
 for _kind,_label in [('request','Demande de prix'),('quote','Devis'),('order','Commande'),('delivery','Bon de livraison'),('return','Bon de retour'),('invoice','Facture'),('credit_note','Avoir'),('contract','Contrat commercial'),('temp_invoice','Facture temporaire')]:
     _DEFINITIONS.append(('business_'+_kind,_label,'BUSINESS',210,297))
+_DEFINITIONS.extend([('business_receipt','Reçu de règlement commercial','BUSINESS',210,297),('article_sheet','Fiche article','BUSINESS',210,297),('user_rights','Droits effectifs utilisateur','ADMIN',210,297)])
 LAYOUTS={row[0]:Layout(*row) for row in _DEFINITIONS}
 BY_TYPE={s.doc_type:s for s in LAYOUTS.values()}
 
 # Fixed, hash-authorized browser behavior. Source HTML never gets script permission.
-PRINT_SCRIPT="""(function(){const b=document.querySelector('[data-layout-width]'),p=document.querySelector('.html-document');if(b&&p&&b.dataset.layoutAuto==='1'){const w=Number(b.dataset.layoutWidth),s=document.createElement('style');document.head.appendChild(s);function size(){s.textContent='@page{size:'+w+'mm '+Math.min(1000,Math.max(20,Math.ceil(p.getBoundingClientRect().height*25.4/96+8)))+'mm;margin:4mm}';}window.addEventListener('beforeprint',size);Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),...Array.from(document.images).map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r;}))]).then(size);}const button=document.getElementById('html-document-print');if(button)button.addEventListener('click',()=>window.print());})();"""
+PRINT_SCRIPT="""(function(){const b=document.querySelector('[data-layout-width]'),p=document.querySelector('.html-document');if(b&&p&&b.dataset.layoutAuto==='1'){const w=Number(b.dataset.layoutWidth),m=Number(b.dataset.layoutMargin)||0,s=document.createElement('style');document.head.appendChild(s);function size(){s.textContent='@page{size:'+w+'mm '+Math.min(1000,Math.max(20,Math.ceil(p.getBoundingClientRect().height*25.4/96+2*m)))+'mm;margin:'+m+'mm}';}window.addEventListener('beforeprint',size);Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),...Array.from(document.images).map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r;}))]).then(size);}const button=document.getElementById('html-document-print');if(button)button.addEventListener('click',()=>window.print());})();"""
 
 
 def dimensions(tpl,spec):
@@ -63,21 +64,25 @@ def page_html(content,tpl,spec,toolbar=False):
     digest=base64.b64encode(hashlib.sha256(PRINT_SCRIPT.encode()).digest()).decode()
     policy="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; script-src 'sha256-"+digest+"'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'"
     # All application layout rules precede user CSS, so the user controls their document.
-    css=f'@page{{size:{width}mm {height or 297}mm;margin:{margin}mm}}html,body{{margin:0;background:#fff;color:#111}}body{{font:12px Arial,sans-serif}}.html-document{{width:{max(1,width-2*margin)}mm;box-sizing:border-box}}img,svg{{max-width:100%}}@media print{{.document-toolbar{{display:none!important}}}}'
+    css=f'@page{{size:{width}mm {height or 297}mm;margin:{margin}mm}}html,body{{margin:0;background:#fff;color:#111}}body{{font:12px Arial,sans-serif}}.html-document{{width:{max(1,width-2*margin)}mm;box-sizing:border-box}}img,svg{{max-width:100%}}@media screen{{.html-document{{margin:{margin}mm}}}}@media print{{.document-toolbar{{display:none!important}}}}'
     button='<div class="document-toolbar"><button type="button" id="html-document-print">Imprimer / PDF</button></div>' if toolbar else ''
-    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+escape(policy,quote=True)+'"><title>'+escape(tpl.label)+'</title><style>'+css+'</style></head><body data-layout-width="'+str(width)+'" data-layout-auto="'+('0' if height else '1')+'">'+button+'<main class="html-document">'+content+'</main><script>'+PRINT_SCRIPT+'</script></body></html>'
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+escape(policy,quote=True)+'"><title>'+escape(tpl.label)+'</title><style>'+css+'</style></head><body data-layout-width="'+str(width)+'" data-layout-margin="'+str(margin)+'" data-layout-auto="'+('0' if height else '1')+'">'+button+'<main class="html-document">'+content+'</main><script>'+PRINT_SCRIPT+'</script></body></html>'
 
 
-def template_for(request,code):
+def template_for(request,code,fallback=True):
     spec=LAYOUTS[code]
-    return services.resolve(request.company,spec.doc_type,getattr(request,'branch',None),request.user,module_code=spec.module)
+    tpl=services.resolve(request.company,spec.doc_type,getattr(request,'branch',None),request.user,module_code=spec.module)
+    commercial=code.startswith('business_') and code not in ('business_document','business_ticket','business_report','business_receipt')
+    if tpl is None and fallback and commercial:return template_for(request,'business_document',fallback=False)
+    return tpl
 
 
 def render_layout(request,code,context,default_content='',*,template=None,source=None,sample=False,toolbar=False):
     spec=LAYOUTS[code]
     tpl=template if template is not None else template_for(request,code)
     if tpl is None:return None
-    if tpl.company_id!=request.company.pk or tpl.module_code!=spec.module or tpl.doc_type!=spec.doc_type:
+    generic=code.startswith('business_') and tpl.doc_type==LAYOUTS['business_document'].doc_type
+    if tpl.company_id!=request.company.pk or tpl.module_code!=spec.module or (tpl.doc_type!=spec.doc_type and not generic):
         from django.core.exceptions import PermissionDenied
         raise PermissionDenied
     ctx=services.company_context(request.company,getattr(request,'branch',None),request.user)
@@ -141,4 +146,7 @@ def extract_body(html):
     # Generated shell has exactly one body; source HTML is sanitized before insertion.
     import re
     match=re.search(r'<body[^>]*>(.*)</body>',html,re.S)
-    return match.group(1) if match else html
+    body=match.group(1) if match else html
+    body=re.sub(r'<script>.*?</script>','',body,flags=re.S)
+    styles=''.join(re.findall(r'<style>.*?</style>',html.split('</head>',1)[0],re.S))
+    return styles+'<style>.paper{padding:0!important;box-shadow:none!important}</style>'+body

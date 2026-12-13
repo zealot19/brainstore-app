@@ -422,6 +422,7 @@ for _i,_title in [('bk-denominations','Coupures monétaires'),('bk-value-types',
 
 MENU_MODULE = {m["id"]: m["module"] for m in MENUS}
 URL_ALIASES = {"hr:dossier": "hr:dossier_pick"}  # pages qui appartiennent à une entrée de menu sans en être l'URL
+ENTRIES.append(Entry('conf-html-layouts','conf','Mise en page HTML','documents:html_layouts','Choisir les propriétés et la mise en page de chaque document.','ADMIN.modeles.read'))
 BY_ID = {e.id: e for e in ENTRIES}
 
 
