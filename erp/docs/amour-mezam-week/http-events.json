@@ -13148,5 +13148,25 @@
     "detail": "200 ",
     "url": "/comptabilite/etats/balance/?fmt=csv&du=2026-12-14&au=2026-12-20",
     "method": "authenticated HTTP client"
+  },
+  {
+    "day": 7,
+    "date": "2026-12-20",
+    "actor": "am.accountant",
+    "action": "login",
+    "status": "PASS",
+    "detail": "302",
+    "url": "",
+    "method": "authenticated HTTP client"
+  },
+  {
+    "day": 7,
+    "date": "2026-12-20",
+    "actor": "am.accountant",
+    "action": "export full December validated trial balance",
+    "status": "PASS",
+    "detail": "200 ",
+    "url": "/comptabilite/etats/balance/?fmt=csv&du=2026-12-01&au=2026-12-31",
+    "method": "authenticated HTTP client"
   }
 ]

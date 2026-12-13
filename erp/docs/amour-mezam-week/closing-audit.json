@@ -21,7 +21,7 @@
         "2026-12-20"
       ],
       "browser_logins": 8,
-      "http_login_successes": 18,
+      "http_login_successes": 19,
       "done_tasks": 7,
       "own_payslips": 1
     },
@@ -674,6 +674,18 @@
     "all_accounting_entries_validated": false,
     "all_arriving_baggage_withdrawn": false,
     "five_module_backups_done": true,
-    "product_code_unchanged": true
+    "product_code_unchanged": true,
+    "december_export_matches_validated_ledger": true,
+    "week_export_matches_its_date_range": true
+  },
+  "trial_balance_exports": {
+    "week": {
+      "movement_debit": 10679372,
+      "movement_credit": 10679372
+    },
+    "december": {
+      "movement_debit": 19589276,
+      "movement_credit": 19589276
+    }
   }
 }

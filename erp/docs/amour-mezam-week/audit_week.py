@@ -51,5 +51,15 @@ report={
  'daily_results':[{'day':d['day'],'requests_and_checks':d['events'],'passed':d['passed'],'nonpassing':len(d['failed'])} for d in days],
  'checks':{'all_19_real_browser_logins_each_day':all(len(s['browser_days'])==7 for s in staff),'all_19_have_contract':all(s['contracts']==1 for s in staff),'all_19_completed_7_tasks':all(s['done_tasks']==7 for s in staff),'all_19_payslips_paid':ps.count()==19 and not ps.exclude(settlement_status='PAID').exists(),'all_parcels_delivered':not parcels.exclude(status='DELIVERED').exists(),'parcels_charged_once':total(collections.filter(source='PARCEL'),'amount')==total(parcels,'price'),'all_counter_sessions_settled':not cash.exclude(status='SETTLED').exists(),'zero_cash_gaps':not cash.exclude(gap=0).exists(),'no_negative_treasury':not any(v<0 for v in treasuries.values()),'validated_entries_balance':total(lines,'debit')==total(lines,'credit') and not any(e.total_debit!=e.total_credit for e in entries.filter(status='VALIDATED')),'all_accounting_entries_validated':not entries.exclude(status='VALIDATED').exists(),'all_arriving_baggage_withdrawn':not Baggage.objects.filter(company=c).exclude(status='WITHDRAWN').exists(),'five_module_backups_done':Backup.objects.filter(company=c,status='DONE').count()==5,'product_code_unchanged':not changed}
 }
+import csv
+exports={}
+for label,path in [('week',Path('docs/amour-mezam-week/trial-balance-week.csv')),('december',ROOT/'trial-balance.csv')]:
+    if path.exists():
+        rows=list(csv.reader(path.open(encoding='utf-8-sig',newline=''),delimiter=';'))
+        exports[label]={'movement_debit':sum(int(row[4]) for row in rows[1:]),'movement_credit':sum(int(row[5]) for row in rows[1:])}
+report['trial_balance_exports']=exports
+report['checks']['december_export_matches_validated_ledger']=exports.get('december',{}).get('movement_debit')==report['accounting_debit'] and exports.get('december',{}).get('movement_credit')==report['accounting_credit']
+week_lines=lines.filter(entry__date__range=['2026-12-14','2026-12-20'])
+report['checks']['week_export_matches_its_date_range']=exports.get('week',{}).get('movement_debit')==total(week_lines,'debit') and exports.get('week',{}).get('movement_credit')==total(week_lines,'credit')
 (ROOT/'closing-audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,default=str))
 print(json.dumps({k:v for k,v in report.items() if k not in ('staff','business_documents')},ensure_ascii=False,indent=2,default=str))

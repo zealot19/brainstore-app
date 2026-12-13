@@ -90,7 +90,7 @@ for key in ('ventes','achats','stock','reglements','tresorerie'):director.reques
 for key in ('voyages','billets','colis','sessions'):director.request('transport management report '+key,reverse('stats:report',args=[key])+'?du=2026-12-14&au=2026-12-20')
 for key in ('paie','personnel','presence'):director.request('HR management report '+key,reverse('payroll:report',args=[key])+'?go=1&period=2026-12')
 for key in ('balance','journal','grandlivre','bilan','resultat'):accountant.request('accounting report '+key,reverse('accounting:report',args=[key])+'?go=1&du=2026-12-14&au=2026-12-20')
-r=accountant.request('export trial balance CSV',reverse('accounting:report',args=['balance'])+'?fmt=csv&du=2026-12-14&au=2026-12-20')
+r=accountant.request('export trial balance CSV',reverse('accounting:report',args=['balance'])+'?fmt=csv&du=2026-12-01&au=2026-12-31')
 if r is not None and r.status_code==200 and 'text/csv' in r.get('Content-Type',''):(ROOT/'trial-balance.csv').write_bytes(r.content)
 # Existing HTML editor is configured for Amour, and its canonical output is checked.
 from apps.documents.layouts import LAYOUTS

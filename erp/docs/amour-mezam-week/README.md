@@ -98,7 +98,7 @@ Importing the paid payroll tax expense produced draft entry **00036/2026**, amou
 
 This is a default mapping/journal consistency gap to review, not a claim that a balanced entry is necessarily correct accounting. No account mapping or journal rule was altered to force validation.
 
-Evidence: [partial batch](05-accounting-partial-batch.png), `accounting_partial_reports` in [closing audit](closing-audit.json), and [trial-balance CSV](trial-balance.csv). The trial balance includes validated entries only and therefore excludes this draft.
+Evidence: [partial batch](05-accounting-partial-batch.png), `accounting_partial_reports` in [closing audit](closing-audit.json), and [trial-balance CSV](trial-balance.csv). Both trial balances include validated entries only and exclude this draft. The [week-only export](trial-balance-week.csv), ending 20 December, has movement debits = credits = **10,679,372**. The [full-December export](trial-balance.csv) has movement debits = credits = **19,589,276**, matching the audited validated ledger. Monthly source imports post **8,909,904** on 31 December; this date difference explains the two totals and is not a missing export transaction. CSV files retain the app’s original CRLF line endings.
 
 ## Controls that worked
 
@@ -116,7 +116,7 @@ This is a connected company-week exercise across **Administration, Booking, Busi
 
 External email/SMS delivery, physical printers and actual bank transfers were not used. No external mail account was configured for Amour; the collaboration message was between fictional local users. Normal production settings/database were untouched. No application tests were added or product files edited; a hash comparison of the captured `apps/` and `config/` files reports **no changes**. Django system checks passed.
 
-[HTTP evidence](http-events.json) retains **1,315 requests and model checks across all attempts**, including setup mistakes and correct configuration/funds refusals. Its 28 non-passing expected-status checks are **not 28 confirmed product defects**. The seven latest daily summaries, all business outcomes and the remaining negative close checks are in [closing audit](closing-audit.json). [Browser journey notes](browser-journeys.json) cover days two to seven, including one interrupted browser-driver attempt; the independent user-session audit proves all 19 browser logins on all seven dates.
+[HTTP evidence](http-events.json) retains **1,317 requests and model checks across all attempts**, including setup mistakes and correct configuration/funds refusals. Its 28 non-passing expected-status checks are **not 28 confirmed product defects**. The seven latest daily summaries, all business outcomes and the remaining negative close checks are in [closing audit](closing-audit.json). [Browser journey notes](browser-journeys.json) cover days two to seven, including one interrupted browser-driver attempt; the independent user-session audit proves all 19 browser logins on all seven dates.
 
 ## Inspect or reproduce
 
