@@ -10,6 +10,8 @@ Report saved: 11 December 2026 (Africa/Douala). Reference inspection: 10 Decembe
 
 **HTML document layout update — 13 December 2026:** document-specific properties and HTML/CSS now control actual printed content across 38 document types. The editor includes property insertion, isolated live preview and version history. Browser checks used MOGHAMO QA tickets and an invoice; the complete suite passed 525 tests with four PostgreSQL-only skips. See the [usage guide and evidence](erp/docs/html-document-layouts/README.md).
 
+**Amour Mezam company-week simulation — 13 December 2026:** a separate local QA company with 19 staff and linked HR contracts exercised all five main modules over seven compressed dates (14–20 December). Browser sessions independently confirm all staff on all seven dates. Closing results include 14 arrived trips, 12 delivered parcels, zero cash gaps, 19 paid payslips and five completed backups. Destination baggage access, SQLite concurrent-write errors and a partial payroll accounting import remain documented gaps. No product fixes were made. See the [full company-week report and evidence](erp/docs/amour-mezam-week/README.md).
+
 Reference application: http://localhost:4200, inspected using the supplied administrator account. Credentials are deliberately excluded from this document.
 
 Comparison baseline: the Django ERP in `erp/`, including its models, forms, templates, screens, services, and transport report catalogue.

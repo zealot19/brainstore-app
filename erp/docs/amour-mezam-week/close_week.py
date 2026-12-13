@@ -82,7 +82,7 @@ other=Payslip.objects.filter(company=c).exclude(person_id=employee.u.person_id).
 if other:employee.request('employee cannot open colleague payslip',reverse('espace:my_payslip',args=[other.pk]),expected=(404,))
 # A normal leave request must have reached the HR workflow.
 check('employee leave reviewed by HR',LeaveRequest.objects.filter(company=c,status__in=['APPROVED','PAID']).exists())
-for module,kind,journal_code in [('G_BOOKING','TICKETS','BKG'),('G_BOOKING','PARCELS','BKG'),('G_BUSINESS','PURCHASES','ACH'),('G_BUSINESS','SALES','VTE'),('G_BUSINESS','CUSTOMERS','OD'),('G_BUSINESS','SUPPLIERS','OD'),('G_BUSINESS','STOCK','OD'),('G_HR','PAYROLL','PAIE'),('G_HR','PAYMENTS','PAIE')]:
+for module,kind,journal_code in [('G_BOOKING','TICKETS','BKG'),('G_BOOKING','PARCELS','BKG'),('G_BUSINESS','PURCHASES','ACH'),('G_BUSINESS','SALES','VTE'),('G_BUSINESS','CUSTOMERS','OD'),('G_BUSINESS','SUPPLIERS','OD'),('G_BUSINESS','STOCK','OD'),('G_BUSINESS','MISC','OD'),('G_HR','PAYROLL','PAIE'),('G_HR','PAYMENTS','PAIE')]:
     if not ImportBatch.objects.filter(company=c,module=module,kind=kind).exists():accountant.request('import '+module+' '+kind,reverse('acc-transactions-import'),{'op':'run','module':module,'kind':kind,'mode':'MONTH','month':12,'year':2026,'journal':str(Journal.objects.get(company=c,code=journal_code).pk)})
 for batch in ImportBatch.objects.filter(company=c,status__in=['PENDING','PARTIAL']):accountant.trans('validate balanced accounting batch','acc-transactions-transition',batch,'validate')
 accountant.request('duplicate source import must be refused',reverse('acc-transactions-import'),{'op':'run','module':'G_HR','kind':'PAYROLL','mode':'MONTH','month':12,'year':2026,'journal':str(Journal.objects.get(company=c,code='PAIE').pk)},expected=(422,))

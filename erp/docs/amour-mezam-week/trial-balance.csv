@@ -1,0 +1,11 @@
+﻿Compte;Intitulé;Ouverture débit;Ouverture crédit;Mouvements débit;Mouvements crédit;Solde débit;Solde crédit
+4011;Fournisseurs;0;0;225386;225386;0;0
+4111;Clients;0;0;242081;242081;0;0
+4431;TVA facturée sur ventes;0;0;0;39081;0;39081
+4452;TVA récupérable sur achats;0;0;36386;0;36386;0
+521;Banques locales;0;0;0;8864584;0;8864584
+5711;Caisse siège social;0;0;3242081;1105240;2136841;0
+601;Achats de marchandises;0;0;189000;0;189000;0
+6611;Appointements, salaires et commissions;0;0;5639198;0;5639198;0
+6641;Charges sociales sur rémunérations (CNPS);0;0;1105240;0;1105240;0
+7078;Autres produits accessoires;0;0;0;203000;0;203000
