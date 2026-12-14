@@ -47,8 +47,6 @@ Une journée habituelle suit cet ordre : ouvrir les guichets, enregistrer les ve
 6. Renseignez la plage horaire, le type de voyage et la période de validité si utilisés.
 7. Cliquez sur **Créer**.
 
-![Planification : liste des créneaux récurrents](img/fr/t-plan-list.png)
-
 ![Formulaire d'une planification](img/fr/t-plan-form.png)
 
 **Résultat :** un créneau existe. Ce créneau ne constitue pas encore les voyages datés que les guichetiers vendront.

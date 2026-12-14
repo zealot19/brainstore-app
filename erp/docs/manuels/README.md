@@ -2,6 +2,8 @@
 
 Série française continuée le 14 décembre 2026. Les six guides sont organisés par rôle et par tâche : objectif, prérequis, étapes, résultat et traitement des erreurs. Les exemples utilisent la société de démonstration Amour Mezam ; ils ne remplacent pas les règles métier validées par votre entreprise.
 
+**[Télécharger les six PDF ensemble](Manuels-utilisateur-BrainStore-FR.zip)** — 101 pages, 120 tâches. Le [compte rendu de vérification](VERIFICATION.md) précise les contrôles effectués et leur portée.
+
 | Manuel PDF | Destinataires principaux | Contenu |
 |---|---|---|
 | [01 — Prise en main et Espace personnel](fr/01-prise-en-main.pdf) | Tous les utilisateurs | Connexion, navigation, profil, congés, bulletins, tâches et messages. |
