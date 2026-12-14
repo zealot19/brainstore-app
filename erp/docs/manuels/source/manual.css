@@ -1,0 +1,63 @@
+/* Mise en page d'impression des manuels utilisateur (A4). Lisibilité d'abord :
+   corps 11 pt, contraste élevé, une seule couleur d'accent pour les repères. */
+:root { --ink: #1d1d1f; --muted: #4a4a50; --line: #d6d6dc; --accent: #c00000; --soft: #f4f4f6; }
+* { box-sizing: border-box; }
+html { font-size: 11pt; }
+body { margin: 0; color: var(--ink); background: #fff;
+  font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+
+/* Couverture */
+.cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14pt; }
+.brand img { width: 34px; height: 34px; }
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 10pt; color: var(--muted); font-weight: 600; }
+.ctitle { font-size: 34pt; line-height: 1.1; margin: 8px 0 14px; letter-spacing: -.01em; }
+.lead { font-size: 13pt; color: var(--muted); max-width: 140mm; }
+.cmeta { border-collapse: collapse; font-size: 10.5pt; width: auto; }
+.cmeta th, .cmeta td { border: 0; background: none; }
+.cmeta th { text-align: left; color: var(--muted); font-weight: 600; padding: 4px 16px 4px 0; vertical-align: top; white-space: nowrap; }
+.cmeta td { padding: 4px 0; }
+
+/* Sommaire */
+.toc { page-break-after: always; }
+.toc h2 { font-size: 20pt; margin: 0 0 12px; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li.l1 { font-weight: 700; margin-top: 10px; font-size: 11.5pt; }
+.toc li.l2 { padding-left: 16px; font-size: 10.5pt; color: var(--muted); }
+.toc a { color: inherit; text-decoration: none; }
+
+/* Titres */
+h1.part { page-break-before: always; font-size: 22pt; margin: 0 0 6px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); }
+h2 { font-size: 15pt; margin: 26px 0 8px; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 18px 0 6px; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+a { color: inherit; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .92em; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+
+/* Étapes numérotées */
+ol { padding-left: 22px; }
+ol > li { margin: 4px 0; padding-left: 2px; }
+ol > li::marker { font-weight: 700; }
+
+/* Blocs d'une tâche */
+.blk { margin: 8px 0; padding: 8px 12px; border-radius: 6px; background: var(--soft); border-left: 4px solid var(--muted); }
+.blk strong:first-child { display: block; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+.blk.goal { border-left-color: var(--ink); background: #fff; padding-left: 12px; }
+.blk.before { border-left-color: #6b6b72; }
+.blk.result { border-left-color: #1f7a3a; background: #eef7f0; }
+.blk.trouble { border-left-color: var(--accent); background: #fbeeee; }
+.blk.tip { border-left-color: #2a5db0; background: #eef2fa; }
+.blk.warn { border-left-color: #b26a00; background: #fdf4e6; }
+
+/* Captures d'écran */
+figure { margin: 10px 0 14px; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 112mm; width: auto; border: 1px solid var(--line); border-radius: 6px; }
+figcaption { font-size: 9pt; color: var(--muted); margin-top: 4px; text-align: center; }
+
+/* Tableaux */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 10pt; page-break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+thead th { background: var(--soft); font-weight: 700; }
+
+/* Encadré « Votre rôle » en tête de partie */
+.role { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0 18px; background: var(--soft); }
