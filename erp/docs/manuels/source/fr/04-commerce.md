@@ -1,9 +1,9 @@
 ---
-titre: G-Business · Commerce et stock
+titre: Mercantis · Commerce & Stock
 sous-titre: Manuel utilisateur
 accroche: Acheter, réceptionner, vendre, encaisser et suivre les stocks sans confondre document commercial et mouvement d'argent.
 roles: Acheteur, commercial, vendeur de boutique, magasinier, responsable financier et direction
-version: 1.0
+version: 1.1
 date: 14 décembre 2026
 ---
 
@@ -11,7 +11,7 @@ date: 14 décembre 2026
 
 ## Reconnaître les étapes du commerce
 
-Lisez le manuel 01 pour la connexion et les listes. Dans **G-Business**, un document décrit l'achat ou la vente ; une livraison fait évoluer le stock ; un règlement fait évoluer la trésorerie et le reste dû. Les documents liés gardent leur origine.
+Lisez le manuel 01 pour la connexion et les listes. Dans **Mercantis**, un document décrit l'achat ou la vente ; une livraison fait évoluer le stock ; un règlement fait évoluer la trésorerie et le reste dû. Les documents liés gardent leur origine.
 
 | Rôle | Responsabilité |
 |---|---|

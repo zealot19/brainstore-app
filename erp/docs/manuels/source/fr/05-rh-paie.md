@@ -1,9 +1,9 @@
 ---
-titre: G-HR & Payroll · Ressources humaines et paie
+titre: Talencia · RH & Paie
 sous-titre: Manuel utilisateur
 accroche: Tenir les dossiers salariés, traiter les événements RH et séparer calcul, approbation, paiement et clôture de la paie.
 roles: Responsable RH, direction, comptable et responsable financier
-version: 1.0
+version: 1.1
 date: 14 décembre 2026
 ---
 
@@ -27,7 +27,7 @@ Un bulletin **Simulé** est un calcul à contrôler. Un bulletin **Validé** est
 
 ## Contrôler les paramètres avant la première paie
 
-1. Ouvrez **Configurations › Paramétrage** dans G-HR & Payroll.
+1. Ouvrez **Configurations › Paramétrage** dans Talencia · RH & Paie.
 2. Faites vérifier les périodes, les règles de congé et les options de paie par le responsable métier.
 3. Vérifiez les **Départements**, **Postes**, **Grades** et la **Grille salariale**.
 4. Vérifiez les **Types de contrat** et les **Emplois du temps**.

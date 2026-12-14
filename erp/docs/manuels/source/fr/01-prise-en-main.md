@@ -3,7 +3,7 @@ titre: Prise en main et Espace personnel
 sous-titre: Manuel utilisateur
 accroche: Se connecter, se repérer à l'écran, et gérer soi-même son profil, ses congés, ses bulletins de paie, ses tâches et ses messages.
 roles: Tous les utilisateurs — en particulier le rôle Employé (salariés, chauffeurs) qui n'utilise que l'Espace personnel
-version: 1.0
+version: 1.1
 date: 14 décembre 2026
 ---
 
@@ -88,7 +88,7 @@ Les exemples utilisent une société fictive, **Amour Mezam**, avec deux agences
 
 | N° | Zone | À quoi elle sert |
 |---|---|---|
-| 1 | **Module** | Le nom du module ouvert (Administration, G-Booking · Transport, G-Business…). Cliquez dessus pour changer de module. |
+| 1 | **Module** | Le nom du module ouvert (Pilotis · Administration, Transvia · Transport, Mercantis…). Cliquez dessus pour changer de module. |
 | 2 | **Rechercher** | Trouver un écran en tapant son nom. Raccourci clavier : **Ctrl + K** (ou **⌘ + K** sur Mac). |
 | 3 | **Menu** | Les menus du module. Cliquez sur un menu pour voir ses écrans. Vous ne voyez que les écrans que votre profil autorise. |
 | 4 | **Fil d'Ariane** | Où vous êtes : *menu › écran*. |
@@ -107,7 +107,7 @@ Les exemples utilisent une société fictive, **Amour Mezam**, avec deux agences
 **Avant de commencer :** vous ne voyez que les modules pour lesquels vous avez des droits.
 
 1. En haut à gauche, cliquez sur le bloc **Module**.
-2. Dans la liste **Modules**, cliquez sur le module voulu, par exemple **G-HR & Payroll**.
+2. Dans la liste **Modules**, cliquez sur le module voulu, par exemple **Talencia · RH & Paie**.
 
 ![Liste des modules : cliquez sur le module à ouvrir](img/fr/m1-modules.png)
 
@@ -178,7 +178,7 @@ Presque tous les écrans de gestion fonctionnent de la même façon. Une fois qu
 
 # Espace personnel
 
-L'**Espace personnel** est disponible pour **tous** les utilisateurs. Pour l'ouvrir : cliquez sur **votre nom** puis **Mon profil**, ou choisissez le module **Administration** puis le menu **Espace personnel**.
+L'**Espace personnel** est disponible pour **tous** les utilisateurs. Pour l'ouvrir : cliquez sur **votre nom** puis **Mon profil**, ou choisissez le module **Pilotis · Administration** puis le menu **Espace personnel**.
 
 ## Changer votre mot de passe
 
@@ -349,7 +349,7 @@ Cliquez sur la lune ou le soleil, en haut à droite, pour changer de thème. Pou
 
 | Mot | Ce qu'il veut dire |
 |---|---|
-| **Module** | Une grande partie du logiciel : Administration, Transport (G-Booking), Commerce (G-Business), RH et Paie (G-HR & Payroll), Comptabilité (G-Accounting). |
+| **Module** | Une grande partie du logiciel : Administration, Transport (Transvia), Commerce (Mercantis), RH et Paie (Talencia · RH & Paie), Comptabilité (Equilibra). |
 | **Profil** | L'ensemble des droits d'un poste de travail (GUICHETIER, COMPTABLE…). Il décide des écrans et des boutons que vous voyez. |
 | **Agence** | Un site de la société (Douala, Bamenda…). Ce que vous saisissez est rattaché à votre agence de travail. |
 | **Feuille** | Le panneau qui s'ouvre par-dessus une liste pour saisir ou consulter une fiche. |

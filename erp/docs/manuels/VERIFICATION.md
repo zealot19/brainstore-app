@@ -2,6 +2,8 @@
 
 Date : 14 décembre 2026.
 
+Édition 1.1 vérifiée le 15 décembre 2026 : titres et textes actualisés avec Pilotis, Transvia, Mercantis, Talencia et Equilibra. Les six PDF ont été reconstruits ; les totaux ci-dessous sont inchangés. Les couvertures renommées ont été contrôlées visuellement, et les vérifications d'images, de liens internes et de limites de page ont été répétées sans anomalie. Les captures historiques n'ont pas été remplacées ; certaines conservent les anciens noms et la présentation avant compactage, comme expliqué dans l'index.
+
 | Manuel | Pages | Tâches | Liens du sommaire | Images intégrées, logo compris |
 |---|---:|---:|---:|---:|
 | 01 — Prise en main | 22 | 20 | 24 | 15 |

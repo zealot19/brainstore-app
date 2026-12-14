@@ -7,13 +7,17 @@ Série française continuée le 14 décembre 2026. Les six guides sont organisé
 | Manuel PDF | Destinataires principaux | Contenu |
 |---|---|---|
 | [01 — Prise en main et Espace personnel](fr/01-prise-en-main.pdf) | Tous les utilisateurs | Connexion, navigation, profil, congés, bulletins, tâches et messages. |
-| [02 — Administration](fr/02-administration.pdf) | Administrateur informatique | Société, agences, rôles, utilisateurs, documents HTML, copie des variables, imprimantes et sauvegardes. |
-| [03 — Transport](fr/03-transport.pdf) | Exploitation, guichetiers, agents colis et caissiers | Planification, billets, bagages, colis, départs/arrivées et clôture des caisses. |
-| [04 — Commerce et stock](fr/04-commerce.pdf) | Acheteur, commercial, magasinier et finance | Documents liés, POS, stock, règlements, transferts et suivi commercial. |
-| [05 — RH et Paie](fr/05-rh-paie.pdf) | RH, direction, comptable et finance | Dossiers et contrats, événements, calcul, validation, paiement et clôture de la paie. |
-| [06 — Comptabilité](fr/06-comptabilite.pdf) | Comptable et direction | Configuration, saisie, imports, lots partiels, états, exports et clôture. |
+| [02 — Pilotis · Administration](fr/02-administration.pdf) | Administrateur informatique | Société, agences, rôles, utilisateurs, documents HTML, copie des variables, imprimantes et sauvegardes. |
+| [03 — Transvia · Transport](fr/03-transport.pdf) | Exploitation, guichetiers, agents colis et caissiers | Planification, billets, bagages, colis, départs/arrivées et clôture des caisses. |
+| [04 — Mercantis · Commerce & Stock](fr/04-commerce.pdf) | Acheteur, commercial, magasinier et finance | Documents liés, POS, stock, règlements, transferts et suivi commercial. |
+| [05 — Talencia · RH & Paie](fr/05-rh-paie.pdf) | RH, direction, comptable et finance | Dossiers et contrats, événements, calcul, validation, paiement et clôture de la paie. |
+| [06 — Equilibra · Comptabilité](fr/06-comptabilite.pdf) | Comptable et direction | Configuration, saisie, imports, lots partiels, états, exports et clôture. |
 
 Lisez le manuel 01, puis celui de votre poste. Les accès restent limités par votre profil, vos agences et vos ressources attribuées. Une action absente n'est pas une raison pour utiliser le compte d'un collègue.
+
+## Noms des modules
+
+Les noms affichés sont désormais **Pilotis** (Administration), **Transvia** (Transport), **Mercantis** (Commerce et stock), **Talencia** (RH et paie) et **Equilibra** (Comptabilité). Les codes techniques et les noms de fichiers restent stables. Cette édition 1.1 actualise les textes ; certaines captures de l’édition initiale montrent encore les anciens noms avec « G- » et la présentation avant compactage. Les commandes décrites restent les mêmes.
 
 ## Sources et limites
 

@@ -1,9 +1,9 @@
 ---
-titre: Administration et configuration des documents
+titre: Pilotis · Administration et documents
 sous-titre: Manuel utilisateur
 accroche: Préparer la société, donner les bons accès aux employés, personnaliser les documents et suivre les sauvegardes.
 roles: Administrateur informatique et responsables autorisés à configurer l'application
-version: 1.0
+version: 1.1
 date: 14 décembre 2026
 ---
 
@@ -21,7 +21,7 @@ Lisez d'abord le manuel **01 — Prise en main et Espace personnel**. Les exempl
 
 ## Préparer une société pour le premier jour
 
-1. Ouvrez **Administration › Configuration › Paramétrage**.
+1. Ouvrez **Pilotis › Configuration › Paramétrage**.
 2. Contrôlez l'identité de la société et sa devise locale.
 3. Créez les agences de travail.
 4. Faites installer et activer les modules prévus pour la société.

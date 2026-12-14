@@ -1,9 +1,9 @@
 ---
-titre: G-Booking · Transport
+titre: Transvia · Transport
 sous-titre: Manuel utilisateur
 accroche: Préparer les voyages, vendre les billets, suivre les bagages et colis, puis rapprocher les caisses.
 roles: Exploitation, chefs d'agence, guichetiers, agents colis, caissiers centraux et direction
-version: 1.0
+version: 1.1
 date: 14 décembre 2026
 ---
 

@@ -1,9 +1,9 @@
 ---
-titre: G-Accounting · Comptabilité
+titre: Equilibra · Comptabilité
 sous-titre: Manuel utilisateur
 accroche: Préparer les journaux, saisir des écritures, importer les modules métier et contrôler les états sur la bonne période.
 roles: Comptable, responsable comptable et direction autorisée à consulter les états
-version: 1.0
+version: 1.1
 date: 14 décembre 2026
 ---
 
@@ -112,9 +112,9 @@ Avant l'import, vérifiez avec les responsables : ventes et règlements commerci
 
 | Module source | Exemples de types proposés |
 |---|---|
-| G-Booking | Réservations/billetterie, colisage, dépenses. |
-| G-HR & Payroll | Salaires, paiements. |
-| G-Business | Achats, ventes, variations de stock, règlements clients/fournisseurs, opérations diverses. |
+| Transvia | Réservations/billetterie, colisage, dépenses. |
+| Talencia · RH & Paie | Salaires, paiements. |
+| Mercantis | Achats, ventes, variations de stock, règlements clients/fournisseurs, opérations diverses. |
 
 **Résultat :** le comptable sait ce qu'il reprend et ce qui reste à traiter séparément.
 
