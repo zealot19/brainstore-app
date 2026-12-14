@@ -14,6 +14,8 @@ Opening stock/funds, reference data, contracts and 14 planned trips were prepare
 
 ## Employees and assigned roles
 
+[Download the login details for all 19 users](Amour-Mezam-Login-Details.txt).
+
 All accounts use the **test-only password `AmourWeek2026!`**. The initial IT administrator changed its temporary password through the first-login screen. The roles below apply only to this simulation.
 
 | Account | Fictional employee | Responsibility | Branch access | Profile |
