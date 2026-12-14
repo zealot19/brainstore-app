@@ -970,3 +970,123 @@ a.btn{text-decoration:none}
 
 /* Document property selection and copying. */
 .html-properties .tpl-vars{display:flex;flex-direction:column;align-items:stretch}.variable-row{display:flex;align-items:center;gap:5px;min-width:0}.variable-row>[data-variable-select]{flex:none;accent-color:var(--ink)}.variable-row>[data-var]{flex:1;min-width:0}.variable-row>[data-copy-variable]{width:30px;height:30px;flex:none}.variable-copy-actions{display:flex;flex-wrap:wrap;gap:8px}.variable-select-all{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}.variable-reference textarea{width:100%;min-height:160px;font-size:11px;line-height:1.6;resize:vertical}.variable-reference label{display:block;margin:8px 0}.html-properties [data-variable-copy-status]{overflow-wrap:anywhere}
+
+/* Compact data entry. Screen-only: document and ticket print sizes are independent. */
+@media screen{
+  body{font-size:13px;line-height:1.4}
+  .main{padding-top:20px;padding-bottom:32px}
+  .ph{gap:12px;margin-bottom:16px}
+  .h1,.prof .h1{font-size:28px;line-height:1.12}
+  .h2{font-size:22px}
+  .sub{font-size:13px;margin-top:6px}
+  .eyebrow{font-size:11px;margin-bottom:4px}
+  .btn{min-height:32px;padding:6px 12px;font-size:12.5px}
+  .btn-sm{min-height:28px;padding:4px 10px;font-size:12px}
+  .card-h{padding:12px 16px 0;gap:8px}
+  .card-t{font-size:14px}
+  .card-b{padding:12px 16px 16px}
+  .kpi{padding:12px 14px;gap:4px}
+  .kpi-v{font-size:24px}
+  .kpis,.page-stack,.charts-grid{gap:12px}
+  table.t{font-size:12.5px}
+  .t th{padding:8px 10px}
+  .t td{padding:8px 10px}
+  .pager{padding:8px 12px}
+  .scrim{padding-top:12px;padding-bottom:12px}
+  .sheet{width:min(840px,100%);max-height:100%}
+  .sheet.narrow{width:min(440px,100%)}
+  .sh-h{padding:14px 18px 10px;gap:8px;flex-shrink:0}
+  .sh-t{font-size:20px}
+  .sh-s{font-size:12px;margin:4px 0 0}
+  .sh-b{padding:4px 18px 14px}
+  .sh-f{padding:10px 18px;flex-shrink:0}
+  .steps{padding:0 18px 8px;flex-shrink:0}
+  .steps div{gap:4px}
+  .fg{gap:8px 12px}
+  .f{gap:3px}
+  .fg:not(.ehead)>.f.s1{grid-column:span 1}
+  .f label{font-size:11.5px}
+  .in{height:32px;padding:0 10px;border-radius:8px;font-size:13px}
+  select.in{padding-right:30px;background-position:calc(100% - 16px) 14px,calc(100% - 11px) 14px}
+  textarea.in{min-height:56px;padding:7px 10px;line-height:1.4}
+  select.in[multiple]{height:auto;min-height:64px}
+  .in[type=file],.file-input{height:auto;min-height:32px;padding:4px 8px}
+  .fsec{padding-top:6px;margin-top:2px;font-size:12px}
+  .fcalc{padding:8px 10px;border-radius:8px;font-size:12px}
+  .tg{min-height:32px;height:auto;padding:4px 6px 4px 10px;border-radius:8px;font-size:13px}
+  .tg.tg-l{min-height:32px;padding:6px 10px}
+  .form-sections .f label.tg{font-size:13px}
+  .chips{padding:5px;gap:4px;border-radius:8px}
+  .chips button{padding:4px 8px;font-size:12px}
+  .group{margin-bottom:16px}
+  .row{min-height:42px;padding:6px 12px}
+  .row .in,.row .in.wide{height:32px}
+  .row textarea.in{height:auto;min-height:56px}
+  .form-actions,.form-sections .form-actions{margin-top:12px;gap:8px}
+  .filter-grid{gap:8px}
+  .filter-grid>.btn{min-height:32px}
+  .transaction-section{padding-bottom:10px;margin-bottom:10px}
+  .transaction-section legend{font-size:13px;margin-bottom:8px}
+  .transaction-form output{min-height:32px;padding-top:6px}
+  .transaction-actions,.transaction-buttons{gap:8px}
+  .transaction-actions p:empty,.transaction-form .fh:empty{display:none}
+  .transport-entry.sheet{max-height:calc(100dvh - 24px)}
+  .transport-entry .sh-b{padding-bottom:12px}
+  .transport-entry .transaction-section{padding-bottom:8px;margin-bottom:6px}
+  .transport-entry .transaction-section legend{margin-bottom:6px}
+  .ehead{margin-bottom:10px}
+  .elines .in,.dlines .t .in{height:32px}
+  .elines .t td{padding-top:5px;padding-bottom:5px}
+  .dlines .t td.num{line-height:32px}
+  .dedit .sh-b{padding-top:6px}
+  .dhead,.dhead.one{gap:8px;margin-bottom:10px}
+  .dbody{gap:12px}
+  .dside{padding:10px}
+  .dmore{margin-top:10px;padding:8px 10px}
+  .dtot{margin-top:10px;padding-top:8px}
+  .posb{gap:12px}
+  .tile{min-height:94px;padding:10px}
+  .due{margin-top:10px;padding:10px}
+  .due b{font-size:26px}
+  .form-sections .card-b>.fg+.fg{margin-top:8px}
+}
+@media screen and (min-width:1101px){
+  /* Wide record forms use three fields per row; full-width notes stay full width. */
+  form.sheet.wide:not(.entry):not(.dedit):not(.transport-entry) .fg>.f.s3,
+  .transport-entry .fg>.f.s3{grid-column:span 2}
+  /* Journey and passenger details share a row on a laptop. Payment stays below. */
+  #ticket-sale>.card-b{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 16px}
+  #ticket-sale .transaction-section{min-width:0}
+  #ticket-sale .transaction-section:nth-of-type(3),#ticket-sale .transaction-actions{grid-column:1/-1}
+  /* Keep the invoice's tax and payment panel short enough for laptop screens. */
+  .dedit .dbody{grid-template-columns:minmax(0,1fr) 390px}
+  .dedit .dside .dhead.one{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* Sender and recipient are parallel groups in parcel registration. */
+  .transport-entry[data-courier-entry=parcel]{width:min(1120px,100%)}
+  .transport-entry[data-courier-entry=parcel] .sh-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-content:start}
+  .transport-entry[data-courier-entry=parcel] .sh-b>*{grid-column:1/-1}
+  .transport-entry[data-courier-entry=parcel] .transaction-section:nth-of-type(2),
+  .transport-entry[data-courier-entry=parcel] .transaction-section:nth-of-type(3){grid-column:auto}
+  .transport-entry[data-courier-entry=parcel] .transaction-section:nth-of-type(2) .f.s3,
+  .transport-entry[data-courier-entry=parcel] .transaction-section:nth-of-type(3) .f.s3{grid-column:span 3}
+  .transport-entry[data-courier-entry=parcel] .transaction-section:nth-of-type(4) .fg{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .transport-entry[data-courier-entry=parcel] .transaction-section:nth-of-type(4) .fg>.f{grid-column:auto}
+}
+@media screen and (max-width:640px){
+  body{font-size:14px}
+  .main{padding-top:16px}
+  .h1,.prof .h1{font-size:24px}
+  .sheet .sh-h{padding:12px 14px 8px}
+  .sh-b{padding-left:14px;padding-right:14px}
+  .sh-f{padding:8px 14px}
+  .steps{padding-left:14px;padding-right:14px}
+  .fg:not(.ehead)>.f.s1{grid-column:span 6}
+  /* Larger touch controls and 16 px entry text also avoid focus zoom on phones. */
+  .in,.row .in,.row .in.wide,.elines .in,.dlines .t .in{height:40px;font-size:16px}
+  select.in{background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px}
+  select.in[multiple]{height:auto}
+  textarea.in,.row textarea.in{height:auto}
+  .btn,.btn-sm,.tg,.tg.tg-l,.form-sections .tg{min-height:40px}
+  .dlines .t td.num{line-height:40px}
+  .transaction-form output{min-height:40px}
+}
