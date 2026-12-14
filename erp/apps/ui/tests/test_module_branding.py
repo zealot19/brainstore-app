@@ -37,3 +37,20 @@ def test_brand_descriptions_translate_and_import_codes_stay_compatible():
     assert i18n.catalog("en")("Talencia · RH & Paie") == "Talencia · HR & Payroll"
     assert i18n.catalog("en")("Equilibra · Comptabilité") == "Equilibra · Accounting"
     assert i18n.catalog("en")("Mercantis · Commerce & Stock") == "Mercantis · Commerce & Inventory"
+
+
+@pytest.mark.parametrize("code,english", [
+    ("HRPAYROLL", "Talencia · HR & Payroll"),
+    ("ACCOUNTING", "Equilibra · Accounting"),
+    ("BUSINESS", "Mercantis · Commerce & Inventory"),
+])
+def test_typed_confirmation_accepts_the_users_translated_label(code, english):
+    from types import SimpleNamespace
+    from apps.plateforme.services.names import matches_module_name
+    module = InstalledModule(code=code, name="Old name")
+    user = SimpleNamespace(language="en")
+    assert matches_module_name(module, english, user)
+    assert matches_module_name(module, module.display_name, user)
+    assert not matches_module_name(module, "Old name", user)
+    assert not matches_module_name(module, "Another module", user)
+    assert not matches_module_name(module, english)

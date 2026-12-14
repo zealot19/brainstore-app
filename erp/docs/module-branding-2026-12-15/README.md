@@ -18,6 +18,7 @@ Reversible migrations rename installed-module/catalog records, update model choi
 
 - `manage.py check`: no issues; `makemigrations --check --dry-run`: no missing migrations.
 - 58 tests passed across `test_module_branding.py`, `test_platform.py`, `test_reference_navigation.py` and `test_i18n.py`.
+- Final confirmation check: 17 tests passed when rerunning `test_module_branding.py` and `test_platform.py`, including three new English-label cases. Restore/uninstall accept the current French name or its translation for the acting user's language; an unrelated name and a stale publisher name are rejected. `manage.py check` passed again after this adjustment.
 - The signed-package test installs a valid package with the legacy name and verifies the current stored name while retaining the legacy signed manifest name. Backup/restore and uninstall tests use the new confirmation labels.
 - All four new migrations applied successfully to the isolated Amour Mezam demo. Comparing its pre-migration copy with the migrated database showed identical installed-module IDs/codes/manifest JSON and unchanged record counts: 11 installed modules, 5 module catalogs, 778 profile-function grants, 79 profile-module grants, 60 tickets, 22 payslips and 18 accounting import batches.
 - Browser: switched through all five modules; checked their sidebar labels and landing pages, module cards/switcher in French and English, document-template module options, accounting import-source options, and HTML-layout module labels. No operational forms were submitted. Language was returned to French.

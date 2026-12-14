@@ -25,6 +25,7 @@ from apps.core.errors import BusinessError
 from apps.plateforme import manifests
 from apps.plateforme.models import Backup, InstalledModule
 from apps.plateforme.services import archive
+from apps.plateforme.services.names import matches_module_name
 
 
 def backup_dir(company):
@@ -245,7 +246,7 @@ def restore(backup: Backup, confirm_name, user=None):
     mod = _module(company, backup.module_code)
     if backup.status != Backup.DONE:
         raise BusinessError("BACKUP_NOT_DONE")
-    if confirm_name.strip() != mod.display_name:
+    if not matches_module_name(mod, confirm_name, user):
         raise BusinessError("CONFIRM_NAME")
     if backup.module_version and backup.module_version != mod.semver:
         raise BusinessError("VERSION_MISMATCH", a=backup.module_version, b=mod.semver)

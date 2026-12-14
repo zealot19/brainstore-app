@@ -24,6 +24,7 @@ from apps.core.module_names import module_label
 from apps.iam.services.privileges import invalidate
 from apps.plateforme.models import Backup, InstalledModule, ModuleUpdateJob
 from apps.plateforme.services import backups, catalogue, licences
+from apps.plateforme.services.names import matches_module_name
 
 SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
@@ -239,7 +240,7 @@ def configure(mod: InstalledModule, data_every, files_every, quota_max, quota_al
 def uninstall(mod: InstalledModule, confirm_name, user=None):
     if mod.is_system or mod.code == "ADMIN":
         raise BusinessError("SYSTEM_MODULE")
-    if (confirm_name or "").strip() != mod.display_name:
+    if not matches_module_name(mod, confirm_name, user):
         raise BusinessError("CONFIRM_NAME")
     recent = Backup.objects.filter(company=mod.company, module_code=mod.code, status=Backup.DONE,
                                    started_at__gte=timezone.now() - timedelta(hours=24)).exists()
