@@ -1,0 +1,989 @@
+[
+  {
+    "manual": "01-prise-en-main",
+    "sections": 20,
+    "complete_structure": 3,
+    "rows": [
+      {
+        "title": "À qui s'adresse ce manuel",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Comment lire les pages de tâches",
+        "missing": [
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Se connecter",
+        "missing": []
+      },
+      {
+        "title": "Vous avez oublié votre mot de passe",
+        "missing": []
+      },
+      {
+        "title": "Découvrir l'écran principal",
+        "missing": [
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Changer de module",
+        "missing": [
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Trouver un écran avec la recherche",
+        "missing": [
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Comprendre les listes et les fiches",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Verrouiller l'écran quand vous vous absentez",
+        "missing": [
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Se déconnecter",
+        "missing": [
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Changer d'agence de travail",
+        "missing": [
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Changer votre mot de passe",
+        "missing": [
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Régler vos préférences",
+        "missing": [
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Demander un congé",
+        "missing": []
+      },
+      {
+        "title": "Consulter et imprimer vos bulletins de paie",
+        "missing": [
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Organiser vos tâches dans le calendrier",
+        "missing": [
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Envoyer un message à un collègue",
+        "missing": [
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Gérer votre carnet d'adresses",
+        "missing": [
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Questions fréquentes",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Glossaire",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      }
+    ]
+  },
+  {
+    "manual": "02-administration",
+    "sections": 20,
+    "complete_structure": 0,
+    "rows": [
+      {
+        "title": "Comprendre le rôle de l'administrateur",
+        "missing": [
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Préparer une société pour le premier jour",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Compléter l'identité de la société",
+        "missing": [
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Créer une agence",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Mettre une agence hors service",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Créer des profils à partir des modèles",
+        "missing": [
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Ajuster les privilèges d'un profil",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Créer un utilisateur",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Diagnostiquer un accès refusé",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Déverrouiller ou désactiver un compte",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Distinguer les réglages des documents",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Créer une mise en page HTML",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Copier une variable, une sélection ou toute la liste",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Choisir le papier et le périmètre d'un modèle",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Revenir à une présentation précédente",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Configurer une imprimante sur un poste",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Consulter les modules installés",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Lancer et suivre une sauvegarde",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Préparer une restauration",
+        "missing": [
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Lire l'historique et gérer la messagerie",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      }
+    ]
+  },
+  {
+    "manual": "03-transport",
+    "sections": 23,
+    "complete_structure": 0,
+    "rows": [
+      {
+        "title": "Identifier votre rôle",
+        "missing": [
+          "Objectif",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Vérifier les références avant de planifier",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Enregistrer une planification récurrente",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Générer les voyages d'une période",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Préparer un voyage daté",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Enregistrer les documents d'un véhicule",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Contrôler et démarrer un voyage",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Constater l'arrivée et traiter un changement de voyage",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Ouvrir votre caisse",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Vendre un billet payé",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Réserver sans encaisser tout le prix",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Retrouver, embarquer ou réimprimer un billet",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Annuler ou rembourser un billet",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Enregistrer et charger un bagage",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Remettre un bagage arrivé",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Enregistrer un envoi",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Expédier sur un voyage",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Réceptionner à destination",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Livrer tout ou partie d'un colis",
+        "missing": [
+          "Objectif"
+        ]
+      },
+      {
+        "title": "Compter et fermer une session",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Contrôler et clôturer un journal de vente",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Lire un rapport de transport",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Réagir à une erreur ou une impression incertaine",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      }
+    ]
+  },
+  {
+    "manual": "04-commerce",
+    "sections": 20,
+    "complete_structure": 0,
+    "rows": [
+      {
+        "title": "Reconnaître les étapes du commerce",
+        "missing": [
+          "Objectif",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Identifier le bon document",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Enregistrer un client ou un fournisseur",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Préparer un article vendable",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Saisir une commande d'achat",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Créer la livraison depuis la commande",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Établir la facture fournisseur",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Préparer un devis client",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Transformer une vente et suivre son reste dû",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Faire une vente au comptant",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Faire une vente partielle ou à crédit",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Fermer la journée de la boutique",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Lire le stock disponible",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Enregistrer une entrée ou une sortie manuelle",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Enregistrer un inventaire physique ou une transformation",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Encaisser un client ou payer un fournisseur",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Transférer des fonds entre deux comptes",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Contrôler une caisse ou une banque",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Traiter un retour, un avoir ou une annulation",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Utiliser les abonnements et les rapports",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      }
+    ]
+  },
+  {
+    "manual": "05-rh-paie",
+    "sections": 21,
+    "complete_structure": 0,
+    "rows": [
+      {
+        "title": "Comprendre le cycle de paie",
+        "missing": [
+          "Objectif",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Contrôler les paramètres avant la première paie",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Préparer les postes et l'organisation",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Créer une personne",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Enregistrer le contrat de travail",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Ouvrir le dossier salarié et permettre le libre-service",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Gérer les autres catégories de personnel",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Examiner et approuver une demande de congé",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Enregistrer une absence, une suspension ou un jour non ouvrable",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat"
+        ]
+      },
+      {
+        "title": "Enregistrer une mission ou une formation",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Traiter un changement de carrière ou un départ",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Attribuer les éléments de paie",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Enregistrer un prêt ou une avance",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Simuler les bulletins du mois",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Valider les bulletins contrôlés",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Imprimer ou corriger un bulletin",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Préparer les paiements depuis la paie",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Valider les paiements avec la finance",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Clôturer la période de paie",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Préparer un état RH ou de paie",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Traiter un écart entre paie, paiement et comptabilité",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      }
+    ]
+  },
+  {
+    "manual": "06-comptabilite",
+    "sections": 16,
+    "complete_structure": 0,
+    "rows": [
+      {
+        "title": "Distinguer les objets",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Vérifier l'exercice et les paramètres",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Contrôler le plan comptable",
+        "missing": [
+          "Objectif",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Vérifier les journaux et modèles de saisie",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Créer une écriture manuelle",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Valider une écriture",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Corriger une écriture",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Préparer les sources",
+        "missing": [
+          "Avant de commencer",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      },
+      {
+        "title": "Prévisualiser puis importer un lot",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Valider un lot et traiter une validation partielle",
+        "missing": [
+          "Objectif",
+          "Avant de commencer"
+        ]
+      },
+      {
+        "title": "Choisir les dates à comparer",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Produire une balance",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Lire le relevé, le journal et le grand livre",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Produire le bilan et le compte de résultat",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Préparer la clôture d'un exercice",
+        "missing": [
+          "Objectif",
+          "Résultat",
+          "En cas de problème"
+        ]
+      },
+      {
+        "title": "Faire le contrôle quotidien du comptable",
+        "missing": [
+          "Objectif",
+          "Avant de commencer",
+          "Résultat",
+          "En cas de problème",
+          "Étapes numérotées"
+        ]
+      }
+    ]
+  }
+]
