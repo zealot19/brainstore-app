@@ -1,7 +1,25 @@
 (function(){
   'use strict';
+  function initVariables(root){
+    const rows=Array.from(root.querySelectorAll('[data-variable-row]'));
+    const all=root.querySelector('[data-select-all-variables]'),selected=root.querySelector('[data-copy-selected-variables]'),reference=root.querySelector('#tpl-variable-list'),status=root.querySelector('[data-variable-copy-status]');
+    if(!all||!selected||!reference||!status)return;
+    const checked=row=>row.querySelector('[data-variable-select]').checked;
+    const text=items=>Array.from(new Set(items.map(row=>row.querySelector('[data-var]').dataset.var))).join('\n');
+    function update(){const selection=rows.filter(checked);all.checked=rows.length>0&&selection.length===rows.length;all.indeterminate=selection.length>0&&selection.length<rows.length;selected.disabled=!selection.length;selected.textContent='Copier la sélection ('+selection.length+')';reference.value=text(selection.length?selection:rows);status.textContent=selection.length+' variable(s) sélectionnée(s).';}
+    async function copy(value){
+      try{await navigator.clipboard.writeText(value);status.textContent='Copié dans le presse-papiers.';}
+      catch(_){reference.closest('details').open=true;reference.value=value;reference.focus();reference.select();status.textContent='Copie automatique indisponible. Le texte est sélectionné : utilisez Ctrl+C ou ⌘C.';}
+    }
+    rows.forEach(row=>{row.querySelector('[data-variable-select]').addEventListener('change',update);row.querySelector('[data-copy-variable]').addEventListener('click',()=>copy(text([row])));});
+    all.addEventListener('change',()=>{rows.forEach(row=>{row.querySelector('[data-variable-select]').checked=all.checked;});update();});
+    selected.addEventListener('click',()=>{const selection=rows.filter(checked);if(selection.length)copy(text(selection));});
+    root.querySelector('[data-copy-all-variables]').addEventListener('click',()=>copy(text(rows)));
+    update();
+  }
   window.initHtmlEditor=function(root){
     if(!root||root._htmlEditor)return;root._htmlEditor=true;
+    initVariables(root);
     const source=root.querySelector('#tpl-src'),frame=root.querySelector('iframe'),stage=root.querySelector('#tpl-prev'),status=root.querySelector('#tpl-state'),error=root.querySelector('#tpl-error'),save=root.querySelector('#tpl-ok');
     const original=source.value;let timer,version=0,controller;
     function fit(){const width=Number(root.dataset.paperWidth)*96/25.4,height=Number(root.dataset.paperHeight)*96/25.4,scale=Math.min(1,stage.clientWidth/width);frame.style.width=width+'px';frame.style.height=height+'px';frame.style.transform='scale('+scale+')';stage.style.height=(height*scale)+'px';}

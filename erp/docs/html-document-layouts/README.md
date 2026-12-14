@@ -11,6 +11,17 @@ Les modèles HTML contrôlent le contenu réellement imprimé, avec les proprié
 5. Cliquer sur **Enregistrer**. Chaque enregistrement crée une version. Fermer puis rouvrir le modèle pour vérifier le code sauvegardé.
 6. Ouvrir un vrai document dans son module et utiliser son aperçu ou son bouton d’impression. Les valeurs du document remplacent les données d’exemple ; le modèle enregistré détermine le contenu.
 
+## Copier les variables (14 décembre 2026)
+
+- **Une variable :** cliquer sur l’icône de copie à droite de la variable. Son expression complète est copiée ; cliquer sur le nom continue à l’insérer dans le code HTML.
+- **Plusieurs variables :** cocher les variables voulues puis cliquer sur **Copier la sélection (N)**. Les expressions sont séparées par des retours à la ligne ; les boucles conservent leur syntaxe complète.
+- **Toutes les variables :** cliquer sur **Copier toutes les variables**. Cela inclut les groupes repliés et ne dépend pas de la sélection. **Tout sélectionner** permet aussi de cocher ou décocher la liste entière.
+- **Copie manuelle :** ouvrir **Liste à copier**, sélectionner le texte voulu et utiliser Ctrl+C ou ⌘C. Cette liste affiche la sélection, ou toutes les variables lorsqu’aucune n’est cochée. Si le navigateur refuse la copie automatique, le texte à copier est automatiquement affiché et sélectionné.
+
+Vérification : 33 tests JavaScript réussis (dont cinq sur la copie/sélection et son repli manuel), quatre tests Django de modèles réussis. Contrôle navigateur sur un billet : copie individuelle confirmée par le navigateur, sélection de deux expressions exacte, sélection/désélection des 46 variables, copie globale incluant les propriétés du voyage dans un groupe replié. Largeur mobile vérifiée à 390 px sans débordement. Aucun modèle enregistré n’a été modifié lors de ces contrôles.
+
+[Vue ordinateur](evidence/copy-variables-desktop.png) · [Vue mobile](evidence/copy-variables-mobile.png).
+
 ## Exemple : billet avec deux colonnes
 
 ```html
