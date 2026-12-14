@@ -43,7 +43,12 @@ class ModuleCatalog(SyncStamped):
         ordering = ["sort_order", "code"]
 
     def __str__(self):
-        return self.name
+        return self.display_name
+
+    @property
+    def display_name(self):
+        from apps.core.module_names import module_label
+        return module_label(self.code, self.name)
 
 
 class FunctionCatalog(SyncStamped):

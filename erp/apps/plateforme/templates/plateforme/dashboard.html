@@ -1,6 +1,6 @@
 {% extends "ui/base.html" %}{% load ui audit %}
 {% block content %}
-<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ today|fday }}</div><h1 class="h1">Administration.</h1><p class="sub">{{ m.active }} utilisateurs actifs · {{ m.modules|length }} modules · {{ m.locked }} compte(s) verrouillé(s) · {{ m.err24 }} erreur(s) en 24 h.</p></div>
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ today|fday }}</div><h1 class="h1">Pilotis.</h1><p class="sub">{{ m.active }} utilisateurs actifs · {{ m.modules|length }} modules · {{ m.locked }} compte(s) verrouillé(s) · {{ m.err24 }} erreur(s) en 24 h.</p></div>
 <div class="ph-act">{% if request.user|has:"ADMIN.utilisateurs.create" %}<button class="btn btn-s" data-href="{% url 'sec-utilisateurs-list' %}?open={% url 'sec-utilisateurs-new' %}">{% ic "plus" %}Nouvel utilisateur</button>{% endif %}{% if request.user|has:"ADMIN.sauvegardes.create" %}<button class="btn btn-s" data-href="{% url 'sec-sauvegardes-list' %}?open={% url 'sec-sauvegardes-new' %}">{% ic "hdd" %}Sauvegarder</button>{% endif %}{% if request.user|has:"ADMIN.profils.read" %}<button class="btn btn-p" data-href="{% url 'sec-profils-list' %}">{% ic "key" %}Gérer les droits</button>{% endif %}</div></header>
 <div class="kpis">
   <button class="kpi" data-href="{% url 'sec-utilisateurs-list' %}"><span class="kpi-l">Utilisateurs actifs</span><span class="kpi-v">{{ m.active }}</span><span class="kpi-d">sur {{ m.total }} comptes</span></button>

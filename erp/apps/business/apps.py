@@ -5,4 +5,4 @@ class BusinessConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "apps.business"
     label = "business"
-    verbose_name = "G-Business"
+    verbose_name = "Mercantis"

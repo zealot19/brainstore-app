@@ -1,5 +1,7 @@
 """Manifeste G-HR & Payroll : catalogue des fonctions et privilèges.
 Les codes de fonction reprennent ceux de la version 2.0.5 (profils existants conservés)."""
+from apps.core.module_names import MODULE_LABELS
+
 from apps.transport.manifest import CRUD, _f, _p
 
 CONF = [("departements", "Départements"), ("postes", "Postes"), ("tresorerie", "Trésorerie"), ("grades", "Grades"),
@@ -9,7 +11,7 @@ CONF = [("departements", "Départements"), ("postes", "Postes"), ("tresorerie", 
         ("reglementations", "Réglementations"), ("categories", "Grille salariale")]
 
 MANIFEST = {
-    "code": "HRPAYROLL", "name": "G-HR & Payroll", "version": "3.0.0", "system": False,
+    "code": "HRPAYROLL", "name": MODULE_LABELS["HRPAYROLL"], "version": "3.0.0", "system": False,
     "requires": {"ADMIN": ">=2.0.5"},
     "functions": [
         _f("tableau_de_bord", "Tableau de bord", _p(("read", "Consulter")), "Tableau de bord"),

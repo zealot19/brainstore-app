@@ -3,9 +3,9 @@
 Chaque écran appartient à un module (ADMIN, BOOKING…) ; la barre latérale affiche
 les menus du module courant et le bloc « Module » permet d'en changer."""
 from dataclasses import dataclass, field
+from apps.core.module_names import MODULE_LABELS
 
-MODULES = [("ADMIN", "Administration"), ("BOOKING", "G-Booking · Transport"), ("HRPAYROLL", "G-HR & Payroll"),
-           ("ACCOUNTING", "G-Accounting"), ("BUSINESS", "G-Business")]
+MODULES = list(MODULE_LABELS.items())
 
 MENUS = [
     {"id": "dash", "label": "Tableau de bord", "lead": "L'état de santé de la plateforme en un coup d'œil."},
@@ -14,7 +14,7 @@ MENUS = [
     {"id": "mail", "label": "Client de messagerie", "lead": "Les serveurs et comptes e-mail utilisés par l'ERP."},
     {"id": "surv", "label": "Surveillance", "lead": "Tracer chaque action, la répliquer entre sites, et l'auditer."},
     {"id": "perso", "label": "Espace personnel", "lead": "Profil, messagerie, calendrier et carnet d'adresses de l'utilisateur connecté."},
-    # ── G-Booking (transport)
+    # ── Transvia (transport)
     {"id": "t-dash", "label": "Tableau de bord", "module": "BOOKING"},
     {"id": "t-conf", "label": "Configuration", "module": "BOOKING"},
     {"id": "voy", "label": "Voyages", "module": "BOOKING"},
@@ -247,7 +247,7 @@ ENTRIES += [
     Entry("hr-postes", "hr-conf", "Postes", "hr-postes-list",
           "Les emplois de l'entreprise, leur catégorie de la grille et leur emploi du temps.", H + "postes.read"),
     Entry("hr-tresorerie", "hr-conf", "Trésorerie", "hr-tresorerie-list",
-          "Banques et caisses depuis lesquelles les salaires et dépenses sont payés (partagées avec G-Booking).",
+          "Banques et caisses depuis lesquelles les salaires et dépenses sont payés (partagées avec Transvia).",
           H + "tresorerie.read"),
     Entry("hr-grades", "hr-conf", "Grades", "hr-grades-list", "Les niveaux hiérarchiques, du plus bas au plus élevé.",
           H + "grades.read"),
@@ -333,7 +333,7 @@ ENTRIES += [
     Entry("acc-operations", "acc-saisie", "Opérations", "acc-operations-list",
           "Saisir, équilibrer, valider et contre-passer les écritures.", A + "ecritures.read", keywords=["écriture"]),
     Entry("acc-transactions", "acc-saisie", "Transactions", "acc-transactions-list",
-          "Les lots d'écritures importés de G-Booking, G-HR & Payroll et G-Business.", A + "transactions.read",
+          "Les lots d'écritures importés de Transvia, Talencia · RH & Paie et Mercantis.", A + "transactions.read",
           keywords=["import"]),
 ]
 from apps.accounting.reports import REPORTS as ACC_REPORTS  # noqa: E402

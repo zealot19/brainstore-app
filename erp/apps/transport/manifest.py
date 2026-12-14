@@ -1,4 +1,6 @@
 """Manifeste du module G-Booking (catalogue des fonctions et privilèges, §16.1)."""
+from apps.core.module_names import MODULE_LABELS
+
 CRUD = [("read", "Consulter", True), ("create", "Créer", False), ("edit", "Modifier", False),
         ("delete", "Supprimer", False), ("export", "Exporter", False)]
 
@@ -21,7 +23,7 @@ REFS = [("plans", "Plans des bus"), ("stations", "Stations"), ("partenaires", "P
         ("typesop", "Types d'opération")]
 
 MANIFEST = {
-    "code": "BOOKING", "name": "G-Booking · Transport", "version": "3.1.0", "system": False,
+    "code": "BOOKING", "name": MODULE_LABELS["BOOKING"], "version": "3.1.0", "system": False,
     "requires": {"ADMIN": ">=2.0.5"},
     "functions": [
         _f("parametrage", "Paramétrage", _p(("read", "Consulter"), ("edit", "Modifier")), "Configuration"),

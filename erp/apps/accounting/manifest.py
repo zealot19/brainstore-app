@@ -1,9 +1,11 @@
 """Manifeste G-Accounting : catalogue des fonctions et privilèges (§14). Les codes de fonction reprennent
 ceux de la version 1.0.6 (plan_comptable, journaux, ecritures, etats_financiers) : les profils existants restent valides."""
+from apps.core.module_names import MODULE_LABELS
+
 from apps.transport.manifest import _f, _p
 
 MANIFEST = {
-    "code": "ACCOUNTING", "name": "G-Accounting", "version": "2.0.0", "system": False,
+    "code": "ACCOUNTING", "name": MODULE_LABELS["ACCOUNTING"], "version": "2.0.0", "system": False,
     "requires": {"ADMIN": ">=2.0.5"},
     "functions": [
         _f("tableau_de_bord", "Tableau de bord", _p(("read", "Consulter")), "Tableau de bord"),

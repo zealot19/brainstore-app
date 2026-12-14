@@ -1,4 +1,4 @@
-"""G-Business — statistiques (§14.2) et tableau de bord (§14.1).
+"""Mercantis — statistiques (§14.2) et tableau de bord (§14.1).
 
 Chaque état renvoie {title, subtitle, meta, tables:[{title?, columns, right, rows, foot}], csv} ; une ligne
 est une liste de cellules, {"gh": titre} ou {"st": cellules} (sous-total). Documents annulés exclus."""
@@ -146,7 +146,7 @@ def tresorerie(company, p):
         for pm in pays:
             by_day[timezone.localtime(pm.at).date()] += pm.amount
         for d, amt in by_day.items():
-            out.append((d, "G-Booking", "Encaissements billetterie, bagages et colis", amt, 0))
+            out.append((d, "Transvia", "Encaissements billetterie, bagages et colis", amt, 0))
         return sorted(out, key=lambda x: (x[0], x[1]))
     before = sum(i - o for _d, _n, _l, i, o in flows(d1.replace(year=1990, month=1, day=1), d1 - timedelta(days=1))) + (t.opening_balance or 0)
     run, rows, csv, ti, to = before, [["", "", "Solde d'ouverture", "", "", before]], [], 0, 0

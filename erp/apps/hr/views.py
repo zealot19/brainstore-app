@@ -1,4 +1,4 @@
-"""G-HR — Paramétrage, Dossier salarié, Tableau de bord."""
+"""Talencia — Paramétrage, Dossier salarié, Tableau de bord."""
 from datetime import date
 
 from django.contrib import messages
@@ -37,7 +37,7 @@ def settings_view(request):
                 if base and base.ceiling != obj.cnps_ceiling:  # plafond CNPS synchronisé avec l'assiette
                     base.ceiling = obj.cnps_ceiling
                     base.save(update_fields=["ceiling", "updated_at", "version"])
-                S.hr_emit("parametrage", "edit", obj=obj, label="Paramétrage G-HR modifié",
+                S.hr_emit("parametrage", "edit", obj=obj, label="Paramétrage Talencia modifié",
                           diff={k: str(form.cleaned_data.get(k)) for k in form.changed_data})
             messages.success(request, "Paramètres enregistrés", extra_tags="check")
             return redirect("hr:settings")

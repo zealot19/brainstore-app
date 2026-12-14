@@ -8,6 +8,7 @@ from django.db import models
 from django.utils import timezone
 
 from apps.core.models_base import BaseModel
+from apps.core.module_names import module_label
 
 BACKUP_FREQ = [("NEVER", "Jamais"), ("DAILY", "Chaque jour"), ("1W", "Après 1 semaine"), ("2W", "Après 2 semaines"),
                ("3W", "Après 3 semaines"), ("1M", "Après 1 mois"), ("2M", "Après 2 mois")]
@@ -43,7 +44,11 @@ class InstalledModule(BaseModel):
         constraints = [models.UniqueConstraint(fields=["company", "code"], name="uniq_installed_module")]
 
     def __str__(self):
-        return self.name
+        return self.display_name
+
+    @property
+    def display_name(self):
+        return module_label(self.code, self.name)
 
     @property
     def licence_days(self):
@@ -60,7 +65,7 @@ class InstalledModule(BaseModel):
 
     @property
     def short(self):
-        return self.name.replace("G-", "")[:2]
+        return self.display_name[:2]
 
 
 class ModuleUpdateJob(models.Model):

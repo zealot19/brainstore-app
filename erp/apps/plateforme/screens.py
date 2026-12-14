@@ -7,6 +7,7 @@ from django.shortcuts import render
 from django.urls import path, reverse
 
 from apps.core.errors import BusinessError, msg
+from apps.core.module_names import module_label
 from apps.plateforme.forms import BackupForm
 from apps.plateforme.models import Backup, InstalledModule
 from apps.plateforme.services import backups, jobs
@@ -45,7 +46,7 @@ class BackupScreen(CrudScreen):
     ]
 
     def get_queryset(self, request):
-        names = dict(InstalledModule.objects.filter(company=request.company).values_list("code", "name"))
+        names = {m.code: m.display_name for m in InstalledModule.objects.filter(company=request.company)}
         qs = Backup.objects.filter(company=request.company).order_by("-started_at")
         self._names = names
         return qs
@@ -138,5 +139,5 @@ class BackupScreen(CrudScreen):
         return done(request, self.url("list", flash=b.pk), f"Restauration terminée · {n} élément(s)", "undo")
 
 
-Backup.module_name = property(lambda o: o.module_code)
+Backup.module_name = property(lambda o: module_label(o.module_code))
 SCREENS = [BackupScreen()]

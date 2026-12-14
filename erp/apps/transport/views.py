@@ -1,4 +1,4 @@
-"""G-Booking › Configuration › Paramétrage."""
+"""Transvia › Configuration › Paramétrage."""
 from django.contrib import messages
 from django.db import transaction
 from django.shortcuts import redirect, render
@@ -29,7 +29,7 @@ def settings_view(request):
                         v = form.cleaned_data.get(k)
                         if v is not None and v != initial[k]:
                             set_last_number(request.company, key, branch, v)
-                    bk_emit("parametrage", "edit", obj=obj, label="Paramétrage G-Booking modifié",
+                    bk_emit("parametrage", "edit", obj=obj, label="Paramétrage Transvia modifié",
                             diff={k: str(form.cleaned_data.get(k)) for k in form.changed_data})
             except BusinessError as e:
                 messages.error(request, e.message, extra_tags="x")

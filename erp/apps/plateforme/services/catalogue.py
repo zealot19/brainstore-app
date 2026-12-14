@@ -2,6 +2,7 @@
 depuis un manifeste. Les fonctions/privilèges retirés passent is_active=False
 (les droits sont conservés pour l'audit mais ignorés à l'évaluation)."""
 from django.db import transaction
+from apps.core.module_names import module_label
 
 from apps.iam.models import FunctionCatalog, ModuleCatalog, PrivilegeCatalog, catalog_uuid
 from apps.iam.services.privileges import invalidate
@@ -13,7 +14,7 @@ ORDER = {"ADMIN": 0, "ACCOUNTING": 1, "HRPAYROLL": 2, "BUSINESS": 3, "BOOKING": 
 def sync_catalog(manifest):
     code = manifest["code"]
     mod, _ = ModuleCatalog.objects.update_or_create(
-        id=catalog_uuid(code), defaults={"code": code, "name": manifest["name"], "sort_order": ORDER.get(code, 9)})
+        id=catalog_uuid(code), defaults={"code": code, "name": module_label(code, manifest["name"]), "sort_order": ORDER.get(code, 9)})
     keep_f = set()
     for i, f in enumerate(manifest.get("functions", [])):
         fn, _ = FunctionCatalog.objects.update_or_create(

@@ -8,6 +8,12 @@ from django.utils.html import conditional_escape, format_html, mark_safe
 
 register = template.Library()
 
+
+@register.filter
+def module_name(code):
+    from apps.core.module_names import module_label
+    return module_label(code)
+
 P = {
     "plus": "M12 5v14M5 12h14", "search": "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",
     "edit": "M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4", "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",

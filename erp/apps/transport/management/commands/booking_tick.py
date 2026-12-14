@@ -1,4 +1,4 @@
-"""Tâche périodique G-Booking (à planifier chaque minute : cron, systemd timer ou --loop) :
+"""Tâche périodique Transvia (à planifier chaque minute : cron, systemd timer ou --loop) :
 démarrage / arrivée automatiques des voyages en mode AUTO, libération des sièges non payés,
 purge des verrous de siège expirés, envoi des SMS en file (si un fournisseur est configuré)."""
 import time
@@ -8,7 +8,7 @@ from django.utils import timezone
 
 
 class Command(BaseCommand):
-    help = "Exécute les automatismes G-Booking (une fois, ou en boucle avec --loop)."
+    help = "Exécute les automatismes Transvia (une fois, ou en boucle avec --loop)."
 
     def add_arguments(self, parser):
         parser.add_argument("--loop", action="store_true", help="Répéter toutes les --every secondes")

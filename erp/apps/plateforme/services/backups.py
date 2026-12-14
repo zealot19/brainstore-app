@@ -131,16 +131,16 @@ def run_backup(company, code, kind=Backup.DATA, origin="MANUAL", user=None):
         b.status, b.finished_at = Backup.DONE, timezone.now()
         b.save()
         recompute_storage(company)
-        emit("ADMIN", "sauvegardes", "create", obj=b, label=f"Sauvegarde {mod.name} · {b.get_kind_display()}",
+        emit("ADMIN", "sauvegardes", "create", obj=b, label=f"Sauvegarde {mod.display_name} · {b.get_kind_display()}",
              company=company, user=user)
     except Exception as e:
         b.status, b.finished_at = Backup.FAILED, timezone.now()
         b.error = getattr(e, "message", None) or str(e) or e.__class__.__name__
         b.save()
-        emit("ADMIN", "sauvegardes", "create", obj=b, label=f"Sauvegarde {mod.name} échouée", status="ERROR",
+        emit("ADMIN", "sauvegardes", "create", obj=b, label=f"Sauvegarde {mod.display_name} échouée", status="ERROR",
              response={"error": b.error}, company=company, user=user)
         from apps.core.services.notifications import notify_admins
-        notify_admins(company, "BACKUP_FAILED", f"Sauvegarde {mod.name} échouée", b.error,
+        notify_admins(company, "BACKUP_FAILED", f"Sauvegarde {mod.display_name} échouée", b.error,
                       link="/securite/sauvegardes/?filter=FAILED")
     return b
 
@@ -245,7 +245,7 @@ def restore(backup: Backup, confirm_name, user=None):
     mod = _module(company, backup.module_code)
     if backup.status != Backup.DONE:
         raise BusinessError("BACKUP_NOT_DONE")
-    if confirm_name.strip() != mod.name:
+    if confirm_name.strip() != mod.display_name:
         raise BusinessError("CONFIRM_NAME")
     if backup.module_version and backup.module_version != mod.semver:
         raise BusinessError("VERSION_MISMATCH", a=backup.module_version, b=mod.semver)
@@ -267,10 +267,10 @@ def restore(backup: Backup, confirm_name, user=None):
     backup.save(update_fields=["restored_at", "restored_by", "updated_at"])
     from apps.iam.services.privileges import invalidate
     invalidate(company.pk)
-    emit("ADMIN", "sauvegardes", "restore", obj=backup, label=f"Restauration {mod.name} · {n} élément(s)",
+    emit("ADMIN", "sauvegardes", "restore", obj=backup, label=f"Restauration {mod.display_name} · {n} élément(s)",
          company=company, user=user)
     from apps.core.services.notifications import notify_admins
-    notify_admins(company, "MODULE_RESTORED", f"{mod.name} restauré",
+    notify_admins(company, "MODULE_RESTORED", f"{mod.display_name} restauré",
                   f"Données ramenées au {timezone.localtime(backup.started_at):%d/%m/%Y %H:%M}.")
     return n
 
@@ -311,7 +311,7 @@ def recompute_storage(company):
             InstalledModule.objects.filter(pk=m.pk).update(storage_used_bytes=used)
             if m.quota_alert_mb and used > m.quota_alert_mb * 1048576 >= m.storage_used_bytes:
                 from apps.core.services.notifications import notify_admins
-                notify_admins(company, "QUOTA_ALERT", f"Quota d'alerte dépassé · {m.name}",
+                notify_admins(company, "QUOTA_ALERT", f"Quota d'alerte dépassé · {m.display_name}",
                               f"{used / 1048576:.1f} Mo utilisés (alerte {m.quota_alert_mb} Mo).")
 
 

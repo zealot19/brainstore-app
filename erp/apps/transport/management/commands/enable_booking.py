@@ -1,4 +1,4 @@
-"""Installe le module G-Booking (code livré avec l'application) pour chaque société :
+"""Installe le module Transvia (code livré avec l'application) pour chaque société :
 catalogue des droits, module installé, droits du profil ADMINISTRATEUR, données
 de référence système. Idempotent."""
 from django.core.management.base import BaseCommand
@@ -9,7 +9,7 @@ from apps.core.models import Company
 
 
 class Command(BaseCommand):
-    help = "Active le module G-Booking (transport) sur la base existante."
+    help = "Active le module Transvia (transport) sur la base existante."
 
     def handle(self, *a, **o):
         from apps.iam.models import Profile, User
@@ -38,4 +38,4 @@ class Command(BaseCommand):
                     tree["privileges"].update(add["privileges"])
                     save_profile_tree(p, tree, admin)
                 seed_company(company)
-            self.stdout.write(self.style.SUCCESS(f"G-Booking actif pour {company} ({'installé' if created else 'mis à jour'})."))
+            self.stdout.write(self.style.SUCCESS(f"Transvia actif pour {company} ({'installé' if created else 'mis à jour'})."))

@@ -6,7 +6,7 @@
   <label class="search">{% ic "search" %}<input id="q" name="q" placeholder="Rechercher" value="{{ g.q }}" aria-label="Rechercher" autocomplete="off"></label>
   <div class="seg">{% for v, l in "|Tout,SUCCESS|Succès,ERROR|Erreur"|split_pairs %}<button type="button" class="{% if g.st|default:'' == v %}on{% endif %}" data-soft-href="?{% for k, x in params.items %}{% if k != 'st' %}{{ k }}={{ x|urlencode }}&{% endif %}{% endfor %}st={{ v }}">{{ l }}</button>{% endfor %}</div>
   {% if g.st %}<input type="hidden" name="st" value="{{ g.st }}">{% endif %}
-  <select class="in" name="mod" data-nav-select style="height:34px;width:auto" aria-label="Module"><option value="">Tous les modules</option>{% for m in modules %}<option value="{{ m.code }}" {% if g.mod == m.code %}selected{% endif %}>{{ m.name }}</option>{% endfor %}</select>
+  <select class="in" name="mod" data-nav-select style="height:34px;width:auto" aria-label="Module"><option value="">Tous les modules</option>{% for m in modules %}<option value="{{ m.code }}" {% if g.mod == m.code %}selected{% endif %}>{{ m.display_name }}</option>{% endfor %}</select>
   <select class="in" name="user" data-nav-select style="height:34px;width:auto" aria-label="Utilisateur"><option value="">Tous les utilisateurs</option>{% for u in users %}<option value="{{ u.username }}" {% if g.user == u.username %}selected{% endif %}>{{ u.username }}</option>{% endfor %}</select>
   <input class="in" type="date" name="from" value="{{ g.from }}" data-nav-select style="height:34px;width:auto" aria-label="Du">
   <input class="in" type="date" name="to" value="{{ g.to }}" data-nav-select style="height:34px;width:auto" aria-label="Au">

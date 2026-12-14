@@ -1,4 +1,4 @@
-"""G-Business — écrans de référentiels et de stock : partenaires, commerciaux, banques et caisses, catalogue,
+"""Mercantis — écrans de référentiels et de stock : partenaires, commerciaux, banques et caisses, catalogue,
 magasins, inventaire, mouvements, natures et opérations diverses."""
 from datetime import date
 from decimal import Decimal
@@ -29,7 +29,7 @@ def qfmt(v):
 
 
 class BizScreen(CrudScreen):
-    """Écran G-Business : privilèges BUSINESS.<fonction>.*, chaque écriture tracée."""
+    """Écran Mercantis : privilèges BUSINESS.<fonction>.*, chaque écriture tracée."""
     module = "BUSINESS"
     code_field = None
     numbering_key = None
@@ -224,7 +224,7 @@ class SalesRepScreen(BizScreen):
         return (False, "Commercial rattaché à des clients") if o.customers.exists() else (True, "")
 
 
-# ─── Trésorerie (partagée avec G-Booking et G-HR) ───────────────────────────
+# ─── Trésorerie (partagée avec Transvia et Talencia) ───────────────────────────
 class TreasuryScreen(BizScreen):
     model = Treasury
     code_field, upper_fields = "code", ()
@@ -456,7 +456,7 @@ class ArticleScreen(BizScreen):
 
     def can_delete(self, o):
         if o.is_system:
-            return False, "Article système (recettes G-Booking)"
+            return False, "Article système (recettes Transvia)"
         if o.lines.exists() or o.lots.exists():
             return False, "Article utilisé : désactivez-le"
         return True, ""

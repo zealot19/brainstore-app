@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import path, reverse
 
 from apps.core.errors import BusinessError
+from apps.core.module_names import MODULE_LABELS, module_label
 from apps.dataio import services as io
 from apps.dataio import targets
 from apps.dataio.forms import RoutineForm
@@ -18,12 +19,11 @@ class RoutineScreen(CrudScreen):
     model, form_class = ImportRoutine, RoutineForm
     status_field = None
     filter_field = "module_code"
-    filter_values = [("ADMIN", "Administration"), ("HRPAYROLL", "G-HR"), ("BOOKING", "G-Booking"),
-                     ("BUSINESS", "G-Business"), ("ACCOUNTING", "G-Accounting")]
+    filter_values = list(MODULE_LABELS.items())
     search_fields = ["label", "main_table", "headers"]
     steps = [("Routine", ["module_code", "label", "main_table", "parent_tables", "child_tables"]),
              ("Correspondance", ["headers", "fields_map", "defaults"])]
-    columns = [Col("module_code", "Module", sort="module_code"), Col("label", "Libellé", sort="label"),
+    columns = [Col("module_code", "Module", sort="module_code", value=lambda o: module_label(o.module_code)), Col("label", "Libellé", sort="label"),
                Col("main_table", "Table principale", sort="main_table", value=lambda o: targets.table_label(o.main_table)),
                Col("n_cols", "Colonnes", "num", value=lambda o: len(o.header_list)),
                Col("last_run_at", "Dernière exécution", "date", sort="last_run_at")]

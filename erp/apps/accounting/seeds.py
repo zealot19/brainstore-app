@@ -231,9 +231,9 @@ CHART = """1|Comptes de ressources durables
 JOURNALS = [  # code, libellé, imputation, comptes de contrepartie, type
     ("AN", "À-nouveaux", "AUTOMATIC", "", Journal.OPENING), ("CLO", "Clôture", "AUTOMATIC", "", Journal.CLOSING),
     ("ACH", "Achats", "MANUAL", "40", Journal.GENERAL), ("VTE", "Ventes et prestations", "AUTOMATIC", "41,70", Journal.GENERAL),
-    ("BKG", "Recettes G-Booking", "AUTOMATIC", "", Journal.GENERAL), ("BQ", "Banque", "MANUAL", "52", Journal.GENERAL),
+    ("BKG", "Recettes Transvia", "AUTOMATIC", "", Journal.GENERAL), ("BQ", "Banque", "MANUAL", "52", Journal.GENERAL),
     ("MM", "Mobile Money", "MANUAL", "55", Journal.GENERAL), ("CAI", "Caisse", "MANUAL", "57", Journal.GENERAL),
-    ("PAIE", "Salaires (G-HR & Payroll)", "AUTOMATIC", "42,43,44,66", Journal.GENERAL),
+    ("PAIE", "Salaires (Talencia · RH & Paie)", "AUTOMATIC", "42,43,44,66", Journal.GENERAL),
     ("OD", "Opérations diverses", "MANUAL", "", Journal.GENERAL)]
 
 TEMPLATES = [  # code, libellé, groupe, édition, journal, pièces, description, lignes (sens, obligatoire, comptes, libellé)

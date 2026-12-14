@@ -20,6 +20,7 @@ from django.utils import timezone
 from apps.audit.services import emit
 from apps.core.crypto import encrypt
 from apps.core.errors import BusinessError
+from apps.core.module_names import module_label
 from apps.iam.services.privileges import invalidate
 from apps.plateforme.models import Backup, InstalledModule, ModuleUpdateJob
 from apps.plateforme.services import backups, catalogue, licences
@@ -163,7 +164,7 @@ def install_package(company, uploaded, user):
         with transaction.atomic():
             catalogue.sync_catalog(man)
             mod = current or InstalledModule(company=company, code=code)
-            mod.name, mod.semver, mod.manifest = man["name"], man["version"], man
+            mod.name, mod.semver, mod.manifest = module_label(code, man["name"]), man["version"], man
             mod.is_system = bool(man.get("system"))
             mod.status = InstalledModule.ACTIVE
             if current:
@@ -185,7 +186,7 @@ def install_package(company, uploaded, user):
     job.status, job.finished_at = ModuleUpdateJob.DONE, timezone.now()
     job.save()
     emit("ADMIN", "modules", "update", obj=mod, company=company, user=user,
-         label=f"{mod.name} {'mis à jour en' if current else 'installé'} {mod.semver}")
+         label=f"{mod.display_name} {'mis à jour en' if current else 'installé'} {mod.semver}")
     return job, mod
 
 
@@ -221,7 +222,7 @@ def renew_licence(mod: InstalledModule, key, user=None):
         mod.status = InstalledModule.ACTIVE
     mod.save()
     invalidate(mod.company_id)
-    emit("ADMIN", "modules", "attrib", obj=mod, label=f"Licence {mod.name} renouvelée", user=user,
+    emit("ADMIN", "modules", "attrib", obj=mod, label=f"Licence {mod.display_name} renouvelée", user=user,
          params={"expires_on": str(info["expires_on"] or "permanente")})
     return info
 
@@ -232,13 +233,13 @@ def configure(mod: InstalledModule, data_every, files_every, quota_max, quota_al
     mod.backup_data_every, mod.backup_files_every = data_every, files_every
     mod.quota_max_mb, mod.quota_alert_mb = quota_max, quota_alert
     mod.save()
-    emit("ADMIN", "modules", "update", obj=mod, label=f"Configuration de sauvegarde · {mod.name}", user=user)
+    emit("ADMIN", "modules", "update", obj=mod, label=f"Configuration de sauvegarde · {mod.display_name}", user=user)
 
 
 def uninstall(mod: InstalledModule, confirm_name, user=None):
     if mod.is_system or mod.code == "ADMIN":
         raise BusinessError("SYSTEM_MODULE")
-    if (confirm_name or "").strip() != mod.name:
+    if (confirm_name or "").strip() != mod.display_name:
         raise BusinessError("CONFIRM_NAME")
     recent = Backup.objects.filter(company=mod.company, module_code=mod.code, status=Backup.DONE,
                                    started_at__gte=timezone.now() - timedelta(hours=24)).exists()
@@ -250,7 +251,7 @@ def uninstall(mod: InstalledModule, confirm_name, user=None):
         # The catalogue is shared. Effective permissions already exclude this
         # company's uninstalled module without disabling other companies.
     invalidate(mod.company_id)
-    emit("ADMIN", "modules", "update", obj=mod, label=f"{mod.name} désinstallé (données archivées)", user=user)
+    emit("ADMIN", "modules", "update", obj=mod, label=f"{mod.display_name} désinstallé (données archivées)", user=user)
 
 
 def licence_and_quota_check(company):
@@ -265,6 +266,6 @@ def licence_and_quota_check(company):
             m.status = InstalledModule.READ_ONLY
             m.save(update_fields=["status"])
             invalidate(company.pk)
-            notify_admins(company, "LICENCE_EXPIRY", f"Licence {m.name} expirée : module en lecture seule")
+            notify_admins(company, "LICENCE_EXPIRY", f"Licence {m.display_name} expirée : module en lecture seule")
         elif 0 <= days <= 30:
-            notify_admins(company, "LICENCE_EXPIRY", f"Licence {m.name} : {days} jour(s) restant(s)")
+            notify_admins(company, "LICENCE_EXPIRY", f"Licence {m.display_name} : {days} jour(s) restant(s)")

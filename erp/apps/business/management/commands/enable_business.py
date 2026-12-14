@@ -1,4 +1,4 @@
-"""Installe le module G-Business (code livré avec l'application) pour chaque société : catalogue des droits,
+"""Installe le module Mercantis (code livré avec l'application) pour chaque société : catalogue des droits,
 module installé, droits du profil ADMINISTRATEUR, données de référence. Idempotent."""
 from django.core.management.base import BaseCommand
 from django.db import transaction
@@ -8,7 +8,7 @@ from apps.core.models import Company
 
 
 class Command(BaseCommand):
-    help = "Active le module G-Business sur la base existante."
+    help = "Active le module Mercantis sur la base existante."
 
     def handle(self, *a, **o):
         from apps.iam.models import Profile, User
@@ -37,4 +37,4 @@ class Command(BaseCommand):
                     tree["privileges"].update(add["privileges"])
                     save_profile_tree(p, tree, admin)
                 seed_company(company)
-            self.stdout.write(self.style.SUCCESS(f"G-Business actif pour {company} ({'installé' if created else 'mis à jour'})."))
+            self.stdout.write(self.style.SUCCESS(f"Mercantis actif pour {company} ({'installé' if created else 'mis à jour'})."))

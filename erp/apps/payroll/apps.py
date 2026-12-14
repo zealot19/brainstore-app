@@ -5,4 +5,4 @@ class PayrollConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "apps.payroll"
     label = "payroll"
-    verbose_name = "G-Payroll · Paie"
+    verbose_name = "Talencia · Paie"

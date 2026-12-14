@@ -194,7 +194,7 @@ SETTINGS_SECTIONS = [
     ("Fidélité", "", ["loyalty_enabled", "points_one_way", "points_return", "points_for_gift", "gift_label"]),
     ("Archivage", "Au-delà du délai, les éléments terminés quittent les listes (« Archives »).",
      ["archiving_enabled", "archive_days_trip", "archive_days_ticket", "archive_days_baggage", "archive_days_parcel"]),
-    ("Comptes comptables (G-Accounting)", "", ["gl_ticket", "gl_baggage", "gl_parcel", "gl_third_party", "gl_commission",
+    ("Comptes comptables (Equilibra)", "", ["gl_ticket", "gl_baggage", "gl_parcel", "gl_third_party", "gl_commission",
                                               "gl_retention", "gl_surplus", "gl_shortage"]),
     ("Caisse", "Au-delà des seuils, une demande d'explication est créée à la fermeture.",
      ["label_session_open", "label_session_close", "surplus_tolerance", "shortage_tolerance", "explanation_due_hours",

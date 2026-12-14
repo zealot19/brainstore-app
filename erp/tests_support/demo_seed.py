@@ -99,7 +99,7 @@ class Command(BaseCommand):
             man = manifests.get(m["code"])
             sync_catalog(man)
             InstalledModule.objects.create(
-                company=company, code=m["code"], name=m["nom"], semver=m["version"], installed_at=aware(m["install"]),
+                company=company, code=m["code"], name=man["name"], semver=m["version"], installed_at=aware(m["install"]),
                 upgraded_at=aware(m["maj"]), is_system=bool(m.get("system")),
                 licence_expires_on=date.fromisoformat(m["licence"]) if m["licence"] else None,
                 backup_data_every=FREQ.get(m["saveData"], "1W"), backup_files_every=FREQ.get(m["saveFiles"], "1M"),

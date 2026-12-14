@@ -14,7 +14,7 @@ class BackupForm(UiForm):
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
-        self.fields["module_code"].choices = [(m.code, m.name) for m in InstalledModule.objects.filter(
+        self.fields["module_code"].choices = [(m.code, m.display_name) for m in InstalledModule.objects.filter(
             company=self.company).exclude(status=InstalledModule.UNINSTALLED)]
 
 

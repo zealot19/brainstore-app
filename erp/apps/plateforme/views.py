@@ -94,7 +94,7 @@ def module_uninstall(request, code):
         modsvc.uninstall(mod, request.POST.get("note", ""), request.user)
     except BusinessError as e:
         return fail(request, e.message)
-    return done(request, reverse("plateforme:modules"), f"{mod.name} désinstallé", "trash")
+    return done(request, reverse("plateforme:modules"), f"{mod.display_name} désinstallé", "trash")
 
 
 @require_priv("ADMIN.modules.read")

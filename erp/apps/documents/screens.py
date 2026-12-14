@@ -7,6 +7,7 @@ from django.shortcuts import render
 from django.urls import path, reverse
 
 from apps.core.errors import BusinessError
+from apps.core.module_names import MODULE_LABELS, module_label
 from apps.documents import services as tpl_svc
 from apps.documents.forms import TemplateForm
 from apps.documents.models import DocumentTemplate
@@ -19,13 +20,12 @@ class TemplateScreen(CrudScreen):
     model, form_class = DocumentTemplate, TemplateForm
     status_field = None
     filter_field = "module_code"
-    filter_values = [("ADMIN", "Administration"), ("HRPAYROLL", "G-HR"), ("BOOKING", "G-Booking"),
-                     ("BUSINESS", "G-Business"), ("ACCOUNTING", "G-Accounting")]
+    filter_values = list(MODULE_LABELS.items())
     search_fields = ["label", "doc_type", "module_code", "source"]
     steps = [("Document", ["branch", "module_code", "doc_type", "label", "copied_from"]),
              ("Mise en page", ["header_template", "footer_template", "params", "width_px", "height_px"]),
              ("Accès", ["users", "is_active"])]
-    columns = [Col("doc_type", "Type", "code", sort="doc_type"), Col("module_code", "Module", sort="module_code"),
+    columns = [Col("doc_type", "Type", "code", sort="doc_type"), Col("module_code", "Module", sort="module_code", value=lambda o: module_label(o.module_code)),
                Col("label", "Libellé", "wrap", sort="label"),
                Col("dim", "Dimensions (px)", value=lambda o: f"{o.width_px} × {o.height_px}"),
                Col("branch", "Agence", value=lambda o: o.branch.name if o.branch else "Toutes")]

@@ -11,6 +11,8 @@ import re
 import unicodedata
 from pathlib import Path
 
+from apps.core.module_names import MODULE_LABELS
+
 GEN = [("read", "Consulter", True), ("create", "Créer", False), ("edit", "Modifier", False),
        ("delete", "Supprimer", False), ("export", "Exporter", False), ("print", "Imprimer", False)]
 
@@ -21,7 +23,7 @@ def _f(code, label, privs, menu=""):
 
 
 ADMIN = {
-    "code": "ADMIN", "name": "Administration", "version": "2.0.5", "system": True, "requires": {},
+    "code": "ADMIN", "name": MODULE_LABELS["ADMIN"], "version": "2.0.5", "system": True, "requires": {},
     "functions": [
         _f("parametrage", "Paramétrage", GEN[:3], "Configuration"),
         _f("devises", "Devises", GEN, "Configuration"),
@@ -88,10 +90,10 @@ def privilege_code(label):
 
 
 _OTHER = {
-    "ACCOUNTING": ("G-Accounting", "1.0.6", ["JOURNAL", "BALANCE", "GRANDLIVRE"]),
-    "HRPAYROLL": ("G-HR & Payroll", "2.0.5", ["BULLETIN", "PAYMENT", "CONTRAT", "ATTESTATION", "ORDREMISSION"]),
-    "BUSINESS": ("G-Business", "2.0.5", ["FACTURE", "DEVIS", "BONLIVRAISON", "RECU"]),
-    "BOOKING": ("G-Booking", "2.0.4", ["BUSCOLFISC", "BUSLISTECOLISAGE", "BUSLISTESESSION", "BUSTRATRESOR",
+    "ACCOUNTING": (MODULE_LABELS["ACCOUNTING"], "1.0.6", ["JOURNAL", "BALANCE", "GRANDLIVRE"]),
+    "HRPAYROLL": (MODULE_LABELS["HRPAYROLL"], "2.0.5", ["BULLETIN", "PAYMENT", "CONTRAT", "ATTESTATION", "ORDREMISSION"]),
+    "BUSINESS": (MODULE_LABELS["BUSINESS"], "2.0.5", ["FACTURE", "DEVIS", "BONLIVRAISON", "RECU"]),
+    "BOOKING": (MODULE_LABELS["BOOKING"], "2.0.4", ["BUSCOLFISC", "BUSLISTECOLISAGE", "BUSLISTESESSION", "BUSTRATRESOR",
                                        "BUSCTRLVOY", "BUSBAGTCK", "BUSMANIFEST", "BUSRESFISC", "BUSALLTRESOR",
                                        "BUSRESTCK", "BUSANALYSE"]),
 }

@@ -37,7 +37,7 @@ class Treasury(BaseModel):
     active = models.BooleanField("Active", default=True)
     managers = models.ManyToManyField(settings.AUTH_USER_MODEL, blank=True, related_name="managed_treasuries",
                                       verbose_name="Gestionnaires")
-    # ── G-Business : usages, coordonnées bancaires, solde d'ouverture, caisse fermée
+    # ── Mercantis : usages, coordonnées bancaires, solde d'ouverture, caisse fermée
     account_type = models.CharField("Type de compte", max_length=8, default="CURRENT",
                                     choices=[("CURRENT", "Courant"), ("SAVINGS", "Épargne")])
     currency = models.CharField("Devise", max_length=3, default="XAF")
@@ -143,7 +143,7 @@ class Operation(BaseModel):
               ("BUSINESS", "Gestion commerciale")]
     SOURCES = [("MANUAL", "Saisie"), ("ROAD_FEE_AUTO", "Frais de route automatiques"), ("REFUND", "Remboursement"),
                ("CASH_GAP", "Écart de caisse"), ("SESSION_TRANSFER", "Fermeture de caisse"), ("REVERSAL", "Contre-passation"),
-               ("PAYROLL", "Paiement G-HR"), ("BUSINESS", "G-Business")]
+               ("PAYROLL", "Paiement Talencia"), ("BUSINESS", "Mercantis")]
     DRAFT, VALIDATED, INVALIDATED = "DRAFT", "VALIDATED", "INVALIDATED"
     number = models.CharField("Pièce", max_length=20, blank=True)
     kind = models.CharField("Nature", max_length=8, choices=KINDS, default=EXPENSE)

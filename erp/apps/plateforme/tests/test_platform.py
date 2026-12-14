@@ -39,7 +39,8 @@ def test_renew_licence_view(admin_client):
 
 def test_signed_package_update_and_bad_signature(admin_client, seeded):
     priv = modules.ensure_dev_keys()
-    man = dict(manifests.get("BOOKING"), version="2.0.5")
+    # A valid older publisher package keeps its signed payload and receives the current display name.
+    man = dict(manifests.get("BOOKING"), version="2.0.5", name="G-Booking")
     man["functions"] = man["functions"] + [{"code": "fidelite", "label": "Fidélité", "privileges": [
         {"code": "read", "label": "Consulter", "is_read": True}]}]
     pkg = modules.build_package(man, priv)
@@ -47,6 +48,7 @@ def test_signed_package_update_and_bad_signature(admin_client, seeded):
     assert r.status_code == 200 and "mis à jour" in r.content.decode()
     m = InstalledModule.objects.get(code="BOOKING")
     assert m.semver == "2.0.5" and m.status == "ACTIVE"
+    assert m.name == "Transvia · Transport" and m.manifest["name"] == "G-Booking"
     assert Backup.objects.filter(module_code="BOOKING", origin="PRE_UPDATE", status="DONE").exists()
     from apps.iam.models import User
     assert User.objects.get(username="admin").has_priv("BOOKING.fidelite.read")
@@ -65,7 +67,7 @@ def test_backup_restore_roundtrip(admin_client, seeded):
     Branch.objects.create(company=seeded, code="NEW", name="Nouvelle", city="Kribi")
     r = admin_client.post(f"/securite/sauvegardes/{b.pk}/restaurer/", {"note": "Mauvais nom"}, **H)
     assert r.status_code == 400
-    r = admin_client.post(f"/securite/sauvegardes/{b.pk}/restaurer/", {"note": "Administration"}, **H)
+    r = admin_client.post(f"/securite/sauvegardes/{b.pk}/restaurer/", {"note": "Pilotis · Administration"}, **H)
     assert r.status_code == 200, r.content
     assert Branch.objects.get(code="BAF").name == "Bafoussam"
     assert not Branch.objects.filter(code="NEW").exists()  # supprimée logiquement
@@ -89,10 +91,10 @@ def test_last_backup_not_deletable_and_uninstall_rules(seeded):
     assert e.value.code == "SYSTEM_MODULE"
     acc = InstalledModule.objects.get(code="ACCOUNTING")
     with pytest.raises(BusinessError) as e:
-        modules.uninstall(acc, "G-Accounting")
+        modules.uninstall(acc, acc.display_name)
     assert e.value.code == "BACKUP_REQUIRED"
     backups.run_backup(seeded, "ACCOUNTING")
-    modules.uninstall(acc, "G-Accounting")
+    modules.uninstall(acc, acc.display_name)
     assert InstalledModule.objects.get(code="ACCOUNTING").status == "UNINSTALLED"
 
 

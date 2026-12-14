@@ -1,5 +1,5 @@
 {% load ui %}<form class="sheet wide" role="dialog" aria-modal="true" method="post" enctype="multipart/form-data" data-ajax novalidate action="{% if step == 1 %}{% url 'sec-import-export-import' r.pk %}{% elif job %}{% url 'sec-import-export-job' job.pk %}{% endif %}">{% csrf_token %}
-<div class="sh-h"><div class="h"><div class="eyebrow">Import · {{ r.module_code }}</div><h2 class="sh-t">{{ r.label }}</h2><div class="sh-s">Table <code class="code">{{ r.main_table }}</code> · {{ r.header_list|length }} colonnes</div></div><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
+<div class="sh-h"><div class="h"><div class="eyebrow">Import · {{ r.module_code|module_name }}</div><h2 class="sh-t">{{ r.label }}</h2><div class="sh-s">Table <code class="code">{{ r.main_table }}</code> · {{ r.header_list|length }} colonnes</div></div><button type="button" class="icon-btn" data-close aria-label="Fermer">{% ic "x" %}</button></div>
 <div class="steps"><div class="{% if step > 1 %}done{% else %}on{% endif %}"><i></i><span>Fichier</span></div><div class="{% if step > 2 %}done{% elif step == 2 %}on{% endif %}"><i></i><span>Contrôle</span></div><div class="{% if step == 3 %}on{% endif %}"><i></i><span>Résultat</span></div></div>
 <div class="sh-b">
 {% if err %}<div class="banner">{% ic "x" %}<span>{{ err }}</span></div>{% endif %}

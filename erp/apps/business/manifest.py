@@ -1,5 +1,7 @@
 """Manifeste G-Business : catalogue des fonctions et privilèges (§16). Les codes de fonction reprennent ceux de
 la version 2.0.5 (clients, fournisseurs, articles, ventes, achats, caisses, banques) : les profils existants restent valides."""
+from apps.core.module_names import MODULE_LABELS
+
 from apps.transport.manifest import CRUD, _f, _p
 
 C6 = CRUD + _p(("print", "Imprimer"))
@@ -7,7 +9,7 @@ DOCS = _p(("read", "Consulter"), ("create", "Créer"), ("edit", "Modifier"), ("d
           ("print", "Imprimer"), ("validate", "Valider / livrer / retourner"), ("cancel", "Annuler"), ("convert", "Transformer"),
           ("attach", "Pièces jointes"), ("lock", "Verrouiller"), ("unlock", "Déverrouiller"))
 MANIFEST = {
-    "code": "BUSINESS", "name": "G-Business", "version": "3.0.0", "system": False, "requires": {"ADMIN": ">=2.0.5"},
+    "code": "BUSINESS", "name": MODULE_LABELS["BUSINESS"], "version": "3.0.0", "system": False, "requires": {"ADMIN": ">=2.0.5"},
     "functions": [
         _f("tableau_de_bord", "Tableau de bord", _p(("read", "Consulter")), "Tableau de bord"),
         _f("parametrage", "Paramétrage", _p(("read", "Consulter"), ("edit", "Modifier")), "Paramétrage"),

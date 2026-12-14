@@ -1,4 +1,4 @@
-"""G-Accounting — comptabilité générale SYSCOHADA révisé (spécification §5 à §9).
+"""Equilibra — comptabilité générale SYSCOHADA révisé (spécification §5 à §9).
 
 Une seule comptabilité : chaque écriture est réelle, les états lisent les écritures
 validées (pas de mode « Réel / Fictif / Double », annexe D). Montants entiers en XAF.
@@ -10,6 +10,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from apps.core.models_base import BaseModel
+from apps.core.module_names import MODULE_LABELS
 
 YES_NO = [(True, "Oui"), (False, "Non")]
 
@@ -213,7 +214,8 @@ class EntryTemplateLine(models.Model):
 class ImportBatch(BaseModel):
     """Transaction : lot d'écritures importé d'un autre module (§9.1)."""
     PENDING, VALIDATED, PARTIAL = "PENDING", "VALIDATED", "PARTIAL"
-    MODULES = [("G_BOOKING", "G-Booking"), ("G_HR", "G-HR & Payroll"), ("G_BUSINESS", "G-Business")]
+    MODULES = [("G_BOOKING", MODULE_LABELS["BOOKING"]), ("G_HR", MODULE_LABELS["HRPAYROLL"]),
+               ("G_BUSINESS", MODULE_LABELS["BUSINESS"])]
     number = models.CharField("Numéro", max_length=24)
     module = models.CharField("Module", max_length=10, choices=MODULES)
     kind = models.CharField("Type", max_length=20)

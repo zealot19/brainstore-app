@@ -104,7 +104,7 @@ def catalog_tree():
             "privileges": [{"code": p.code, "label": p.label, "is_read": p.is_read}
                            for p in f.privileges.all() if p.is_active]})
     for m in ModuleCatalog.objects.all():
-        out.append({"code": m.code, "name": m.name, "functions": fns.get(m.code, [])})
+        out.append({"code": m.code, "name": m.display_name, "functions": fns.get(m.code, [])})
     return out
 
 
@@ -204,7 +204,7 @@ def effective_by_function(user):
         for f in FunctionCatalog.objects.filter(module_code=m.code, is_active=True).prefetch_related("privileges"):
             labels = [p.label for p in f.privileges.all() if f"{m.code}.{f.code}.{p.code}" in codes]
             if labels:
-                rows.append((m.name, f.label, labels))
+                rows.append((m.display_name, f.label, labels))
     return rows
 
 

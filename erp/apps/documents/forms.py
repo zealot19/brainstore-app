@@ -29,7 +29,7 @@ class TemplateForm(UiForm):
         super().__init__(*a, **kw)
         c = self.company
         mods = InstalledModule.objects.filter(company=c).exclude(status=InstalledModule.UNINSTALLED)
-        self.fields["module_code"].choices = [(m.code, m.name) for m in mods]
+        self.fields["module_code"].choices = [(m.code, m.display_name) for m in mods]
         cur = self.data.get("module_code") or self.initial.get("module_code") or self.instance.module_code or "ADMIN"
         self.fields["doc_type"].choices = [(t, t) for t in doc_types_for(cur)]
         # Tous les types, regroupés : le JS restreint selon le module choisi

@@ -1,4 +1,4 @@
-"""G-Booking — configuration : paramétrage de la gare, stations, plans des bus,
+"""Transvia — configuration : paramétrage de la gare, stations, plans des bus,
 catégories, natures et types de colis, types d'opération, trajets et tarifs."""
 import re
 import uuid
@@ -91,7 +91,7 @@ class Settings(models.Model):
     version = models.PositiveIntegerField(default=1)
 
     class Meta:
-        verbose_name = "Paramétrage G-Booking"
+        verbose_name = "Paramétrage Transvia"
 
 
 class Station(BaseModel):
