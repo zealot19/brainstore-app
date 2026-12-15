@@ -646,10 +646,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Exercice courant *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Devise de tenue *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Exercice courant** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Devise de tenue** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -675,13 +675,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Format n° opération *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° opération *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° opération** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° opération** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **Dernier n° opération** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Format n° transaction *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° transaction *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° transaction** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° transaction** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -714,7 +714,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Valider automatiquement les écritures importées** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Pièce jointe obligatoire pour valider** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -740,14 +740,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Résultat : bénéfice *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Résultat : perte *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Report à nouveau créditeur *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Report à nouveau débiteur *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Journal des à-nouveaux *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Journal de clôture *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Résultat : bénéfice** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Résultat : perte** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Report à nouveau créditeur** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Report à nouveau débiteur** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Journal des à-nouveaux** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Journal de clôture** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -773,9 +773,9 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Seuil d'alerte de trésorerie (XAF) *** | Saisissez le nombre approuvé. |
+| **Seuil d'alerte de trésorerie (XAF)** * | Saisissez le nombre approuvé. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -801,12 +801,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Année *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Date de début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Date de fin *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Régime d'imposition *** | Choisissez : Réel, Simplifié. |
+| **Année** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Date de début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date de fin** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Régime d'imposition** * | Choisissez : Réel, Simplifié. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -832,16 +832,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Numéro de compte *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. Chiffres uniquement ; le compte parent doit exister. |
-| **Intitulé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Numéro de compte** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. Chiffres uniquement ; le compte parent doit exister. |
+| **Intitulé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Solde initial (+ débit, − crédit) *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Reprise de soldes uniquement (premier exercice). |
+| **Solde initial (+ débit, − crédit)** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Reprise de soldes uniquement (premier exercice). |
 | **Description** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Créer une série de sous-comptes** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Nombre à créer** | Saisissez le nombre approuvé. Minimum : 1. Visible lorsque Créer une série de sous-comptes = on. |
 | **Numéro de début** | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. Ex. 4011 + 001 → 4011001, 4011002… Visible lorsque Créer une série de sous-comptes = on. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -867,17 +867,17 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Imputation *** | Choisissez : Manuel, Automatique. Automatique : alimenté par les imports des autres modules. |
+| **Imputation** * | Choisissez : Manuel, Automatique. Automatique : alimenté par les imports des autres modules. |
 | **Comptes de contrepartie** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Préfixes séparés par des virgules (ex. 5211). Vide = tous. |
 | **Format n° de pièce** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille *** | Saisissez le nombre approuvé. Valeur proposée : 4. Minimum : 0. |
+| **Taille** * | Saisissez le nombre approuvé. Valeur proposée : 4. Minimum : 0. |
 | **Gestionnaires** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. Aucun gestionnaire : journal ouvert à tous les comptables. |
 | **Dernier numéro** | Saisissez le nombre approuvé. Minimum : 0. Exercice courant : prochain n° de pièce = dernier + 1. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -904,16 +904,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | Champ | Saisie et contrôle |
 |---|---|
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Type d'édition *** | Choisissez : Édition libre, Édition contrôlée. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Type d'édition** * | Choisissez : Édition libre, Édition contrôlée. |
 | **Groupe** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Journal par défaut** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Pièces justificatives attendues (une par ligne)** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Renseigné : une pièce jointe est exigée pour valider. |
 | **Description** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Gestionnaires (utilisateurs autorisés)** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. Aucun gestionnaire : modèle proposé à tous. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.

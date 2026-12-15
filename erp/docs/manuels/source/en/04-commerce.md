@@ -1856,6 +1856,27 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 **If something goes wrong :** No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters.
 
+## MER-AGED — Prioritize follow-ups with the aged balance
+
+**For :** Finance clerk
+
+**Goal :** Split receivables or payables by age at a selected date.
+
+**Before you start :** You can view partner statistics. Due dates and settlements are entered.
+
+1. Open the Mercantis **Dashboard**, then **Aged balances**.
+2. Enter the review date in **As of**.
+3. Choose **Direction: Trade receivables** or **Trade payables**.
+4. Click **Generate**.
+5. Check **Invoice**, **Partner**, **Due date** and aging bucket: not due, 1–30, 31–60, 61–90 or 90+.
+6. Match the oldest balances to invoices and settlements before follow-up.
+7. If permitted, click **Export (CSV)** to keep the list.
+
+
+**Result :** Balances are grouped by due date. Settlements use the selected cutoff; cancellations and reallocations use their current state.
+
+**If something goes wrong :** For unexpected amounts, check due date, allocations and cancellations. This is not an immutable historical snapshot when reallocations changed after the selected date.
+
 # When needed
 
 ## MER-COUNT — Adjust stock after a physical count
@@ -2677,7 +2698,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 **Goal :** Apply the “Unlock” decision to the correct record and check its audit trace.
 
-**Before you start :** The decision is approved and your profile permits the action. Announced effect: Droit spécifique, tracé.
+**Before you start :** The decision is approved and your profile permits the action. Announced effect: Requires a specific permission and leaves an audit trace.
 
 1. Open **Purchases › Invoices**.
 2. Search for the exact reference of the affected record.
@@ -3018,7 +3039,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 **Goal :** Apply the “Unlock” decision to the correct record and check its audit trace.
 
-**Before you start :** The decision is approved and your profile permits the action. Announced effect: Droit spécifique, tracé.
+**Before you start :** The decision is approved and your profile permits the action. Announced effect: Requires a specific permission and leaves an audit trace.
 
 1. Open **Sales › Invoices**.
 2. Search for the exact reference of the affected record.
@@ -3191,7 +3212,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 **Goal :** Apply the “Unlock” decision to the correct record and check its audit trace.
 
-**Before you start :** The decision is approved and your profile permits the action. Announced effect: Droit spécifique, tracé.
+**Before you start :** The decision is approved and your profile permits the action. Announced effect: Requires a specific permission and leaves an audit trace.
 
 1. Open **Subscriptions › Final invoices**.
 2. Search for the exact reference of the affected record.
@@ -3312,13 +3333,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **VAT (%) *** | Enter the approved number. Minimum: 0. |
-| **Withholding, registered partner (%) *** | Enter the approved number. Minimum: 0. |
-| **Withholding, unregistered partner (%) *** | Enter the approved number. Minimum: 0. |
-| **Excise duty (%) *** | Enter the approved number. Minimum: 0. |
-| **Default payment term (days) *** | Enter the approved number. Minimum: 0. |
+| **VAT (%)** * | Enter the approved number. Minimum: 0. |
+| **Withholding, registered partner (%)** * | Enter the approved number. Minimum: 0. |
+| **Withholding, unregistered partner (%)** * | Enter the approved number. Minimum: 0. |
+| **Excise duty (%)** * | Enter the approved number. Minimum: 0. |
+| **Default payment term (days)** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -3344,13 +3365,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Default customer credit limit (XAF) *** | Enter the approved number. |
+| **Default customer credit limit (XAF)** * | Enter the approved number. |
 | **Allow a sale beyond the limit** | Switch on only when this rule applies; otherwise leave it off. |
 | **Allow negative stock** | Switch on only when this rule applies; otherwise leave it off. |
 | **Stock alerts** | Switch on only when this rule applies; otherwise leave it off. |
-| **Default location *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Default location** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -3386,7 +3407,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Payments** | Use the calendar for the source document date; example: 15/12/2026. |
 | **Miscellaneous operations** | Use the calendar for the source document date; example: 15/12/2026. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -3418,9 +3439,9 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Code** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty (per the Settings). |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Person type *** | Choose : Legal entity, Natural person. |
-| **Credit limit *** | Enter the approved number (XAF). Suggested value: 0. 0 = no ceiling. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Person type** * | Choose : Legal entity, Natural person. |
+| **Credit limit** * | Enter the approved number (XAF). Suggested value: 0. 0 = no ceiling. |
 | **Ledger account** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Phone** | Enter 8 to 15 digits; example: 699000001. |
 | **E-mail** | Enter the work address used; example: aline.nana@amour-mezam.example. |
@@ -3430,9 +3451,9 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Registered in the taxpayer file** | Switch on only when this rule applies; otherwise leave it off. Determines the withholding rate. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Sales rep** | Select the existing record matching your source. |
-| **Payment method *** | Choose : Cash, Cheque, Transfer, Deposit, Mobile Money, Bill of exchange. |
-| **Payment term *** | Enter the approved number (j). Suggested value: 30. Minimum: 0. |
-| **Currency *** | Choose : XAF, USD, EUR, GBP. |
+| **Payment method** * | Choose : Cash, Cheque, Transfer, Deposit, Mobile Money, Bill of exchange. |
+| **Payment term** * | Enter the approved number (j). Suggested value: 30. Minimum: 0. |
+| **Currency** * | Choose : XAF, USD, EUR, GBP. |
 | **Bank** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Account no.** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Delivery method** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
@@ -3442,7 +3463,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Delivery phone** | Enter 8 to 15 digits; example: 699000001. |
 | **Managers** | Select the existing records matching your source; multiple selections are allowed. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3474,8 +3495,8 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Code** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty (per the Settings). |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Person type *** | Choose : Legal entity, Natural person. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Person type** * | Choose : Legal entity, Natural person. |
 | **Ledger account** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Phone** | Enter 8 to 15 digits; example: 699000001. |
 | **E-mail** | Enter the work address used; example: aline.nana@amour-mezam.example. |
@@ -3484,9 +3505,9 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Trade register** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Registered in the taxpayer file** | Switch on only when this rule applies; otherwise leave it off. Determines the withholding rate. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Payment method *** | Choose : Cash, Cheque, Transfer, Deposit, Mobile Money, Bill of exchange. |
-| **Payment term *** | Enter the approved number (j). Suggested value: 30. Minimum: 0. |
-| **Currency *** | Choose : XAF, USD, EUR, GBP. |
+| **Payment method** * | Choose : Cash, Cheque, Transfer, Deposit, Mobile Money, Bill of exchange. |
+| **Payment term** * | Enter the approved number (j). Suggested value: 30. Minimum: 0. |
+| **Currency** * | Choose : XAF, USD, EUR, GBP. |
 | **Bank** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Account no.** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Delivery method** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
@@ -3496,7 +3517,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Delivery phone** | Enter 8 to 15 digits; example: 699000001. |
 | **Managers** | Select the existing records matching your source; multiple selections are allowed. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3524,14 +3545,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Code** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
-| **Name *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Name** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **First name** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Phone** | Enter 8 to 15 digits; example: 699000001. |
 | **E-mail** | Enter the work address used; example: aline.nana@amour-mezam.example. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **User account** | Select the existing record matching your source. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3558,14 +3579,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **Branch** | Select the existing record matching your source. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Type *** | Choose : Bank, Mobile Money. |
-| **Account type *** | Choose : Current, Savings. Shown when Type = Bank. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Type** * | Choose : Bank, Mobile Money. |
+| **Account type** * | Choose : Current, Savings. Shown when Type = Bank. |
 | **Account** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
-| **Opening balance *** | Enter the approved number (XAF). Suggested value: 0. |
-| **Minimum balance *** | Enter the approved number (XAF). Suggested value: 0. |
-| **Currency *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Opening balance** * | Enter the approved number (XAF). Suggested value: 0. |
+| **Minimum balance** * | Enter the approved number (XAF). Suggested value: 0. |
+| **Currency** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Deposits** | Switch on only when this rule applies; otherwise leave it off. |
 | **Sales** | Switch on only when this rule applies; otherwise leave it off. |
 | **Purchases** | Switch on only when this rule applies; otherwise leave it off. |
@@ -3580,7 +3601,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Phone** | Enter 8 to 15 digits; example: 699000001. |
 | **E-mail** | Enter the work address used; example: aline.nana@amour-mezam.example. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3608,18 +3629,18 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Code** | Use a unique code following your numbering scheme; search for a duplicate first. Proposed per the Settings. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Account** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
-| **Opening balance *** | Enter the approved number (XAF). Suggested value: 0. |
-| **Minimum balance *** | Enter the approved number (XAF). Suggested value: 0. |
-| **Currency *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Opening balance** * | Enter the approved number (XAF). Suggested value: 0. |
+| **Minimum balance** * | Enter the approved number (XAF). Suggested value: 0. |
+| **Currency** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Deposits** | Switch on only when this rule applies; otherwise leave it off. |
 | **Sales** | Switch on only when this rule applies; otherwise leave it off. |
 | **Purchases** | Switch on only when this rule applies; otherwise leave it off. |
 | **Miscellaneous operations** | Switch on only when this rule applies; otherwise leave it off. |
 | **Managers** | Select the existing records matching your source; multiple selections are allowed. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3645,10 +3666,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3674,10 +3695,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3703,13 +3724,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Type *** | Choose : Promotion, Clearance sale. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Discount *** | Enter the approved number (%). Minimum: 0. |
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
+| **Type** * | Choose : Promotion, Clearance sale. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Discount** * | Enter the approved number (%). Minimum: 0. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3741,25 +3762,25 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Item type *** | Choose : Goods, Raw material, Product, Service. |
+| **Item type** * | Choose : Goods, Raw material, Product, Service. |
 | **Family** | Select the existing record matching your source. |
 | **Reference** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
 | **Replacement reference** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Symbol** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Unit** | Select the existing record matching your source. |
 | **Dimensions (cm)** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Weight (kg)** | Enter the approved number. Minimum: 0. |
 | **Manufacturer** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Usual supplier** | Select the existing record matching your source. |
 | **Warranty (months)** | Enter the approved number (mois). Minimum: 0. |
-| **Unit purchase price *** | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
-| **Unit sale price *** | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
+| **Unit purchase price** * | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
+| **Unit sale price** * | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
 | **Minimum sale price** | Enter the approved number (XAF). Minimum: 0. |
 | **Maximum sale price** | Enter the approved number (XAF). Minimum: 0. |
 | **Promotion / sale** | Select the existing record matching your source. |
 | **Subject to excise duty** | Switch on only when this rule applies; otherwise leave it off. |
-| **Alert stock *** | Enter the approved number. Suggested value: 0. Minimum: 0. |
+| **Alert stock** * | Enter the approved number. Suggested value: 0. Minimum: 0. |
 | **Perishable** | Switch on only when this rule applies; otherwise leave it off. |
 | **Storage duration (months)** | Enter the approved number (mois). Minimum: 0. Shown when Perishable = on. |
 | **Recurring (subscription)** | Switch on only when this rule applies; otherwise leave it off. |
@@ -3771,7 +3792,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Sales account** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Purchase account** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3797,17 +3818,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Packaging type *** | Choose : Returnable, Non-returnable. |
+| **Packaging type** * | Choose : Returnable, Non-returnable. |
 | **Family** | Select the existing record matching your source. |
 | **Reference** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Unit** | Select the existing record matching your source. |
-| **Unit price (deposit) *** | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
-| **Alert stock *** | Enter the approved number. Suggested value: 0. Minimum: 0. |
+| **Unit price (deposit)** * | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
+| **Alert stock** * | Enter the approved number. Suggested value: 0. Minimum: 0. |
 | **Manufacturer** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Stock account** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3835,12 +3856,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Code** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
-| **Name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Manager** | Select the existing record matching your source. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Managers** | Select the existing records matching your source; multiple selections are allowed. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3866,13 +3887,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Type *** | Choose : Expense, Revenue. |
-| **Group *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Type** * | Choose : Expense, Revenue. |
+| **Group** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Ledger account** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Default amount *** | Enter the approved number (XAF). Suggested value: 0. |
+| **Default amount** * | Enter the approved number (XAF). Suggested value: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3900,16 +3921,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Voucher no.** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
-| **Date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Treasury *** | Select the existing record matching your source. |
+| **Date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Treasury** * | Select the existing record matching your source. |
 | **Expense type** | Select the existing record matching your source. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Amount *** | Enter the approved number (XAF). |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Amount** * | Enter the approved number (XAF). |
 | **VAT** | Choose : 0%, 19.25%. |
-| **Currency *** | Choose : XAF, USD, EUR, GBP. |
+| **Currency** * | Choose : XAF, USD, EUR, GBP. |
 | **Detail** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3937,16 +3958,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Voucher no.** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
-| **Date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Treasury *** | Select the existing record matching your source. |
+| **Date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Treasury** * | Select the existing record matching your source. |
 | **Receipt type** | Select the existing record matching your source. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Amount *** | Enter the approved number (XAF). |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Amount** * | Enter the approved number (XAF). |
 | **VAT** | Choose : 0%, 19.25%. |
-| **Currency *** | Choose : XAF, USD, EUR, GBP. |
+| **Currency** * | Choose : XAF, USD, EUR, GBP. |
 | **Detail** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3974,16 +3995,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Voucher no.** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
-| **Date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Treasury (−) *** | Select the existing record matching your source. |
-| **Treasury (+) *** | Select the existing record matching your source. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Amount *** | Enter the approved number (XAF). |
+| **Date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Treasury (−)** * | Select the existing record matching your source. |
+| **Treasury (+)** * | Select the existing record matching your source. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Amount** * | Enter the approved number (XAF). |
 | **VAT** | Choose : 0%, 19.25%. |
-| **Currency *** | Choose : XAF, USD, EUR, GBP. |
+| **Currency** * | Choose : XAF, USD, EUR, GBP. |
 | **Detail** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -4011,17 +4032,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Voucher no.** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
-| **Date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Customer *** | Select the existing record matching your source. |
+| **Date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Customer** * | Select the existing record matching your source. |
 | **Offset** | Select the existing record matching your source. |
 | **Direction** | Choose : Debit (increases the receivable), Credit (decreases the receivable). |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Amount *** | Enter the approved number (XAF). |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Amount** * | Enter the approved number (XAF). |
 | **VAT** | Choose : 0%, 19.25%. |
-| **Currency *** | Choose : XAF, USD, EUR, GBP. |
+| **Currency** * | Choose : XAF, USD, EUR, GBP. |
 | **Detail** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -4049,17 +4070,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Branch** | Select the existing record matching your source. |
 | **Voucher no.** | Use a unique code following your numbering scheme; search for a duplicate first. Auto if empty. |
-| **Date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Supplier *** | Select the existing record matching your source. |
+| **Date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Supplier** * | Select the existing record matching your source. |
 | **Offset** | Select the existing record matching your source. |
 | **Direction** | Choose : Credit (increases the liability), Debit (decreases the liability). |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Amount *** | Enter the approved number (XAF). |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Amount** * | Enter the approved number (XAF). |
 | **VAT** | Choose : 0%, 19.25%. |
-| **Currency *** | Choose : XAF, USD, EUR, GBP. |
+| **Currency** * | Choose : XAF, USD, EUR, GBP. |
 | **Detail** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.

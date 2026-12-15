@@ -184,6 +184,22 @@
   },
   {
     "guide": "01-prise-en-main",
+    "id": "PERS-DASH",
+    "title": {
+      "fr": "Choisir les priorités du jour à partir des indicateurs",
+      "en": "Choose today’s priorities from the indicators"
+    },
+    "covers": [
+      "tableau-de-bord:review",
+      "bk-dashboard:review",
+      "hr-dashboard:review",
+      "acc-dashboard:review",
+      "biz-dashboard:review"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
     "id": "PERS-R01",
     "title": {
       "fr": "Ajouter une personne à votre carnet d’adresses",
@@ -436,6 +452,18 @@
     },
     "covers": [
       "conf-parametrage:section-5"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-PAPER",
+    "title": {
+      "fr": "Choisir le format papier d’un document",
+      "en": "Choose a document’s paper format"
+    },
+    "covers": [
+      "conf-impression:paper"
     ],
     "authored": true
   },
@@ -1274,6 +1302,42 @@
     },
     "covers": [
       "bk-parametrage:section-8"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-ANNUAL",
+    "title": {
+      "fr": "Comparer l’activité mois par mois sur une année",
+      "en": "Compare monthly activity across a year"
+    },
+    "covers": [
+      "bk-annuel:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-SMS-PROVIDER",
+    "title": {
+      "fr": "Connecter la passerelle SMS approuvée",
+      "en": "Connect the approved SMS gateway"
+    },
+    "covers": [
+      "bk-smscompte:provider"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-SMS-TOPUP",
+    "title": {
+      "fr": "Enregistrer un crédit SMS reçu",
+      "en": "Record received SMS credit"
+    },
+    "covers": [
+      "bk-smscompte:topup"
     ],
     "authored": true
   },
@@ -3058,6 +3122,18 @@
     },
     "covers": [
       "biz-parametrage:section-3"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-AGED",
+    "title": {
+      "fr": "Prioriser les relances avec la balance âgée",
+      "en": "Prioritize follow-ups with the aged balance"
+    },
+    "covers": [
+      "biz-aged:report"
     ],
     "authored": true
   },

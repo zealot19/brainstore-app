@@ -4935,5 +4935,67 @@
     ],
     "fields": [],
     "field_screen": "biz-parametrage-3"
+  },
+  {
+    "id": "MER-AGED",
+    "title": {
+      "fr": "Prioriser les relances avec la balance âgée",
+      "en": "Prioritize follow-ups with the aged balance"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Répartir les créances ou dettes selon leur retard à une date donnée.",
+      "en": "Split receivables or payables by age at a selected date."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter les statistiques partenaires. Les échéances et règlements sont renseignés.",
+      "en": "You can view partner statistics. Due dates and settlements are entered."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Tableau de bord** de Mercantis, puis **Balance âgée**.",
+        "en": "Open the Mercantis **Dashboard**, then **Aged balance**."
+      },
+      {
+        "fr": "Dans **Situation au**, saisissez la date de contrôle.",
+        "en": "Enter the review date in **As of**."
+      },
+      {
+        "fr": "Choisissez **Sens : Créances clients** ou **Dettes fournisseurs**.",
+        "en": "Choose **Direction: Customer receivables** or **Supplier payables**."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez **Facture**, **Tiers**, **Échéance** et la colonne de retard : Non échu, 1–30, 31–60, 61–90 ou 90+.",
+        "en": "Check **Invoice**, **Partner**, **Due date** and aging bucket: not due, 1–30, 31–60, 61–90 or 90+."
+      },
+      {
+        "fr": "Rapprochez les plus anciens soldes de leurs factures et règlements avant relance.",
+        "en": "Match the oldest balances to invoices and settlements before follow-up."
+      },
+      {
+        "fr": "Si vous avez le droit d’export, cliquez sur **Exporter (CSV)** pour conserver cette liste.",
+        "en": "If permitted, click **Export (CSV)** to keep the list."
+      }
+    ],
+    "result": {
+      "fr": "Les soldes sont classés par échéance. Les règlements sont arrêtés à la date choisie ; les annulations et réaffectations utilisent leur état actuel.",
+      "en": "Balances are grouped by due date. Settlements use the selected cutoff; cancellations and reallocations use their current state."
+    },
+    "trouble": {
+      "fr": "Un montant inattendu exige de contrôler échéance, affectations et annulations. Cet état n’est pas une photographie historique immuable si des réaffectations ont changé depuis la date choisie.",
+      "en": "For unexpected amounts, check due date, allocations and cancellations. This is not an immutable historical snapshot when reallocations changed after the selected date."
+    },
+    "covers": [
+      "biz-aged:report"
+    ],
+    "fields": []
   }
 ]

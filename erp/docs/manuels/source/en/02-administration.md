@@ -178,8 +178,8 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 **Before you start :** The correct document type’s editor is open and its properties are available.
 
 1. Open the document type’s HTML editor using [PIL-HTML](#pil-html-choose-an-html-documents-content-and-layout).
-2. Tick the required properties across the groups.
-3. Click **Copier la sélection (N)** and check the count.
+2. Tick the checkboxes for two required properties across the groups.
+3. Click **Copier la sélection (2)**. The number in parentheses follows your selection.
 4. Paste the text where required and preserve expression and loop syntax.
 
 
@@ -678,21 +678,21 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Company name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Company name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Acronym** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Company name *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Company name** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Activity** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Capital (XAF)** | Enter the approved number. Minimum: 0. |
 | **Trade register** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Taxpayer number (NIU)** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Local currency *** | Choose : XAF. |
+| **Local currency** * | Choose : XAF. |
 | **Slogan** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Forme juridique** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Numéro CNPS** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Numéro TVA** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Logo** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -726,9 +726,9 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Code postal** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **City** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Country *** | Choose : Cameroon, Chad, Central African Republic, Gabon, Congo, Equatorial Guinea, Nigeria, France. |
+| **Country** * | Choose : Cameroon, Chad, Central African Republic, Gabon, Congo, Equatorial Guinea, Nigeria, France. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -754,13 +754,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Lock after inactivity (min) *** | Enter the approved number. Minimum: 0. |
-| **Minimum password length *** | Enter an individual password that meets policy; do not reuse a shared password. |
-| **Password expiry (days) *** | Enter an individual password that meets policy; do not reuse a shared password. |
-| **Failures before account lock *** | Enter the approved number. Minimum: 0. |
-| **Concurrent sessions per user *** | Enter the approved number. Minimum: 0. |
+| **Lock after inactivity (min)** * | Enter the approved number. Minimum: 0. |
+| **Minimum password length** * | Enter an individual password that meets policy; do not reuse a shared password. |
+| **Password expiry (days)** * | Enter an individual password that meets policy; do not reuse a shared password. |
+| **Failures before account lock** * | Enter the approved number. Minimum: 0. |
+| **Concurrent sessions per user** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -786,11 +786,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Language of printed documents *** | Choose : Français, English. Invoices, payslips, receipts, tickets and printed reports use this language, regardless of the user's interface language. |
-| **Time zone *** | Choose : Africa/Douala (UTC+1), Africa/Lagos (UTC+1), Africa/Ndjamena (UTC+1), Africa/Abidjan (UTC+0), Europe/Paris. |
-| **Date format *** | Choose : DD/MM/YYYY, YYYY-MM-DD. |
+| **Language of printed documents** * | Choose : Français, English. Invoices, payslips, receipts, tickets and printed reports use this language, regardless of the user's interface language. |
+| **Time zone** * | Choose : Africa/Douala (UTC+1), Africa/Lagos (UTC+1), Africa/Ndjamena (UTC+1), Africa/Abidjan (UTC+0), Europe/Paris. |
+| **Date format** * | Choose : DD/MM/YYYY, YYYY-MM-DD. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -821,12 +821,34 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Site identifier** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Synchronisation token** | Copy the value from the source document or approved setup sheet; do not invent missing data. Encrypted; left empty = unchanged. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
 
 **If something goes wrong :** Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers.
+
+## PIL-PAPER — Choose a document’s paper format
+
+**For :** Authorized administrator
+
+**Goal :** Match a ticket, receipt or report to the paper actually used.
+
+**Before you start :** You can edit document configuration. Have printer-supported dimensions ready and record existing settings.
+
+1. Open **Configuration › Configuration des documents**.
+2. Go to **Formats papier**.
+3. On the required document row, enter **Largeur (mm)**. Enter 80 for an 80 mm roll.
+4. Enter **Hauteur (mm)**; 0 means a thermal roll. A4 portrait uses 210 by 297 mm.
+5. Click **Save**.
+6. Reopen the page to check persisted dimensions.
+7. Open an existing example of the document and check preview/PDF.
+8. Use [PIL-PRINTER](#pil-printer-assign-a-workstation-printer-to-document-types) on the workstation to choose a printer, then check one physical copy.
+
+
+**Result :** The size is saved for that document type. Property arrangement is configured separately in the HTML layout.
+
+**If something goes wrong :** Clipped text: compare paper size, layout margins and printer-driver settings. Do not change amounts to fit. A correct PDF does not guarantee physical printer configuration.
 
 ## PIL-R01 — Add: Currencies
 
@@ -847,12 +869,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Currency name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Symbol / ISO code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Currency name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Symbol / ISO code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
 | **Exchange rate** | Enter the approved number (XAF). Minimum: 0. Value of one unit in local currency. Shown when Local currency = . |
 | **Local currency** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -878,15 +900,15 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Branch acronym *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Branch name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Country *** | Choose : Cameroon, Chad, Central African Republic, Gabon, Congo, Equatorial Guinea, Nigeria, France. |
-| **City *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Branch acronym** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Branch name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Country** * | Choose : Cameroon, Chad, Central African Republic, Gabon, Congo, Equatorial Guinea, Nigeria, France. |
+| **City** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Phone** | Enter 8 to 15 digits; example: 699000001. |
 | **E-mail** | Enter the work address used; example: aline.nana@amour-mezam.example. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -917,19 +939,19 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **Branch** | Select the existing record matching your source. |
-| **Module *** | Choose : Equilibra · Accounting, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Inventory, Talencia · HR & Payroll. |
-| **Document type *** | Choose : HEADER, FOOTER, HTML_USER_RIGHTS. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Module** * | Choose : Equilibra · Accounting, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Inventory, Talencia · HR & Payroll. |
+| **Document type** * | Choose : HEADER, FOOTER, HTML_USER_RIGHTS. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Create from** | Select the existing record matching your source. |
 | **Page header** | Select the existing record matching your source. |
 | **Footer** | Select the existing record matching your source. |
 | **Parameters (key=value;…)** | Copy the value from the source document or approved setup sheet; do not invent missing data. orientation, margins, font, copies… |
-| **Width *** | Enter the approved number (px). Suggested value: 750. Minimum: 0. |
-| **Length *** | Enter the approved number (px). Suggested value: 1060. Minimum: 0. |
+| **Width** * | Enter the approved number (px). Suggested value: 750. Minimum: 0. |
+| **Length** * | Enter the approved number (px). Suggested value: 1060. Minimum: 0. |
 | **Authorised users (empty = all)** | Select the existing records matching your source; multiple selections are allowed. |
 | **Is active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -955,11 +977,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Profile name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Status *** | Choose : Active, Inactive. |
+| **Profile name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Status** * | Choose : Active, Inactive. |
 | **Description** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -987,16 +1009,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Module *** | Choose : Equilibra · Accounting, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Inventory, Talencia · HR & Payroll. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Main table *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Module** * | Choose : Equilibra · Accounting, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Inventory, Talencia · HR & Payroll. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Main table** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Parent tables** | Copy the value from the source document or approved setup sheet; do not invent missing data. Comma-separated; keys resolved by natural code |
 | **Child tables** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **File headers (column order) *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **File headers (column order)** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Column → field mapping** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Default values (table.field=value,…)** | Copy the value from the source document or approved setup sheet; do not invent missing data. Constants, now(), current_user, current_branch |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1024,17 +1046,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Protocol *** | Choose : IMAP, POP. |
-| **Server *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Carriage *** | Enter the approved number. Suggested value: 993. Minimum: 0. IMAP 993 / 143 · POP 995 / 110 |
-| **Certificate *** | Choose : Valid certificate, Certificate not validated, No certificate. |
-| **Server type *** | Choose : SMTP server, Mail function, Sendmail. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Protocol** * | Choose : IMAP, POP. |
+| **Server** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Carriage** * | Enter the approved number. Suggested value: 993. Minimum: 0. IMAP 993 / 143 · POP 995 / 110 |
+| **Certificate** * | Choose : Valid certificate, Certificate not validated, No certificate. |
+| **Server type** * | Choose : SMTP server, Mail function, Sendmail. |
 | **Server** | Copy the value from the source document or approved setup sheet; do not invent missing data. Shown when Server type = SMTP server. |
 | **Carriage** | Enter the approved number. Suggested value: 465. Minimum: 0. 465 (SSL) · 587 (STARTTLS) · 25 Shown when Server type = SMTP server. |
-| **Secure sign-in *** | Choose : Enabled, Deactivated. |
+| **Secure sign-in** * | Choose : Enabled, Deactivated. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1061,13 +1083,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **User** | Select the existing record matching your source. |
-| **Server *** | Select the existing record matching your source. |
-| **E-mail *** | Enter the work address used; example: aline.nana@amour-mezam.example. |
+| **Server** * | Select the existing record matching your source. |
+| **E-mail** * | Enter the work address used; example: aline.nana@amour-mezam.example. |
 | **Username** | Copy the value from the source document or approved setup sheet; do not invent missing data. Default: the e-mail. |
 | **Password** | Enter an individual password that meets policy; do not reuse a shared password. Encrypted; left empty = unchanged. |
 | **System account (automatic sending)** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1093,15 +1115,15 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Module *** | Choose : Equilibra · Accounting, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Inventory, Talencia · HR & Payroll. |
-| **Action (screen / controller) *** | Copy the value from the source document or approved setup sheet; do not invent missing data. e.g. salaries, payments, parcels |
-| **Tracked functions *** | Choose : create, edit, delete, valid, invalid, lock, unlock, attrib, simulation, open, close, update, deliver, cancel, login, restore, suspend, stop. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Status *** | Choose : Active, Inactive. |
-| **Replication *** | Choose : No, Sending, Receipt, Send/Receive. |
+| **Module** * | Choose : Equilibra · Accounting, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Inventory, Talencia · HR & Payroll. |
+| **Action (screen / controller)** * | Copy the value from the source document or approved setup sheet; do not invent missing data. e.g. salaries, payments, parcels |
+| **Tracked functions** * | Choose : create, edit, delete, valid, invalid, lock, unlock, attrib, simulation, open, close, update, deliver, cancel, login, restore, suspend, stop. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Status** * | Choose : Active, Inactive. |
+| **Replication** * | Choose : No, Sending, Receipt, Send/Receive. |
 | **Message template** | Copy the value from the source document or approved setup sheet; do not invent missing data. Variables: {utilisateur} {fonction} {action} {id} {date} |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.

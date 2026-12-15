@@ -607,19 +607,19 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Type *** | Choisissez : Promotion, Rétrogradation, Intérim, Rotation, Reclassement. |
-| **Date d'effet *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Personne** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Type** * | Choisissez : Promotion, Rétrogradation, Intérim, Rotation, Reclassement. |
+| **Date d'effet** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Emploi du temps** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Poste *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Poste** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Grade** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Rémunération *** | Choisissez : Salaire mensuel, Salaire horaire, Salaire journalier, Salaire hebdomadaire, Salaire à la tâche. |
+| **Rémunération** * | Choisissez : Salaire mensuel, Salaire horaire, Salaire journalier, Salaire hebdomadaire, Salaire à la tâche. |
 | **Catégorie** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Nouveau salaire de base *** | Saisissez le nombre approuvé (XAF). |
-| **Taux mensuel *** | Saisissez le nombre approuvé (h). Valeur proposée : 173.33. Minimum : 0. |
+| **Nouveau salaire de base** * | Saisissez le nombre approuvé (XAF). |
+| **Taux mensuel** * | Saisissez le nombre approuvé (h). Valeur proposée : 173.33. Minimum : 0. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La décision est enregistrée et appliquée selon sa date ; un brouillon seul ne suffit pas. Contrôlez le contrat et la prochaine simulation.
@@ -647,15 +647,15 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Type *** | Choisissez : Mutation, Affectation, Détachement. |
-| **Date du transfert *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Personne** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Type** * | Choisissez : Mutation, Affectation, Détachement. |
+| **Date du transfert** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Emploi du temps** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Agence d'arrivée *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Département *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Agence d'arrivée** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Département** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La décision est enregistrée et appliquée selon sa date ; un brouillon seul ne suffit pas. Contrôlez le contrat et la prochaine simulation.
@@ -1439,12 +1439,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Mode d'attribution *** | Choisissez : Automatique, Manuel. |
-| **Format du numéro *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Le bloc {0000} est remplacé par le numéro. |
-| **Taille du numéro *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Dernier numéro attribué *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Mode d'attribution** * | Choisissez : Automatique, Manuel. |
+| **Format du numéro** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Le bloc {0000} est remplacé par le numéro. |
+| **Taille du numéro** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Dernier numéro attribué** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1474,7 +1474,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Date d'immatriculation** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Centre d'enregistrement** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1500,13 +1500,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Premier jour de la période *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Plafond cotisable (XAF) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Premier jour de la période** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Plafond cotisable (XAF)** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **13e mois** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Salaire de base automatique (grille)** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Utiliser la grille salariale** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. Un salaire inférieur au minimum catégoriel est bloquant. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1532,12 +1532,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Jours non ouvrables (%) *** | Saisissez le nombre approuvé. |
-| **Dimanches (%) *** | Saisissez le nombre approuvé. |
-| **Heures de nuit (%) *** | Saisissez le nombre approuvé. |
-| **Plage de nuit *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Jours non ouvrables (%)** * | Saisissez le nombre approuvé. |
+| **Dimanches (%)** * | Saisissez le nombre approuvé. |
+| **Heures de nuit (%)** * | Saisissez le nombre approuvé. |
+| **Plage de nuit** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1563,13 +1563,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Mois de référence *** | Choisissez : Janvier, Février, Mars, Avril, Mai, Juin, Juillet, Août, Septembre, Octobre, Novembre, Décembre. |
-| **Droit au congé (jours / mois) *** | Saisissez le nombre approuvé. |
-| **Début de jouissance (mois) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Allocation (%) *** | Saisissez le nombre approuvé. |
-| **Calcul de l'allocation *** | Choisissez : Moyenne des 12 derniers mois (légal), Salaire actuel. Moyenne de l'assiette SALCONGE des bulletins clôturés ; à défaut d'historique, salaire actuel. |
+| **Mois de référence** * | Choisissez : Janvier, Février, Mars, Avril, Mai, Juin, Juillet, Août, Septembre, Octobre, Novembre, Décembre. |
+| **Droit au congé (jours / mois)** * | Saisissez le nombre approuvé. |
+| **Début de jouissance (mois)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Allocation (%)** * | Saisissez le nombre approuvé. |
+| **Calcul de l'allocation** * | Choisissez : Moyenne des 12 derniers mois (légal), Salaire actuel. Moyenne de l'assiette SALCONGE des bulletins clôturés ; à défaut d'historique, salaire actuel. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1601,7 +1601,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Formations** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Jours non ouvrables** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1627,17 +1627,17 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Fin de contrat (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Fin d'essai (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Anniversaire (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Expiration documents (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Départ en congé (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Départ retraite (mois) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Avancement d'échelon (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Délai avancement d'échelon (ans) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Âge de la retraite (ans) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Fin de contrat (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Fin d'essai (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Anniversaire (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Expiration documents (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Départ en congé (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Départ retraite (mois)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Avancement d'échelon (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Délai avancement d'échelon (ans)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Âge de la retraite (ans)** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1663,12 +1663,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Quotité cessible (part du salaire de base) *** | Saisissez le nombre approuvé. |
-| **Durée maximale d'un stage (mois) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Mise à pied maximale (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Quotité cessible (part du salaire de base)** * | Saisissez le nombre approuvé. |
+| **Durée maximale d'un stage (mois)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Mise à pied maximale (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **Séparation des tâches paie / paiement** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. Celui qui a validé les bulletins d'un mois ne peut pas valider leur paiement. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1695,10 +1695,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | Champ | Saisie et contrôle |
 |---|---|
 | **Département hiérarchique parent** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Nom du département *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Nom du département** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1724,14 +1724,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Catégorie** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Emploi du temps** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Département habituel** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Tâches** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1757,15 +1757,15 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Type *** | Choisissez : Banque, Caisse. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Désignation *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Type** * | Choisissez : Banque, Caisse. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Désignation** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Numéro de compte / RIB** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Visible lorsque Type = Banque. |
-| **Compte comptable (OHADA) *** | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. Classe 52 (banques) ou 57 (caisses). |
+| **Compte comptable (OHADA)** * | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. Classe 52 (banques) ou 57 (caisses). |
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Active** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1791,10 +1791,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Ordre *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Ordre** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1820,12 +1820,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Catégorie *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Salaire minimum *** | Saisissez le nombre approuvé (XAF). |
+| **Catégorie** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Salaire minimum** * | Saisissez le nombre approuvé (XAF). |
 | **Convention** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Ordre d'affichage *** | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. |
+| **Ordre d'affichage** * | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1851,17 +1851,17 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Domiciliation bancaire** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **N° de compte** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Mode de paiement *** | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
+| **Mode de paiement** * | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
 | **Banque** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Virement bancaire/Chèque bancaire. |
 | **Caisse** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Paiement espèce. |
 | **Compte de tiers** | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. |
 | **Adresse** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1887,14 +1887,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Type *** | Choisissez : Permanent, Temporaire. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Type** * | Choisissez : Permanent, Temporaire. |
 | **Nombre de mois** | Saisissez le nombre approuvé. Minimum : 0. Visible lorsque Type = Temporaire. |
-| **Renouvellement *** | Choisissez : Non renouvelable, 1 fois, 2 fois, Illimité. |
+| **Renouvellement** * | Choisissez : Non renouvelable, 1 fois, 2 fois, Illimité. |
 | **Durée maximale cumulée (mois)** | Saisissez le nombre approuvé. Minimum : 0. Visible lorsque Type = Temporaire. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1920,10 +1920,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Compte comptable *** | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Compte comptable** * | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1949,12 +1949,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Plafond** | Saisissez le nombre approuvé (XAF). |
 | **Avantages de salaire inclus** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1980,11 +1980,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Type d'avantage *** | Choisissez : Salaire Base, Heure supplémentaire, Prime, Indemnité, Élément exceptionnel, Avantage en nature. |
-| **Attribution *** | Choisissez : Manuel, Automatique. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Base salaire *** | Choisissez : Mois, Semaine, Jour, Heure, Tâche. |
+| **Type d'avantage** * | Choisissez : Salaire Base, Heure supplémentaire, Prime, Indemnité, Élément exceptionnel, Avantage en nature. |
+| **Attribution** * | Choisissez : Manuel, Automatique. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Base salaire** * | Choisissez : Mois, Semaine, Jour, Heure, Tâche. |
 | **Permanent** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Variable** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Prorata temporis** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. Réduit au prorata des jours payés. |
@@ -1993,10 +1993,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Compte de tiers** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Compte de charge 1** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Compte de charge 2** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Ordre au bulletin *** | Saisissez le nombre approuvé. Valeur proposée : 50. Minimum : 0. |
+| **Ordre au bulletin** * | Saisissez le nombre approuvé. Valeur proposée : 50. Minimum : 0. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2022,25 +2022,25 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Type de retenue *** | Choisissez : Impôt, Taxe, Cotisation sociale, Prêts / avances. |
-| **Attribution *** | Choisissez : Manuel, Automatique. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Type de retenue** * | Choisissez : Impôt, Taxe, Cotisation sociale, Prêts / avances. |
+| **Attribution** * | Choisissez : Manuel, Automatique. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Bénéficiaire** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Base de calcul** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Calculée sur la retenue** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Ex. CAC = 10 % de l'IRPP : base = montant de la retenue IRPP. |
 | **Barème de calcul** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Réglementation** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Taux salarial *** | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. |
-| **Taux patronal *** | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. |
+| **Taux salarial** * | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. |
+| **Taux patronal** * | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. |
 | **Paramètres** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Compte de tiers** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Compte de charge 1** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Compte de charge 2** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Ordre de calcul *** | Saisissez le nombre approuvé. Valeur proposée : 50. Minimum : 0. |
+| **Ordre de calcul** * | Saisissez le nombre approuvé. Valeur proposée : 50. Minimum : 0. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2066,10 +2066,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Nombre de jours *** | Saisissez le nombre approuvé (j). Minimum : 0. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Nombre de jours** * | Saisissez le nombre approuvé (j). Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2095,12 +2095,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Heures normales / semaine *** | Saisissez le nombre approuvé (h). Valeur proposée : 40. Minimum : 0. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Heures normales / semaine** * | Saisissez le nombre approuvé (h). Valeur proposée : 40. Minimum : 0. |
 | **Travail de nuit** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2126,10 +2126,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2155,14 +2155,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Barème** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Paramètres (clé=valeur;…)** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Code source *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Variables : SALBASE, SALBRUT, SALIMP, SALCNPS, CNPS_SAL, ANCIENNETE, ENFANTS, JOURS_PAYES, MOIS, ANNEE, p., bareme(code, x), Math.min/max/floor/ceil/round. |
+| **Code source** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Variables : SALBASE, SALBRUT, SALIMP, SALCNPS, CNPS_SAL, ANCIENNETE, ENFANTS, JOURS_PAYES, MOIS, ANNEE, p., bareme(code, x), Math.min/max/floor/ceil/round. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2190,16 +2190,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne / équipe *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Statut *** | Choisissez : En attente, En cours, Terminé. |
-| **Date début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Date fin *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Rémunération *** | Choisissez : Aucune, Périodique, Forfaitaire. |
-| **Montant *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Visible lorsque Rémunération = Périodique/Forfaitaire. |
-| **Mode de paiement *** | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
+| **Personne / équipe** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Statut** * | Choisissez : En attente, En cours, Terminé. |
+| **Date début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date fin** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Rémunération** * | Choisissez : Aucune, Périodique, Forfaitaire. |
+| **Montant** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Visible lorsque Rémunération = Périodique/Forfaitaire. |
+| **Mode de paiement** * | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
 | **Banque** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Virement bancaire/Chèque bancaire. |
 | **Caisse** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Paiement espèce. |
-| **Type *** | Choisissez : Intérimaire, Consultant, Sous-traitant, Personnel prêté, Personnel détaché. |
+| **Type** * | Choisissez : Intérimaire, Consultant, Sous-traitant, Personnel prêté, Personnel détaché. |
 | **Qualification** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Entreprise** | Sélectionnez l'élément existant correspondant à votre pièce. |
@@ -2208,7 +2208,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Adresse** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Tâches** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2236,16 +2236,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Nom et prénom *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Statut *** | Choisissez : En attente, En cours, Terminé. |
-| **Date début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Date fin *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Gratification *** | Choisissez : Aucune, Périodique, Forfaitaire. |
-| **Montant *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Visible lorsque Gratification = Périodique/Forfaitaire. |
-| **Mode de paiement *** | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
+| **Nom et prénom** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Statut** * | Choisissez : En attente, En cours, Terminé. |
+| **Date début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date fin** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Gratification** * | Choisissez : Aucune, Périodique, Forfaitaire. |
+| **Montant** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Visible lorsque Gratification = Périodique/Forfaitaire. |
+| **Mode de paiement** * | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
 | **Banque** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Virement bancaire/Chèque bancaire. |
 | **Caisse** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Paiement espèce. |
-| **École *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **École** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Diplôme préparé** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Filière** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Spécialité** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
@@ -2255,7 +2255,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Encadreur** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2281,19 +2281,19 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Type de congé *** | Choisissez : Congé annuel, Congé maternité, Congé maladie, Congé accident, Congé formation, Congé sans solde. |
-| **Date début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Date fin *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Personne** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Type de congé** * | Choisissez : Congé annuel, Congé maternité, Congé maladie, Congé accident, Congé formation, Congé sans solde. |
+| **Date début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date fin** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Nb jours** | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. Calculé (jours ouvrables), modifiable. |
 | **Allocation** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Calculée, modifiable. |
-| **Mode de paiement *** | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire, Élément de salaire. |
+| **Mode de paiement** * | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire, Élément de salaire. |
 | **Banque** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Virement bancaire/Chèque bancaire. |
 | **Caisse** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Paiement espèce. |
 | **Mois de paie** | Choisissez : Juin 2027, Mai 2027, Avril 2027, Mars 2027, Février 2027, Janvier 2027, Décembre 2026, Novembre 2026, Octobre 2026, Septembre 2026, Août 2026, Juillet 2026, Juin 2026, Mai 2026, Avril 2026, Mars 2026, Février 2026, Janvier 2026, Décembre 2025. Visible lorsque Mode de paiement = Élément de salaire. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2319,10 +2319,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Personne** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Permission** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Date début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Date fin *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date fin** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Nb jours** | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. |
 | **Imputer sur le congé** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Payée** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
@@ -2330,7 +2330,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Motif** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Repris du libellé de la permission si vide. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2356,14 +2356,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Date de suspension *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Mois de paie *** | Choisissez : Juin 2027, Mai 2027, Avril 2027, Mars 2027, Février 2027, Janvier 2027, Décembre 2026, Novembre 2026, Octobre 2026, Septembre 2026, Août 2026, Juillet 2026, Juin 2026, Mai 2026, Avril 2026, Mars 2026, Février 2026, Janvier 2026, Décembre 2025. |
-| **Nb jours *** | Saisissez le nombre approuvé (j). Minimum : 0. |
-| **Motif *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Personne** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Date de suspension** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Mois de paie** * | Choisissez : Juin 2027, Mai 2027, Avril 2027, Mars 2027, Février 2027, Janvier 2027, Décembre 2026, Novembre 2026, Octobre 2026, Septembre 2026, Août 2026, Juillet 2026, Juin 2026, Mai 2026, Avril 2026, Mars 2026, Février 2026, Janvier 2026, Décembre 2025. |
+| **Nb jours** * | Saisissez le nombre approuvé (j). Minimum : 0. |
+| **Motif** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Plus de détails** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2389,13 +2389,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Date début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Date fin *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Motif *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Date début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date fin** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Motif** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Fête légale** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2421,21 +2421,21 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Personne** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **N° d'ordre** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Auto si vide. |
-| **Date début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Date fin *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Frais de mission *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. |
-| **Mode de paiement *** | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire, Élément de salaire. |
+| **Date début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date fin** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Frais de mission** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. |
+| **Mode de paiement** * | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire, Élément de salaire. |
 | **Banque** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Virement bancaire/Chèque bancaire. |
 | **Caisse** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Paiement espèce. |
 | **Mois de paie** | Choisissez : Juin 2027, Mai 2027, Avril 2027, Mars 2027, Février 2027, Janvier 2027, Décembre 2026, Novembre 2026, Octobre 2026, Septembre 2026, Août 2026, Juillet 2026, Juin 2026, Mai 2026, Avril 2026, Mars 2026, Février 2026, Janvier 2026, Décembre 2025. Visible lorsque Mode de paiement = Élément de salaire. |
 | **Mode de transport** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Lieu de mission *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Motif *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Lieu de mission** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Motif** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2461,19 +2461,19 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Type *** | Choisissez : Formation interne, Formation externe. |
-| **Date début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Date fin *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Frais de formation *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. |
-| **Intitulé de la formation *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Personne** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Type** * | Choisissez : Formation interne, Formation externe. |
+| **Date début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Date fin** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Frais de formation** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. |
+| **Intitulé de la formation** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Formateur** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Contact** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Certificat** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Lieu de formation** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2499,21 +2499,21 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Personne *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Motif *** | Choisissez : Acompte sur salaire, Remboursement crédit, Retenue ration, Retenue loyer. |
+| **Personne** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Motif** * | Choisissez : Acompte sur salaire, Remboursement crédit, Retenue ration, Retenue loyer. |
 | **À reverser** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. Non = don (aucune retenue). |
-| **Date du prêt *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Montant du prêt *** | Saisissez le nombre approuvé (XAF). |
-| **Intérêt (%) *** | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. |
-| **Avance *** | Saisissez le nombre approuvé. Valeur proposée : 0. Déjà remboursé au départ. |
-| **Mode de paiement *** | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
+| **Date du prêt** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Montant du prêt** * | Saisissez le nombre approuvé (XAF). |
+| **Intérêt (%)** * | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. |
+| **Avance** * | Saisissez le nombre approuvé. Valeur proposée : 0. Déjà remboursé au départ. |
+| **Mode de paiement** * | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
 | **Banque** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Virement bancaire/Chèque bancaire. |
 | **Caisse** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Mode de paiement = Paiement espèce. |
-| **Nb mois *** | Choisissez : 1, 2, 3, 4, 5, 6, 8, 10, 12, 18, 24. |
-| **Mois de début *** | Choisissez : Décembre 2027, Novembre 2027, Octobre 2027, Septembre 2027, Août 2027, Juillet 2027, Juin 2027, Mai 2027, Avril 2027, Mars 2027, Février 2027, Janvier 2027, Décembre 2026, Novembre 2026. |
+| **Nb mois** * | Choisissez : 1, 2, 3, 4, 5, 6, 8, 10, 12, 18, 24. |
+| **Mois de début** * | Choisissez : Décembre 2027, Novembre 2027, Octobre 2027, Septembre 2027, Août 2027, Juillet 2027, Juin 2027, Mai 2027, Avril 2027, Mars 2027, Février 2027, Janvier 2027, Décembre 2026, Novembre 2026. |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2539,19 +2539,19 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Type de dépense *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Mode de paiement *** | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
-| **Trésorerie *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Bénéficiaire *** | Choisissez : Personnel, Partenaire, Autre. |
+| **Type de dépense** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Mode de paiement** * | Choisissez : Paiement espèce, Virement bancaire, Chèque bancaire. |
+| **Trésorerie** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Bénéficiaire** * | Choisissez : Personnel, Partenaire, Autre. |
 | **Personnel** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Bénéficiaire = Personnel. |
 | **Partenaire** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Bénéficiaire = Partenaire. |
 | **Bénéficiaire (libellé)** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Visible lorsque Bénéficiaire = Autre/GROUP. |
 | **N° pièce** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Auto à la validation si vide. |
-| **Date de paiement *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Montant *** | Saisissez le nombre approuvé (XAF). |
+| **Date de paiement** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Montant** * | Saisissez le nombre approuvé (XAF). |
 | **Commentaires** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.

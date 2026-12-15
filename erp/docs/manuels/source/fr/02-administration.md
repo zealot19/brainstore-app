@@ -178,8 +178,8 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 **Avant de commencer :** L’éditeur du bon type de document est ouvert et les propriétés sont visibles.
 
 1. Ouvrez l’éditeur HTML du type de document avec [PIL-HTML](#pil-html-choisir-le-contenu-et-la-mise-en-page-dun-document-html).
-2. Cochez les cases des propriétés voulues dans les groupes.
-3. Cliquez sur **Copier la sélection (N)** et vérifiez le nombre.
+2. Cochez les cases de deux propriétés voulues dans les groupes.
+3. Cliquez sur **Copier la sélection (2)**. Le nombre entre parenthèses suit votre sélection.
 4. Collez le texte à l’emplacement voulu et conservez la syntaxe des expressions et boucles.
 
 
@@ -678,21 +678,21 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Nom de l'entreprise *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Nom de l'entreprise** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Sigle** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Raison sociale *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Raison sociale** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Activité** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Capital (XAF)** | Saisissez le nombre approuvé. Minimum : 0. |
 | **Registre de commerce** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Numéro de contribuable (NIU)** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Devise locale *** | Choisissez : XAF. |
+| **Devise locale** * | Choisissez : XAF. |
 | **Slogan** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Forme juridique** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Numéro CNPS** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Numéro TVA** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Logo** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -726,9 +726,9 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Code postal** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Adresse** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Ville** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Pays *** | Choisissez : Cameroun, Tchad, RCA, Gabon, Congo, Guinée équatoriale, Nigeria, France. |
+| **Pays** * | Choisissez : Cameroun, Tchad, RCA, Gabon, Congo, Guinée équatoriale, Nigeria, France. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -754,13 +754,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Verrouillage après inactivité (min) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Longueur minimale du mot de passe *** | Saisissez un mot de passe individuel conforme à la politique ; ne réutilisez pas un mot de passe partagé. |
-| **Expiration du mot de passe (jours) *** | Saisissez un mot de passe individuel conforme à la politique ; ne réutilisez pas un mot de passe partagé. |
-| **Échecs avant verrouillage du compte *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Sessions simultanées par utilisateur *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Verrouillage après inactivité (min)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Longueur minimale du mot de passe** * | Saisissez un mot de passe individuel conforme à la politique ; ne réutilisez pas un mot de passe partagé. |
+| **Expiration du mot de passe (jours)** * | Saisissez un mot de passe individuel conforme à la politique ; ne réutilisez pas un mot de passe partagé. |
+| **Échecs avant verrouillage du compte** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Sessions simultanées par utilisateur** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -786,11 +786,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Langue des documents imprimés *** | Choisissez : Français, English. Factures, bulletins, reçus, tickets et états imprimés sont édités dans cette langue, quelle que soit la langue d'interface de l'utilisateur. |
-| **Fuseau horaire *** | Choisissez : Africa/Douala (UTC+1), Africa/Lagos (UTC+1), Africa/Ndjamena (UTC+1), Africa/Abidjan (UTC+0), Europe/Paris. |
-| **Format de date *** | Choisissez : JJ/MM/AAAA, AAAA-MM-JJ. |
+| **Langue des documents imprimés** * | Choisissez : Français, English. Factures, bulletins, reçus, tickets et états imprimés sont édités dans cette langue, quelle que soit la langue d'interface de l'utilisateur. |
+| **Fuseau horaire** * | Choisissez : Africa/Douala (UTC+1), Africa/Lagos (UTC+1), Africa/Ndjamena (UTC+1), Africa/Abidjan (UTC+0), Europe/Paris. |
+| **Format de date** * | Choisissez : JJ/MM/AAAA, AAAA-MM-JJ. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -821,12 +821,34 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Identifiant du site** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Jeton de synchronisation** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Chiffré ; laissé vide = inchangé. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
 
 **En cas de problème :** Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.
+
+## PIL-PAPER — Choisir le format papier d’un document
+
+**Pour :** Administrateur habilité
+
+**Objectif :** Adapter un billet, reçu ou rapport au papier réellement utilisé.
+
+**Avant de commencer :** Vous pouvez modifier la configuration des documents. Relevez les dimensions acceptées par l’imprimante et conservez les anciens réglages.
+
+1. Ouvrez **Configuration › Configuration des documents**.
+2. Allez à **Formats papier**.
+3. Sur la ligne du document voulu, saisissez **Largeur (mm)**. Pour un rouleau de 80 mm, saisissez 80.
+4. Saisissez **Hauteur (mm)** ; 0 indique un rouleau thermique. Pour une feuille A4 portrait, les dimensions sont 210 par 297 mm.
+5. Cliquez sur **Enregistrer**.
+6. Rouvrez la page pour vérifier les dimensions conservées.
+7. Ouvrez un exemplaire existant du document et contrôlez son aperçu/PDF.
+8. Sur le poste d’impression, suivez [PIL-PRINTER](#pil-printer-affecter-une-imprimante-aux-documents-dun-poste) pour choisir l’imprimante, puis contrôlez un exemplaire physique.
+
+
+**Résultat :** La taille est enregistrée pour ce type de document. La disposition des propriétés se règle séparément dans la mise en page HTML.
+
+**En cas de problème :** Texte coupé : comparez taille papier, marge du modèle et réglages du pilote. Ne modifiez pas les montants pour faire tenir le document. Un PDF correct ne garantit pas le réglage d’une imprimante physique.
 
 ## PIL-R01 — Ajouter : Devises
 
@@ -847,12 +869,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Nom de la devise *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Symbole / code ISO *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Nom de la devise** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Symbole / code ISO** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
 | **Taux de change** | Saisissez le nombre approuvé (XAF). Minimum : 0. Valeur d'une unité en devise locale. Visible lorsque Devise locale = . |
 | **Devise locale** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -878,15 +900,15 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Sigle de l'agence *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Nom de l'agence *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Pays *** | Choisissez : Cameroun, Tchad, RCA, Gabon, Congo, Guinée équatoriale, Nigeria, France. |
-| **Ville *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Sigle de l'agence** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Nom de l'agence** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Pays** * | Choisissez : Cameroun, Tchad, RCA, Gabon, Congo, Guinée équatoriale, Nigeria, France. |
+| **Ville** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Téléphone** | Saisissez 8 à 15 chiffres ; exemple : 699000001. |
 | **E-mail** | Saisissez l'adresse professionnelle utilisée ; exemple : aline.nana@amour-mezam.example. |
 | **Adresse** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -917,19 +939,19 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | Champ | Saisie et contrôle |
 |---|---|
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Module *** | Choisissez : Equilibra · Comptabilité, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Stock, Talencia · RH & Paie. |
-| **Type de document *** | Choisissez : ENTETE, PIED, HTML_USER_RIGHTS. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Module** * | Choisissez : Equilibra · Comptabilité, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Stock, Talencia · RH & Paie. |
+| **Type de document** * | Choisissez : ENTETE, PIED, HTML_USER_RIGHTS. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Créer à partir de** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **En-tête de page** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Pied de page** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Paramètres (clé=valeur;…)** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. orientation, marges, police, copies… |
-| **Largeur *** | Saisissez le nombre approuvé (px). Valeur proposée : 750. Minimum : 0. |
-| **Longueur *** | Saisissez le nombre approuvé (px). Valeur proposée : 1060. Minimum : 0. |
+| **Largeur** * | Saisissez le nombre approuvé (px). Valeur proposée : 750. Minimum : 0. |
+| **Longueur** * | Saisissez le nombre approuvé (px). Valeur proposée : 1060. Minimum : 0. |
 | **Utilisateurs autorisés (vide = tous)** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. |
 | **Is active** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -955,11 +977,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Nom du profil *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Statut *** | Choisissez : Actif, Inactif. |
+| **Nom du profil** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Statut** * | Choisissez : Actif, Inactif. |
 | **Description** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -987,16 +1009,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Module *** | Choisissez : Equilibra · Comptabilité, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Stock, Talencia · RH & Paie. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Table principale *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Module** * | Choisissez : Equilibra · Comptabilité, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Stock, Talencia · RH & Paie. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Table principale** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Tables parents** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Séparées par des virgules ; résolution des clés par code naturel |
 | **Tables enfants** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **En-têtes du fichier (ordre des colonnes) *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **En-têtes du fichier (ordre des colonnes)** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Correspondance colonne → champ** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Valeurs par défaut (table.champ=valeur,…)** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Constantes, now(), current_user, current_branch |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1024,17 +1046,17 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Désignation *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Protocole *** | Choisissez : IMAP, POP. |
-| **Serveur *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Port *** | Saisissez le nombre approuvé. Valeur proposée : 993. Minimum : 0. IMAP 993 / 143 · POP 995 / 110 |
-| **Certificat *** | Choisissez : Certificat valide, Certificat non validé, Aucun certificat. |
-| **Type de serveur *** | Choisissez : Serveur SMTP, Fonction mail, Sendmail. |
+| **Désignation** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Protocole** * | Choisissez : IMAP, POP. |
+| **Serveur** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Port** * | Saisissez le nombre approuvé. Valeur proposée : 993. Minimum : 0. IMAP 993 / 143 · POP 995 / 110 |
+| **Certificat** * | Choisissez : Certificat valide, Certificat non validé, Aucun certificat. |
+| **Type de serveur** * | Choisissez : Serveur SMTP, Fonction mail, Sendmail. |
 | **Serveur** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Visible lorsque Type de serveur = Serveur SMTP. |
 | **Port** | Saisissez le nombre approuvé. Valeur proposée : 465. Minimum : 0. 465 (SSL) · 587 (STARTTLS) · 25 Visible lorsque Type de serveur = Serveur SMTP. |
-| **Connexion sécurisée *** | Choisissez : Activée, Désactivée. |
+| **Connexion sécurisée** * | Choisissez : Activée, Désactivée. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1061,13 +1083,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | Champ | Saisie et contrôle |
 |---|---|
 | **Utilisateur** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Serveur *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **E-mail *** | Saisissez l'adresse professionnelle utilisée ; exemple : aline.nana@amour-mezam.example. |
+| **Serveur** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **E-mail** * | Saisissez l'adresse professionnelle utilisée ; exemple : aline.nana@amour-mezam.example. |
 | **Identifiant** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Par défaut : l'e-mail. |
 | **Mot de passe** | Saisissez un mot de passe individuel conforme à la politique ; ne réutilisez pas un mot de passe partagé. Chiffré ; laissé vide = inchangé. |
 | **Compte système (envois automatiques)** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1093,15 +1115,15 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Module *** | Choisissez : Equilibra · Comptabilité, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Stock, Talencia · RH & Paie. |
-| **Action (écran / contrôleur) *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. ex. salaires, payments, colis |
-| **Fonctions tracées *** | Choisissez : create, edit, delete, valid, invalid, lock, unlock, attrib, simulation, open, close, update, deliver, cancel, login, restore, suspend, stop. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Statut *** | Choisissez : Actif, Inactif. |
-| **Réplication *** | Choisissez : Non, Envoi, Réception, Envoi/Réception. |
+| **Module** * | Choisissez : Equilibra · Comptabilité, Pilotis · Administration, Transvia · Transport, Mercantis · Commerce & Stock, Talencia · RH & Paie. |
+| **Action (écran / contrôleur)** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. ex. salaires, payments, colis |
+| **Fonctions tracées** * | Choisissez : create, edit, delete, valid, invalid, lock, unlock, attrib, simulation, open, close, update, deliver, cancel, login, restore, suspend, stop. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Statut** * | Choisissez : Actif, Inactif. |
+| **Réplication** * | Choisissez : Non, Envoi, Réception, Envoi/Réception. |
 | **Modèle du message** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Variables : {utilisateur} {fonction} {action} {id} {date} |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.

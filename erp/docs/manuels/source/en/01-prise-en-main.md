@@ -193,6 +193,25 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 **If something goes wrong :** Completed by mistake: click **Reopen** on that task. Delete removes the task; it is not completion.
 
+## PERS-DASH — Choose today’s priorities from the indicators
+
+**For :** Authorized team manager
+
+**Goal :** Identify work to handle without confusing an indicator with an operation.
+
+**Before you start :** You can read the module dashboard and open its linked records.
+
+1. Choose the module, then open **Dashboard**.
+2. Check branch, cutoff date and displayed period. If **Year** is offered, select the year to analyze.
+3. Read alerts and open the affected record link. A clickable tile may open a filtered list.
+4. Check record reference and list filters before selecting an action.
+5. Follow the relevant record task, then return to the dashboard to check its update.
+
+
+**Result :** You have work priorities supported by records. In HR, gross payroll differs from remaining net pay; in commerce, sales, receivables and cash differ; in accounting, provisional result uses validated entries at the cutoff.
+
+**If something goes wrong :** A tile does not certify payment or physical receipt. Compare the same date, scope and states. No alerts does not certify everything is correct.
+
 # End of day or period
 
 ## PERS-PAYSLIP — View and print your own payslip
@@ -337,8 +356,8 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Address type *** | Choose : Public, Private. |
-| **Name *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Address type** * | Choose : Public, Private. |
+| **Name** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **First name** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Personal e-mail** | Enter the work address used; example: aline.nana@amour-mezam.example. |
 | **Personal phone** | Enter 8 to 15 digits; example: 699000001. |
@@ -347,7 +366,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Work e-mail** | Enter the work address used; example: aline.nana@amour-mezam.example. |
 | **Work phone** | Enter 8 to 15 digits; example: 699000001. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.

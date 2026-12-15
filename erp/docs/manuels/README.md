@@ -1,48 +1,48 @@
-# Manuels utilisateur — BrainStore ERP
+# BrainStore ERP — Guides des tâches / Task guides
 
-**Révision en cours :** l'édition PDF 1.1 ci-dessous ne constitue pas une documentation complète des tâches. La [révision métier 2.0](REWRITE-2026-12-15.md) remplace les résumés par des procédures détaillées en français et en anglais. Les sources de travail ne sont pas encore une édition PDF validée.
+**Version 2.0 · 15 décembre / December 2026.** Cette édition remplace les résumés de menus de l'édition 1.1 par des procédures. Commencez par le guide 01, puis ouvrez le guide de votre poste et choisissez votre travail dans le sommaire ou les signets PDF.
 
-Série française continuée le 14 décembre 2026. Les six guides sont organisés par rôle et par tâche : objectif, prérequis, étapes, résultat et traitement des erreurs. Les exemples utilisent la société de démonstration Amour Mezam ; ils ne remplacent pas les règles métier validées par votre entreprise.
+**[Six PDF français](Manuels-utilisateur-BrainStore-FR.zip)** · **[Six English PDFs](Manuels-utilisateur-BrainStore-EN.zip)** · **[Sources modifiables / Editable sources](Sources-manuels-BrainStore.zip)**
 
-**[Télécharger les six PDF ensemble](Manuels-utilisateur-BrainStore-FR.zip)** — 101 pages, 120 tâches. Le [compte rendu de vérification](VERIFICATION.md) précise les contrôles effectués et leur portée.
-
-| Manuel PDF | Destinataires principaux | Contenu |
+| Votre travail / Your work | Français | English |
 |---|---|---|
-| [01 — Prise en main et Espace personnel](fr/01-prise-en-main.pdf) | Tous les utilisateurs | Connexion, navigation, profil, congés, bulletins, tâches et messages. |
-| [02 — Pilotis · Administration](fr/02-administration.pdf) | Administrateur informatique | Société, agences, rôles, utilisateurs, documents HTML, copie des variables, imprimantes et sauvegardes. |
-| [03 — Transvia · Transport](fr/03-transport.pdf) | Exploitation, guichetiers, agents colis et caissiers | Planification, billets, bagages, colis, départs/arrivées et clôture des caisses. |
-| [04 — Mercantis · Commerce & Stock](fr/04-commerce.pdf) | Acheteur, commercial, magasinier et finance | Documents liés, POS, stock, règlements, transferts et suivi commercial. |
-| [05 — Talencia · RH & Paie](fr/05-rh-paie.pdf) | RH, direction, comptable et finance | Dossiers et contrats, événements, calcul, validation, paiement et clôture de la paie. |
-| [06 — Equilibra · Comptabilité](fr/06-comptabilite.pdf) | Comptable et direction | Configuration, saisie, imports, lots partiels, états, exports et clôture. |
+| Commencer sa journée, profil, congés, bulletins, messages et calendrier / Start work and use your personal workspace | [01 — Premiers jours](fr/01-prise-en-main.pdf) | [01 — First days](en/01-prise-en-main.pdf) |
+| Donner les accès, configurer les documents HTML, copier les variables, imprimer, importer et sauvegarder / Manage access, documents, printing, imports and backups | [02 — Pilotis](fr/02-administration.pdf) | [02 — Pilotis](en/02-administration.pdf) |
+| Vendre et réserver, traiter bagages et colis, exploiter les voyages, tenir la caisse / Sell and reserve, handle baggage and parcels, run trips and cash shifts | [03 — Transvia](fr/03-transport.pdf) | [03 — Transvia](en/03-transport.pdf) |
+| Acheter, vendre, livrer, compter le stock, régler, rembourser et facturer les abonnements / Buy, sell, deliver, count stock, settle, refund and bill subscriptions | [04 — Mercantis](fr/04-commerce.pdf) | [04 — Mercantis](en/04-commerce.pdf) |
+| Ajouter un salarié, gérer son contrat, préparer et payer la paie, traiter les changements / Add employees, manage contracts, prepare/pay payroll and handle changes | [05 — Talencia](fr/05-rh-paie.pdf) | [05 — Talencia](en/05-rh-paie.pdf) |
+| Saisir, corriger, importer, contrôler les comptes et clôturer / Enter, correct, import, review accounts and close | [06 — Equilibra](fr/06-comptabilite.pdf) | [06 — Equilibra](en/06-comptabilite.pdf) |
 
-Lisez le manuel 01, puis celui de votre poste. Les accès restent limités par votre profil, vos agences et vos ressources attribuées. Une action absente n'est pas une raison pour utiliser le compte d'un collègue.
+Chaque tâche indique le rôle, l'objectif, les prérequis, les étapes, le résultat et le dépannage. Les travaux quotidiens viennent d'abord, puis les fins de période, les cas occasionnels et la préparation des références. Un travail commence sur une nouvelle page ; les longs tableaux de champs ont une suite identifiée. Les exemples Amour Mezam et XAF sont fictifs et doivent être adaptés à votre période.
 
-## Noms des modules
+Each language has its own six guides. Every task states the role, goal, prerequisites, steps, result and troubleshooting. Daily work comes first, followed by period-end, occasional work and reference setup. Each job starts on a fresh page; long field tables have labelled continuations. Examples use fictional Amour Mezam data and XAF amounts. Button names follow the current interface. Some controls still display French when the app has no English translation; those labels are quoted as displayed. Company record names retain their original names.
 
-Les noms affichés sont désormais **Pilotis** (Administration), **Transvia** (Transport), **Mercantis** (Commerce et stock), **Talencia** (RH et paie) et **Equilibra** (Comptabilité). Les codes techniques et les noms de fichiers restent stables. Cette édition 1.1 actualise les textes ; certaines captures de l’édition initiale montrent encore les anciens noms avec « G- » et la présentation avant compactage. Les commandes décrites restent les mêmes.
+## Portée et vérification / Scope and verification
 
-## Sources et limites
+La matrice relie **492 procédures** aux fonctions documentées : **207 procédures rédigées** et **285 fiches de référence composées à partir des formulaires et actions du code**. Ces fiches de référence décrivent chaque champ, ses choix et ses conditions ; elles ne remplacent pas les décisions métier approuvées. Les 409 commandes de création et actions recensées sur les 135 écrans standard ont une correspondance. Ce décompte ne couvre pas automatiquement chaque combinaison de droits, chaque modification de fiche ou chaque écran personnalisé.
 
-Les [sources Markdown](source/fr/) et les scripts de construction sont conservés avec les captures. Les libellés et procédures ont été contrôlés dans les vues, formulaires et services actuels ; les captures sont issues de la démonstration locale. Ce sont des guides d'utilisation, pas la certification de chaque scénario ou des obligations légales d'une entreprise.
+Le [compte rendu](VERIFICATION.md), la [matrice](task-coverage.json) et les contrôles [structurels](structure-check.json) / [PDF](pdf-check.json) détaillent les preuves et leurs limites. Les parcours de consultation vérifiés dans le navigateur n'attestent pas l'exécution de toutes les transactions financières. La réception externe d'e-mails/SMS, les imprimantes physiques et la restauration effective ne sont pas certifiées.
 
-Les limites connues qui changent la marche à suivre sont signalées dans les guides concernés : retrait des bagages à destination, erreurs possibles d'écritures simultanées sur SQLite, lots comptables partiellement validés. Les exemples ne prouvent pas l'envoi d'e-mails/SMS externes, la sortie d'une imprimante physique ou une restauration de sauvegarde. Les données, dates et profils des captures sont illustratifs.
+**L'essai avec un débutant n'a pas été réalisé.** Le [protocole et la grille vierge](ESSAI-DEBUTANT.md) sont fournis. Cette édition doit encore être éprouvée avec les personnes de chaque poste avant de la déclarer validée par les utilisateurs.
 
-Le premier manuel existant a été conservé et précisé : le samedi compte dans le calcul actuel des congés ; les bulletins se lancent avec leur bouton d'impression ; les messages internes et leurs pièces jointes ne doivent pas être confondus avec les e-mails externes.
+These are end-user and company-manager guides. Platform hosting, institution/package provisioning, module deployment/licensing and replication recovery need a separate operator runbook. Dashboard review, annual transport analysis, SMS-provider setup and the aged balance have their own procedures. Source-action coverage is not a claim that every permission combination or application scenario has been tested.
 
-## Construire les PDF
+## Modifier et reconstruire / Edit and rebuild
 
-Depuis `erp/`, utilisez un environnement Python contenant `Markdown`, Node avec `playwright-core` et Google Chrome. Définissez `CHROME_PATH` si Chrome est installé ailleurs. Les dépendances de construction ne font pas partie du serveur ERP.
+1. Modifiez les procédures bilingues dans [source/tasks](source/tasks/), et la FAQ/glossaire dans les fichiers `*-fr-help.md` / `*-en-help.md` du même dossier. Chaque fichier JSON est la source canonique ; n'éditez pas seulement le Markdown généré.
+2. Si l'interface change, actualisez les inventaires de formulaires et les captures utiles. Ne réutilisez pas une ancienne capture comme preuve du nouveau parcours.
+3. Exécutez `compose.py`, puis `validate.py`, dans l'environnement Python Django du projet.
+4. Construisez les deux langues avec `build.py fr` et `build.py en` dans un environnement avec Markdown, Node, playwright-core et Chrome. Configurez `NODE_PATH` et `CHROME_PATH` si nécessaire.
+5. Exécutez `check_pdfs.py --annotate` avec PyMuPDF pour les signets, continuations et contrôles. Examinez les pages rendues, puis mettez à jour version, date, compte rendu et archives.
+
+Depuis la racine du dépôt, exemple avec les dépendances disponibles dans votre environnement :
 
 ```sh
-python docs/manuels/source/build.py fr
+python erp/docs/manuels/source/compose.py
+python erp/docs/manuels/source/validate.py
+python erp/docs/manuels/source/build.py fr
+python erp/docs/manuels/source/build.py en
+python erp/docs/manuels/source/check_pdfs.py --annotate
 ```
 
-Pour un seul guide :
-
-```sh
-python docs/manuels/source/build.py fr 04-commerce
-```
-
-Si `playwright-core` est installé à part, renseignez `NODE_PATH` vers son répertoire `node_modules`. `KEEP_HTML=1` conserve les HTML intermédiaires. Le builder génère les PDF dans `fr/` ; le contrôle visuel des pages reste nécessaire après toute modification de contenu ou de style.
-
-Aucun compte de test ni mot de passe n'est inclus dans les manuels. Le fichier de connexion Amour Mezam est livré séparément dans les documents de simulation.
+Les dépendances de construction ne sont pas nécessaires au serveur ERP. Aucun identifiant ni mot de passe de connexion n'est inclus dans cette livraison. / Build dependencies are separate from the ERP server. This delivery contains no login credentials.

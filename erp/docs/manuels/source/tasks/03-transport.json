@@ -2778,5 +2778,179 @@
     ],
     "fields": [],
     "field_screen": "bk-parametrage-8"
+  },
+  {
+    "id": "TRA-ANNUAL",
+    "title": {
+      "fr": "Comparer l’activité mois par mois sur une année",
+      "en": "Compare monthly activity across a year"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Suivre les volumes de billets, bagages, colis et clients distincts.",
+      "en": "Review ticket, baggage, parcel and distinct-customer volumes."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter l’activité annuelle et disposez de l’année à contrôler.",
+      "en": "You can view annual activity and know the year to review."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Activité annuelle**.",
+        "en": "Open **Statistics › Annual activity**."
+      },
+      {
+        "fr": "Saisissez **Année** ; exemple : 2026.",
+        "en": "Enter **Year**; example: 2026."
+      },
+      {
+        "fr": "Cliquez sur **Afficher**.",
+        "en": "Click **Show**."
+      },
+      {
+        "fr": "Comparez les graphiques et **Détail mensuel**, mois par mois.",
+        "en": "Compare charts and **Monthly detail**, month by month."
+      },
+      {
+        "fr": "Rapprochez un mois inhabituel de ses états détaillés TRA-REPORT-billets, TRA-REPORT-bagages ou TRA-REPORT-colis.",
+        "en": "Reconcile unusual months with TRA-REPORT-billets, TRA-REPORT-bagages or TRA-REPORT-colis."
+      },
+      {
+        "fr": "Cliquez sur **Imprimer** pour conserver l’analyse contrôlée.",
+        "en": "Click **Print** to keep the reviewed analysis."
+      }
+    ],
+    "result": {
+      "fr": "L’analyse affiche les douze mois de l’année sélectionnée. Les clients distincts ne sont pas une somme de ventes.",
+      "en": "The analysis shows twelve months for the selected year. Distinct customers are not a sum of sales."
+    },
+    "trouble": {
+      "fr": "Un écart de volume doit être rapproché des filtres, dates et états retenus par les états détaillés. Ne comparez pas directement une quantité au montant des recettes.",
+      "en": "Reconcile volume differences with detailed-report filters, dates and states. Do not directly compare a quantity with receipt amounts."
+    },
+    "covers": [
+      "bk-annuel:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-SMS-PROVIDER",
+    "title": {
+      "fr": "Connecter la passerelle SMS approuvée",
+      "en": "Connect the approved SMS gateway"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Permettre l’expédition des SMS par le fournisseur retenu.",
+      "en": "Enable SMS dispatch through the selected provider."
+    },
+    "before": {
+      "fr": "Vous pouvez configurer/recharger les SMS. Le prestataire et l’équipe informatique ont fourni une passerelle compatible et un expéditeur autorisé. Vérifiez la file : enregistrer HTTP déclenche une tentative d’envoi des SMS en attente.",
+      "en": "You can configure/top up SMS. The provider and IT team supplied a compatible gateway and authorized sender. Review the queue: saving HTTP triggers dispatch attempts for queued SMS."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Communication › Historique SMS** et vérifiez les messages en file avant d’activer leur expédition.",
+        "en": "Open **Communication › SMS history** and review queued messages before enabling dispatch."
+      },
+      {
+        "fr": "Ouvrez **Communication › Compte SMS**.",
+        "en": "Open **Communication › SMS account**."
+      },
+      {
+        "fr": "Dans **Fournisseur**, choisissez **Mode : Passerelle HTTP**.",
+        "en": "Under **Provider**, choose **Mode: HTTP gateway**."
+      },
+      {
+        "fr": "Saisissez **Adresse de la passerelle** fournie. La passerelle doit accepter le POST JSON to, from, text et le jeton Bearer annoncés sous le champ.",
+        "en": "Enter the supplied **Gateway address**. It must accept the JSON POST to, from, text and Bearer token described below the field."
+      },
+      {
+        "fr": "Saisissez **Expéditeur**, limité à 11 caractères, et le **Jeton d’API** personnel au service. Laisser le jeton vide conserve l’ancien.",
+        "en": "Enter the authorized **Sender**, up to 11 characters, and service **API token**. A blank token keeps the old one."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** dans le panneau Fournisseur.",
+        "en": "Click **Save** in the Provider panel."
+      },
+      {
+        "fr": "Contrôlez **En file**, **Échecs** et **Historique SMS** ; faites confirmer une réception réelle sur un numéro de test autorisé.",
+        "en": "Check **Queued**, **Failures** and **SMS history**; confirm actual receipt on an authorized test number."
+      }
+    ],
+    "result": {
+      "fr": "La configuration est conservée ; les messages en attente sont proposés à l’envoi. Un statut applicatif seul ne certifie pas leur réception.",
+      "en": "Configuration persists and queued messages are submitted for dispatch. An application status alone does not certify delivery."
+    },
+    "trouble": {
+      "fr": "Passerelle incompatible ou rejet : transmettez le message d’erreur au responsable du fournisseur, sans diffuser le jeton. Ne renvoyez pas une campagne tant que les statuts des messages précédents sont incertains.",
+      "en": "Incompatible gateway or rejection: send the error to the provider owner without exposing the token. Do not resend a campaign while prior-message states are uncertain."
+    },
+    "covers": [
+      "bk-smscompte:provider"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-SMS-TOPUP",
+    "title": {
+      "fr": "Enregistrer un crédit SMS reçu",
+      "en": "Record received SMS credit"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Mettre à jour le crédit applicatif avec une recharge justifiée.",
+      "en": "Update application credit from a supported top-up."
+    },
+    "before": {
+      "fr": "Vous pouvez recharger et possédez le justificatif de la quantité et du paiement. Le crédit saisi dans l’ERP n’achète pas automatiquement du crédit chez le fournisseur.",
+      "en": "You can top up and have quantity/payment evidence. Recording credit in the ERP does not automatically buy provider credit."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Communication › Compte SMS**.",
+        "en": "Open **Communication › SMS account**."
+      },
+      {
+        "fr": "Dans **Recharger le crédit**, saisissez **Quantité (SMS)**, exemple 500 d’après le reçu.",
+        "en": "Under **Top up credit**, enter **Quantity (SMS)**, for example 500 from the receipt."
+      },
+      {
+        "fr": "Saisissez **Montant payé** et **Référence** du justificatif.",
+        "en": "Enter **Amount paid** and supporting-document **Reference**."
+      },
+      {
+        "fr": "Cliquez une fois sur **Recharger**.",
+        "en": "Click **Top up** once."
+      },
+      {
+        "fr": "Contrôlez le crédit total et la ligne **Avant**, **Ajout**, **Après** dans l’historique des recharges.",
+        "en": "Check total credit and the **Before**, **Added**, **After** row in top-up history."
+      }
+    ],
+    "result": {
+      "fr": "La recharge est tracée avec son auteur ; le crédit applicatif est augmenté de la quantité indiquée.",
+      "en": "The top-up is recorded with its author; application credit increases by the entered quantity."
+    },
+    "trouble": {
+      "fr": "Avant de répéter une recharge après erreur, vérifiez l’historique. Un crédit applicatif suffisant ne prouve pas que le compte du prestataire est approvisionné.",
+      "en": "Before repeating after an error, check history. Sufficient application credit does not prove provider funds are available."
+    },
+    "covers": [
+      "bk-smscompte:topup"
+    ],
+    "fields": []
   }
 ]

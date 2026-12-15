@@ -863,5 +863,63 @@
       "perso-calendrier:done"
     ],
     "fields": []
+  },
+  {
+    "id": "PERS-DASH",
+    "title": {
+      "fr": "Choisir les priorités du jour à partir des indicateurs",
+      "en": "Choose today’s priorities from the indicators"
+    },
+    "role": {
+      "fr": "Responsable de service habilité",
+      "en": "Authorized team manager"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Repérer les dossiers à traiter sans confondre un indicateur et une opération.",
+      "en": "Identify work to handle without confusing an indicator with an operation."
+    },
+    "before": {
+      "fr": "Vous pouvez lire le tableau de bord du module et ouvrir les dossiers associés.",
+      "en": "You can read the module dashboard and open its linked records."
+    },
+    "steps": [
+      {
+        "fr": "Choisissez le module, puis ouvrez **Tableau de bord**.",
+        "en": "Choose the module, then open **Dashboard**."
+      },
+      {
+        "fr": "Vérifiez votre agence, la date d’arrêté et la période affichée. Si **Année** est proposée, choisissez celle à analyser.",
+        "en": "Check branch, cutoff date and displayed period. If **Year** is offered, select the year to analyze."
+      },
+      {
+        "fr": "Relisez les alertes et ouvrez le lien de la fiche à traiter. Une tuile cliquable peut ouvrir une liste filtrée.",
+        "en": "Read alerts and open the affected record link. A clickable tile may open a filtered list."
+      },
+      {
+        "fr": "Vérifiez la référence et les filtres de cette liste avant de choisir une action.",
+        "en": "Check record reference and list filters before selecting an action."
+      },
+      {
+        "fr": "Suivez la tâche correspondant au dossier, puis revenez au tableau de bord pour vérifier la mise à jour.",
+        "en": "Follow the relevant record task, then return to the dashboard to check its update."
+      }
+    ],
+    "result": {
+      "fr": "Vous avez une liste de travaux justifiée par les dossiers. En RH, masse salariale brute et net restant à payer diffèrent ; en commerce, ventes, créances et trésorerie diffèrent ; en comptabilité, le résultat provisoire porte sur les écritures validées à la date arrêtée.",
+      "en": "You have work priorities supported by records. In HR, gross payroll differs from remaining net pay; in commerce, sales, receivables and cash differ; in accounting, provisional result uses validated entries at the cutoff."
+    },
+    "trouble": {
+      "fr": "Une tuile n’atteste ni paiement ni réception physique. Comparez toujours même date, périmètre et statut. Une alerte absente n’est pas une certification que tout est correct.",
+      "en": "A tile does not certify payment or physical receipt. Compare the same date, scope and states. No alerts does not certify everything is correct."
+    },
+    "covers": [
+      "tableau-de-bord:review",
+      "bk-dashboard:review",
+      "hr-dashboard:review",
+      "acc-dashboard:review",
+      "biz-dashboard:review"
+    ],
+    "fields": []
   }
 ]

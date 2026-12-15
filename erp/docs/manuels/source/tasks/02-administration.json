@@ -422,12 +422,12 @@
         "en": "Open the document type’s HTML editor using PIL-HTML."
       },
       {
-        "fr": "Cochez les cases des propriétés voulues dans les groupes.",
-        "en": "Tick the required properties across the groups."
+        "fr": "Cochez les cases de deux propriétés voulues dans les groupes.",
+        "en": "Tick the checkboxes for two required properties across the groups."
       },
       {
-        "fr": "Cliquez sur **Copier la sélection (N)** et vérifiez le nombre.",
-        "en": "Click **Copy selection (N)** and check the count."
+        "fr": "Cliquez sur **Copier la sélection (2)**. Le nombre entre parenthèses suit votre sélection.",
+        "en": "Click **Copy selection (2)**. The number in parentheses follows your selection."
       },
       {
         "fr": "Collez le texte à l’emplacement voulu et conservez la syntaxe des expressions et boucles.",
@@ -1224,5 +1224,71 @@
     ],
     "fields": [],
     "field_screen": "conf-parametrage-5"
+  },
+  {
+    "id": "PIL-PAPER",
+    "title": {
+      "fr": "Choisir le format papier d’un document",
+      "en": "Choose a document’s paper format"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Adapter un billet, reçu ou rapport au papier réellement utilisé.",
+      "en": "Match a ticket, receipt or report to the paper actually used."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier la configuration des documents. Relevez les dimensions acceptées par l’imprimante et conservez les anciens réglages.",
+      "en": "You can edit document configuration. Have printer-supported dimensions ready and record existing settings."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Configuration des documents**.",
+        "en": "Open **Configuration › Document configuration**."
+      },
+      {
+        "fr": "Allez à **Formats papier**.",
+        "en": "Go to **Paper sizes**."
+      },
+      {
+        "fr": "Sur la ligne du document voulu, saisissez **Largeur (mm)**. Pour un rouleau de 80 mm, saisissez 80.",
+        "en": "On the required document row, enter **Width (mm)**. Enter 80 for an 80 mm roll."
+      },
+      {
+        "fr": "Saisissez **Hauteur (mm)** ; 0 indique un rouleau thermique. Pour une feuille A4 portrait, les dimensions sont 210 par 297 mm.",
+        "en": "Enter **Height (mm)**; 0 means a thermal roll. A4 portrait uses 210 by 297 mm."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Rouvrez la page pour vérifier les dimensions conservées.",
+        "en": "Reopen the page to check persisted dimensions."
+      },
+      {
+        "fr": "Ouvrez un exemplaire existant du document et contrôlez son aperçu/PDF.",
+        "en": "Open an existing example of the document and check preview/PDF."
+      },
+      {
+        "fr": "Sur le poste d’impression, suivez PIL-PRINTER pour choisir l’imprimante, puis contrôlez un exemplaire physique.",
+        "en": "Use PIL-PRINTER on the workstation to choose a printer, then check one physical copy."
+      }
+    ],
+    "result": {
+      "fr": "La taille est enregistrée pour ce type de document. La disposition des propriétés se règle séparément dans la mise en page HTML.",
+      "en": "The size is saved for that document type. Property arrangement is configured separately in the HTML layout."
+    },
+    "trouble": {
+      "fr": "Texte coupé : comparez taille papier, marge du modèle et réglages du pilote. Ne modifiez pas les montants pour faire tenir le document. Un PDF correct ne garantit pas le réglage d’une imprimante physique.",
+      "en": "Clipped text: compare paper size, layout margins and printer-driver settings. Do not change amounts to fit. A correct PDF does not guarantee physical printer configuration."
+    },
+    "covers": [
+      "conf-impression:paper"
+    ],
+    "fields": []
   }
 ]

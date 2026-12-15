@@ -646,10 +646,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Current fiscal year *** | Select the existing record matching your source. |
-| **Accounting currency *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Current fiscal year** * | Select the existing record matching your source. |
+| **Accounting currency** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -675,13 +675,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Operation no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Operation no. size *** | Enter the approved number. Minimum: 0. |
+| **Operation no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Operation no. size** * | Enter the approved number. Minimum: 0. |
 | **Last operation no.** | Enter the approved number. Minimum: 0. |
-| **Transaction no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Transaction no. size *** | Enter the approved number. Minimum: 0. |
+| **Transaction no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Transaction no. size** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -714,7 +714,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Automatically validate imported entries** | Switch on only when this rule applies; otherwise leave it off. |
 | **Attachment required to validate** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -740,14 +740,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Result: profit *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Result: loss *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Retained earnings (credit) *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Retained earnings (debit) *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Opening-balance journal *** | Select the existing record matching your source. |
-| **Closing journal *** | Select the existing record matching your source. |
+| **Result: profit** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Result: loss** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Retained earnings (credit)** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Retained earnings (debit)** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Opening-balance journal** * | Select the existing record matching your source. |
+| **Closing journal** * | Select the existing record matching your source. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -773,9 +773,9 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Treasury alert threshold (XAF) *** | Enter the approved number. |
+| **Treasury alert threshold (XAF)** * | Enter the approved number. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -801,12 +801,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Year *** | Enter the approved number. Minimum: 0. |
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Tax regime *** | Choose : Actual, Simplified. |
+| **Year** * | Enter the approved number. Minimum: 0. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Tax regime** * | Choose : Actual, Simplified. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -832,16 +832,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Account number *** | Use a unique code following your numbering scheme; search for a duplicate first. Digits only; the parent account must exist. |
-| **Title *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Account number** * | Use a unique code following your numbering scheme; search for a duplicate first. Digits only; the parent account must exist. |
+| **Title** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Branch** | Select the existing record matching your source. |
-| **Opening balance (+ debit, − credit) *** | Enter the approved number (XAF). Suggested value: 0. Opening balances only (first fiscal year). |
+| **Opening balance (+ debit, − credit)** * | Enter the approved number (XAF). Suggested value: 0. Opening balances only (first fiscal year). |
 | **Description** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Create a series of sub-accounts** | Switch on only when this rule applies; otherwise leave it off. |
 | **Number to create** | Enter the approved number. Minimum: 1. Shown when Create a series of sub-accounts = on. |
 | **Start number** | Enter the approved number. Suggested value: 1. Minimum: 0. E.g. 4011 + 001 → 4011001, 4011002… Shown when Create a series of sub-accounts = on. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -867,17 +867,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Branch** | Select the existing record matching your source. |
-| **Posting *** | Choose : Manual, Automatic. Automatic: fed by imports from the other modules. |
+| **Posting** * | Choose : Manual, Automatic. Automatic: fed by imports from the other modules. |
 | **Offsetting accounts** | Copy the value from the source document or approved setup sheet; do not invent missing data. Prefixes separated by commas (e.g. 5211). Empty = all. |
 | **Voucher no. format** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Size *** | Enter the approved number. Suggested value: 4. Minimum: 0. |
+| **Size** * | Enter the approved number. Suggested value: 4. Minimum: 0. |
 | **Managers** | Select the existing records matching your source; multiple selections are allowed. No manager: journal open to all accountants. |
 | **Last number** | Enter the approved number. Minimum: 0. Current fiscal year: next voucher no. = last + 1. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -904,16 +904,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **Branch** | Select the existing record matching your source. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Print type *** | Choose : Free editing, Controlled editing. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Print type** * | Choose : Free editing, Controlled editing. |
 | **Group** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Default journal** | Select the existing record matching your source. |
 | **Expected supporting documents (one per line)** | Copy the value from the source document or approved setup sheet; do not invent missing data. Set: an attachment is required to validate. |
 | **Description** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Managers (authorised users)** | Select the existing records matching your source; multiple selections are allowed. No manager: template offered to everyone. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.

@@ -748,6 +748,26 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 **If something goes wrong :** No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use.
 
+## TRA-ANNUAL — Compare monthly activity across a year
+
+**For :** Operations manager
+
+**Goal :** Review ticket, baggage, parcel and distinct-customer volumes.
+
+**Before you start :** You can view annual activity and know the year to review.
+
+1. Open **Statistics › Activité annuelle**.
+2. Enter **Year**; example: 2026.
+3. Click **Show**.
+4. Compare charts and **Détail mensuel**, month by month.
+5. Reconcile unusual months with [TRA-REPORT-billets](#tra-report-billets-review-ticket-sales), [TRA-REPORT-bagages](#tra-report-bagages-review-registered-baggage) or [TRA-REPORT-colis](#tra-report-colis-review-parcel-activity).
+6. Click **Print** to keep the reviewed analysis.
+
+
+**Result :** The analysis shows twelve months for the selected year. Distinct customers are not a sum of sales.
+
+**If something goes wrong :** Reconcile volume differences with detailed-report filters, dates and states. Do not directly compare a quantity with receipt amounts.
+
 # When needed
 
 ## TRA-CHANGE — Move a ticket to another departure
@@ -955,6 +975,25 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 **Result :** The operation is cancelled and the refund calculated under applicable policy.
 
 **If something goes wrong :** Departed/delivered or already refunded operations may be rejected. Do not enter a manual expense to bypass that control. After an error, check the journal first.
+
+## TRA-SMS-TOPUP — Record received SMS credit
+
+**For :** Finance clerk
+
+**Goal :** Update application credit from a supported top-up.
+
+**Before you start :** You can top up and have quantity/payment evidence. Recording credit in the ERP does not automatically buy provider credit.
+
+1. Open **Communication › SMS account**.
+2. Under **Top up the credit**, enter **Quantity (SMS)**, for example 500 from the receipt.
+3. Enter **Amount paid** and supporting-document **Reference**.
+4. Click **Reload** once.
+5. Check total credit and the **Before**, **Added**, **After** row in top-up history.
+
+
+**Result :** The top-up is recorded with its author; application credit increases by the entered quantity.
+
+**If something goes wrong :** Before repeating after an error, check history. Sufficient application credit does not prove provider funds are available.
 
 ## TRA-A01 — Take out of service: Vehicles
 
@@ -1215,7 +1254,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 **Goal :** Apply the “Offrir le cadeau” decision to the correct record and check its audit trace.
 
-**Before you start :** The decision is approved and your profile permits the action. Announced effect: Les points requis seront déduits ; vendez ensuite le billet en mode Gratuit.
+**Before you start :** The decision is approved and your profile permits the action. Announced effect: The required points will be deducted; then sell the ticket in Free mode.
 
 1. Open **Ticketing › Loyalty**.
 2. Search for the exact reference of the affected record.
@@ -1236,7 +1275,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 **Goal :** Apply the “Réinitialiser les points” decision to the correct record and check its audit trace.
 
-**Before you start :** The decision is approved and your profile permits the action. Announced effect: Réinitialiser les points ?
+**Before you start :** The decision is approved and your profile permits the action. Announced effect: Reset points?
 
 1. Open **Ticketing › Loyalty**.
 2. Search for the exact reference of the affected record.
@@ -1546,26 +1585,26 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Ticket no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Ticket no. size *** | Enter the approved number. Minimum: 0. |
+| **Ticket no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Ticket no. size** * | Enter the approved number. Minimum: 0. |
 | **Last ticket no.** | Enter the approved number. Minimum: 0. |
-| **Baggage no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Baggage no. size *** | Enter the approved number. Minimum: 0. |
+| **Baggage no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Baggage no. size** * | Enter the approved number. Minimum: 0. |
 | **Last baggage no.** | Enter the approved number. Minimum: 0. |
-| **Parcel no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Parcel no. size *** | Enter the approved number. Minimum: 0. |
+| **Parcel no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Parcel no. size** * | Enter the approved number. Minimum: 0. |
 | **Last parcel no.** | Enter the approved number. Minimum: 0. |
-| **Trip no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Trip no. size *** | Enter the approved number. Minimum: 0. |
+| **Trip no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Trip no. size** * | Enter the approved number. Minimum: 0. |
 | **Last trip no.** | Enter the approved number. Minimum: 0. |
-| **Customer no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Customer no. size *** | Enter the approved number. Minimum: 0. |
-| **Session no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Session no. size *** | Enter the approved number. Minimum: 0. |
-| **Explanation request no. format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Request no. size *** | Enter the approved number. Minimum: 0. |
+| **Customer no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Customer no. size** * | Enter the approved number. Minimum: 0. |
+| **Session no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Session no. size** * | Enter the approved number. Minimum: 0. |
+| **Explanation request no. format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Request no. size** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1592,12 +1631,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **Loyalty programme** | Switch on only when this rule applies; otherwise leave it off. |
-| **Points per one-way trip *** | Enter the approved number. Minimum: 0. |
-| **Points per return trip *** | Enter the approved number. Minimum: 0. |
-| **Points for a gift *** | Enter the approved number. Minimum: 0. |
-| **Gift given *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Points per one-way trip** * | Enter the approved number. Minimum: 0. |
+| **Points per return trip** * | Enter the approved number. Minimum: 0. |
+| **Points for a gift** * | Enter the approved number. Minimum: 0. |
+| **Gift given** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1624,12 +1663,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **Automatic archiving** | Switch on only when this rule applies; otherwise leave it off. |
-| **Trip delay (days) *** | Enter the approved number. Minimum: 0. |
-| **Ticket delay (days) *** | Enter the approved number. Minimum: 0. |
-| **Baggage delay (days) *** | Enter the approved number. Minimum: 0. |
-| **Parcel delay (days) *** | Enter the approved number. Minimum: 0. |
+| **Trip delay (days)** * | Enter the approved number. Minimum: 0. |
+| **Ticket delay (days)** * | Enter the approved number. Minimum: 0. |
+| **Baggage delay (days)** * | Enter the approved number. Minimum: 0. |
+| **Parcel delay (days)** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1655,16 +1694,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Ticket revenue *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Baggage revenue *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Parcel revenue *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Partner gross revenue *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Commission *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Deduction *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Cash surplus *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Cash shortage *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Ticket revenue** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Baggage revenue** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Parcel revenue** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Partner gross revenue** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Commission** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Deduction** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Cash surplus** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Cash shortage** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1690,16 +1729,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Opening label *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Closing label *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Tolerated surplus (XAF) *** | Enter the approved number. Minimum: 0. |
-| **Tolerated shortage (XAF) *** | Enter the approved number. Minimum: 0. |
-| **Response time (h) *** | Enter the approved number. Minimum: 0. |
-| **Max requests before the cash desk is blocked *** | Enter the approved number. Minimum: 0. |
-| **Surplus item *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Missing item *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Opening label** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Closing label** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Tolerated surplus (XAF)** * | Enter the approved number. Minimum: 0. |
+| **Tolerated shortage (XAF)** * | Enter the approved number. Minimum: 0. |
+| **Response time (h)** * | Enter the approved number. Minimum: 0. |
+| **Max requests before the cash desk is blocked** * | Enter the approved number. Minimum: 0. |
+| **Surplus item** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Missing item** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1727,19 +1766,19 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 |---|---|
 | **Automatic ticket printing** | Switch on only when this rule applies; otherwise leave it off. |
 | **Automatic SMS to the customer** | Switch on only when this rule applies; otherwise leave it off. |
-| **Validité du billet (jours, 0 = illimitée) *** | Enter the approved number. Minimum: 0. |
-| **Délai de démarrage automatique (h)** | Enter the approved number. Minimum: 0. Vide : utiliser le retard toléré en minutes. |
-| **Délai d'arrêt automatique (h) *** | Enter the approved number. Minimum: 0. |
-| **Tolerated delay (min) *** | Enter the approved number. Minimum: 0. |
-| **Release of unpaid seats (min before departure) *** | Enter the approved number. Minimum: 0. |
-| **Unpaid reservations per trip *** | Enter the approved number. Minimum: 0. |
-| **Default transit fees (XAF) *** | Enter the approved number. Minimum: 0. |
-| **Baggage allowance (kg) *** | Enter the approved number. Minimum: 0. |
+| **Validité du billet (jours, 0 = illimitée)** * | Enter the approved number. Minimum: 0. |
+| **Délai de démarrage automatique (h)** | Enter the approved number. Minimum: 0. Blank: use the tolerated delay in minutes. |
+| **Délai d'arrêt automatique (h)** * | Enter the approved number. Minimum: 0. |
+| **Tolerated delay (min)** * | Enter the approved number. Minimum: 0. |
+| **Release of unpaid seats (min before departure)** * | Enter the approved number. Minimum: 0. |
+| **Unpaid reservations per trip** * | Enter the approved number. Minimum: 0. |
+| **Default transit fees (XAF)** * | Enter the approved number. Minimum: 0. |
+| **Baggage allowance (kg)** * | Enter the approved number. Minimum: 0. |
 | **Pre-departure check required** | Switch on only when this rule applies; otherwise leave it off. |
 | **Assigned driver required for departure** | Switch on only when this rule applies; otherwise leave it off. |
-| **Courier VAT rate (%) *** | Enter the approved number. Minimum: 0. |
+| **Courier VAT rate (%)** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1765,11 +1804,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Cancellation penalty ≥ 24 h before departure (%) *** | Enter the approved number. Minimum: 0. |
-| **Cancellation penalty < 24 h before departure (%) *** | Enter the approved number. Minimum: 0. |
-| **Penalty after departure / no-show (%) *** | Enter the approved number. Minimum: 0. |
+| **Cancellation penalty ≥ 24 h before departure (%)** * | Enter the approved number. Minimum: 0. |
+| **Cancellation penalty < 24 h before departure (%)** * | Enter the approved number. Minimum: 0. |
+| **Penalty after departure / no-show (%)** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1795,18 +1834,39 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Parcels: price per kg beyond the 1st (XAF) *** | Enter the approved number. Minimum: 0. |
-| **Parcels: share of declared value (%) *** | Enter the approved number. Minimum: 0. |
-| **Parcels: long-distance threshold (km) *** | Enter the approved number. Minimum: 0. |
-| **Parcels: long-distance coefficient *** | Enter the approved number. Minimum: 0. |
-| **Baggage: price per extra piece (XAF) *** | Enter the approved number. Minimum: 0. |
+| **Parcels: price per kg beyond the 1st (XAF)** * | Enter the approved number. Minimum: 0. |
+| **Parcels: share of declared value (%)** * | Enter the approved number. Minimum: 0. |
+| **Parcels: long-distance threshold (km)** * | Enter the approved number. Minimum: 0. |
+| **Parcels: long-distance coefficient** * | Enter the approved number. Minimum: 0. |
+| **Baggage: price per extra piece (XAF)** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
 
 **If something goes wrong :** Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers.
+
+## TRA-SMS-PROVIDER — Connect the approved SMS gateway
+
+**For :** Authorized administrator
+
+**Goal :** Enable SMS dispatch through the selected provider.
+
+**Before you start :** You can configure/top up SMS. The provider and IT team supplied a compatible gateway and authorized sender. Review the queue: saving HTTP triggers dispatch attempts for queued SMS.
+
+1. Open **Communication › SMS history** and review queued messages before enabling dispatch.
+2. Open **Communication › SMS account**.
+3. Under **Supplier**, choose **Mode: HTTP gateway**.
+4. Enter the supplied **Gateway address**. It must accept the JSON POST to, from, text and Bearer token described below the field.
+5. Enter the authorized **Sender**, up to 11 characters, and service **API token**. A blank token keeps the old one.
+6. Click **Save** in the Provider panel.
+7. Check **Queued**, **Failures** and **SMS history**; confirm actual receipt on an authorized test number.
+
+
+**Result :** Configuration persists and queued messages are submitted for dispatch. An application status alone does not certify delivery.
+
+**If something goes wrong :** Incompatible gateway or rejection: send the error to the provider owner without exposing the token. Do not resend a campaign while prior-message states are uncertain.
 
 ## TRA-R01 — Add: Bus layouts
 
@@ -1827,11 +1887,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Number of seats (initial layout)** | Enter the approved number. Minimum: 1. Layout 2 + 2 generated; refine it with “Draw the layout”. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1858,13 +1918,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **Branch** | Select the existing record matching your source. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Latitude** | Enter the approved number. Minimum: 0. |
 | **Longitude** | Enter the approved number. Minimum: 0. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1890,10 +1950,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1919,10 +1979,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1948,19 +2008,19 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Libellé anglais** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Poids maximal (kg)** | Enter the approved number. Minimum: 0. |
 | **Volume maximal (m³)** | Enter the approved number. Minimum: 0. |
-| **Applies to *** | Choose : All, Parcels, Baggage. |
-| **Minimum price *** | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
-| **Maximum price *** | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
+| **Applies to** * | Choose : All, Parcels, Baggage. |
+| **Minimum price** * | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
+| **Maximum price** * | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
 | **Default** | Switch on only when this rule applies; otherwise leave it off. |
 | **Price editable within the range** | Switch on only when this rule applies; otherwise leave it off. |
 | **Description** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1986,14 +2046,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Mileage *** | Enter the approved number (km). Suggested value: 0. Minimum: 0. |
-| **Departure *** | Select the existing record matching your source. |
-| **Arrival *** | Select the existing record matching your source. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Mileage** * | Enter the approved number (km). Suggested value: 0. Minimum: 0. |
+| **Departure** * | Select the existing record matching your source. |
+| **Arrival** * | Select the existing record matching your source. |
 | **Stops** | Select the existing records matching your source; multiple selections are allowed. Click the stops in route order. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2019,20 +2079,20 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Route *** | Select the existing record matching your source. |
+| **Route** * | Select the existing record matching your source. |
 | **Departure** | Select the existing record matching your source. |
-| **Destination *** | Select the existing record matching your source. |
-| **Category *** | Select the existing record matching your source. |
-| **Trip type *** | Choose : One way, Return. |
-| **Fare (incl. tax) *** | Enter the approved number. Minimum: 0. |
-| **Currency *** | Choose : XAF. |
-| **VAT (%) *** | Enter the approved number (%). Suggested value: 0. Minimum: 0. |
-| **Transit fees *** | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
+| **Destination** * | Select the existing record matching your source. |
+| **Category** * | Select the existing record matching your source. |
+| **Trip type** * | Choose : One way, Return. |
+| **Fare (incl. tax)** * | Enter the approved number. Minimum: 0. |
+| **Currency** * | Choose : XAF. |
+| **VAT (%)** * | Enter the approved number (%). Suggested value: 0. Minimum: 0. |
+| **Transit fees** * | Enter the approved number (XAF). Suggested value: 0. Minimum: 0. |
 | **Valid from** | Use the calendar for the source document date; example: 15/12/2026. |
 | **Valid to** | Use the calendar for the source document date; example: 15/12/2026. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2065,11 +2125,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Partner** | Select the existing record matching your source. |
 | **Bus layout** | Select the existing record matching your source. |
 | **Vehicle** | Select the existing record matching your source. |
-| **Priority *** | Enter the approved number. Suggested value: 1. Minimum: 0. 1 = the highest. |
-| **Rate *** | Enter the approved number (%). Minimum: 0. |
+| **Priority** * | Enter the approved number. Suggested value: 1. Minimum: 0. 1 = the highest. |
+| **Rate** * | Enter the approved number (%). Minimum: 0. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2095,7 +2155,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Fee type *** | Select the existing record matching your source. |
+| **Fee type** * | Select the existing record matching your source. |
 | **Route** | Select the existing record matching your source. |
 | **Departure** | Select the existing record matching your source. |
 | **Arrival** | Select the existing record matching your source. |
@@ -2103,11 +2163,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Partner** | Select the existing record matching your source. |
 | **Bus layout** | Select the existing record matching your source. |
 | **Vehicle** | Select the existing record matching your source. |
-| **Priority *** | Enter the approved number. Suggested value: 1. Minimum: 0. 1 = the highest. |
-| **Amount *** | Enter the approved number (XAF). Minimum: 0. |
+| **Priority** * | Enter the approved number. Suggested value: 1. Minimum: 0. 1 = the highest. |
+| **Amount** * | Enter the approved number (XAF). Minimum: 0. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2133,16 +2193,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Type *** | Choose : Expense, Revenue. |
-| **Group *** | Choose : Trip, Branch, Vehicle, Messaging, Refund. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Type** * | Choose : Expense, Revenue. |
+| **Group** * | Choose : Trip, Branch, Vehicle, Messaging, Refund. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Account** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
 | **Default amount** | Enter the approved number (XAF). Minimum: 0. |
 | **Document required** | Switch on only when this rule applies; otherwise leave it off. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2168,14 +2228,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Start *** | Enter the planned local time; example: 09:00. |
-| **End *** | Enter the planned local time; example: 09:00. |
-| **Order *** | Enter the approved number. Suggested value: 0. Minimum: 0. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Start** * | Enter the planned local time; example: 09:00. |
+| **End** * | Enter the planned local time; example: 09:00. |
+| **Order** * | Enter the approved number. Suggested value: 0. Minimum: 0. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2201,12 +2261,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Default** | Switch on only when this rule applies; otherwise leave it off. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2232,17 +2292,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Points aller simple *** | Enter the approved number. Suggested value: 2. Minimum: 0. |
-| **Points aller-retour *** | Enter the approved number. Suggested value: 5. Minimum: 0. |
-| **Seuil cadeau *** | Enter the approved number. Suggested value: 100. Minimum: 0. |
-| **Cadeau *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Points aller simple** * | Enter the approved number. Suggested value: 2. Minimum: 0. |
+| **Points aller-retour** * | Enter the approved number. Suggested value: 5. Minimum: 0. |
+| **Seuil cadeau** * | Enter the approved number. Suggested value: 100. Minimum: 0. |
+| **Cadeau** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Valide à partir du** | Use the calendar for the source document date; example: 15/12/2026. |
 | **Valide jusqu'au** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Priority *** | Enter the approved number. Suggested value: 1. Minimum: 0. La plus petite priorité gagne, puis le début le plus récent. |
+| **Priority** * | Enter the approved number. Suggested value: 1. Minimum: 0. The lowest priority number wins, then the most recent start date. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2269,11 +2329,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **Branch** | Select the existing record matching your source. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Type *** | Choose : Natural person, Legal entity. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Type** * | Choose : Natural person, Legal entity. |
 | **Account** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
-| **Rate applied *** | Enter the approved number (%). Suggested value: 0. Minimum: 0. Share kept by the company on the revenue. |
+| **Rate applied** * | Enter the approved number (%). Suggested value: 0. Minimum: 0. Share kept by the company on the revenue. |
 | **Own fleet (the company)** | Switch on only when this rule applies; otherwise leave it off. |
 | **PO box** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Phone** | Enter 8 to 15 digits; example: 699000001. |
@@ -2282,7 +2342,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **RCCM** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2308,14 +2368,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Registration *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Registration** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Description** | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Brand** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Type *** | Choose : Standard, VIP, Minibus, Truck. |
-| **Fuel *** | Choose : Diesel, Petrol. |
+| **Type** * | Choose : Standard, VIP, Minibus, Truck. |
+| **Fuel** * | Choose : Diesel, Petrol. |
 | **Tank** | Enter the approved number (L). Minimum: 0. |
-| **Partner *** | Select the existing record matching your source. |
-| **Layout *** | Select the existing record matching your source. |
+| **Partner** * | Select the existing record matching your source. |
+| **Layout** * | Select the existing record matching your source. |
 | **Rate applied** | Enter the approved number (%). Minimum: 0. Replaces the partner's rate if set. |
 | **Mileage** | Enter the approved number (km). Minimum: 0. |
 | **Code véhicule** | Use a unique code following your numbering scheme; search for a duplicate first. |
@@ -2342,7 +2402,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Taux retenu colis** | Enter the approved number. Minimum: 0. |
 | **Taux retenu bagages** | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2368,14 +2428,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Vehicle *** | Select the existing record matching your source. |
+| **Vehicle** * | Select the existing record matching your source. |
 | **Type configurable** | Select the existing record matching your source. |
 | **Document historique** | Choose : Vehicle registration, Insurance, Technical inspection, Blue card, Business licence, Transport licence. |
-| **N° *** | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **N°** * | Use a unique code following your numbering scheme; search for a duplicate first. |
 | **Issued on** | Use the calendar for the source document date; example: 15/12/2026. |
 | **Expires on** | Use the calendar for the source document date; example: 15/12/2026. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2401,12 +2461,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Vehicle *** | Select the existing record matching your source. |
-| **Diagnosis *** | Use the calendar for the source document date; example: 15/12/2026. |
+| **Vehicle** * | Select the existing record matching your source. |
+| **Diagnosis** * | Use the calendar for the source document date; example: 15/12/2026. |
 | **Repair** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Description *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Description** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2432,18 +2492,18 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Sex *** | Choose : Male, Female. |
+| **Name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Sex** * | Choose : Male, Female. |
 | **Type de personnel** | Select the existing record matching your source. |
 | **Branch** | Select the existing record matching your source. |
-| **Position *** | Choose : Driver, Bus attendant, Motorbike courier. |
-| **Phone *** | Enter 8 to 15 digits; example: 699000001. |
+| **Position** * | Choose : Driver, Bus attendant, Motorbike courier. |
+| **Phone** * | Enter 8 to 15 digits; example: 699000001. |
 | **ID document** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Licence** | Copy the value from the source document or approved setup sheet; do not invent missing data. Obligatoire pour un chauffeur (type ou poste historique). |
-| **Status *** | Choose : Active, Inactive. |
+| **Licence** | Copy the value from the source document or approved setup sheet; do not invent missing data. Required for a driver (type or legacy position). |
+| **Status** * | Choose : Active, Inactive. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2469,21 +2529,21 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Route *** | Select the existing record matching your source. |
-| **Category *** | Select the existing record matching your source. |
-| **Layout *** | Select the existing record matching your source. |
+| **Route** * | Select the existing record matching your source. |
+| **Category** * | Select the existing record matching your source. |
+| **Layout** * | Select the existing record matching your source. |
 | **Vehicle** | Select the existing record matching your source. |
 | **Plage horaire** | Select the existing record matching your source. |
 | **Type opérationnel** | Select the existing record matching your source. |
 | **Valide à partir du** | Use the calendar for the source document date; example: 15/12/2026. |
 | **Valide jusqu'au** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Days *** | Choose : Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. |
-| **Departure *** | Enter the planned local time; example: 09:00. |
-| **Arrival *** | Enter the planned local time; example: 09:00. |
-| **Status *** | Choose : Active, Inactive. |
+| **Days** * | Choose : Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. |
+| **Departure** * | Enter the planned local time; example: 09:00. |
+| **Arrival** * | Enter the planned local time; example: 09:00. |
+| **Status** * | Choose : Active, Inactive. |
 | **Staff** | Select the existing records matching your source; multiple selections are allowed. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2509,28 +2569,28 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Route *** | Select the existing record matching your source. |
-| **Category *** | Select the existing record matching your source. |
-| **Layout *** | Select the existing record matching your source. |
+| **Route** * | Select the existing record matching your source. |
+| **Category** * | Select the existing record matching your source. |
+| **Layout** * | Select the existing record matching your source. |
 | **Vehicle** | Select the existing record matching your source. |
 | **Plage horaire** | Select the existing record matching your source. |
 | **Type opérationnel** | Select the existing record matching your source. |
-| **Departure date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Departure time *** | Enter the planned local time; example: 09:00. |
+| **Departure date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Departure time** * | Enter the planned local time; example: 09:00. |
 | **Arrival date** | Use the calendar for the source document date; example: 15/12/2026. Empty = calculated from the distance. |
 | **Arrival time** | Enter the planned local time; example: 09:00. |
 | **Code** | Use a unique code following your numbering scheme; search for a duplicate first. Auto: 07H00YDE181126 |
 | **Rate applied** | Enter the approved number (%). Minimum: 0. |
-| **Status *** | Choose : Automatic, Manual. |
-| **Road fees *** | Choose : Automatic, Manual. |
+| **Status** * | Choose : Automatic, Manual. |
+| **Road fees** * | Choose : Automatic, Manual. |
 | **Road-fee cash desk** | Select the existing record matching your source. Shown when Road fees = Automatic. |
 | **Seats on sale** | Enter the approved number. Suggested value: 0. Minimum: 0. Empty = all seats in the layout. |
-| **Unpaid reservations *** | Enter the approved number. Suggested value: 5. Minimum: 0. |
+| **Unpaid reservations** * | Enter the approved number. Suggested value: 5. Minimum: 0. |
 | **Blocked seats** | Copy the value from the source document or approved setup sheet; do not invent missing data. Numbers separated by commas. |
-| **Seat assignment *** | Choose : Manual, Automatic. |
+| **Seat assignment** * | Choose : Manual, Automatic. |
 | **Staff** | Select the existing records matching your source; multiple selections are allowed. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2556,16 +2616,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Phone *** | Enter 8 to 15 digits; example: 699000001. |
-| **Title *** | Choose : Mr, Mrs. |
-| **Document type *** | Choose : ID card, Passport, Residence permit, ID card receipt, Student card, Child, Loss certificate, No document. |
+| **Name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Phone** * | Enter 8 to 15 digits; example: 699000001. |
+| **Title** * | Choose : Mr, Mrs. |
+| **Document type** * | Choose : ID card, Passport, Residence permit, ID card receipt, Student card, Child, Loss certificate, No document. |
 | **Voucher no.** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Date of birth** | Use the calendar for the source document date; example: 15/12/2026. |
 | **E-mail** | Enter the work address used; example: aline.nana@amour-mezam.example. |
 | **Refuses promotional SMS** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2591,13 +2651,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Cash desk *** | Select the existing record matching your source. |
-| **Recipient *** | Select the existing record matching your source. |
-| **Subject *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Delay (h) *** | Enter the approved number (h). Suggested value: 48. Minimum: 0. |
+| **Cash desk** * | Select the existing record matching your source. |
+| **Recipient** * | Select the existing record matching your source. |
+| **Subject** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Delay (h)** * | Enter the approved number (h). Suggested value: 48. Minimum: 0. |
 | **Content** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2623,20 +2683,20 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Nature *** | Choose : Expense, Revenue, Transfer. |
-| **Group *** | Choose : Vehicle, Branch, Messaging, Trip, Transfer, Commercial management. |
+| **Nature** * | Choose : Expense, Revenue, Transfer. |
+| **Group** * | Choose : Vehicle, Branch, Messaging, Trip, Transfer, Commercial management. |
 | **Operation** | Select the existing record matching your source. |
-| **Treasury *** | Select the existing record matching your source. |
+| **Treasury** * | Select the existing record matching your source. |
 | **Treasury (+)** | Select the existing record matching your source. Shown when Nature = Transfer. |
-| **Date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Amount *** | Enter the approved number (XAF). |
+| **Date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Amount** * | Enter the approved number (XAF). |
 | **Label** | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Vehicle** | Select the existing record matching your source. |
 | **Trip** | Select the existing record matching your source. |
 | **Partner** | Select the existing record matching your source. |
 | **Detail** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2662,19 +2722,19 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Nature *** | Choose : Main, Counter, Branch, Partner, Deposit. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Nature** * | Choose : Main, Counter, Branch, Partner, Deposit. |
 | **Branch** | Select the existing record matching your source. |
 | **Account** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
 | **Journal comptable** | Select the existing record matching your source. |
 | **Autoriser un solde négatif** | Switch on only when this rule applies; otherwise leave it off. |
-| **Minimum balance *** | Enter the approved number (XAF). Suggested value: 0. |
+| **Minimum balance** * | Enter the approved number (XAF). Suggested value: 0. |
 | **Main** | Switch on only when this rule applies; otherwise leave it off. |
 | **Managers** | Select the existing records matching your source; multiple selections are allowed. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2700,18 +2760,18 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Type *** | Choose : Bank, Mobile Money. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Type** * | Choose : Bank, Mobile Money. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Branch** | Select the existing record matching your source. |
 | **Account** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
 | **RIB** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Merchant no.** | Copy the value from the source document or approved setup sheet; do not invent missing data. Shown when Type = Mobile Money. |
-| **Minimum balance *** | Enter the approved number (XAF). Suggested value: 0. |
+| **Minimum balance** * | Enter the approved number (XAF). Suggested value: 0. |
 | **Managers** | Select the existing records matching your source; multiple selections are allowed. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2737,12 +2797,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Value *** | Enter the approved number. Suggested value: 1. Minimum: 0. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Value** * | Enter the approved number. Suggested value: 1. Minimum: 0. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2768,11 +2828,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2798,13 +2858,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Mode trésorerie *** | Choose : Cash, Mobile Money, Transfer. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Mode trésorerie** * | Choose : Cash, Mobile Money, Transfer. |
 | **Exige un paiement** | Switch on only when this rule applies; otherwise leave it off. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2830,12 +2890,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Category *** | Choose : Tickets, Baggage, Parcels. |
-| **Calcul *** | Choose : Pourcentage remboursé, Montant remboursé. |
-| **Value *** | Enter the approved number. Suggested value: 100. Minimum: 0. |
+| **Category** * | Choose : Tickets, Baggage, Parcels. |
+| **Calcul** * | Choose : Pourcentage remboursé, Montant remboursé. |
+| **Value** * | Enter the approved number. Suggested value: 100. Minimum: 0. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2861,10 +2921,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Durée de session (heures) *** | Enter the approved number. Suggested value: 8. Minimum: 0. |
+| **Durée de session (heures)** * | Enter the approved number. Suggested value: 8. Minimum: 0. |
 | **Retrait partiel des colis** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2890,13 +2950,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Trigger *** | Choose : Deactivated, New reservation, New baggage, New parcel, Parcel received, Trip delay, Trip cancellation. |
-| **Status *** | Choose : Active, Inactive. |
-| **Message *** | Copy the value from the source document or approved setup sheet; do not invent missing data. Variables: {client} {ticket} {destination} {date} {heure} {siege} {voyage} {destinataire} {agence} {minutes} |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Trigger** * | Choose : Deactivated, New reservation, New baggage, New parcel, Parcel received, Trip delay, Trip cancellation. |
+| **Status** * | Choose : Active, Inactive. |
+| **Message** * | Copy the value from the source document or approved setup sheet; do not invent missing data. Variables: {client} {ticket} {destination} {date} {heure} {siege} {voyage} {destinataire} {agence} {minutes} |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2922,17 +2982,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Type *** | Choose : Staff, Customers, Reservations, Senders, Recipients, Manual. |
-| **Status *** | Choose : Active, Inactive. |
-| **Period *** | Choose : None, Creation date, Departure date, Arrival date. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Type** * | Choose : Staff, Customers, Reservations, Senders, Recipients, Manual. |
+| **Status** * | Choose : Active, Inactive. |
+| **Period** * | Choose : None, Creation date, Departure date, Arrival date. |
 | **Start** | Use the calendar for the source document date; example: 15/12/2026. |
 | **End** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Minimum points (customers) *** | Enter the approved number. Suggested value: 0. Minimum: 0. Shown when Type = Customers. |
+| **Minimum points (customers)** * | Enter the approved number. Suggested value: 0. Minimum: 0. Shown when Type = Customers. |
 | **Contacts (manual)** | Copy the value from the source document or approved setup sheet; do not invent missing data. One contact per line: Name; phone Shown when Type = Manual. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2958,12 +3018,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 | **Pays d'origine** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2989,10 +3049,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
-| **Brand *** | Select the existing record matching your source. |
+| **Brand** * | Select the existing record matching your source. |
 | **Fuel** | Select the existing record matching your source. |
 | **Transmission** | Select the existing record matching your source. |
 | **Traction** | Select the existing record matching your source. |
@@ -3001,7 +3061,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Puissance (ch)** | Enter the approved number. Minimum: 0. |
 | **Charge utile (kg)** | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3027,11 +3087,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3057,11 +3117,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3087,11 +3147,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3117,11 +3177,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3147,12 +3207,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 | **Couleur** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3178,13 +3238,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 | **Obligatoire au départ** | Switch on only when this rule applies; otherwise leave it off. |
 | **Expiration requise** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3210,14 +3270,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
-| **Category *** | Choose : Entretien, Contract, Les deux. |
+| **Category** * | Choose : Entretien, Contract, Les deux. |
 | **Intervalle (km)** | Enter the approved number. Minimum: 0. |
 | **Intervalle (jours)** | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3243,14 +3303,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 | **Branch** | Select the existing record matching your source. |
 | **Location** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Notes** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3276,12 +3336,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 | **Driver** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3307,9 +3367,9 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Alerte avant expiration (jours) *** | Enter the approved number. Suggested value: 30. Minimum: 0. |
+| **Alerte avant expiration (jours)** * | Enter the approved number. Suggested value: 30. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -3335,15 +3395,15 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Vehicle *** | Select the existing record matching your source. |
-| **Type d'intervention *** | Select the existing record matching your source. |
-| **Start *** | Use the calendar for the source document date; example: 15/12/2026. |
+| **Vehicle** * | Select the existing record matching your source. |
+| **Type d'intervention** * | Select the existing record matching your source. |
+| **Start** * | Use the calendar for the source document date; example: 15/12/2026. |
 | **End** | Use the calendar for the source document date; example: 15/12/2026. |
 | **Mileage** | Enter the approved number. Minimum: 0. |
-| **Coût *** | Enter the approved number. Suggested value: 0. Minimum: 0. |
+| **Coût** * | Enter the approved number. Suggested value: 0. Minimum: 0. |
 | **Description** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.

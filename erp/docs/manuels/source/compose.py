@@ -43,6 +43,25 @@ ROLES = {
     "HRPAYROLL": ("Responsable RH ou paie habilité", "Authorized HR or payroll officer"),
     "ACCOUNTING": ("Comptable habilité", "Authorized accountant"),
 }
+MANUAL_EN = {
+    "Celui qui a validé les bulletins d'un mois ne peut pas valider leur paiement.": "The person who validated a month's payslips cannot validate their payment.",
+    "Droit spécifique, tracé.": "Requires a specific permission and leaves an audit trace.",
+    "La plus petite priorité gagne, puis le début le plus récent.": "The lowest priority number wins, then the most recent start date.",
+    "Le bloc {0000} est remplacé par le numéro.": "The {0000} block is replaced with the number.",
+    "Les données actuelles seront remplacées par celles de cette sauvegarde. Une sauvegarde de sécurité est créée avant. Le module sera indisponible pendant l'opération. Saisissez le nom du module pour confirmer.": "Current data will be replaced with this backup. A safety backup is created first. The module is unavailable during the operation. Enter the module name to confirm.",
+    "Les points requis seront déduits ; vendez ensuite le billet en mode Gratuit.": "The required points will be deducted; then sell the ticket in Free mode.",
+    "Moyenne de l'assiette SALCONGE des bulletins clôturés ; à défaut d'historique, salaire actuel.": "Average SALCONGE base from closed payslips; current salary is used when no history exists.",
+    "Obligatoire pour un chauffeur (type ou poste historique).": "Required for a driver (type or legacy position).",
+    "Réinitialiser les points ?": "Reset points?",
+    "Un salaire inférieur au minimum catégoriel est bloquant.": "A salary below the category minimum blocks the operation.",
+    "Variables : SALBASE, SALBRUT, SALIMP, SALCNPS, CNPS_SAL, ANCIENNETE, ENFANTS, JOURS_PAYES, MOIS, ANNEE, p., bareme(code, x), Math.min/max/floor/ceil/round.": "Variables: SALBASE, SALBRUT, SALIMP, SALCNPS, CNPS_SAL, ANCIENNETE, ENFANTS, JOURS_PAYES, MOIS, ANNEE, p., bareme(code, x), Math.min/max/floor/ceil/round.",
+    "Vide : utiliser le retard toléré en minutes.": "Blank: use the tolerated delay in minutes.",
+}
+
+
+def narrative(text, lang, ctx=""):
+    """Translate explanatory prose separately from exact interface commands."""
+    return MANUAL_EN.get(text, tr(text, lang, ctx)) if lang == "en" else text
 
 
 def tr(text, lang, ctx=""):
@@ -109,7 +128,7 @@ def field_instruction(f, s, lang):
         msg = "Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante." if lang == "fr" else "Copy the value from the source document or approved setup sheet; do not invent missing data."
     help_text = re.sub(r"<[^>]*>", "", hint.get("help", "") or f.get("help", ""))
     if help_text:
-        msg += " " + tr(help_text, lang, s.get("i18n_ctx", ""))
+        msg += " " + narrative(help_text, lang, s.get("i18n_ctx", ""))
     cond = hint.get("show_if", "")
     if cond and "=" in cond:
         key, vals = cond.split("=", 1)
@@ -166,7 +185,7 @@ def transition_task(s, a):
     return dict(id=task_id, title=pair(a["label"] + " : " + s["title"], tr(a["label"], "en") + ": " + tr(s["title"], "en")),
         role=pair(*ROLES[s["module"]]), frequency="occasional",
         goal=pair(f"Appliquer la décision « {a['label']} » à la bonne fiche et en contrôler la trace.", f"Apply the “{tr(a['label'], 'en')}” decision to the correct record and check its audit trace."),
-        before=pair("La décision a été approuvée et votre profil autorise cette action." + (" Statut de départ autorisé : " + ", ".join(states) + "." if states else "") + (" Effet annoncé : " + (a.get("text") or a.get("confirm")) if a.get("text") or a.get("confirm") else ""), "The decision is approved and your profile permits the action." + (" Allowed starting status: " + ", ".join(tr(v, "en") for v in states) + "." if states else "") + (" Announced effect: " + tr(a.get("text") or a.get("confirm"), "en") if a.get("text") or a.get("confirm") else "")),
+        before=pair("La décision a été approuvée et votre profil autorise cette action." + (" Statut de départ autorisé : " + ", ".join(states) + "." if states else "") + (" Effet annoncé : " + (a.get("text") or a.get("confirm")) if a.get("text") or a.get("confirm") else ""), "The decision is approved and your profile permits the action." + (" Allowed starting status: " + ", ".join(tr(v, "en") for v in states) + "." if states else "") + (" Announced effect: " + narrative(a.get("text") or a.get("confirm"), "en") if a.get("text") or a.get("confirm") else "")),
         steps=steps,
         result=pair("L'action est enregistrée dans l'historique et le détail est actualisé. Vérifiez séparément les effets dans les documents liés, la paie ou la trésorerie avant de poursuivre le travail suivant.", "The action is recorded in history and the detail is refreshed. Check effects on linked documents, payroll or treasury separately before continuing the next job."),
         trouble=pair("Action absente : contrôlez les états de départ ci-dessus et les droits. Si une dépendance, une période clôturée ou un règlement bloque l'opération, relevez la référence et le message exact ; ne supprimez pas les éléments liés pour contourner le contrôle. Après une erreur technique, recherchez d'abord la trace de l'action.", "Action missing: check the starting states above and your permissions. If a dependency, closed period or settlement blocks the operation, record the reference and exact message; do not delete linked records to bypass the control. After a technical error, first look for the action's audit entry."),
@@ -240,8 +259,8 @@ def field_table(screen_id, lang):
         label = tr(f["label"], lang, s.get("i18n_ctx", ""))
         req = " *" if f["required"] else ""
         explanation = field_instruction(f, s, lang).replace("|", "/").replace("\n", " ")
-        rows.append(f"| **{label}{req}** | {explanation} |")
-    rows += ["", ("* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées." if lang == "fr" else "* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values."), ""]
+        rows.append(f"| **{label}**{req} | {explanation} |")
+    rows += ["", (r"\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées." if lang == "fr" else r"\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values."), ""]
     return "\n".join(rows)
 
 

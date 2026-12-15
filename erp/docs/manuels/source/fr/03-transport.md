@@ -748,6 +748,26 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 **En cas de problème :** Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.
 
+## TRA-ANNUAL — Comparer l’activité mois par mois sur une année
+
+**Pour :** Responsable d’exploitation
+
+**Objectif :** Suivre les volumes de billets, bagages, colis et clients distincts.
+
+**Avant de commencer :** Vous pouvez consulter l’activité annuelle et disposez de l’année à contrôler.
+
+1. Ouvrez **Statistique › Activité annuelle**.
+2. Saisissez **Année** ; exemple : 2026.
+3. Cliquez sur **Afficher**.
+4. Comparez les graphiques et **Détail mensuel**, mois par mois.
+5. Rapprochez un mois inhabituel de ses états détaillés [TRA-REPORT-billets](#tra-report-billets-contrler-les-ventes-de-billets), [TRA-REPORT-bagages](#tra-report-bagages-contrler-les-bagages-enregistrs) ou [TRA-REPORT-colis](#tra-report-colis-contrler-lactivit-colis).
+6. Cliquez sur **Imprimer** pour conserver l’analyse contrôlée.
+
+
+**Résultat :** L’analyse affiche les douze mois de l’année sélectionnée. Les clients distincts ne sont pas une somme de ventes.
+
+**En cas de problème :** Un écart de volume doit être rapproché des filtres, dates et états retenus par les états détaillés. Ne comparez pas directement une quantité au montant des recettes.
+
 # Quand la situation se présente
 
 ## TRA-CHANGE — Déplacer un billet vers un autre départ
@@ -955,6 +975,25 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 **Résultat :** L’opération est annulée et le remboursement calculé selon la politique applicable.
 
 **En cas de problème :** Une opération déjà partie/livrée ou déjà remboursée peut être refusée. Ne saisissez pas une dépense manuelle pour contourner ce contrôle. Après une erreur, vérifiez d’abord le journal.
+
+## TRA-SMS-TOPUP — Enregistrer un crédit SMS reçu
+
+**Pour :** Gestionnaire financier
+
+**Objectif :** Mettre à jour le crédit applicatif avec une recharge justifiée.
+
+**Avant de commencer :** Vous pouvez recharger et possédez le justificatif de la quantité et du paiement. Le crédit saisi dans l’ERP n’achète pas automatiquement du crédit chez le fournisseur.
+
+1. Ouvrez **Communication › Compte SMS**.
+2. Dans **Recharger le crédit**, saisissez **Quantité (SMS)**, exemple 500 d’après le reçu.
+3. Saisissez **Montant payé** et **Référence** du justificatif.
+4. Cliquez une fois sur **Recharger**.
+5. Contrôlez le crédit total et la ligne **Avant**, **Ajout**, **Après** dans l’historique des recharges.
+
+
+**Résultat :** La recharge est tracée avec son auteur ; le crédit applicatif est augmenté de la quantité indiquée.
+
+**En cas de problème :** Avant de répéter une recharge après erreur, vérifiez l’historique. Un crédit applicatif suffisant ne prouve pas que le compte du prestataire est approvisionné.
 
 ## TRA-A01 — Mettre hors service : Véhicules
 
@@ -1546,26 +1585,26 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Format n° billet *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° billet *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° billet** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° billet** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **Dernier n° billet** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Format n° bagage *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° bagage *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° bagage** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° bagage** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **Dernier n° bagage** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Format n° colis *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° colis *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° colis** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° colis** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **Dernier n° colis** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Format n° voyage *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° voyage *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° voyage** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° voyage** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **Dernier n° voyage** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Format n° client *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° client *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Format n° session *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° session *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Format n° demande d'explication *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Taille n° demande *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° client** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° client** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° session** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° session** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Format n° demande d'explication** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Taille n° demande** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1592,12 +1631,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | Champ | Saisie et contrôle |
 |---|---|
 | **Programme de fidélité** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
-| **Points par aller simple *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Points par aller-retour *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Points pour un cadeau *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Cadeau offert *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Points par aller simple** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Points par aller-retour** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Points pour un cadeau** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Cadeau offert** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1624,12 +1663,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | Champ | Saisie et contrôle |
 |---|---|
 | **Archivage automatique** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
-| **Délai voyages (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Délai billets (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Délai bagages (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Délai colis (jours) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Délai voyages (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Délai billets (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Délai bagages (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Délai colis (jours)** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1655,16 +1694,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Recette billets *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Recette bagages *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Recette colis *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Recette brute tiers *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Commission *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Retenue *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Excédent de caisse *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Manquant de caisse *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Recette billets** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Recette bagages** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Recette colis** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Recette brute tiers** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Commission** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Retenue** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Excédent de caisse** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Manquant de caisse** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1690,16 +1729,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Libellé ouverture *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Libellé fermeture *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Excédent toléré (XAF) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Manquant toléré (XAF) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Délai de réponse (h) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Demandes max avant blocage de la caisse *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Objet excédent *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Objet manquant *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Libellé ouverture** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Libellé fermeture** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Excédent toléré (XAF)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Manquant toléré (XAF)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Délai de réponse (h)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Demandes max avant blocage de la caisse** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Objet excédent** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Objet manquant** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1727,19 +1766,19 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 |---|---|
 | **Impression automatique du ticket** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **SMS automatique au client** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
-| **Validité du billet (jours, 0 = illimitée) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Validité du billet (jours, 0 = illimitée)** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **Délai de démarrage automatique (h)** | Saisissez le nombre approuvé. Minimum : 0. Vide : utiliser le retard toléré en minutes. |
-| **Délai d'arrêt automatique (h) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Retard toléré (min) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Libération des sièges non payés (min avant départ) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Réservations sans paiement par voyage *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Frais de transit par défaut (XAF) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Franchise bagage (kg) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Délai d'arrêt automatique (h)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Retard toléré (min)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Libération des sièges non payés (min avant départ)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Réservations sans paiement par voyage** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Frais de transit par défaut (XAF)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Franchise bagage (kg)** * | Saisissez le nombre approuvé. Minimum : 0. |
 | **Contrôle avant départ obligatoire** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Chauffeur affecté obligatoire au départ** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
-| **Taux de TVA messagerie (%) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Taux de TVA messagerie (%)** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1765,11 +1804,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Pénalité d'annulation ≥ 24 h avant départ (%) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Pénalité d'annulation < 24 h avant départ (%) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Pénalité après départ / non-partant (%) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Pénalité d'annulation ≥ 24 h avant départ (%)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Pénalité d'annulation < 24 h avant départ (%)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Pénalité après départ / non-partant (%)** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
@@ -1795,18 +1834,39 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Colis : prix par kg au-delà du 1er (XAF) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Colis : part de la valeur déclarée (%) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Colis : seuil longue distance (km) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Colis : coefficient longue distance *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Bagage : prix par pièce supplémentaire (XAF) *** | Saisissez le nombre approuvé. Minimum : 0. |
+| **Colis : prix par kg au-delà du 1er (XAF)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Colis : part de la valeur déclarée (%)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Colis : seuil longue distance (km)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Colis : coefficient longue distance** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Bagage : prix par pièce supplémentaire (XAF)** * | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.
 
 **En cas de problème :** Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.
+
+## TRA-SMS-PROVIDER — Connecter la passerelle SMS approuvée
+
+**Pour :** Administrateur habilité
+
+**Objectif :** Permettre l’expédition des SMS par le fournisseur retenu.
+
+**Avant de commencer :** Vous pouvez configurer/recharger les SMS. Le prestataire et l’équipe informatique ont fourni une passerelle compatible et un expéditeur autorisé. Vérifiez la file : enregistrer HTTP déclenche une tentative d’envoi des SMS en attente.
+
+1. Ouvrez **Communication › Historique SMS** et vérifiez les messages en file avant d’activer leur expédition.
+2. Ouvrez **Communication › Compte SMS**.
+3. Dans **Fournisseur**, choisissez **Mode : Passerelle HTTP**.
+4. Saisissez **Adresse de la passerelle** fournie. La passerelle doit accepter le POST JSON to, from, text et le jeton Bearer annoncés sous le champ.
+5. Saisissez **Expéditeur**, limité à 11 caractères, et le **Jeton d’API** personnel au service. Laisser le jeton vide conserve l’ancien.
+6. Cliquez sur **Enregistrer** dans le panneau Fournisseur.
+7. Contrôlez **En file**, **Échecs** et **Historique SMS** ; faites confirmer une réception réelle sur un numéro de test autorisé.
+
+
+**Résultat :** La configuration est conservée ; les messages en attente sont proposés à l’envoi. Un statut applicatif seul ne certifie pas leur réception.
+
+**En cas de problème :** Passerelle incompatible ou rejet : transmettez le message d’erreur au responsable du fournisseur, sans diffuser le jeton. Ne renvoyez pas une campagne tant que les statuts des messages précédents sont incertains.
 
 ## TRA-R01 — Ajouter : Plans des bus
 
@@ -1827,11 +1887,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Nombre de sièges (plan initial)** | Saisissez le nombre approuvé. Minimum : 1. Disposition 2 + 2 générée ; à affiner avec « Dessiner le plan ». |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1858,13 +1918,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | Champ | Saisie et contrôle |
 |---|---|
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Latitude** | Saisissez le nombre approuvé. Minimum : 0. |
 | **Longitude** | Saisissez le nombre approuvé. Minimum : 0. |
 | **Adresse** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1890,10 +1950,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1919,10 +1979,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1948,19 +2008,19 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Libellé anglais** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Poids maximal (kg)** | Saisissez le nombre approuvé. Minimum : 0. |
 | **Volume maximal (m³)** | Saisissez le nombre approuvé. Minimum : 0. |
-| **S'applique à *** | Choisissez : Tous, Colis, Bagage. |
-| **Prix minimum *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Minimum : 0. |
-| **Prix maximum *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Minimum : 0. |
+| **S'applique à** * | Choisissez : Tous, Colis, Bagage. |
+| **Prix minimum** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Minimum : 0. |
+| **Prix maximum** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Minimum : 0. |
 | **Par défaut** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Prix modifiable dans la fourchette** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Description** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -1986,14 +2046,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Kilométrage *** | Saisissez le nombre approuvé (km). Valeur proposée : 0. Minimum : 0. |
-| **Départ *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Arrivée *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Kilométrage** * | Saisissez le nombre approuvé (km). Valeur proposée : 0. Minimum : 0. |
+| **Départ** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Arrivée** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Escales** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. Cliquez les escales dans l'ordre du parcours. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2019,20 +2079,20 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Trajet *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Trajet** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Départ** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Destination *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Catégorie *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Type de voyage *** | Choisissez : Aller simple, Aller-retour. |
-| **Tarif (TTC) *** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Devise *** | Choisissez : XAF. |
-| **TVA (%) *** | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. |
-| **Frais de transit *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Minimum : 0. |
+| **Destination** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Catégorie** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Type de voyage** * | Choisissez : Aller simple, Aller-retour. |
+| **Tarif (TTC)** * | Saisissez le nombre approuvé. Minimum : 0. |
+| **Devise** * | Choisissez : XAF. |
+| **TVA (%)** * | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. |
+| **Frais de transit** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. Minimum : 0. |
 | **Valid from** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Valid to** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2065,11 +2125,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Partenaire** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Plan de bus** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Véhicule** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Priorité *** | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. 1 = la plus forte. |
-| **Taux *** | Saisissez le nombre approuvé (%). Minimum : 0. |
+| **Priorité** * | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. 1 = la plus forte. |
+| **Taux** * | Saisissez le nombre approuvé (%). Minimum : 0. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2095,7 +2155,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Type de frais *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Type de frais** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Trajet** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Départ** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Arrivée** | Sélectionnez l'élément existant correspondant à votre pièce. |
@@ -2103,11 +2163,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Partenaire** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Plan de bus** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Véhicule** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Priorité *** | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. 1 = la plus forte. |
-| **Montant *** | Saisissez le nombre approuvé (XAF). Minimum : 0. |
+| **Priorité** * | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. 1 = la plus forte. |
+| **Montant** * | Saisissez le nombre approuvé (XAF). Minimum : 0. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2133,16 +2193,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Type *** | Choisissez : Dépense, Recette. |
-| **Groupe *** | Choisissez : Voyage, Agence, Véhicule, Messagerie, Remboursement. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Type** * | Choisissez : Dépense, Recette. |
+| **Groupe** * | Choisissez : Voyage, Agence, Véhicule, Messagerie, Remboursement. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Compte** | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. |
 | **Montant par défaut** | Saisissez le nombre approuvé (XAF). Minimum : 0. |
 | **Pièce requise** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2168,14 +2228,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Début *** | Saisissez l'heure locale prévue ; exemple : 09:00. |
-| **Fin *** | Saisissez l'heure locale prévue ; exemple : 09:00. |
-| **Ordre *** | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Début** * | Saisissez l'heure locale prévue ; exemple : 09:00. |
+| **Fin** * | Saisissez l'heure locale prévue ; exemple : 09:00. |
+| **Ordre** * | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2201,12 +2261,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Par défaut** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2232,17 +2292,17 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Points aller simple *** | Saisissez le nombre approuvé. Valeur proposée : 2. Minimum : 0. |
-| **Points aller-retour *** | Saisissez le nombre approuvé. Valeur proposée : 5. Minimum : 0. |
-| **Seuil cadeau *** | Saisissez le nombre approuvé. Valeur proposée : 100. Minimum : 0. |
-| **Cadeau *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Points aller simple** * | Saisissez le nombre approuvé. Valeur proposée : 2. Minimum : 0. |
+| **Points aller-retour** * | Saisissez le nombre approuvé. Valeur proposée : 5. Minimum : 0. |
+| **Seuil cadeau** * | Saisissez le nombre approuvé. Valeur proposée : 100. Minimum : 0. |
+| **Cadeau** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Valide à partir du** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Valide jusqu'au** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Priorité *** | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. La plus petite priorité gagne, puis le début le plus récent. |
+| **Priorité** * | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. La plus petite priorité gagne, puis le début le plus récent. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2269,11 +2329,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | Champ | Saisie et contrôle |
 |---|---|
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Nom *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Type *** | Choisissez : Physique, Morale. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Nom** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Type** * | Choisissez : Physique, Morale. |
 | **Compte** | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. |
-| **Taux retenu *** | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. Part conservée par la compagnie sur la recette. |
+| **Taux retenu** * | Saisissez le nombre approuvé (%). Valeur proposée : 0. Minimum : 0. Part conservée par la compagnie sur la recette. |
 | **Flotte propre (la compagnie)** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Boîte postale** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Téléphone** | Saisissez 8 à 15 chiffres ; exemple : 699000001. |
@@ -2282,7 +2342,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **RCCM** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Adresse** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2308,14 +2368,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Immatriculation *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Immatriculation** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Désignation** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Marque** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Type *** | Choisissez : Classique, VIP, Minibus, Camion. |
-| **Carburant *** | Choisissez : Diesel, Essence. |
+| **Type** * | Choisissez : Classique, VIP, Minibus, Camion. |
+| **Carburant** * | Choisissez : Diesel, Essence. |
 | **Réservoir** | Saisissez le nombre approuvé (L). Minimum : 0. |
-| **Partenaire *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Plan *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Partenaire** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Plan** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Taux retenu** | Saisissez le nombre approuvé (%). Minimum : 0. Remplace le taux du partenaire si renseigné. |
 | **Kilométrage** | Saisissez le nombre approuvé (km). Minimum : 0. |
 | **Code véhicule** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
@@ -2342,7 +2402,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Taux retenu colis** | Saisissez le nombre approuvé. Minimum : 0. |
 | **Taux retenu bagages** | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2368,14 +2428,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Véhicule *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Véhicule** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Type configurable** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Document historique** | Choisissez : Carte grise, Assurance, Visite technique, Carte bleue, Patente, Licence de transport. |
-| **N° *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **N°** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
 | **Délivré le** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Expire le** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2401,12 +2461,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Véhicule *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Diagnostic *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Véhicule** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Diagnostic** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Dépannage** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Description *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Description** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2432,18 +2492,18 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Nom *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Sexe *** | Choisissez : Masculin, Féminin. |
+| **Nom** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Sexe** * | Choisissez : Masculin, Féminin. |
 | **Type de personnel** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Poste *** | Choisissez : Chauffeur, Convoyeur, Moto boy. |
-| **Téléphone *** | Saisissez 8 à 15 chiffres ; exemple : 699000001. |
+| **Poste** * | Choisissez : Chauffeur, Convoyeur, Moto boy. |
+| **Téléphone** * | Saisissez 8 à 15 chiffres ; exemple : 699000001. |
 | **Pièce d'identité** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Permis** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Obligatoire pour un chauffeur (type ou poste historique). |
-| **Statut *** | Choisissez : Actif, Inactif. |
+| **Statut** * | Choisissez : Actif, Inactif. |
 | **Adresse** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2469,21 +2529,21 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Trajet *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Catégorie *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Plan *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Trajet** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Catégorie** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Plan** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Véhicule** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Plage horaire** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Type opérationnel** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Valide à partir du** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Valide jusqu'au** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Jours *** | Choisissez : Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche. |
-| **Départ *** | Saisissez l'heure locale prévue ; exemple : 09:00. |
-| **Arrivée *** | Saisissez l'heure locale prévue ; exemple : 09:00. |
-| **Statut *** | Choisissez : Actif, Inactif. |
+| **Jours** * | Choisissez : Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche. |
+| **Départ** * | Saisissez l'heure locale prévue ; exemple : 09:00. |
+| **Arrivée** * | Saisissez l'heure locale prévue ; exemple : 09:00. |
+| **Statut** * | Choisissez : Actif, Inactif. |
 | **Personnels** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2509,28 +2569,28 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Trajet *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Catégorie *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Plan *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Trajet** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Catégorie** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Plan** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Véhicule** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Plage horaire** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Type opérationnel** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Date de départ *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Heure de départ *** | Saisissez l'heure locale prévue ; exemple : 09:00. |
+| **Date de départ** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Heure de départ** * | Saisissez l'heure locale prévue ; exemple : 09:00. |
 | **Date d'arrivée** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. Vide = calculée selon la distance. |
 | **Heure d'arrivée** | Saisissez l'heure locale prévue ; exemple : 09:00. |
 | **Code** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. Auto : 07H00YDE181126 |
 | **Taux retenu** | Saisissez le nombre approuvé (%). Minimum : 0. |
-| **Statut *** | Choisissez : Automatique, Manuel. |
-| **Frais de route *** | Choisissez : Automatique, Manuel. |
+| **Statut** * | Choisissez : Automatique, Manuel. |
+| **Frais de route** * | Choisissez : Automatique, Manuel. |
 | **Caisse des frais de route** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Frais de route = Automatique. |
 | **Places en vente** | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. Vide = toutes les places du plan. |
-| **Réservations sans paiement *** | Saisissez le nombre approuvé. Valeur proposée : 5. Minimum : 0. |
+| **Réservations sans paiement** * | Saisissez le nombre approuvé. Valeur proposée : 5. Minimum : 0. |
 | **Sièges bloqués** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Numéros séparés par des virgules. |
-| **Attribution des sièges *** | Choisissez : Manuel, Automatique. |
+| **Attribution des sièges** * | Choisissez : Manuel, Automatique. |
 | **Personnels** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2556,16 +2616,16 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Nom *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Téléphone *** | Saisissez 8 à 15 chiffres ; exemple : 699000001. |
-| **Civilité *** | Choisissez : Monsieur, Madame. |
-| **Type de pièce *** | Choisissez : CNI, Passeport, Carte de séjour, Récépissé CNI, Carte d'élève, Enfant, Certificat de perte, Aucune pièce. |
+| **Nom** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Téléphone** * | Saisissez 8 à 15 chiffres ; exemple : 699000001. |
+| **Civilité** * | Choisissez : Monsieur, Madame. |
+| **Type de pièce** * | Choisissez : CNI, Passeport, Carte de séjour, Récépissé CNI, Carte d'élève, Enfant, Certificat de perte, Aucune pièce. |
 | **N° pièce** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Date de naissance** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **E-mail** | Saisissez l'adresse professionnelle utilisée ; exemple : aline.nana@amour-mezam.example. |
 | **Refuse les SMS promotionnels** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2591,13 +2651,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Caisse *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Destinataire *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Objet *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
-| **Délai (h) *** | Saisissez le nombre approuvé (h). Valeur proposée : 48. Minimum : 0. |
+| **Caisse** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Destinataire** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Objet** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Délai (h)** * | Saisissez le nombre approuvé (h). Valeur proposée : 48. Minimum : 0. |
 | **Contenu** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2623,20 +2683,20 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Nature *** | Choisissez : Dépense, Recette, Transfert. |
-| **Groupe *** | Choisissez : Véhicule, Agence, Messagerie, Voyage, Transfert, Gestion commerciale. |
+| **Nature** * | Choisissez : Dépense, Recette, Transfert. |
+| **Groupe** * | Choisissez : Véhicule, Agence, Messagerie, Voyage, Transfert, Gestion commerciale. |
 | **Opération** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Trésorerie *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Trésorerie** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Trésorerie (+)** | Sélectionnez l'élément existant correspondant à votre pièce. Visible lorsque Nature = Transfert. |
-| **Date *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Montant *** | Saisissez le nombre approuvé (XAF). |
+| **Date** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Montant** * | Saisissez le nombre approuvé (XAF). |
 | **Libellé** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Véhicule** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Voyage** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Partenaire** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Détail** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2662,19 +2722,19 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Désignation *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Nature *** | Choisissez : Principal, Guichet, Agence, Tiers, Dépôt. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Désignation** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Nature** * | Choisissez : Principal, Guichet, Agence, Tiers, Dépôt. |
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Compte** | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. |
 | **Journal comptable** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Autoriser un solde négatif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
-| **Solde minimum *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. |
+| **Solde minimum** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. |
 | **Principale** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Gestionnaires** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. |
 | **Active** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2700,18 +2760,18 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Type *** | Choisissez : Banque, Mobile Money. |
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Désignation *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Type** * | Choisissez : Banque, Mobile Money. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Désignation** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Compte** | Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52. |
 | **RIB** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **N° marchand** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Visible lorsque Type = Mobile Money. |
-| **Solde minimum *** | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. |
+| **Solde minimum** * | Saisissez le nombre approuvé (XAF). Valeur proposée : 0. |
 | **Gestionnaires** | Sélectionnez l'élément existant correspondant à votre pièce ; plusieurs choix sont possibles. |
 | **Active** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2737,12 +2797,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Valeur *** | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Valeur** * | Saisissez le nombre approuvé. Valeur proposée : 1. Minimum : 0. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2768,11 +2828,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2798,13 +2858,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Mode trésorerie *** | Choisissez : Espèces, Mobile Money, Virement. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Mode trésorerie** * | Choisissez : Espèces, Mobile Money, Virement. |
 | **Exige un paiement** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2830,12 +2890,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Catégorie *** | Choisissez : Billets, Bagages, Colis. |
-| **Calcul *** | Choisissez : Pourcentage remboursé, Montant remboursé. |
-| **Valeur *** | Saisissez le nombre approuvé. Valeur proposée : 100. Minimum : 0. |
+| **Catégorie** * | Choisissez : Billets, Bagages, Colis. |
+| **Calcul** * | Choisissez : Pourcentage remboursé, Montant remboursé. |
+| **Valeur** * | Saisissez le nombre approuvé. Valeur proposée : 100. Minimum : 0. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2861,10 +2921,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Durée de session (heures) *** | Saisissez le nombre approuvé. Valeur proposée : 8. Minimum : 0. |
+| **Durée de session (heures)** * | Saisissez le nombre approuvé. Valeur proposée : 8. Minimum : 0. |
 | **Retrait partiel des colis** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2890,13 +2950,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Déclencheur *** | Choisissez : Désactivé, Nouvelle réservation, Nouveau bagage, Nouveau colis, Colis reçu, Retard voyage, Annulation voyage. |
-| **Statut *** | Choisissez : Actif, Inactif. |
-| **Message *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Variables : {client} {ticket} {destination} {date} {heure} {siege} {voyage} {destinataire} {agence} {minutes} |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Déclencheur** * | Choisissez : Désactivé, Nouvelle réservation, Nouveau bagage, Nouveau colis, Colis reçu, Retard voyage, Annulation voyage. |
+| **Statut** * | Choisissez : Actif, Inactif. |
+| **Message** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Variables : {client} {ticket} {destination} {date} {heure} {siege} {voyage} {destinataire} {agence} {minutes} |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2922,17 +2982,17 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
-| **Type *** | Choisissez : Personnels, Clients, Réservations, Expéditeurs, Destinataires, Manuelle. |
-| **Statut *** | Choisissez : Actif, Inactif. |
-| **Période *** | Choisissez : Aucune, Date de création, Date de départ, Date d'arrivée. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Type** * | Choisissez : Personnels, Clients, Réservations, Expéditeurs, Destinataires, Manuelle. |
+| **Statut** * | Choisissez : Actif, Inactif. |
+| **Période** * | Choisissez : Aucune, Date de création, Date de départ, Date d'arrivée. |
 | **Début** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Fin** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
-| **Points minimum (clients) *** | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. Visible lorsque Type = Clients. |
+| **Points minimum (clients)** * | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. Visible lorsque Type = Clients. |
 | **Contacts (manuelle)** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. Un contact par ligne : Nom ; téléphone Visible lorsque Type = Manuelle. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2958,12 +3018,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Pays d'origine** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -2989,10 +3049,10 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
-| **Marque *** | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Marque** * | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Carburant** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Transmission** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Traction** | Sélectionnez l'élément existant correspondant à votre pièce. |
@@ -3001,7 +3061,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **Puissance (ch)** | Saisissez le nombre approuvé. Minimum : 0. |
 | **Charge utile (kg)** | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3027,11 +3087,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3057,11 +3117,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3087,11 +3147,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3117,11 +3177,11 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3147,12 +3207,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Couleur** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3178,13 +3238,13 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Obligatoire au départ** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Expiration requise** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3210,14 +3270,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
-| **Catégorie *** | Choisissez : Entretien, Contrat, Les deux. |
+| **Catégorie** * | Choisissez : Entretien, Contrat, Les deux. |
 | **Intervalle (km)** | Saisissez le nombre approuvé. Minimum : 0. |
 | **Intervalle (jours)** | Saisissez le nombre approuvé. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3243,14 +3303,14 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Agence** | Sélectionnez l'élément existant correspondant à votre pièce. |
 | **Emplacement** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Notes** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3276,12 +3336,12 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Code *** | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
-| **Libellé *** | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
+| **Code** * | Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon. |
+| **Libellé** * | Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres. |
 | **Actif** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 | **Chauffeur** | Activez seulement si cette règle s'applique ; laissez désactivé sinon. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3307,9 +3367,9 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Alerte avant expiration (jours) *** | Saisissez le nombre approuvé. Valeur proposée : 30. Minimum : 0. |
+| **Alerte avant expiration (jours)** * | Saisissez le nombre approuvé. Valeur proposée : 30. Minimum : 0. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.
@@ -3335,15 +3395,15 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Véhicule *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Type d'intervention *** | Sélectionnez l'élément existant correspondant à votre pièce. |
-| **Début *** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
+| **Véhicule** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Type d'intervention** * | Sélectionnez l'élément existant correspondant à votre pièce. |
+| **Début** * | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Fin** | Utilisez le calendrier pour la date du justificatif ; exemple : 15/12/2026. |
 | **Kilométrage** | Saisissez le nombre approuvé. Minimum : 0. |
-| **Coût *** | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. |
+| **Coût** * | Saisissez le nombre approuvé. Valeur proposée : 0. Minimum : 0. |
 | **Description** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.

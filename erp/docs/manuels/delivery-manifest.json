@@ -1,0 +1,81 @@
+{
+  "version": "2.0",
+  "date": "2026-12-15",
+  "files": [
+    {
+      "path": "Manuels-utilisateur-BrainStore-FR.zip",
+      "bytes": 4919503,
+      "sha256": "82872ad34067537d9c00bce00020f1c38a63a2fe9644c3a3f5b0127e38214325"
+    },
+    {
+      "path": "Manuels-utilisateur-BrainStore-EN.zip",
+      "bytes": 4697420,
+      "sha256": "e624b5640970cc57f56ba07de4a71233243fbfd085d97cf006156528f14055f5"
+    },
+    {
+      "path": "Sources-manuels-BrainStore.zip",
+      "bytes": 542806,
+      "sha256": "ff9e4ca2650e03b410be9a5985c82b3b4792db54818f9906554acf95b07e719e"
+    },
+    {
+      "path": "fr/01-prise-en-main.pdf",
+      "bytes": 291752,
+      "sha256": "054c55317a9c55e2c35efde4f3b73291a65dbb64bc8910f0db20f3d2247fdf7d"
+    },
+    {
+      "path": "fr/02-administration.pdf",
+      "bytes": 576457,
+      "sha256": "66528afb264929a93e08321acda49bff1a1bfac099f5aa94955b860714ebec3c"
+    },
+    {
+      "path": "fr/03-transport.pdf",
+      "bytes": 1335186,
+      "sha256": "c0fe10848a3c1664ff05fc5e510b657fe0004009c7a484a5921e2e8c724fd442"
+    },
+    {
+      "path": "fr/04-commerce.pdf",
+      "bytes": 1615834,
+      "sha256": "705150a0d48640c89403ff75ca3d85c5b1c46f4babbf4589de935b6332ed59ad"
+    },
+    {
+      "path": "fr/05-rh-paie.pdf",
+      "bytes": 1134645,
+      "sha256": "b8fdf975331fe168390fc0147bceeaca85f6a4a1698240ee57a557e943c535d8"
+    },
+    {
+      "path": "fr/06-comptabilite.pdf",
+      "bytes": 499974,
+      "sha256": "3c7139831f8fc8f3bda7dd1ee87b46cc915a56c9b2f997acb5cefd733793c867"
+    },
+    {
+      "path": "en/01-prise-en-main.pdf",
+      "bytes": 278787,
+      "sha256": "16bde777aced1d3f7e379b34dfa63522674ebbd951f1298a7dc6473d5042b86f"
+    },
+    {
+      "path": "en/02-administration.pdf",
+      "bytes": 553081,
+      "sha256": "aabd67739a2ddb0a11943c0563ee1c739c6860ceed126ce9776107b25272eefb"
+    },
+    {
+      "path": "en/03-transport.pdf",
+      "bytes": 1274033,
+      "sha256": "83ae9676db4f249fe60ebdfbecc43ace1f36c901ebe674423aafa3bc52cf1f77"
+    },
+    {
+      "path": "en/04-commerce.pdf",
+      "bytes": 1543668,
+      "sha256": "c0afa0f21aa39ba11a035e3cfe69c4c4755e1c10c4b6b5ebe79ccd412ac3bf97"
+    },
+    {
+      "path": "en/05-rh-paie.pdf",
+      "bytes": 1093223,
+      "sha256": "9d4ac95704a3aa87baec50a77cf1db906c2facbc46ca1156eabdef30cb81eb89"
+    },
+    {
+      "path": "en/06-comptabilite.pdf",
+      "bytes": 478148,
+      "sha256": "1438ac7d54e6880e22a0bd2d6de4038dc0a50741b5cd1f6d6302121686808593"
+    }
+  ]
+}

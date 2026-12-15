@@ -193,6 +193,25 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 **En cas de problème :** Validation par erreur : cliquez sur **Rouvrir** sur cette même tâche. Supprimer efface la tâche ; ce n’est pas une validation.
 
+## PERS-DASH — Choisir les priorités du jour à partir des indicateurs
+
+**Pour :** Responsable de service habilité
+
+**Objectif :** Repérer les dossiers à traiter sans confondre un indicateur et une opération.
+
+**Avant de commencer :** Vous pouvez lire le tableau de bord du module et ouvrir les dossiers associés.
+
+1. Choisissez le module, puis ouvrez **Tableau de bord**.
+2. Vérifiez votre agence, la date d’arrêté et la période affichée. Si **Année** est proposée, choisissez celle à analyser.
+3. Relisez les alertes et ouvrez le lien de la fiche à traiter. Une tuile cliquable peut ouvrir une liste filtrée.
+4. Vérifiez la référence et les filtres de cette liste avant de choisir une action.
+5. Suivez la tâche correspondant au dossier, puis revenez au tableau de bord pour vérifier la mise à jour.
+
+
+**Résultat :** Vous avez une liste de travaux justifiée par les dossiers. En RH, masse salariale brute et net restant à payer diffèrent ; en commerce, ventes, créances et trésorerie diffèrent ; en comptabilité, le résultat provisoire porte sur les écritures validées à la date arrêtée.
+
+**En cas de problème :** Une tuile n’atteste ni paiement ni réception physique. Comparez toujours même date, périmètre et statut. Une alerte absente n’est pas une certification que tout est correct.
+
 # Fin de journée ou de période
 
 ## PERS-PAYSLIP — Consulter son bulletin et l’imprimer
@@ -337,8 +356,8 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 
 | Champ | Saisie et contrôle |
 |---|---|
-| **Type d'adresse *** | Choisissez : Publique, Privée. |
-| **Nom *** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
+| **Type d'adresse** * | Choisissez : Publique, Privée. |
+| **Nom** * | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **Prénom** | Recopiez la valeur du justificatif ou de la fiche approuvée ; n'inventez pas une valeur manquante. |
 | **E-mail personnel** | Saisissez l'adresse professionnelle utilisée ; exemple : aline.nana@amour-mezam.example. |
 | **Téléphone personnel** | Saisissez 8 à 15 chiffres ; exemple : 699000001. |
@@ -347,7 +366,7 @@ Choisissez d'abord votre travail dans le sommaire. Chaque fiche indique les pré
 | **E-mail professionnel** | Saisissez l'adresse professionnelle utilisée ; exemple : aline.nana@amour-mezam.example. |
 | **Téléphone professionnel** | Saisissez 8 à 15 chiffres ; exemple : 699000001. |
 
-* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
+\* = requis à la création. Un champ conditionnel peut devenir requis après votre choix. Si un renseignement facultatif ne s'applique pas, laissez-le vide ; les valeurs proposées doivent être vérifiées.
 
 
 **Résultat :** La fiche est enregistrée et apparaît dans votre périmètre. Sa création n'exécute pas automatiquement les actions de validation ou de paiement décrites sur d'autres fiches de tâche.

@@ -1,0 +1,479 @@
+{
+  "version": "2.0",
+  "date": "2026-12-15",
+  "files": [
+    {
+      "file": "fr/01-prise-en-main.pdf",
+      "pages": 23,
+      "bookmarks": 17,
+      "links": 28,
+      "continuations": [
+        {
+          "page": 21,
+          "task": "PERS-R01"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "fr/02-administration.pdf",
+      "pages": 55,
+      "bookmarks": 45,
+      "links": 58,
+      "continuations": [
+        {
+          "page": 37,
+          "task": "PIL-S01"
+        },
+        {
+          "page": 46,
+          "task": "PIL-R03"
+        },
+        {
+          "page": 49,
+          "task": "PIL-R05"
+        },
+        {
+          "page": 51,
+          "task": "PIL-R06"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "fr/03-transport.pdf",
+      "pages": 152,
+      "bookmarks": 128,
+      "links": 140,
+      "continuations": [
+        {
+          "page": 82,
+          "task": "TRA-S01"
+        },
+        {
+          "page": 86,
+          "task": "TRA-S04"
+        },
+        {
+          "page": 88,
+          "task": "TRA-S05"
+        },
+        {
+          "page": 90,
+          "task": "TRA-S06"
+        },
+        {
+          "page": 99,
+          "task": "TRA-R05"
+        },
+        {
+          "page": 102,
+          "task": "TRA-R07"
+        },
+        {
+          "page": 109,
+          "task": "TRA-R13"
+        },
+        {
+          "page": 111,
+          "task": "TRA-R14"
+        },
+        {
+          "page": 113,
+          "task": "TRA-R15"
+        },
+        {
+          "page": 117,
+          "task": "TRA-R18"
+        },
+        {
+          "page": 119,
+          "task": "TRA-R19"
+        },
+        {
+          "page": 121,
+          "task": "TRA-R20"
+        },
+        {
+          "page": 125,
+          "task": "TRA-R23"
+        },
+        {
+          "page": 127,
+          "task": "TRA-R24"
+        },
+        {
+          "page": 129,
+          "task": "TRA-R25"
+        },
+        {
+          "page": 139,
+          "task": "TRA-R34"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "fr/04-commerce.pdf",
+      "pages": 188,
+      "bookmarks": 167,
+      "links": 175,
+      "continuations": [
+        {
+          "page": 159,
+          "task": "MER-R01"
+        },
+        {
+          "page": 161,
+          "task": "MER-R02"
+        },
+        {
+          "page": 164,
+          "task": "MER-R04"
+        },
+        {
+          "page": 166,
+          "task": "MER-R05"
+        },
+        {
+          "page": 171,
+          "task": "MER-R09"
+        },
+        {
+          "page": 173,
+          "task": "MER-R10"
+        },
+        {
+          "page": 177,
+          "task": "MER-R13"
+        },
+        {
+          "page": 179,
+          "task": "MER-R14"
+        },
+        {
+          "page": 181,
+          "task": "MER-R15"
+        },
+        {
+          "page": 183,
+          "task": "MER-R16"
+        },
+        {
+          "page": 185,
+          "task": "MER-R17"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "fr/05-rh-paie.pdf",
+      "pages": 118,
+      "bookmarks": 98,
+      "links": 117,
+      "continuations": [
+        {
+          "page": 11,
+          "task": "TAL-05"
+        },
+        {
+          "page": 34,
+          "task": "TAL-PROMOTE"
+        },
+        {
+          "page": 87,
+          "task": "TAL-R06"
+        },
+        {
+          "page": 92,
+          "task": "TAL-R10"
+        },
+        {
+          "page": 94,
+          "task": "TAL-R11"
+        },
+        {
+          "page": 100,
+          "task": "TAL-R16"
+        },
+        {
+          "page": 102,
+          "task": "TAL-R17"
+        },
+        {
+          "page": 104,
+          "task": "TAL-R18"
+        },
+        {
+          "page": 106,
+          "task": "TAL-R19"
+        },
+        {
+          "page": 110,
+          "task": "TAL-R22"
+        },
+        {
+          "page": 112,
+          "task": "TAL-R23"
+        },
+        {
+          "page": 114,
+          "task": "TAL-R24"
+        },
+        {
+          "page": 116,
+          "task": "TAL-R25"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "fr/06-comptabilite.pdf",
+      "pages": 47,
+      "bookmarks": 37,
+      "links": 50,
+      "continuations": [
+        {
+          "page": 40,
+          "task": "EQU-R02"
+        },
+        {
+          "page": 42,
+          "task": "EQU-R03"
+        },
+        {
+          "page": 44,
+          "task": "EQU-R04"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "en/01-prise-en-main.pdf",
+      "pages": 22,
+      "bookmarks": 17,
+      "links": 28,
+      "continuations": [],
+      "errors": []
+    },
+    {
+      "file": "en/02-administration.pdf",
+      "pages": 55,
+      "bookmarks": 45,
+      "links": 58,
+      "continuations": [
+        {
+          "page": 37,
+          "task": "PIL-S01"
+        },
+        {
+          "page": 46,
+          "task": "PIL-R03"
+        },
+        {
+          "page": 49,
+          "task": "PIL-R05"
+        },
+        {
+          "page": 51,
+          "task": "PIL-R06"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "en/03-transport.pdf",
+      "pages": 152,
+      "bookmarks": 128,
+      "links": 140,
+      "continuations": [
+        {
+          "page": 82,
+          "task": "TRA-S01"
+        },
+        {
+          "page": 86,
+          "task": "TRA-S04"
+        },
+        {
+          "page": 88,
+          "task": "TRA-S05"
+        },
+        {
+          "page": 90,
+          "task": "TRA-S06"
+        },
+        {
+          "page": 99,
+          "task": "TRA-R05"
+        },
+        {
+          "page": 102,
+          "task": "TRA-R07"
+        },
+        {
+          "page": 109,
+          "task": "TRA-R13"
+        },
+        {
+          "page": 111,
+          "task": "TRA-R14"
+        },
+        {
+          "page": 113,
+          "task": "TRA-R15"
+        },
+        {
+          "page": 117,
+          "task": "TRA-R18"
+        },
+        {
+          "page": 119,
+          "task": "TRA-R19"
+        },
+        {
+          "page": 121,
+          "task": "TRA-R20"
+        },
+        {
+          "page": 125,
+          "task": "TRA-R23"
+        },
+        {
+          "page": 127,
+          "task": "TRA-R24"
+        },
+        {
+          "page": 129,
+          "task": "TRA-R25"
+        },
+        {
+          "page": 139,
+          "task": "TRA-R34"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "en/04-commerce.pdf",
+      "pages": 185,
+      "bookmarks": 167,
+      "links": 175,
+      "continuations": [
+        {
+          "page": 159,
+          "task": "MER-R01"
+        },
+        {
+          "page": 161,
+          "task": "MER-R02"
+        },
+        {
+          "page": 164,
+          "task": "MER-R04"
+        },
+        {
+          "page": 166,
+          "task": "MER-R05"
+        },
+        {
+          "page": 171,
+          "task": "MER-R09"
+        },
+        {
+          "page": 173,
+          "task": "MER-R10"
+        },
+        {
+          "page": 179,
+          "task": "MER-R15"
+        },
+        {
+          "page": 181,
+          "task": "MER-R16"
+        },
+        {
+          "page": 183,
+          "task": "MER-R17"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "en/05-rh-paie.pdf",
+      "pages": 117,
+      "bookmarks": 98,
+      "links": 117,
+      "continuations": [
+        {
+          "page": 11,
+          "task": "TAL-05"
+        },
+        {
+          "page": 34,
+          "task": "TAL-PROMOTE"
+        },
+        {
+          "page": 87,
+          "task": "TAL-R06"
+        },
+        {
+          "page": 92,
+          "task": "TAL-R10"
+        },
+        {
+          "page": 94,
+          "task": "TAL-R11"
+        },
+        {
+          "page": 100,
+          "task": "TAL-R16"
+        },
+        {
+          "page": 102,
+          "task": "TAL-R17"
+        },
+        {
+          "page": 104,
+          "task": "TAL-R18"
+        },
+        {
+          "page": 106,
+          "task": "TAL-R19"
+        },
+        {
+          "page": 110,
+          "task": "TAL-R22"
+        },
+        {
+          "page": 113,
+          "task": "TAL-R24"
+        },
+        {
+          "page": 115,
+          "task": "TAL-R25"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "en/06-comptabilite.pdf",
+      "pages": 45,
+      "bookmarks": 37,
+      "links": 50,
+      "continuations": [
+        {
+          "page": 40,
+          "task": "EQU-R02"
+        },
+        {
+          "page": 43,
+          "task": "EQU-R04"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "total_pages": 1159,
+  "errors": 0
+}

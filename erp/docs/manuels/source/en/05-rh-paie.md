@@ -607,19 +607,19 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person *** | Select the existing record matching your source. |
-| **Type *** | Choose : Promotion, Demotion, Temporary work, Rotation, Reclassification. |
-| **Effective date *** | Use the calendar for the source document date; example: 15/12/2026. |
+| **Person** * | Select the existing record matching your source. |
+| **Type** * | Choose : Promotion, Demotion, Temporary work, Rotation, Reclassification. |
+| **Effective date** * | Use the calendar for the source document date; example: 15/12/2026. |
 | **Timetable** | Select the existing record matching your source. |
-| **Position *** | Select the existing record matching your source. |
+| **Position** * | Select the existing record matching your source. |
 | **Grade** | Select the existing record matching your source. |
-| **Pay *** | Choose : Monthly salary, Hourly wage, Daily wage, Weekly salary, Piece-rate pay. |
+| **Pay** * | Choose : Monthly salary, Hourly wage, Daily wage, Weekly salary, Piece-rate pay. |
 | **Category** | Select the existing record matching your source. |
-| **New base salary *** | Enter the approved number (XAF). |
-| **Monthly rate *** | Enter the approved number (h). Suggested value: 173.33. Minimum: 0. |
+| **New base salary** * | Enter the approved number (XAF). |
+| **Monthly rate** * | Enter the approved number (h). Suggested value: 173.33. Minimum: 0. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The decision is saved and applied according to its date; a draft alone is insufficient. Check the contract and next simulation.
@@ -647,15 +647,15 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person *** | Select the existing record matching your source. |
-| **Type *** | Choose : Transfer, Assignment, Secondment. |
-| **Transfer date *** | Use the calendar for the source document date; example: 15/12/2026. |
+| **Person** * | Select the existing record matching your source. |
+| **Type** * | Choose : Transfer, Assignment, Secondment. |
+| **Transfer date** * | Use the calendar for the source document date; example: 15/12/2026. |
 | **Timetable** | Select the existing record matching your source. |
-| **Arrival branch *** | Select the existing record matching your source. |
-| **Department *** | Select the existing record matching your source. |
+| **Arrival branch** * | Select the existing record matching your source. |
+| **Department** * | Select the existing record matching your source. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The decision is saved and applied according to its date; a draft alone is insufficient. Check the contract and next simulation.
@@ -1439,12 +1439,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Assignment mode *** | Choose : Automatic, Manual. |
-| **Number format *** | Copy the value from the source document or approved setup sheet; do not invent missing data. Le bloc {0000} est remplacé par le numéro. |
-| **Number size *** | Enter the approved number. Minimum: 0. |
-| **Last number assigned *** | Enter the approved number. Minimum: 0. |
+| **Assignment mode** * | Choose : Automatic, Manual. |
+| **Number format** * | Copy the value from the source document or approved setup sheet; do not invent missing data. The {0000} block is replaced with the number. |
+| **Number size** * | Enter the approved number. Minimum: 0. |
+| **Last number assigned** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1474,7 +1474,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Registration date** | Use the calendar for the source document date; example: 15/12/2026. |
 | **Registration centre** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1500,13 +1500,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **First day of the period *** | Enter the approved number. Minimum: 0. |
-| **Contribution ceiling (XAF) *** | Enter the approved number. Minimum: 0. |
+| **First day of the period** * | Enter the approved number. Minimum: 0. |
+| **Contribution ceiling (XAF)** * | Enter the approved number. Minimum: 0. |
 | **13th month** | Switch on only when this rule applies; otherwise leave it off. |
 | **Automatic base salary (grid)** | Switch on only when this rule applies; otherwise leave it off. |
-| **Use the salary grid** | Switch on only when this rule applies; otherwise leave it off. Un salaire inférieur au minimum catégoriel est bloquant. |
+| **Use the salary grid** | Switch on only when this rule applies; otherwise leave it off. A salary below the category minimum blocks the operation. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1532,12 +1532,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Non-working days (%) *** | Enter the approved number. |
-| **Sundays (%) *** | Enter the approved number. |
-| **Night hours (%) *** | Enter the approved number. |
-| **Night range *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Non-working days (%)** * | Enter the approved number. |
+| **Sundays (%)** * | Enter the approved number. |
+| **Night hours (%)** * | Enter the approved number. |
+| **Night range** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1563,13 +1563,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Reference month *** | Choose : January, February, March, April, May, Jun, July, August, September, October, November, December. |
-| **Leave entitlement (days / month) *** | Enter the approved number. |
-| **Start of entitlement (months) *** | Enter the approved number. Minimum: 0. |
-| **Allowance (%) *** | Enter the approved number. |
-| **Allowance calculation *** | Choose : Average of the last 12 months (legal), Current salary. Moyenne de l'assiette SALCONGE des bulletins clôturés ; à défaut d'historique, salaire actuel. |
+| **Reference month** * | Choose : January, February, March, April, May, Jun, July, August, September, October, November, December. |
+| **Leave entitlement (days / month)** * | Enter the approved number. |
+| **Start of entitlement (months)** * | Enter the approved number. Minimum: 0. |
+| **Allowance (%)** * | Enter the approved number. |
+| **Allowance calculation** * | Choose : Average of the last 12 months (legal), Current salary. Average SALCONGE base from closed payslips; current salary is used when no history exists. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1601,7 +1601,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Training** | Switch on only when this rule applies; otherwise leave it off. |
 | **Non-working days** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1627,17 +1627,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **End of contract (days) *** | Enter the approved number. Minimum: 0. |
-| **End of probation (days) *** | Enter the approved number. Minimum: 0. |
-| **Anniversary (days) *** | Enter the approved number. Minimum: 0. |
-| **Document expiry (days) *** | Enter the approved number. Minimum: 0. |
-| **Leave start (days) *** | Enter the approved number. Minimum: 0. |
-| **Retirement (months) *** | Enter the approved number. Minimum: 0. |
-| **Step promotion (days) *** | Enter the approved number. Minimum: 0. |
-| **Step promotion delay (years) *** | Enter the approved number. Minimum: 0. |
-| **Retirement age (years) *** | Enter the approved number. Minimum: 0. |
+| **End of contract (days)** * | Enter the approved number. Minimum: 0. |
+| **End of probation (days)** * | Enter the approved number. Minimum: 0. |
+| **Anniversary (days)** * | Enter the approved number. Minimum: 0. |
+| **Document expiry (days)** * | Enter the approved number. Minimum: 0. |
+| **Leave start (days)** * | Enter the approved number. Minimum: 0. |
+| **Retirement (months)** * | Enter the approved number. Minimum: 0. |
+| **Step promotion (days)** * | Enter the approved number. Minimum: 0. |
+| **Step promotion delay (years)** * | Enter the approved number. Minimum: 0. |
+| **Retirement age (years)** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1663,12 +1663,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Assignable portion (share of base salary) *** | Enter the approved number. |
-| **Maximum internship duration (months) *** | Enter the approved number. Minimum: 0. |
-| **Maximum suspension (days) *** | Enter the approved number. Minimum: 0. |
-| **Payroll / payment segregation of duties** | Switch on only when this rule applies; otherwise leave it off. Celui qui a validé les bulletins d'un mois ne peut pas valider leur paiement. |
+| **Assignable portion (share of base salary)** * | Enter the approved number. |
+| **Maximum internship duration (months)** * | Enter the approved number. Minimum: 0. |
+| **Maximum suspension (days)** * | Enter the approved number. Minimum: 0. |
+| **Payroll / payment segregation of duties** | Switch on only when this rule applies; otherwise leave it off. The person who validated a month's payslips cannot validate their payment. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** Values persist for future operations. A setting does not automatically rewrite documents already produced.
@@ -1695,10 +1695,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | Field | Entry and check |
 |---|---|
 | **Parent department** | Select the existing record matching your source. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Department name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Department name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1724,14 +1724,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Category** | Select the existing record matching your source. |
 | **Timetable** | Select the existing record matching your source. |
 | **Usual department** | Select the existing record matching your source. |
 | **Tasks** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1757,15 +1757,15 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Type *** | Choose : Bank, Cash desk. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Description *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Type** * | Choose : Bank, Cash desk. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Description** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Account number / RIB** | Copy the value from the source document or approved setup sheet; do not invent missing data. Shown when Type = Bank. |
-| **Ledger account (OHADA) *** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. Class 52 (banks) or 57 (cash desks). |
+| **Ledger account (OHADA)** * | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. Class 52 (banks) or 57 (cash desks). |
 | **Branch** | Select the existing record matching your source. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1791,10 +1791,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Order *** | Enter the approved number. Minimum: 0. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Order** * | Enter the approved number. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1820,12 +1820,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Category *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Minimum salary *** | Enter the approved number (XAF). |
+| **Category** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Minimum salary** * | Enter the approved number (XAF). |
 | **Agreement** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Display order *** | Enter the approved number. Suggested value: 0. Minimum: 0. |
+| **Display order** * | Enter the approved number. Suggested value: 0. Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1851,17 +1851,17 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Bank domiciliation** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Account no.** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Payment method *** | Choose : Cash payment, Bank transfer, Bank cheque. |
+| **Payment method** * | Choose : Cash payment, Bank transfer, Bank cheque. |
 | **Bank** | Select the existing record matching your source. Shown when Payment method = Bank transfer/Bank cheque. |
 | **Cash desk** | Select the existing record matching your source. Shown when Payment method = Cash payment. |
 | **Partner account** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1887,14 +1887,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Type *** | Choose : Permanent, Temporary. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Type** * | Choose : Permanent, Temporary. |
 | **Number of months** | Enter the approved number. Minimum: 0. Shown when Type = Temporary. |
-| **Renewal *** | Choose : Not renewable, Once, Twice, Unlimited. |
+| **Renewal** * | Choose : Not renewable, Once, Twice, Unlimited. |
 | **Maximum cumulative duration (months)** | Enter the approved number. Minimum: 0. Shown when Type = Temporary. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1920,10 +1920,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Ledger account *** | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Ledger account** * | Enter the approved ledger account; cash accounts use class 57, bank accounts class 52. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1949,12 +1949,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Ceiling** | Enter the approved number (XAF). |
 | **Salary benefits included** | Select the existing records matching your source; multiple selections are allowed. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -1980,11 +1980,11 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Benefit type *** | Choose : Base salary, Overtime hour, Bonus, Allowance, Exceptional element, Benefit in kind. |
-| **Assignment *** | Choose : Manual, Automatic. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Salary base *** | Choose : Month, Week, Day, Time, Task. |
+| **Benefit type** * | Choose : Base salary, Overtime hour, Bonus, Allowance, Exceptional element, Benefit in kind. |
+| **Assignment** * | Choose : Manual, Automatic. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Salary base** * | Choose : Month, Week, Day, Time, Task. |
 | **Permanent** | Switch on only when this rule applies; otherwise leave it off. |
 | **Variable** | Switch on only when this rule applies; otherwise leave it off. |
 | **Prorata temporis** | Switch on only when this rule applies; otherwise leave it off. Reduced pro rata to the days paid. |
@@ -1993,10 +1993,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Partner account** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Expense account 1** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Expense account 2** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Order on payslip *** | Enter the approved number. Suggested value: 50. Minimum: 0. |
+| **Order on payslip** * | Enter the approved number. Suggested value: 50. Minimum: 0. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2022,25 +2022,25 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Deduction type *** | Choose : Tax, Levy, Social contribution, Loans / advances. |
-| **Assignment *** | Choose : Manual, Automatic. |
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Deduction type** * | Choose : Tax, Levy, Social contribution, Loans / advances. |
+| **Assignment** * | Choose : Manual, Automatic. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Beneficiary** | Select the existing record matching your source. |
 | **Calculation base** | Select the existing record matching your source. |
 | **Calculated on the deduction** | Copy the value from the source document or approved setup sheet; do not invent missing data. E.g. CAC = 10% of IRPP: base = amount of the IRPP deduction. |
 | **Calculation scale** | Select the existing record matching your source. |
 | **Regulation** | Select the existing record matching your source. |
-| **Employee rate *** | Enter the approved number (%). Suggested value: 0. Minimum: 0. |
-| **Employer rate *** | Enter the approved number (%). Suggested value: 0. Minimum: 0. |
+| **Employee rate** * | Enter the approved number (%). Suggested value: 0. Minimum: 0. |
+| **Employer rate** * | Enter the approved number (%). Suggested value: 0. Minimum: 0. |
 | **Settings** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Partner account** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Expense account 1** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Expense account 2** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Calculation order *** | Enter the approved number. Suggested value: 50. Minimum: 0. |
+| **Calculation order** * | Enter the approved number. Suggested value: 50. Minimum: 0. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2066,10 +2066,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Number of days *** | Enter the approved number (j). Minimum: 0. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Number of days** * | Enter the approved number (j). Minimum: 0. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2095,12 +2095,12 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Normal hours / week *** | Enter the approved number (h). Suggested value: 40. Minimum: 0. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Normal hours / week** * | Enter the approved number (h). Suggested value: 40. Minimum: 0. |
 | **Night work** | Switch on only when this rule applies; otherwise leave it off. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2126,10 +2126,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2155,14 +2155,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Code *** | Use a unique code following your numbering scheme; search for a duplicate first. |
-| **Label *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Code** * | Use a unique code following your numbering scheme; search for a duplicate first. |
+| **Label** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
 | **Active** | Switch on only when this rule applies; otherwise leave it off. |
 | **Scale** | Select the existing record matching your source. |
 | **Parameters (key=value;…)** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Source code *** | Copy the value from the source document or approved setup sheet; do not invent missing data. Variables : SALBASE, SALBRUT, SALIMP, SALCNPS, CNPS_SAL, ANCIENNETE, ENFANTS, JOURS_PAYES, MOIS, ANNEE, p., bareme(code, x), Math.min/max/floor/ceil/round. |
+| **Source code** * | Copy the value from the source document or approved setup sheet; do not invent missing data. Variables: SALBASE, SALBRUT, SALIMP, SALCNPS, CNPS_SAL, ANCIENNETE, ENFANTS, JOURS_PAYES, MOIS, ANNEE, p., bareme(code, x), Math.min/max/floor/ceil/round. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2190,16 +2190,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person / team *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Status *** | Choose : Pending, In progress, Finished. |
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Pay *** | Choose : None, Periodic, Flat rate. |
-| **Amount *** | Enter the approved number (XAF). Suggested value: 0. Shown when Pay = Periodic/Flat rate. |
-| **Payment method *** | Choose : Cash payment, Bank transfer, Bank cheque. |
+| **Person / team** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Status** * | Choose : Pending, In progress, Finished. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Pay** * | Choose : None, Periodic, Flat rate. |
+| **Amount** * | Enter the approved number (XAF). Suggested value: 0. Shown when Pay = Periodic/Flat rate. |
+| **Payment method** * | Choose : Cash payment, Bank transfer, Bank cheque. |
 | **Bank** | Select the existing record matching your source. Shown when Payment method = Bank transfer/Bank cheque. |
 | **Cash desk** | Select the existing record matching your source. Shown when Payment method = Cash payment. |
-| **Type *** | Choose : Temporary worker, Consultant, Subcontractor, Loaned staff, Seconded staff. |
+| **Type** * | Choose : Temporary worker, Consultant, Subcontractor, Loaned staff, Seconded staff. |
 | **Qualification** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Branch** | Select the existing record matching your source. |
 | **Company** | Select the existing record matching your source. |
@@ -2208,7 +2208,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Address** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Tasks** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2236,16 +2236,16 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Full name *** | Enter the description from the approved source or decision; it must distinguish this record from others. |
-| **Status *** | Choose : Pending, In progress, Finished. |
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Stipend *** | Choose : None, Periodic, Flat rate. |
-| **Amount *** | Enter the approved number (XAF). Suggested value: 0. Shown when Stipend = Periodic/Flat rate. |
-| **Payment method *** | Choose : Cash payment, Bank transfer, Bank cheque. |
+| **Full name** * | Enter the description from the approved source or decision; it must distinguish this record from others. |
+| **Status** * | Choose : Pending, In progress, Finished. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Stipend** * | Choose : None, Periodic, Flat rate. |
+| **Amount** * | Enter the approved number (XAF). Suggested value: 0. Shown when Stipend = Periodic/Flat rate. |
+| **Payment method** * | Choose : Cash payment, Bank transfer, Bank cheque. |
 | **Bank** | Select the existing record matching your source. Shown when Payment method = Bank transfer/Bank cheque. |
 | **Cash desk** | Select the existing record matching your source. Shown when Payment method = Cash payment. |
-| **School *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **School** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Diploma in progress** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Field of study** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Speciality** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
@@ -2255,7 +2255,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Supervisor** | Select the existing record matching your source. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2281,19 +2281,19 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person *** | Select the existing record matching your source. |
-| **Leave type *** | Choose : Annual leave, Maternity leave, Sick leave, Accident leave, Training leave, Unpaid leave. |
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
+| **Person** * | Select the existing record matching your source. |
+| **Leave type** * | Choose : Annual leave, Maternity leave, Sick leave, Accident leave, Training leave, Unpaid leave. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
 | **No. of days** | Enter the approved number. Suggested value: 0. Minimum: 0. Calculated (working days), editable. |
 | **Allowance** | Enter the approved number (XAF). Suggested value: 0. Calculated, editable. |
-| **Payment method *** | Choose : Cash payment, Bank transfer, Bank cheque, Salary element. |
+| **Payment method** * | Choose : Cash payment, Bank transfer, Bank cheque, Salary element. |
 | **Bank** | Select the existing record matching your source. Shown when Payment method = Bank transfer/Bank cheque. |
 | **Cash desk** | Select the existing record matching your source. Shown when Payment method = Cash payment. |
 | **Pay month** | Choose : June 2027, May 2027, April 2027, March 2027, February 2027, January 2027, December 2026, November 2026, October 2026, September 2026, August 2026, July 2026, June 2026, May 2026, April 2026, March 2026, February 2026, January 2026, December 2025. Shown when Payment method = Salary element. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2319,10 +2319,10 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person *** | Select the existing record matching your source. |
+| **Person** * | Select the existing record matching your source. |
 | **Leave of absence** | Select the existing record matching your source. |
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
 | **No. of days** | Enter the approved number. Suggested value: 1. Minimum: 0. |
 | **Charge to leave** | Switch on only when this rule applies; otherwise leave it off. |
 | **Paid** | Switch on only when this rule applies; otherwise leave it off. |
@@ -2330,7 +2330,7 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 | **Reason** | Copy the value from the source document or approved setup sheet; do not invent missing data. Taken from the permission label if empty. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2356,14 +2356,14 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person *** | Select the existing record matching your source. |
-| **Suspension date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Pay month *** | Choose : June 2027, May 2027, April 2027, March 2027, February 2027, January 2027, December 2026, November 2026, October 2026, September 2026, August 2026, July 2026, June 2026, May 2026, April 2026, March 2026, February 2026, January 2026, December 2025. |
-| **No. of days *** | Enter the approved number (j). Minimum: 0. |
-| **Reason *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Person** * | Select the existing record matching your source. |
+| **Suspension date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Pay month** * | Choose : June 2027, May 2027, April 2027, March 2027, February 2027, January 2027, December 2026, November 2026, October 2026, September 2026, August 2026, July 2026, June 2026, May 2026, April 2026, March 2026, February 2026, January 2026, December 2025. |
+| **No. of days** * | Enter the approved number (j). Minimum: 0. |
+| **Reason** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **More details** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2389,13 +2389,13 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Reason *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Reason** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Public holiday** | Switch on only when this rule applies; otherwise leave it off. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2421,21 +2421,21 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person *** | Select the existing record matching your source. |
+| **Person** * | Select the existing record matching your source. |
 | **Sequence no.** | Copy the value from the source document or approved setup sheet; do not invent missing data. Auto if empty. |
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Mission expenses *** | Enter the approved number (XAF). Suggested value: 0. |
-| **Payment method *** | Choose : Cash payment, Bank transfer, Bank cheque, Salary element. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Mission expenses** * | Enter the approved number (XAF). Suggested value: 0. |
+| **Payment method** * | Choose : Cash payment, Bank transfer, Bank cheque, Salary element. |
 | **Bank** | Select the existing record matching your source. Shown when Payment method = Bank transfer/Bank cheque. |
 | **Cash desk** | Select the existing record matching your source. Shown when Payment method = Cash payment. |
 | **Pay month** | Choose : June 2027, May 2027, April 2027, March 2027, February 2027, January 2027, December 2026, November 2026, October 2026, September 2026, August 2026, July 2026, June 2026, May 2026, April 2026, March 2026, February 2026, January 2026, December 2025. Shown when Payment method = Salary element. |
 | **Transport mode** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Mission location *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
-| **Reason *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Mission location** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Reason** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2461,19 +2461,19 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person *** | Select the existing record matching your source. |
-| **Type *** | Choose : Internal training, External training. |
-| **Start date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **End date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Training costs *** | Enter the approved number (XAF). Suggested value: 0. |
-| **Training title *** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
+| **Person** * | Select the existing record matching your source. |
+| **Type** * | Choose : Internal training, External training. |
+| **Start date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **End date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Training costs** * | Enter the approved number (XAF). Suggested value: 0. |
+| **Training title** * | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Trainer** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Contact** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Certificate** | Switch on only when this rule applies; otherwise leave it off. |
 | **Training venue** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2499,21 +2499,21 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Person *** | Select the existing record matching your source. |
-| **Reason *** | Choose : Salary advance, Credit refund, Ration deduction, Rent deduction. |
+| **Person** * | Select the existing record matching your source. |
+| **Reason** * | Choose : Salary advance, Credit refund, Ration deduction, Rent deduction. |
 | **To pay over** | Switch on only when this rule applies; otherwise leave it off. No = gift (no deduction). |
-| **Loan date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Loan amount *** | Enter the approved number (XAF). |
-| **Interest (%) *** | Enter the approved number (%). Suggested value: 0. Minimum: 0. |
-| **Advance *** | Enter the approved number. Suggested value: 0. Already refunded at departure. |
-| **Payment method *** | Choose : Cash payment, Bank transfer, Bank cheque. |
+| **Loan date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Loan amount** * | Enter the approved number (XAF). |
+| **Interest (%)** * | Enter the approved number (%). Suggested value: 0. Minimum: 0. |
+| **Advance** * | Enter the approved number. Suggested value: 0. Already refunded at departure. |
+| **Payment method** * | Choose : Cash payment, Bank transfer, Bank cheque. |
 | **Bank** | Select the existing record matching your source. Shown when Payment method = Bank transfer/Bank cheque. |
 | **Cash desk** | Select the existing record matching your source. Shown when Payment method = Cash payment. |
-| **No. of months *** | Choose : 1, 2, 3, 4, 5, 6, 8, 10, 12, 18, 24. |
-| **Start month *** | Choose : December 2027, November 2027, October 2027, September 2027, August 2027, July 2027, June 2027, May 2027, April 2027, March 2027, February 2027, January 2027, December 2026, November 2026. |
+| **No. of months** * | Choose : 1, 2, 3, 4, 5, 6, 8, 10, 12, 18, 24. |
+| **Start month** * | Choose : December 2027, November 2027, October 2027, September 2027, August 2027, July 2027, June 2027, May 2027, April 2027, March 2027, February 2027, January 2027, December 2026, November 2026. |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
@@ -2539,19 +2539,19 @@ Choose your job in the contents first. Each task gives prerequisites, actions an
 
 | Field | Entry and check |
 |---|---|
-| **Expense type *** | Select the existing record matching your source. |
-| **Payment method *** | Choose : Cash payment, Bank transfer, Bank cheque. |
-| **Treasury *** | Select the existing record matching your source. |
-| **Beneficiary *** | Choose : Staff, Partner, Other. |
+| **Expense type** * | Select the existing record matching your source. |
+| **Payment method** * | Choose : Cash payment, Bank transfer, Bank cheque. |
+| **Treasury** * | Select the existing record matching your source. |
+| **Beneficiary** * | Choose : Staff, Partner, Other. |
 | **Staff** | Select the existing record matching your source. Shown when Beneficiary = Staff. |
 | **Partner** | Select the existing record matching your source. Shown when Beneficiary = Partner. |
 | **Beneficiary (label)** | Copy the value from the source document or approved setup sheet; do not invent missing data. Shown when Beneficiary = Other/GROUP. |
 | **Voucher no.** | Copy the value from the source document or approved setup sheet; do not invent missing data. Auto on validation if empty. |
-| **Payment date *** | Use the calendar for the source document date; example: 15/12/2026. |
-| **Amount *** | Enter the approved number (XAF). |
+| **Payment date** * | Use the calendar for the source document date; example: 15/12/2026. |
+| **Amount** * | Enter the approved number (XAF). |
 | **Comments** | Copy the value from the source document or approved setup sheet; do not invent missing data. |
 
-* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
+\* = required when creating. A conditional field may become required after your selection. Leave an optional field blank when it does not apply; verify suggested values.
 
 
 **Result :** The record is saved and appears within your scope. Creating it does not automatically perform validation or payment actions described in other tasks.
