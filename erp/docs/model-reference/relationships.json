@@ -1,0 +1,8032 @@
+[
+  {
+    "source": "accounting.Account",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Account",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Account",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Account",
+    "field": "parent",
+    "target": "accounting.Account",
+    "kind": "many_to_one",
+    "related_name": "children",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Account",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.AccountingSettings",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": "acc_settings",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.AccountingSettings",
+    "field": "current_year",
+    "target": "accounting.FiscalYear",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.AccountingSettings",
+    "field": "opening_journal",
+    "target": "accounting.Journal",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.AccountingSettings",
+    "field": "closing_journal",
+    "target": "accounting.Journal",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.AccountingSettingsVersion",
+    "field": "settings",
+    "target": "accounting.AccountingSettings",
+    "kind": "many_to_one",
+    "related_name": "versions",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.AccountingSettingsVersion",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "fiscal_year",
+    "target": "accounting.FiscalYear",
+    "kind": "many_to_one",
+    "related_name": "entries",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "journal",
+    "target": "accounting.Journal",
+    "kind": "many_to_one",
+    "related_name": "entries",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "template",
+    "target": "accounting.EntryTemplate",
+    "kind": "many_to_one",
+    "related_name": "entries",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "batch",
+    "target": "accounting.ImportBatch",
+    "kind": "many_to_one",
+    "related_name": "entries",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "reversal_of",
+    "target": "accounting.Entry",
+    "kind": "one_to_one",
+    "related_name": "reversal",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
+    "field": "validated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryLine",
+    "field": "entry",
+    "target": "accounting.Entry",
+    "kind": "many_to_one",
+    "related_name": "lines",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryLine",
+    "field": "account",
+    "target": "accounting.Account",
+    "kind": "many_to_one",
+    "related_name": "lines",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryTemplate",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryTemplate",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryTemplate",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryTemplate",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryTemplate",
+    "field": "default_journal",
+    "target": "accounting.Journal",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryTemplate",
+    "field": "managers",
+    "target": "iam.User",
+    "kind": "many_to_many",
+    "related_name": "acc_templates",
+    "on_delete": null,
+    "target_field": null,
+    "through": "accounting.EntryTemplate_managers"
+  },
+  {
+    "source": "accounting.EntryTemplateLine",
+    "field": "template",
+    "target": "accounting.EntryTemplate",
+    "kind": "many_to_one",
+    "related_name": "lines",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryTemplate_managers",
+    "field": "entrytemplate",
+    "target": "accounting.EntryTemplate",
+    "kind": "many_to_one",
+    "related_name": "EntryTemplate_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.EntryTemplate_managers",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "EntryTemplate_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.FiscalYear",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.FiscalYear",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.FiscalYear",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.FiscalYear",
+    "field": "closed_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.ImportBatch",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.ImportBatch",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.ImportBatch",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.ImportBatch",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.ImportBatch",
+    "field": "journal",
+    "target": "accounting.Journal",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.ImportSource",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.ImportSource",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.ImportSource",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Journal",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Journal",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Journal",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Journal",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Journal",
+    "field": "managers",
+    "target": "iam.User",
+    "kind": "many_to_many",
+    "related_name": "acc_journals",
+    "on_delete": null,
+    "target_field": null,
+    "through": "accounting.Journal_managers"
+  },
+  {
+    "source": "accounting.JournalSequence",
+    "field": "journal",
+    "target": "accounting.Journal",
+    "kind": "many_to_one",
+    "related_name": "sequences",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Journal_managers",
+    "field": "journal",
+    "target": "accounting.Journal",
+    "kind": "many_to_one",
+    "related_name": "Journal_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Journal_managers",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "Journal_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "audit.AuditEvent",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "audit.AuditEvent",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "audit.AuditEvent",
+    "field": "trigger",
+    "target": "audit.AuditTrigger",
+    "kind": "many_to_one",
+    "related_name": "events",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "audit.AuditTrigger",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "audit.AuditTrigger",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "audit.AuditTrigger",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "auth.Group",
+    "field": "permissions",
+    "target": "auth.Permission",
+    "kind": "many_to_many",
+    "related_name": null,
+    "on_delete": null,
+    "target_field": null,
+    "through": "auth.Group_permissions"
+  },
+  {
+    "source": "auth.Group_permissions",
+    "field": "group",
+    "target": "auth.Group",
+    "kind": "many_to_one",
+    "related_name": "Group_permissions+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "auth.Group_permissions",
+    "field": "permission",
+    "target": "auth.Permission",
+    "kind": "many_to_one",
+    "related_name": "Group_permissions+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "auth.Permission",
+    "field": "content_type",
+    "target": "contenttypes.ContentType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Allocation",
+    "field": "settlement",
+    "target": "business.Settlement",
+    "kind": "many_to_one",
+    "related_name": "allocations",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Allocation",
+    "field": "document",
+    "target": "business.Document",
+    "kind": "many_to_one",
+    "related_name": "allocations",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Article",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Article",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Article",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Article",
+    "field": "family",
+    "target": "business.Family",
+    "kind": "many_to_one",
+    "related_name": "articles",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Article",
+    "field": "unit",
+    "target": "business.Unit",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Article",
+    "field": "supplier",
+    "target": "business.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Article",
+    "field": "promotion",
+    "target": "business.Promotion",
+    "kind": "many_to_one",
+    "related_name": "articles",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BankStatement",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BankStatement",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BankStatement",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BankStatementLine",
+    "field": "statement",
+    "target": "business.BankStatement",
+    "kind": "many_to_one",
+    "related_name": "lines",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BankStatementLine",
+    "field": "operation",
+    "target": "treasury.Operation",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BankStatementLine",
+    "field": "payment",
+    "target": "treasury.Payment",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BankStatementLine",
+    "field": "matched_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BizSettings",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": "biz_settings",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BizSettingsVersion",
+    "field": "settings",
+    "target": "business.BizSettings",
+    "kind": "many_to_one",
+    "related_name": "versions",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.BizSettingsVersion",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.CashCount",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.CashCount",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "biz_counts",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.CashCount",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.ContractEvent",
+    "field": "contract",
+    "target": "business.Document",
+    "kind": "many_to_one",
+    "related_name": "events",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.ContractEvent",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "partner",
+    "target": "business.Partner",
+    "kind": "many_to_one",
+    "related_name": "documents",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "source",
+    "target": "business.Document",
+    "kind": "many_to_one",
+    "related_name": "children",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "warehouse",
+    "target": "business.Warehouse",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "advance_treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "advance_operation",
+    "target": "treasury.Operation",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "pos_session",
+    "target": "business.PosSession",
+    "kind": "many_to_one",
+    "related_name": "sales",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Document",
+    "field": "contract",
+    "target": "business.Document",
+    "kind": "many_to_one",
+    "related_name": "contract_invoices",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.DocumentLine",
+    "field": "document",
+    "target": "business.Document",
+    "kind": "many_to_one",
+    "related_name": "lines",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.DocumentLine",
+    "field": "article",
+    "target": "business.Article",
+    "kind": "many_to_one",
+    "related_name": "lines",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.DocumentLine",
+    "field": "packaging",
+    "target": "business.Packaging",
+    "kind": "many_to_one",
+    "related_name": "lines",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.DocumentLine",
+    "field": "source_line",
+    "target": "business.DocumentLine",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.DocumentLine",
+    "field": "promotion",
+    "target": "business.Promotion",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Family",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Family",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Family",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Numbering",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "counter_treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "nature",
+    "target": "business.OperationNature",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "partner",
+    "target": "business.Partner",
+    "kind": "many_to_one",
+    "related_name": "operations",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation",
+    "field": "treasury_operations",
+    "target": "treasury.Operation",
+    "kind": "many_to_many",
+    "related_name": "_business_operation_treasury_operations_+",
+    "on_delete": null,
+    "target_field": null,
+    "through": "business.Operation_treasury_operations"
+  },
+  {
+    "source": "business.OperationNature",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.OperationNature",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.OperationNature",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation_treasury_operations",
+    "field": "from_operation",
+    "target": "business.Operation",
+    "kind": "many_to_one",
+    "related_name": "Operation_treasury_operations+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Operation_treasury_operations",
+    "field": "to_operation",
+    "target": "treasury.Operation",
+    "kind": "many_to_one",
+    "related_name": "Operation_treasury_operations+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Packaging",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Packaging",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Packaging",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Packaging",
+    "field": "family",
+    "target": "business.Family",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Packaging",
+    "field": "unit",
+    "target": "business.Unit",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Partner",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Partner",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Partner",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Partner",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Partner",
+    "field": "sales_rep",
+    "target": "business.SalesRep",
+    "kind": "many_to_one",
+    "related_name": "customers",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Partner",
+    "field": "managers",
+    "target": "iam.User",
+    "kind": "many_to_many",
+    "related_name": "biz_partners",
+    "on_delete": null,
+    "target_field": null,
+    "through": "business.Partner_managers"
+  },
+  {
+    "source": "business.Partner_managers",
+    "field": "partner",
+    "target": "business.Partner",
+    "kind": "many_to_one",
+    "related_name": "Partner_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Partner_managers",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "Partner_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.PosSession",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.PosSession",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.PosSession",
+    "field": "opened_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.PosSession",
+    "field": "closed_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.PriceRange",
+    "field": "article",
+    "target": "business.Article",
+    "kind": "many_to_one",
+    "related_name": "price_ranges",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Promotion",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Promotion",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Promotion",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.SalesRep",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.SalesRep",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.SalesRep",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.SalesRep",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.SalesRep",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "partner",
+    "target": "business.Partner",
+    "kind": "many_to_one",
+    "related_name": "settlements",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "credit_note",
+    "target": "business.Document",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "pos_session",
+    "target": "business.PosSession",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement",
+    "field": "treasury_operations",
+    "target": "treasury.Operation",
+    "kind": "many_to_many",
+    "related_name": "_business_settlement_treasury_operations_+",
+    "on_delete": null,
+    "target_field": null,
+    "through": "business.Settlement_treasury_operations"
+  },
+  {
+    "source": "business.Settlement_treasury_operations",
+    "field": "settlement",
+    "target": "business.Settlement",
+    "kind": "many_to_one",
+    "related_name": "Settlement_treasury_operations+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Settlement_treasury_operations",
+    "field": "operation",
+    "target": "treasury.Operation",
+    "kind": "many_to_one",
+    "related_name": "Settlement_treasury_operations+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockCount",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockCount",
+    "field": "warehouse",
+    "target": "business.Warehouse",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockCount",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockLot",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockLot",
+    "field": "article",
+    "target": "business.Article",
+    "kind": "many_to_one",
+    "related_name": "lots",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockLot",
+    "field": "packaging",
+    "target": "business.Packaging",
+    "kind": "many_to_one",
+    "related_name": "lots",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockLot",
+    "field": "warehouse",
+    "target": "business.Warehouse",
+    "kind": "many_to_one",
+    "related_name": "lots",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockMove",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockMove",
+    "field": "lot",
+    "target": "business.StockLot",
+    "kind": "many_to_one",
+    "related_name": "moves",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockMove",
+    "field": "document",
+    "target": "business.Document",
+    "kind": "many_to_one",
+    "related_name": "stock_moves",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockMove",
+    "field": "reversal_of",
+    "target": "business.StockMove",
+    "kind": "one_to_one",
+    "related_name": "reversal",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.StockMove",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Transformation",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Transformation",
+    "field": "warehouse",
+    "target": "business.Warehouse",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Transformation",
+    "field": "from_article",
+    "target": "business.Article",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Transformation",
+    "field": "to_article",
+    "target": "business.Article",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Transformation",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Unit",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Unit",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Unit",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Warehouse",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Warehouse",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Warehouse",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Warehouse",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Warehouse",
+    "field": "keeper",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Warehouse",
+    "field": "managers",
+    "target": "iam.User",
+    "kind": "many_to_many",
+    "related_name": "biz_warehouses",
+    "on_delete": null,
+    "target_field": null,
+    "through": "business.Warehouse_managers"
+  },
+  {
+    "source": "business.Warehouse_managers",
+    "field": "warehouse",
+    "target": "business.Warehouse",
+    "kind": "many_to_one",
+    "related_name": "Warehouse_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.Warehouse_managers",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "Warehouse_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Attachment",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Attachment",
+    "field": "uploaded_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.BaseModel",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.BaseModel",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.BaseModel",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Branch",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Branch",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Branch",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Branch",
+    "field": "site",
+    "target": "sync.Site",
+    "kind": "many_to_one",
+    "related_name": "branches",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.CompanySettings",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": "settings",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.CompanySettingsVersion",
+    "field": "settings",
+    "target": "core.CompanySettings",
+    "kind": "many_to_one",
+    "related_name": "versions",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.CompanySettingsVersion",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Currency",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Currency",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Currency",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Draft",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Draft",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "drafts",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.ExchangeRate",
+    "field": "currency",
+    "target": "core.Currency",
+    "kind": "many_to_one",
+    "related_name": "rates",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.ExchangeRate",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Notification",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.Notification",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "notifications",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "core.NumberSequence",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Baggage",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Baggage",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Baggage",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Baggage",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Baggage",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "baggage",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Baggage",
+    "field": "ticket",
+    "target": "ticketing.Ticket",
+    "kind": "many_to_one",
+    "related_name": "baggage",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Baggage",
+    "field": "type",
+    "target": "transport.ParcelType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Baggage",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "to_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "type",
+    "target": "transport.ParcelType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "nature",
+    "target": "transport.ParcelNature",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.Parcel",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "parcels",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.ParcelEvent",
+    "field": "parcel",
+    "target": "courier.Parcel",
+    "kind": "many_to_one",
+    "related_name": "events",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.ParcelEvent",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.ParcelEvent",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.ParcelEvent",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.ParcelHandover",
+    "field": "parcel",
+    "target": "courier.Parcel",
+    "kind": "many_to_one",
+    "related_name": "handovers",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "courier.ParcelHandover",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ExportJob",
+    "field": "routine",
+    "target": "dataio.ImportRoutine",
+    "kind": "many_to_one",
+    "related_name": "exports",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ExportJob",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ImportJob",
+    "field": "routine",
+    "target": "dataio.ImportRoutine",
+    "kind": "many_to_one",
+    "related_name": "jobs",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ImportJob",
+    "field": "pre_backup",
+    "target": "plateforme.Backup",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ImportJob",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ImportRoutine",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ImportRoutine",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ImportRoutine",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.ImportRoutineField",
+    "field": "routine",
+    "target": "dataio.ImportRoutine",
+    "kind": "many_to_one",
+    "related_name": "fields",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate",
+    "field": "copied_from",
+    "target": "documents.DocumentTemplate",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate",
+    "field": "header_template",
+    "target": "documents.DocumentTemplate",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate",
+    "field": "footer_template",
+    "target": "documents.DocumentTemplate",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate",
+    "field": "users",
+    "target": "iam.User",
+    "kind": "many_to_many",
+    "related_name": "_documents_documenttemplate_users_+",
+    "on_delete": null,
+    "target_field": null,
+    "through": "documents.DocumentTemplate_users"
+  },
+  {
+    "source": "documents.DocumentTemplateVersion",
+    "field": "template",
+    "target": "documents.DocumentTemplate",
+    "kind": "many_to_one",
+    "related_name": "versions",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplateVersion",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate_users",
+    "field": "documenttemplate",
+    "target": "documents.DocumentTemplate",
+    "kind": "many_to_one",
+    "related_name": "DocumentTemplate_users+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.DocumentTemplate_users",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "DocumentTemplate_users+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "documents.PrintSettings",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": null,
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.Contact",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.Contact",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.Contact",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.Contact",
+    "field": "owner",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "contacts",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.Task",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.Task",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.Task",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.Task",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "tasks",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.UserPreference",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.UserPreference",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.UserPreference",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "espace.UserPreference",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "preferences",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Breakdown",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Breakdown",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Breakdown",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Breakdown",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "breakdowns",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Catalog",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Catalog",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Catalog",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.CrewMember",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.CrewMember",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.CrewMember",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.CrewMember",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.CrewMember",
+    "field": "crew_type",
+    "target": "fleet.CrewType",
+    "kind": "many_to_one",
+    "related_name": "members",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.CrewType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.CrewType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.CrewType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.DocumentType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.DocumentType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.DocumentType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.FleetSettings",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.FleetSettings",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.FleetSettings",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.FuelType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.FuelType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.FuelType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Intervention",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Intervention",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Intervention",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Intervention",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "interventions",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Intervention",
+    "field": "intervention_type",
+    "target": "fleet.InterventionType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.InterventionType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.InterventionType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.InterventionType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.ParkingLocation",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.ParkingLocation",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.ParkingLocation",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.ParkingLocation",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Partner",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Partner",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Partner",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Partner",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.ScopedFleetModel",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.ScopedFleetModel",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.ScopedFleetModel",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.TractionType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.TractionType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.TractionType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.TransmissionType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.TransmissionType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.TransmissionType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "partner",
+    "target": "fleet.Partner",
+    "kind": "many_to_one",
+    "related_name": "vehicles",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "seat_map",
+    "target": "transport.SeatMap",
+    "kind": "many_to_one",
+    "related_name": "vehicles",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "brand_catalog",
+    "target": "fleet.VehicleBrand",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "vehicle_model",
+    "target": "fleet.VehicleModel",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "category",
+    "target": "fleet.VehicleCategory",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "fuel_type",
+    "target": "fleet.FuelType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "transmission",
+    "target": "fleet.TransmissionType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "traction",
+    "target": "fleet.TractionType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "parking",
+    "target": "fleet.ParkingLocation",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle",
+    "field": "tags",
+    "target": "fleet.VehicleTag",
+    "kind": "many_to_many",
+    "related_name": null,
+    "on_delete": null,
+    "target_field": null,
+    "through": "fleet.Vehicle_tags"
+  },
+  {
+    "source": "fleet.VehicleBrand",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleBrand",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleBrand",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleCategory",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleCategory",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleCategory",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleDocument",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleDocument",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleDocument",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleDocument",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "documents",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleDocument",
+    "field": "document_type",
+    "target": "fleet.DocumentType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleModel",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleModel",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleModel",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleModel",
+    "field": "brand",
+    "target": "fleet.VehicleBrand",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleModel",
+    "field": "fuel_type",
+    "target": "fleet.FuelType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleModel",
+    "field": "transmission",
+    "target": "fleet.TransmissionType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleModel",
+    "field": "traction",
+    "target": "fleet.TractionType",
+    "kind": "many_to_one",
+    "related_name": null,
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleTag",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleTag",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.VehicleTag",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle_tags",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "Vehicle_tags+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "fleet.Vehicle_tags",
+    "field": "vehicletag",
+    "target": "fleet.VehicleTag",
+    "kind": "many_to_one",
+    "related_name": "Vehicle_tags+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Absence",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Absence",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Absence",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Absence",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "absences",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Absence",
+    "field": "permission",
+    "target": "hr.LeavePermission",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Allowance",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Allowance",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Allowance",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Allowance",
+    "field": "rule",
+    "target": "hr.Rule",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.CareerMove",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.CareerMove",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.CareerMove",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.CareerMove",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "career_moves",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.CareerMove",
+    "field": "schedule",
+    "target": "hr.WorkSchedule",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.CareerMove",
+    "field": "position",
+    "target": "hr.Position",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.CareerMove",
+    "field": "grade",
+    "target": "hr.Grade",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.CareerMove",
+    "field": "category",
+    "target": "hr.SalaryCategory",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "cash",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "person",
+    "target": "hr.Person",
+    "kind": "many_to_one",
+    "related_name": "contracts",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "contract_type",
+    "target": "hr.ContractType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "grade",
+    "target": "hr.Grade",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "department",
+    "target": "hr.Department",
+    "kind": "many_to_one",
+    "related_name": "contracts",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "position",
+    "target": "hr.Position",
+    "kind": "many_to_one",
+    "related_name": "contracts",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "schedule",
+    "target": "hr.WorkSchedule",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "category",
+    "target": "hr.SalaryCategory",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "previous_contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract",
+    "field": "extra_deductions",
+    "target": "hr.Deduction",
+    "kind": "many_to_many",
+    "related_name": "_hr_contract_extra_deductions_+",
+    "on_delete": null,
+    "target_field": null,
+    "through": "hr.Contract_extra_deductions"
+  },
+  {
+    "source": "hr.ContractAllowance",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "allowances",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ContractAllowance",
+    "field": "allowance",
+    "target": "hr.Allowance",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ContractType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ContractType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ContractType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract_extra_deductions",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "Contract_extra_deductions+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Contract_extra_deductions",
+    "field": "deduction",
+    "target": "hr.Deduction",
+    "kind": "many_to_one",
+    "related_name": "Contract_extra_deductions+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Deduction",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Deduction",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Deduction",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Deduction",
+    "field": "beneficiary",
+    "target": "hr.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Deduction",
+    "field": "base",
+    "target": "hr.SalaryBase",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Deduction",
+    "field": "scale",
+    "target": "hr.Scale",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Deduction",
+    "field": "rule",
+    "target": "hr.Rule",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Department",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Department",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Department",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Department",
+    "field": "parent",
+    "target": "hr.Department",
+    "kind": "many_to_one",
+    "related_name": "children",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExpenseType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExpenseType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExpenseType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExternalStaff",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExternalStaff",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExternalStaff",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExternalStaff",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExternalStaff",
+    "field": "cash",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExternalStaff",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.ExternalStaff",
+    "field": "partner",
+    "target": "hr.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Grade",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Grade",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Grade",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Holiday",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Holiday",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Holiday",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.HrSettings",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": "hr_settings",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.HrSettingsVersion",
+    "field": "settings",
+    "target": "hr.HrSettings",
+    "kind": "many_to_one",
+    "related_name": "versions",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.HrSettingsVersion",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Internship",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Internship",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Internship",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Internship",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Internship",
+    "field": "cash",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Internship",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Internship",
+    "field": "supervisor",
+    "target": "hr.Person",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeavePermission",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeavePermission",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeavePermission",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeaveRequest",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeaveRequest",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeaveRequest",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeaveRequest",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeaveRequest",
+    "field": "cash",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.LeaveRequest",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "leaves",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Mission",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Mission",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Mission",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Mission",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Mission",
+    "field": "cash",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Mission",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "missions",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Partner",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Partner",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Partner",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Partner",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Partner",
+    "field": "cash",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.PayTarget",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.PayTarget",
+    "field": "cash",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Person",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Person",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Person",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Person",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.PersonChild",
+    "field": "person",
+    "target": "hr.Person",
+    "kind": "many_to_one",
+    "related_name": "children",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.PersonDocument",
+    "field": "person",
+    "target": "hr.Person",
+    "kind": "many_to_one",
+    "related_name": "documents",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.PersonDocument",
+    "field": "uploaded_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.PersonEducation",
+    "field": "person",
+    "target": "hr.Person",
+    "kind": "many_to_one",
+    "related_name": "educations",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.PersonExperience",
+    "field": "person",
+    "target": "hr.Person",
+    "kind": "many_to_one",
+    "related_name": "experiences",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Position",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Position",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Position",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Position",
+    "field": "category",
+    "target": "hr.SalaryCategory",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Position",
+    "field": "schedule",
+    "target": "hr.WorkSchedule",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Position",
+    "field": "department",
+    "target": "hr.Department",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Rule",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Rule",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Rule",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Rule",
+    "field": "scale",
+    "target": "hr.Scale",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.RuleVersion",
+    "field": "rule",
+    "target": "hr.Rule",
+    "kind": "many_to_one",
+    "related_name": "versions",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.RuleVersion",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.SalaryBase",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.SalaryBase",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.SalaryBase",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.SalaryBase",
+    "field": "allowances",
+    "target": "hr.Allowance",
+    "kind": "many_to_many",
+    "related_name": "bases",
+    "on_delete": null,
+    "target_field": null,
+    "through": "hr.SalaryBase_allowances"
+  },
+  {
+    "source": "hr.SalaryBase_allowances",
+    "field": "salarybase",
+    "target": "hr.SalaryBase",
+    "kind": "many_to_one",
+    "related_name": "SalaryBase_allowances+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.SalaryBase_allowances",
+    "field": "allowance",
+    "target": "hr.Allowance",
+    "kind": "many_to_one",
+    "related_name": "SalaryBase_allowances+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.SalaryCategory",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.SalaryCategory",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.SalaryCategory",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Scale",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Scale",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Scale",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Suspension",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Suspension",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Suspension",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Suspension",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "suspensions",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Training",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Training",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Training",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Training",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "trainings",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Transfer",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Transfer",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Transfer",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Transfer",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "transfers",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Transfer",
+    "field": "schedule",
+    "target": "hr.WorkSchedule",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Transfer",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.Transfer",
+    "field": "department",
+    "target": "hr.Department",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.WorkSchedule",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.WorkSchedule",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.WorkSchedule",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.PasswordHistory",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "password_history",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.PasswordResetToken",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "reset_tokens",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.PrivilegeCatalog",
+    "field": "function",
+    "target": "iam.FunctionCatalog",
+    "kind": "many_to_one",
+    "related_name": "privileges",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.Profile",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.Profile",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.Profile",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.ProfileFunction",
+    "field": "profile",
+    "target": "iam.Profile",
+    "kind": "many_to_one",
+    "related_name": "function_grants",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.ProfileFunction",
+    "field": "function",
+    "target": "iam.FunctionCatalog",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.ProfileModule",
+    "field": "profile",
+    "target": "iam.Profile",
+    "kind": "many_to_one",
+    "related_name": "module_grants",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.ProfilePrivilege",
+    "field": "profile",
+    "target": "iam.Profile",
+    "kind": "many_to_one",
+    "related_name": "privilege_grants",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.ProfilePrivilege",
+    "field": "privilege",
+    "target": "iam.PrivilegeCatalog",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User",
+    "field": "default_branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User",
+    "field": "branches",
+    "target": "core.Branch",
+    "kind": "many_to_many",
+    "related_name": "users",
+    "on_delete": null,
+    "target_field": null,
+    "through": "iam.User_branches"
+  },
+  {
+    "source": "iam.User",
+    "field": "profiles",
+    "target": "iam.Profile",
+    "kind": "many_to_many",
+    "related_name": "users",
+    "on_delete": null,
+    "target_field": null,
+    "through": "iam.User_profiles"
+  },
+  {
+    "source": "iam.UserSession",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "app_sessions",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.UserSession",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User_branches",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "User_branches+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User_branches",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "User_branches+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User_profiles",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "User_profiles+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.User_profiles",
+    "field": "profile",
+    "target": "iam.Profile",
+    "kind": "many_to_one",
+    "related_name": "User_profiles+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.InternalMessage",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.InternalMessage",
+    "field": "sender",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "sent_internal",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.InternalMessage",
+    "field": "attachments",
+    "target": "core.Attachment",
+    "kind": "many_to_many",
+    "related_name": "_messagerie_internalmessage_attachments_+",
+    "on_delete": null,
+    "target_field": null,
+    "through": "messagerie.InternalMessage_attachments"
+  },
+  {
+    "source": "messagerie.InternalMessage_attachments",
+    "field": "internalmessage",
+    "target": "messagerie.InternalMessage",
+    "kind": "many_to_one",
+    "related_name": "InternalMessage_attachments+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.InternalMessage_attachments",
+    "field": "attachment",
+    "target": "core.Attachment",
+    "kind": "many_to_one",
+    "related_name": "InternalMessage_attachments+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.InternalRecipient",
+    "field": "message",
+    "target": "messagerie.InternalMessage",
+    "kind": "many_to_one",
+    "related_name": "recipients",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.InternalRecipient",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "internal_inbox",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailAccount",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailAccount",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailAccount",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailAccount",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "mail_accounts",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailAccount",
+    "field": "server",
+    "target": "messagerie.MailServer",
+    "kind": "many_to_one",
+    "related_name": "accounts",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailAttachment",
+    "field": "message",
+    "target": "messagerie.MailMessage",
+    "kind": "many_to_one",
+    "related_name": "attachments",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailMessage",
+    "field": "account",
+    "target": "messagerie.MailAccount",
+    "kind": "many_to_one",
+    "related_name": "messages",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailServer",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailServer",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "messagerie.MailServer",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.DipeDeclaration",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.DipeDeclaration",
+    "field": "period",
+    "target": "payroll.PayPeriod",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.DipeDeclaration",
+    "field": "generated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Loan",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Loan",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Loan",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Loan",
+    "field": "bank",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Loan",
+    "field": "cash",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Loan",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "loans",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.LoanInstallment",
+    "field": "loan",
+    "target": "payroll.Loan",
+    "kind": "many_to_one",
+    "related_name": "installments",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.LoanInstallment",
+    "field": "payslip",
+    "target": "payroll.Payslip",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayItemAssignment",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayItemAssignment",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayItemAssignment",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayItemAssignment",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "pay_items",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayItemAssignment",
+    "field": "allowance",
+    "target": "hr.Allowance",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayPeriod",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayPeriod",
+    "field": "closed_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayRun",
+    "field": "period",
+    "target": "payroll.PayPeriod",
+    "kind": "many_to_one",
+    "related_name": "runs",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayRun",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "expense_type",
+    "target": "hr.ExpenseType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "treasury_account",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "person",
+    "target": "hr.Person",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "partner",
+    "target": "hr.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "treasury_operation",
+    "target": "treasury.Operation",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment",
+    "field": "payslips",
+    "target": "payroll.Payslip",
+    "kind": "many_to_many",
+    "related_name": "payments",
+    "on_delete": null,
+    "target_field": null,
+    "through": "payroll.Payment_payslips"
+  },
+  {
+    "source": "payroll.Payment_payslips",
+    "field": "payment",
+    "target": "payroll.Payment",
+    "kind": "many_to_one",
+    "related_name": "Payment_payslips+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payment_payslips",
+    "field": "payslip",
+    "target": "payroll.Payslip",
+    "kind": "many_to_one",
+    "related_name": "Payment_payslips+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "period",
+    "target": "payroll.PayPeriod",
+    "kind": "many_to_one",
+    "related_name": "payslips",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "run",
+    "target": "payroll.PayRun",
+    "kind": "many_to_one",
+    "related_name": "payslips",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "contract",
+    "target": "hr.Contract",
+    "kind": "many_to_one",
+    "related_name": "payslips",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "person",
+    "target": "hr.Person",
+    "kind": "many_to_one",
+    "related_name": "payslips",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "position",
+    "target": "hr.Position",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "department",
+    "target": "hr.Department",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "grade",
+    "target": "hr.Grade",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "contract_type",
+    "target": "hr.ContractType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "category",
+    "target": "hr.SalaryCategory",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.Payslip",
+    "field": "validated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "payroll.PayslipLine",
+    "field": "payslip",
+    "target": "payroll.Payslip",
+    "kind": "many_to_one",
+    "related_name": "lines",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.BackgroundJob",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.BackgroundJob",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.Backup",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.Backup",
+    "field": "restored_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.Backup",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.InstalledModule",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.InstalledModule",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.InstalledModule",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.InstitutionCommercialProfile",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": "commercial_profile",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.InstitutionCommercialProfile",
+    "field": "package",
+    "target": "plateforme.CommercialPackage",
+    "kind": "many_to_one",
+    "related_name": "institutions",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.MaintenanceRun",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.MaintenanceRun",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.ModuleUpdateJob",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.ModuleUpdateJob",
+    "field": "pre_backup",
+    "target": "plateforme.Backup",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.ModuleUpdateJob",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "plateforme.PlatformOperatorGrant",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "one_to_one",
+    "related_name": "platform_operator_grant",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsAccount",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": "sms_account",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsCampaign",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsCampaign",
+    "field": "sms_list",
+    "target": "sms.SmsList",
+    "kind": "many_to_one",
+    "related_name": "campaigns",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsCampaign",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsList",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsList",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsList",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsMessage",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsMessage",
+    "field": "campaign",
+    "target": "sms.SmsCampaign",
+    "kind": "many_to_one",
+    "related_name": "messages",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsTemplate",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsTemplate",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsTemplate",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsTopup",
+    "field": "account",
+    "target": "sms.SmsAccount",
+    "kind": "many_to_one",
+    "related_name": "topups",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sms.SmsTopup",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.AgencyPresence",
+    "field": "agency",
+    "target": "core.Branch",
+    "kind": "one_to_one",
+    "related_name": "sync_presence",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.OnlineBookingJob",
+    "field": "agency",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "online_booking_jobs",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncBatch",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncConflict",
+    "field": "batch",
+    "target": "sync.SyncBatch",
+    "kind": "many_to_one",
+    "related_name": "conflicts",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Customer",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Customer",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Customer",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.LoyaltyMove",
+    "field": "customer",
+    "target": "ticketing.Customer",
+    "kind": "many_to_one",
+    "related_name": "moves",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.LoyaltyMove",
+    "field": "ticket",
+    "target": "ticketing.Ticket",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.LoyaltyMove",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.SeatHold",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "holds",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.SeatHold",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "tickets",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "customer",
+    "target": "ticketing.Customer",
+    "kind": "many_to_one",
+    "related_name": "tickets",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "from_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "to_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "fare_class",
+    "target": "transport.FareClass",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "return_of",
+    "target": "ticketing.Ticket",
+    "kind": "one_to_one",
+    "related_name": "return_leg",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "fare",
+    "target": "transport.Fare",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "ticketing.Ticket",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.DatedRule",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.DatedRule",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.DatedRule",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Fare",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Fare",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Fare",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Fare",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "fares",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Fare",
+    "field": "from_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Fare",
+    "field": "to_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Fare",
+    "field": "fare_class",
+    "target": "transport.FareClass",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.FareClass",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.FareClass",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.FareClass",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.LoyaltyRule",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.LoyaltyRule",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.LoyaltyRule",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.OperationType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.OperationType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.OperationType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.ParcelNature",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.ParcelNature",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.ParcelNature",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.ParcelType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.ParcelType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.ParcelType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Route",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Route",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Route",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Route",
+    "field": "from_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Route",
+    "field": "to_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.RouteStop",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "stops",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.RouteStop",
+    "field": "station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.SeatMap",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.SeatMap",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.SeatMap",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Settings",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": "booking_settings",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Station",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Station",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Station",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.Station",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "stations",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.TimeBand",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.TimeBand",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.TimeBand",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.VoyageType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.VoyageType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "transport.VoyageType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.CashSession",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.CashSession",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.CashSession",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.CashSession",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "sessions",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.CashSession",
+    "field": "cashier",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "cash_sessions",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.CashSession",
+    "field": "settled_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.CashSession",
+    "field": "transfer_to",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Denomination",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Denomination",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Denomination",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ExplanationRequest",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ExplanationRequest",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ExplanationRequest",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ExplanationRequest",
+    "field": "session",
+    "target": "treasury.CashSession",
+    "kind": "many_to_one",
+    "related_name": "explanations",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ExplanationRequest",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "explanations",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ExplanationRequest",
+    "field": "addressed_to",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "explanation_requests",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "type",
+    "target": "transport.OperationType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "operations",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "counter_treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "operations",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "operations",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "partner",
+    "target": "fleet.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "session",
+    "target": "treasury.CashSession",
+    "kind": "many_to_one",
+    "related_name": "operations",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "validated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Operation",
+    "field": "reversal_of",
+    "target": "treasury.Operation",
+    "kind": "one_to_one",
+    "related_name": "reversal",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Payment",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Payment",
+    "field": "ticket",
+    "target": "ticketing.Ticket",
+    "kind": "many_to_one",
+    "related_name": "payments",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Payment",
+    "field": "baggage",
+    "target": "courier.Baggage",
+    "kind": "many_to_one",
+    "related_name": "payments",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Payment",
+    "field": "parcel",
+    "target": "courier.Parcel",
+    "kind": "many_to_one",
+    "related_name": "payments",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Payment",
+    "field": "session",
+    "target": "treasury.CashSession",
+    "kind": "many_to_one",
+    "related_name": "payments",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Payment",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "payments",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Payment",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.PaymentMethod",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.PaymentMethod",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.PaymentMethod",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.RefundPolicy",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.RefundPolicy",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.RefundPolicy",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury",
+    "field": "journal",
+    "target": "accounting.Journal",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury",
+    "field": "partner",
+    "target": "fleet.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury",
+    "field": "managers",
+    "target": "iam.User",
+    "kind": "many_to_many",
+    "related_name": "managed_treasuries",
+    "on_delete": null,
+    "target_field": null,
+    "through": "treasury.Treasury_managers"
+  },
+  {
+    "source": "treasury.TreasurySettings",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.TreasurySettings",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.TreasurySettings",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury_managers",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "Treasury_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.Treasury_managers",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "Treasury_managers+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ValueType",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ValueType",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.ValueType",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "from_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "to_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "fare_class",
+    "target": "transport.FareClass",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "partner",
+    "target": "fleet.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "seat_map",
+    "target": "transport.SeatMap",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.CommissionRule",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.PredepartureCheck",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "checks",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.PredepartureCheck",
+    "field": "checked_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "from_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "to_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "fare_class",
+    "target": "transport.FareClass",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "partner",
+    "target": "fleet.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "seat_map",
+    "target": "transport.SeatMap",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RoadFeeRule",
+    "field": "fee_type",
+    "target": "transport.OperationType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "from_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "to_station",
+    "target": "transport.Station",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "fare_class",
+    "target": "transport.FareClass",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "partner",
+    "target": "fleet.Partner",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "seat_map",
+    "target": "transport.SeatMap",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.RuleCriteria",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "time_band",
+    "target": "transport.TimeBand",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "voyage_type",
+    "target": "transport.VoyageType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "fare_class",
+    "target": "transport.FareClass",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "seat_map",
+    "target": "transport.SeatMap",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot",
+    "field": "crew",
+    "target": "fleet.CrewMember",
+    "kind": "many_to_many",
+    "related_name": "_trips_scheduleslot_crew_+",
+    "on_delete": null,
+    "target_field": null,
+    "through": "trips.ScheduleSlot_crew"
+  },
+  {
+    "source": "trips.ScheduleSlot_crew",
+    "field": "scheduleslot",
+    "target": "trips.ScheduleSlot",
+    "kind": "many_to_one",
+    "related_name": "ScheduleSlot_crew+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.ScheduleSlot_crew",
+    "field": "crewmember",
+    "target": "fleet.CrewMember",
+    "kind": "many_to_one",
+    "related_name": "ScheduleSlot_crew+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "time_band",
+    "target": "transport.TimeBand",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "voyage_type",
+    "target": "transport.VoyageType",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "route",
+    "target": "transport.Route",
+    "kind": "many_to_one",
+    "related_name": "trips",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "fare_class",
+    "target": "transport.FareClass",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "schedule_slot",
+    "target": "trips.ScheduleSlot",
+    "kind": "many_to_one",
+    "related_name": "trips",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "seat_map",
+    "target": "transport.SeatMap",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "vehicle",
+    "target": "fleet.Vehicle",
+    "kind": "many_to_one",
+    "related_name": "trips",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "road_fee_treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip",
+    "field": "crew",
+    "target": "fleet.CrewMember",
+    "kind": "many_to_many",
+    "related_name": "trips",
+    "on_delete": null,
+    "target_field": null,
+    "through": "trips.Trip_crew"
+  },
+  {
+    "source": "trips.TripEvent",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "events",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.TripEvent",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip_crew",
+    "field": "trip",
+    "target": "trips.Trip",
+    "kind": "many_to_one",
+    "related_name": "Trip_crew+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "trips.Trip_crew",
+    "field": "crewmember",
+    "target": "fleet.CrewMember",
+    "kind": "many_to_one",
+    "related_name": "Trip_crew+",
+    "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  }
+]

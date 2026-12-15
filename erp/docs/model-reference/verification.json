@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-15",
+  "django": "6.0.10",
+  "models": 228,
+  "concrete": 220,
+  "abstract": 8,
+  "generated_membership_models": 18,
+  "framework_models": 5,
+  "fields": 3322,
+  "markdown_files": 3576,
+  "verified_local_links": 26490,
+  "role_sources": {
+    "shared identity": 223,
+    "named relationship": 516,
+    "shared business term": 2066,
+    "model-specific relationship": 48,
+    "model-specific": 231,
+    "typed relationship": 206,
+    "generated membership": 32
+  },
+  "database_access": "Blocked by extractor",
+  "errors": []
+}
