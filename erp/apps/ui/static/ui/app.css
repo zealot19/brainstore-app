@@ -1090,3 +1090,12 @@ a.btn{text-decoration:none}
   .dlines .t td.num{line-height:40px}
   .transaction-form output{min-height:40px}
 }
+
+/* Recovery forms keep long resource names and identifiers inside narrow viewports. */
+.recycle-page{max-width:900px;margin-inline:auto;overflow-wrap:anywhere}
+.recycle-filters .list{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.recycle-filters .row{flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+.recycle-filters .row .in{width:100%;max-width:100%;min-width:0}
+.recycle-page form>.btn{margin-top:12px}
+.recycle-page h2{font-size:16px;margin-bottom:12px}
+@media(max-width:600px){.recycle-filters .list{grid-template-columns:minmax(0,1fr)}.recycle-page .row{align-items:flex-start;flex-wrap:wrap}.recycle-page .row>span{min-width:0;overflow-wrap:anywhere}.recycle-page .row textarea.in{width:100%}}

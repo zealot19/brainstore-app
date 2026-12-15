@@ -235,3 +235,21 @@ def test_uninstall_does_not_disable_other_tenants_catalogue(seeded):
     backups.run_backup(seeded, "ACCOUNTING")
     modules.uninstall(mod, mod.name)
     assert FunctionCatalog.objects.filter(module_code="ACCOUNTING", is_active=True).exists()
+
+
+def test_removed_pay_item_is_retained_and_recoverable(hr):
+    from django.test import RequestFactory
+    from apps.core.services.recycle_bin import restore
+    c = hr['contract']
+    item = PayItemAssignment.objects.create(company=c.company, contract=c,
+        allowance=Allowance.objects.get(company=c.company, code='HS'), amount=5000,
+        kind='VARIABLE', period='2026-11')
+    assert P.remove_items(c.company, [item.pk], 'VARIABLE', '2026-11') == 1
+    assert not PayItemAssignment.objects.filter(pk=item.pk).exists()
+    item = PayItemAssignment.all_objects.get(pk=item.pk)
+    assert item.is_deleted and item.deleted_at
+    request = RequestFactory().post('/securite/corbeille/')
+    request.user, request.company, request.branch = hr['admin'], c.company, hr['branch']
+    recovered = restore(request, 'pay-items', item.pk, reason='Accidental pay item removal', expected_version=item.version)
+    assert recovered.pk == item.pk and recovered.amount == 5000
+    assert PayItemAssignment.objects.filter(pk=item.pk).exists()

@@ -3036,6 +3036,8 @@
 "Ces profils existent déjà et sont à jour": "These profiles already exist and are up to date"
 },
 "patterns": [
+["Restaurez d'abord la fiche liée : {0}.", "Restore the linked record first: {0}."],
+["Restauration impossible : {0}", "Unable to restore: {0}"],
 [
 "Action impossible ({0})",
 "Action failed ({0})"
