@@ -1,0 +1,3791 @@
+[
+  {
+    "id": "MER-achat-demande",
+    "title": {
+      "fr": "Saisir demande de prix : achats",
+      "en": "Enter a purchases price request"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de achats autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone purchases document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Achats. Fournisseur, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Purchases. The supplier, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Demandes de prix**.",
+        "en": "Open **Purchases › Demandes de prix**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle demande**.",
+        "en": "Click **Nouvelle demande**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Fournisseur** ; exemple : Fournitures Centre.",
+        "en": "Choose **Supplier**; example: Central Supplies."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "La demande existe ; elle ne livre rien et ne paie rien.",
+      "en": "The request exists; it neither delivers goods nor pays money."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-achat-demande:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-devis",
+    "title": {
+      "fr": "Saisir devis : achats",
+      "en": "Enter a purchases quotation"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de achats autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone purchases document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Achats. Fournisseur, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Purchases. The supplier, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Devis**.",
+        "en": "Open **Purchases › Devis**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau devis**.",
+        "en": "Click **Nouveau devis**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Fournisseur** ; exemple : Fournitures Centre.",
+        "en": "Choose **Supplier**; example: Central Supplies."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Recopiez **N° du fournisseur** depuis la pièce reçue.",
+        "en": "Copy **Supplier no.** from the received document."
+      },
+      {
+        "fr": "Renseignez **Validité (jours)** ; exemple : 30 jours.",
+        "en": "Enter **Validity (days)**; example: 30 days."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "Le devis existe en brouillon pour contrôle, impression et transformation.",
+      "en": "The quotation exists as a draft for review, printing and conversion."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-achat-devis:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-commande",
+    "title": {
+      "fr": "Saisir bon de commande : achats",
+      "en": "Enter a purchases order"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de achats autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone purchases document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Achats. Fournisseur, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Purchases. The supplier, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Commandes**.",
+        "en": "Open **Purchases › Commandes**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle commande**.",
+        "en": "Click **Nouvelle commande**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Fournisseur** ; exemple : Fournitures Centre.",
+        "en": "Choose **Supplier**; example: Central Supplies."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Recopiez **N° du fournisseur** depuis la pièce reçue.",
+        "en": "Copy **Supplier no.** from the received document."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "La commande existe ; les livraisons et règlements restent à réaliser.",
+      "en": "The order exists; deliveries and payments still need to be completed."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-achat-commande:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-livraison",
+    "title": {
+      "fr": "Saisir bon de livraison : achats",
+      "en": "Enter a purchases delivery note"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de achats autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone purchases document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Achats. Fournisseur, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Purchases. The supplier, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Livraisons**.",
+        "en": "Open **Purchases › Livraisons**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle livraison**.",
+        "en": "Click **Nouvelle livraison**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Fournisseur** ; exemple : Fournitures Centre.",
+        "en": "Choose **Supplier**; example: Central Supplies."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Recopiez **N° du fournisseur** depuis la pièce reçue.",
+        "en": "Copy **Supplier no.** from the received document."
+      },
+      {
+        "fr": "Choisissez le **Magasin** concerné avant de saisir les lignes.",
+        "en": "Choose the relevant **Warehouse** before entering lines."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "Le bon existe ; utilisez la tâche de validation de livraison après le contrôle physique.",
+      "en": "The note exists; use the delivery-validation task after physically checking the goods."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-achat-livraison:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-retour",
+    "title": {
+      "fr": "Saisir bon de retour : achats",
+      "en": "Enter a purchases return note"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de achats autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone purchases document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Achats. Fournisseur, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Purchases. The supplier, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Retours**.",
+        "en": "Open **Purchases › Retours**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau retour**.",
+        "en": "Click **Nouveau retour**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Fournisseur** ; exemple : Fournitures Centre.",
+        "en": "Choose **Supplier**; example: Central Supplies."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Recopiez **N° du fournisseur** depuis la pièce reçue.",
+        "en": "Copy **Supplier no.** from the received document."
+      },
+      {
+        "fr": "Choisissez le **Magasin** concerné avant de saisir les lignes.",
+        "en": "Choose the relevant **Warehouse** before entering lines."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "Le bon existe ; validez le retour physique avant de créer l’avoir lié.",
+      "en": "The note exists; validate the physical return before creating its linked credit note."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-achat-retour:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-facture",
+    "title": {
+      "fr": "Saisir facture : achats",
+      "en": "Enter a purchases invoice"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de achats autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone purchases document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Achats. Fournisseur, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Purchases. The supplier, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Factures**.",
+        "en": "Open **Purchases › Factures**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle facture**.",
+        "en": "Click **Nouvelle facture**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Fournisseur** ; exemple : Fournitures Centre.",
+        "en": "Choose **Supplier**; example: Central Supplies."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Recopiez **N° du fournisseur** depuis la pièce reçue.",
+        "en": "Copy **Supplier no.** from the received document."
+      },
+      {
+        "fr": "Choisissez le **Magasin** concerné avant de saisir les lignes.",
+        "en": "Choose the relevant **Warehouse** before entering lines."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Choisissez **Mode de paiement** et **Délai de paiement (j)**.",
+        "en": "Choose **Payment method** and **Payment term (days)**."
+      },
+      {
+        "fr": "Laissez **Avance (XAF)** à zéro si aucun acompte réel n’est reçu ou versé. Un acompte autorisé exige la **Trésorerie de l’avance**.",
+        "en": "Leave **Advance (XAF)** at zero unless an actual advance is received or paid. An authorized advance requires **Advance treasury**."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "La facture numérotée expose le reste dû ; consultez les mouvements de stock et règlements liés.",
+      "en": "The numbered invoice shows the outstanding amount; review linked stock movements and settlements."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-achat-facture:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-avoir",
+    "title": {
+      "fr": "Saisir facture d'avoir : achats",
+      "en": "Enter a purchases credit note"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de achats autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone purchases document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Achats. Fournisseur, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Purchases. The supplier, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Avoirs**.",
+        "en": "Open **Purchases › Avoirs**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvel avoir**.",
+        "en": "Click **Nouvel avoir**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Fournisseur** ; exemple : Fournitures Centre.",
+        "en": "Choose **Supplier**; example: Central Supplies."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Recopiez **N° du fournisseur** depuis la pièce reçue.",
+        "en": "Copy **Supplier no.** from the received document."
+      },
+      {
+        "fr": "Choisissez le **Motif** : retour d’articles, emballages restitués ou réduction hors facture, selon le justificatif.",
+        "en": "Choose the **Reason** matching the supporting document: returned goods, returned packaging or off-invoice reduction."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "L’avoir existe ; le remboursement ou la compensation restent un travail distinct.",
+      "en": "The credit note exists; refunding or offsetting it is a separate job."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-achat-avoir:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-demande-devis",
+    "title": {
+      "fr": "Préparer un devis depuis une demande — achats",
+      "en": "Prepare a quotation from a request — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Demandes de prix**.",
+        "en": "Open **Purchases › Demandes de prix**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Transformer en devis**.",
+        "en": "Click **Transformer en devis**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-demande:to-QUOTE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-devis-commande",
+    "title": {
+      "fr": "Transformer un devis accepté en commande — achats",
+      "en": "Turn an accepted quotation into an order — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Devis**.",
+        "en": "Open **Purchases › Devis**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Transformer en commande**.",
+        "en": "Click **Transformer en commande**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-devis:to-ORDER"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-devis-facture",
+    "title": {
+      "fr": "Facturer un devis accepté — achats",
+      "en": "Invoice an accepted quotation — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Devis**.",
+        "en": "Open **Purchases › Devis**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer la facture**.",
+        "en": "Click **Créer la facture**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-devis:to-INVOICE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-commande-livraison",
+    "title": {
+      "fr": "Réceptionner une partie d’une commande — achats",
+      "en": "Receive part of an order — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Commandes**.",
+        "en": "Open **Purchases › Commandes**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer la livraison**.",
+        "en": "Click **Créer la livraison**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Choisissez le **Magasin** du mouvement physique.",
+        "en": "Choose the **Warehouse** for the physical movement."
+      },
+      {
+        "fr": "Dans **Qté**, saisissez uniquement ce qui est réellement reçu, livré ou retourné ; exemple : 4 sur 10 attendus.",
+        "en": "In **Qty**, enter only what is actually received, delivered or returned; example: 4 out of 10 expected."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le bon lié est créé, mais vous devez encore cliquer sur Valider la livraison après contrôle physique.",
+      "en": "The linked note is created, but you must still use Validate delivery after physical checks."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-commande:to-DELIVERY"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-commande-facture",
+    "title": {
+      "fr": "Facturer une commande — achats",
+      "en": "Invoice an order — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Commandes**.",
+        "en": "Open **Purchases › Commandes**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer la facture**.",
+        "en": "Click **Créer la facture**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-commande:to-INVOICE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-livraison-facture",
+    "title": {
+      "fr": "Facturer une livraison existante — achats",
+      "en": "Invoice an existing delivery — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Livraisons**.",
+        "en": "Open **Purchases › Livraisons**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer la facture**.",
+        "en": "Click **Créer la facture**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-livraison:to-INVOICE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-livraison-retour",
+    "title": {
+      "fr": "Préparer un retour depuis une livraison — achats",
+      "en": "Prepare a return from a delivery — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Livraisons**.",
+        "en": "Open **Purchases › Livraisons**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer un retour**.",
+        "en": "Click **Créer un retour**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Choisissez le **Magasin** du mouvement physique.",
+        "en": "Choose the **Warehouse** for the physical movement."
+      },
+      {
+        "fr": "Dans **Qté**, saisissez uniquement ce qui est réellement reçu, livré ou retourné ; exemple : 4 sur 10 attendus.",
+        "en": "In **Qty**, enter only what is actually received, delivered or returned; example: 4 out of 10 expected."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le retour lié est créé ; validez le retour avant de créer l’avoir.",
+      "en": "The linked return is created; validate the return before creating its credit note."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-livraison:to-RETURN"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-retour-avoir",
+    "title": {
+      "fr": "Établir un avoir pour un retour — achats",
+      "en": "Issue a credit note for a return — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Retours**.",
+        "en": "Open **Purchases › Retours**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer l'avoir**.",
+        "en": "Click **Créer l'avoir**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Choisissez le **Motif** correspondant à la correction réelle.",
+        "en": "Choose the **Reason** matching the actual correction."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "L’avoir reste lié à l’origine ; utilisez Rembourser / compenser pour son traitement financier.",
+      "en": "The credit note stays linked to the source; use Refund / offset for financial settlement."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-retour:to-CREDIT_NOTE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-facture-avoir",
+    "title": {
+      "fr": "Corriger la valeur d’une facture par un avoir — achats",
+      "en": "Correct an invoice value with a credit note — purchases"
+    },
+    "role": {
+      "fr": "Acheteur",
+      "en": "Buyer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Factures**.",
+        "en": "Open **Purchases › Factures**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer l'avoir**.",
+        "en": "Click **Créer l'avoir**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Choisissez le **Motif** correspondant à la correction réelle.",
+        "en": "Choose the **Reason** matching the actual correction."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "L’avoir reste lié à l’origine ; utilisez Rembourser / compenser pour son traitement financier.",
+      "en": "The credit note stays linked to the source; use Refund / offset for financial settlement."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-achat-facture:to-CREDIT_NOTE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-livraison-validate",
+    "title": {
+      "fr": "Valider la livraison — achats",
+      "en": "Validate delivery — purchases"
+    },
+    "role": {
+      "fr": "Magasinier habilité",
+      "en": "Authorized stock clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer le mouvement réel de marchandises après comptage.",
+      "en": "Record the actual goods movement after counting."
+    },
+    "before": {
+      "fr": "Le bon lié est créé, le magasin est renseigné et le mouvement physique est contrôlé. Vous pouvez valider les livraisons/retours.",
+      "en": "The linked note exists, its warehouse is set and the physical movement has been checked. You can validate deliveries/returns."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Livraisons**.",
+        "en": "Open **Purchases › Livraisons**."
+      },
+      {
+        "fr": "Ouvrez le bon et comparez chaque quantité au comptage réel.",
+        "en": "Open the note and compare each quantity with the physical count."
+      },
+      {
+        "fr": "Utilisez **Modifier** pour corriger un brouillon avant validation.",
+        "en": "Use **Edit** to correct a draft before validating it."
+      },
+      {
+        "fr": "Cliquez sur **Valider la livraison**.",
+        "en": "Click **Valider la livraison**."
+      },
+      {
+        "fr": "Confirmez avec **Valider la livraison**.",
+        "en": "Confirm with **Valider la livraison**."
+      },
+      {
+        "fr": "Vérifiez le statut et les lignes dans **Gestion du stock › Historique**.",
+        "en": "Check state and lines in **Stock management › History**."
+      },
+      {
+        "fr": "Revenez à la pièce source pour vérifier les quantités livrées ou retournées.",
+        "en": "Return to the source to check delivered or returned quantities."
+      }
+    ],
+    "result": {
+      "fr": "Le mouvement physique est enregistré une seule fois avec sa référence de document. Une entrée/sortie manuelle supplémentaire créerait un doublon.",
+      "en": "The physical movement is recorded once with its document reference. An additional manual stock entry/exit would duplicate it."
+    },
+    "trouble": {
+      "fr": "Stock insuffisant, lot expiré ou quantité supérieure au reliquat : corrigez le bon ou faites vérifier le stock ; ne forcez pas une quantité négative.",
+      "en": "Insufficient stock, expired lot or quantity above the remaining amount: correct the note or have stock checked; do not force a negative quantity."
+    },
+    "covers": [
+      "biz-achat-livraison:validate"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-achat-retour-validate",
+    "title": {
+      "fr": "Valider le retour — achats",
+      "en": "Validate return — purchases"
+    },
+    "role": {
+      "fr": "Magasinier habilité",
+      "en": "Authorized stock clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer le mouvement réel de marchandises après comptage.",
+      "en": "Record the actual goods movement after counting."
+    },
+    "before": {
+      "fr": "Le bon lié est créé, le magasin est renseigné et le mouvement physique est contrôlé. Vous pouvez valider les livraisons/retours.",
+      "en": "The linked note exists, its warehouse is set and the physical movement has been checked. You can validate deliveries/returns."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Retours**.",
+        "en": "Open **Purchases › Retours**."
+      },
+      {
+        "fr": "Ouvrez le bon et comparez chaque quantité au comptage réel.",
+        "en": "Open the note and compare each quantity with the physical count."
+      },
+      {
+        "fr": "Utilisez **Modifier** pour corriger un brouillon avant validation.",
+        "en": "Use **Edit** to correct a draft before validating it."
+      },
+      {
+        "fr": "Cliquez sur **Valider le retour**.",
+        "en": "Click **Valider le retour**."
+      },
+      {
+        "fr": "Confirmez avec **Valider le retour**.",
+        "en": "Confirm with **Valider le retour**."
+      },
+      {
+        "fr": "Vérifiez le statut et les lignes dans **Gestion du stock › Historique**.",
+        "en": "Check state and lines in **Stock management › History**."
+      },
+      {
+        "fr": "Revenez à la pièce source pour vérifier les quantités livrées ou retournées.",
+        "en": "Return to the source to check delivered or returned quantities."
+      }
+    ],
+    "result": {
+      "fr": "Le mouvement physique est enregistré une seule fois avec sa référence de document. Une entrée/sortie manuelle supplémentaire créerait un doublon.",
+      "en": "The physical movement is recorded once with its document reference. An additional manual stock entry/exit would duplicate it."
+    },
+    "trouble": {
+      "fr": "Stock insuffisant, lot expiré ou quantité supérieure au reliquat : corrigez le bon ou faites vérifier le stock ; ne forcez pas une quantité négative.",
+      "en": "Insufficient stock, expired lot or quantity above the remaining amount: correct the note or have stock checked; do not force a negative quantity."
+    },
+    "covers": [
+      "biz-achat-retour:validate"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-demande",
+    "title": {
+      "fr": "Saisir demande de prix : ventes",
+      "en": "Enter a sales price request"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de ventes autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone sales document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Ventes. Client, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Sales. The customer, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Demandes de prix**.",
+        "en": "Open **Sales › Demandes de prix**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle demande**.",
+        "en": "Click **Nouvelle demande**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Client** ; exemple : École Horizon.",
+        "en": "Choose **Customer**; example: Horizon School."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "La demande existe ; elle ne livre rien et ne paie rien.",
+      "en": "The request exists; it neither delivers goods nor pays money."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-vente-demande:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-devis",
+    "title": {
+      "fr": "Saisir devis : ventes",
+      "en": "Enter a sales quotation"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de ventes autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone sales document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Ventes. Client, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Sales. The customer, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Devis**.",
+        "en": "Open **Sales › Devis**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau devis**.",
+        "en": "Click **Nouveau devis**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Client** ; exemple : École Horizon.",
+        "en": "Choose **Customer**; example: Horizon School."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Renseignez **Validité (jours)** ; exemple : 30 jours.",
+        "en": "Enter **Validity (days)**; example: 30 days."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "Le devis existe en brouillon pour contrôle, impression et transformation.",
+      "en": "The quotation exists as a draft for review, printing and conversion."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-vente-devis:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-commande",
+    "title": {
+      "fr": "Saisir bon de commande : ventes",
+      "en": "Enter a sales order"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de ventes autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone sales document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Ventes. Client, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Sales. The customer, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Commandes**.",
+        "en": "Open **Sales › Commandes**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle commande**.",
+        "en": "Click **Nouvelle commande**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Client** ; exemple : École Horizon.",
+        "en": "Choose **Customer**; example: Horizon School."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "La commande existe ; les livraisons et règlements restent à réaliser.",
+      "en": "The order exists; deliveries and payments still need to be completed."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-vente-commande:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-livraison",
+    "title": {
+      "fr": "Saisir bon de livraison : ventes",
+      "en": "Enter a sales delivery note"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de ventes autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone sales document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Ventes. Client, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Sales. The customer, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Livraisons**.",
+        "en": "Open **Sales › Livraisons**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle livraison**.",
+        "en": "Click **Nouvelle livraison**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Client** ; exemple : École Horizon.",
+        "en": "Choose **Customer**; example: Horizon School."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Choisissez le **Magasin** concerné avant de saisir les lignes.",
+        "en": "Choose the relevant **Warehouse** before entering lines."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "Le bon existe ; utilisez la tâche de validation de livraison après le contrôle physique.",
+      "en": "The note exists; use the delivery-validation task after physically checking the goods."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-vente-livraison:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-retour",
+    "title": {
+      "fr": "Saisir bon de retour : ventes",
+      "en": "Enter a sales return note"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de ventes autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone sales document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Ventes. Client, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Sales. The customer, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Retours**.",
+        "en": "Open **Sales › Retours**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau retour**.",
+        "en": "Click **Nouveau retour**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Client** ; exemple : École Horizon.",
+        "en": "Choose **Customer**; example: Horizon School."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Choisissez le **Magasin** concerné avant de saisir les lignes.",
+        "en": "Choose the relevant **Warehouse** before entering lines."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "Le bon existe ; validez le retour physique avant de créer l’avoir lié.",
+      "en": "The note exists; validate the physical return before creating its linked credit note."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-vente-retour:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-facture",
+    "title": {
+      "fr": "Saisir facture : ventes",
+      "en": "Enter a sales invoice"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de ventes autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone sales document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Ventes. Client, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Sales. The customer, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Factures**.",
+        "en": "Open **Sales › Factures**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle facture**.",
+        "en": "Click **Nouvelle facture**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Client** ; exemple : École Horizon.",
+        "en": "Choose **Customer**; example: Horizon School."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Choisissez **Mode de paiement** et **Délai de paiement (j)**.",
+        "en": "Choose **Payment method** and **Payment term (days)**."
+      },
+      {
+        "fr": "Laissez **Avance (XAF)** à zéro si aucun acompte réel n’est reçu ou versé. Un acompte autorisé exige la **Trésorerie de l’avance**.",
+        "en": "Leave **Advance (XAF)** at zero unless an actual advance is received or paid. An authorized advance requires **Advance treasury**."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "La facture numérotée expose le reste dû ; consultez les mouvements de stock et règlements liés.",
+      "en": "The numbered invoice shows the outstanding amount; review linked stock movements and settlements."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-vente-facture:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-avoir",
+    "title": {
+      "fr": "Saisir facture d'avoir : ventes",
+      "en": "Enter a sales credit note"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce de ventes autonome lorsque vous n’avez pas de document source à transformer.",
+      "en": "Record a standalone sales document when there is no source document to convert."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Ventes. Client, articles, unités et magasin éventuel existent. Si une pièce source existe, utilisez la tâche de transformation correspondante pour garder la chaîne documentaire.",
+      "en": "You can create documents in Sales. The customer, items, units and any warehouse exist. If a source document exists, use the corresponding conversion task to preserve the document chain."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Avoirs**.",
+        "en": "Open **Sales › Avoirs**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvel avoir**.",
+        "en": "Click **Nouvel avoir**."
+      },
+      {
+        "fr": "Choisissez **Agence**.",
+        "en": "Choose **Branch**."
+      },
+      {
+        "fr": "Choisissez **Client** ; exemple : École Horizon.",
+        "en": "Choose **Customer**; example: Horizon School."
+      },
+      {
+        "fr": "Saisissez **Date** avec la date réelle de la pièce.",
+        "en": "Enter the actual document **Date**."
+      },
+      {
+        "fr": "Choisissez le **Motif** : retour d’articles, emballages restitués ou réduction hors facture, selon le justificatif.",
+        "en": "Choose the **Reason** matching the supporting document: returned goods, returned packaging or off-invoice reduction."
+      },
+      {
+        "fr": "Dans **Article**, saisissez une référence existante et choisissez la proposition correspondante.",
+        "en": "In **Item**, enter an existing reference and select its suggestion."
+      },
+      {
+        "fr": "Vérifiez **Désignation** ; exemple : Filtre moteur.",
+        "en": "Check **Description**; example: Engine filter."
+      },
+      {
+        "fr": "Saisissez **Qté** ; exemple : 4 unités.",
+        "en": "Enter **Qty**; example: 4 units."
+      },
+      {
+        "fr": "Saisissez **P.U. HT** ; exemple : 10000 XAF, puis **Rem. %** si une remise de ligne est approuvée.",
+        "en": "Enter **Unit price excl. tax**; example: XAF 10000, then **Discount %** if a line discount is approved."
+      },
+      {
+        "fr": "Vérifiez les taux **TVA**, **Précompte**, **Droit d’accise** et les réductions avec votre pièce ; ne reprenez pas aveuglément les valeurs d’exemple.",
+        "en": "Check **VAT**, **Withholding**, **Excise duty** and discounts against the source document; do not blindly reuse example values."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter un article** pour chaque ligne supplémentaire.",
+        "en": "Click **Add an item** for each additional line."
+      },
+      {
+        "fr": "Relisez quantités et totaux avant de cliquer sur **Créer**.",
+        "en": "Review quantities and totals before clicking **Create**."
+      },
+      {
+        "fr": "Notez le numéro créé et ouvrez son **Détail**.",
+        "en": "Keep the generated number and open **Detail**."
+      }
+    ],
+    "result": {
+      "fr": "L’avoir existe ; le remboursement ou la compensation restent un travail distinct.",
+      "en": "The credit note exists; refunding or offsetting it is a separate job."
+    },
+    "trouble": {
+      "fr": "Un article ou un tiers absent doit d’abord être créé ou rendu accessible. Un prix sous minimum ou une limite de crédit peut bloquer la vente. Corrigez le choix ou demandez la décision habilitée ; ne créez pas un autre tiers pour contourner le contrôle.",
+      "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
+    },
+    "covers": [
+      "biz-vente-avoir:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-demande-devis",
+    "title": {
+      "fr": "Préparer un devis depuis une demande — ventes",
+      "en": "Prepare a quotation from a request — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Demandes de prix**.",
+        "en": "Open **Sales › Demandes de prix**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Transformer en devis**.",
+        "en": "Click **Transformer en devis**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-demande:to-QUOTE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-devis-commande",
+    "title": {
+      "fr": "Transformer un devis accepté en commande — ventes",
+      "en": "Turn an accepted quotation into an order — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Devis**.",
+        "en": "Open **Sales › Devis**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Transformer en commande**.",
+        "en": "Click **Transformer en commande**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-devis:to-ORDER"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-devis-facture",
+    "title": {
+      "fr": "Facturer un devis accepté — ventes",
+      "en": "Invoice an accepted quotation — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Devis**.",
+        "en": "Open **Sales › Devis**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer la facture**.",
+        "en": "Click **Créer la facture**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-devis:to-INVOICE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-commande-livraison",
+    "title": {
+      "fr": "Préparer une livraison partielle de commande — ventes",
+      "en": "Prepare a partial order delivery — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Commandes**.",
+        "en": "Open **Sales › Commandes**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer la livraison**.",
+        "en": "Click **Créer la livraison**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Choisissez le **Magasin** du mouvement physique.",
+        "en": "Choose the **Warehouse** for the physical movement."
+      },
+      {
+        "fr": "Dans **Qté**, saisissez uniquement ce qui est réellement reçu, livré ou retourné ; exemple : 4 sur 10 attendus.",
+        "en": "In **Qty**, enter only what is actually received, delivered or returned; example: 4 out of 10 expected."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le bon lié est créé, mais vous devez encore cliquer sur Valider la livraison après contrôle physique.",
+      "en": "The linked note is created, but you must still use Validate delivery after physical checks."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-commande:to-DELIVERY"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-commande-facture",
+    "title": {
+      "fr": "Facturer une commande — ventes",
+      "en": "Invoice an order — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Commandes**.",
+        "en": "Open **Sales › Commandes**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer la facture**.",
+        "en": "Click **Créer la facture**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-commande:to-INVOICE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-livraison-facture",
+    "title": {
+      "fr": "Facturer une livraison existante — ventes",
+      "en": "Invoice an existing delivery — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Livraisons**.",
+        "en": "Open **Sales › Livraisons**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer la facture**.",
+        "en": "Click **Créer la facture**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau document est numéroté et lié à l’origine. Vérifiez son état et ses montants, sans ressaisir une deuxième pièce indépendante.",
+      "en": "The new document is numbered and linked to the source. Check its state and amounts without entering a second independent document."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-livraison:to-INVOICE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-livraison-retour",
+    "title": {
+      "fr": "Préparer un retour depuis une livraison — ventes",
+      "en": "Prepare a return from a delivery — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Livraisons**.",
+        "en": "Open **Sales › Livraisons**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer un retour**.",
+        "en": "Click **Créer un retour**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Choisissez le **Magasin** du mouvement physique.",
+        "en": "Choose the **Warehouse** for the physical movement."
+      },
+      {
+        "fr": "Dans **Qté**, saisissez uniquement ce qui est réellement reçu, livré ou retourné ; exemple : 4 sur 10 attendus.",
+        "en": "In **Qty**, enter only what is actually received, delivered or returned; example: 4 out of 10 expected."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "Le retour lié est créé ; validez le retour avant de créer l’avoir.",
+      "en": "The linked return is created; validate the return before creating its credit note."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-livraison:to-RETURN"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-retour-avoir",
+    "title": {
+      "fr": "Établir un avoir pour un retour — ventes",
+      "en": "Issue a credit note for a return — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Retours**.",
+        "en": "Open **Sales › Retours**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer l'avoir**.",
+        "en": "Click **Créer l'avoir**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Choisissez le **Motif** correspondant à la correction réelle.",
+        "en": "Choose the **Reason** matching the actual correction."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "L’avoir reste lié à l’origine ; utilisez Rembourser / compenser pour son traitement financier.",
+      "en": "The credit note stays linked to the source; use Refund / offset for financial settlement."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-retour:to-CREDIT_NOTE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-facture-avoir",
+    "title": {
+      "fr": "Corriger la valeur d’une facture par un avoir — ventes",
+      "en": "Correct an invoice value with a credit note — sales"
+    },
+    "role": {
+      "fr": "Commercial",
+      "en": "Sales clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Garder le lien entre l’origine et la nouvelle pièce pour suivre quantités, stock et dette.",
+      "en": "Keep the source and new document linked to track quantities, stock and outstanding amounts."
+    },
+    "before": {
+      "fr": "La pièce source existe et n’est pas annulée. Votre profil permet Transformer. Pour un devis, contrôlez aussi sa validité.",
+      "en": "The source exists and is not cancelled. Your profile permits conversion. Also check quotation validity where relevant."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Factures**.",
+        "en": "Open **Sales › Factures**."
+      },
+      {
+        "fr": "Recherchez le numéro de la pièce d’origine.",
+        "en": "Search for the original document number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez le tiers et les documents déjà liés.",
+        "en": "Open **Detail** and check the partner and existing linked documents."
+      },
+      {
+        "fr": "Ouvrez **Actions**.",
+        "en": "Open **Actions**."
+      },
+      {
+        "fr": "Cliquez sur **Créer l'avoir**.",
+        "en": "Click **Créer l'avoir**."
+      },
+      {
+        "fr": "Dans le nouvel éditeur, vérifiez la mention **depuis** suivie du numéro source.",
+        "en": "In the new editor, check the **from** reference to the source document."
+      },
+      {
+        "fr": "Vérifiez l’agence, le tiers et la date du nouveau document.",
+        "en": "Check branch, partner and the new document date."
+      },
+      {
+        "fr": "Contrôlez les **Qté**, **P.U. HT** et taxes repris ; ne dépassez pas les quantités restant transformables.",
+        "en": "Check copied **Qty**, **Unit price excl. tax** and taxes; do not exceed remaining convertible quantities."
+      },
+      {
+        "fr": "Choisissez le **Motif** correspondant à la correction réelle.",
+        "en": "Choose the **Reason** matching the actual correction."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez le détail du nouveau document et contrôlez sa **Chaîne documentaire**.",
+        "en": "Open the new document detail and check its **Document chain**."
+      }
+    ],
+    "result": {
+      "fr": "L’avoir reste lié à l’origine ; utilisez Rembourser / compenser pour son traitement financier.",
+      "en": "The credit note stays linked to the source; use Refund / offset for financial settlement."
+    },
+    "trouble": {
+      "fr": "Transformation refusée : vérifiez statut, expiration et quantités déjà transformées. Revenez à la chaîne documentaire avant toute nouvelle création ; un document enfant peut déjà exister.",
+      "en": "Conversion refused: check state, expiry and quantities already converted. Review the document chain before creating again; a child document may already exist."
+    },
+    "covers": [
+      "biz-vente-facture:to-CREDIT_NOTE"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-livraison-validate",
+    "title": {
+      "fr": "Valider la livraison — ventes",
+      "en": "Validate delivery — sales"
+    },
+    "role": {
+      "fr": "Magasinier habilité",
+      "en": "Authorized stock clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer le mouvement réel de marchandises après comptage.",
+      "en": "Record the actual goods movement after counting."
+    },
+    "before": {
+      "fr": "Le bon lié est créé, le magasin est renseigné et le mouvement physique est contrôlé. Vous pouvez valider les livraisons/retours.",
+      "en": "The linked note exists, its warehouse is set and the physical movement has been checked. You can validate deliveries/returns."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Livraisons**.",
+        "en": "Open **Sales › Livraisons**."
+      },
+      {
+        "fr": "Ouvrez le bon et comparez chaque quantité au comptage réel.",
+        "en": "Open the note and compare each quantity with the physical count."
+      },
+      {
+        "fr": "Utilisez **Modifier** pour corriger un brouillon avant validation.",
+        "en": "Use **Edit** to correct a draft before validating it."
+      },
+      {
+        "fr": "Cliquez sur **Valider la livraison**.",
+        "en": "Click **Valider la livraison**."
+      },
+      {
+        "fr": "Confirmez avec **Valider la livraison**.",
+        "en": "Confirm with **Valider la livraison**."
+      },
+      {
+        "fr": "Vérifiez le statut et les lignes dans **Gestion du stock › Historique**.",
+        "en": "Check state and lines in **Stock management › History**."
+      },
+      {
+        "fr": "Revenez à la pièce source pour vérifier les quantités livrées ou retournées.",
+        "en": "Return to the source to check delivered or returned quantities."
+      }
+    ],
+    "result": {
+      "fr": "Le mouvement physique est enregistré une seule fois avec sa référence de document. Une entrée/sortie manuelle supplémentaire créerait un doublon.",
+      "en": "The physical movement is recorded once with its document reference. An additional manual stock entry/exit would duplicate it."
+    },
+    "trouble": {
+      "fr": "Stock insuffisant, lot expiré ou quantité supérieure au reliquat : corrigez le bon ou faites vérifier le stock ; ne forcez pas une quantité négative.",
+      "en": "Insufficient stock, expired lot or quantity above the remaining amount: correct the note or have stock checked; do not force a negative quantity."
+    },
+    "covers": [
+      "biz-vente-livraison:validate"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-vente-retour-validate",
+    "title": {
+      "fr": "Valider le retour — ventes",
+      "en": "Validate return — sales"
+    },
+    "role": {
+      "fr": "Magasinier habilité",
+      "en": "Authorized stock clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer le mouvement réel de marchandises après comptage.",
+      "en": "Record the actual goods movement after counting."
+    },
+    "before": {
+      "fr": "Le bon lié est créé, le magasin est renseigné et le mouvement physique est contrôlé. Vous pouvez valider les livraisons/retours.",
+      "en": "The linked note exists, its warehouse is set and the physical movement has been checked. You can validate deliveries/returns."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ventes › Retours**.",
+        "en": "Open **Sales › Retours**."
+      },
+      {
+        "fr": "Ouvrez le bon et comparez chaque quantité au comptage réel.",
+        "en": "Open the note and compare each quantity with the physical count."
+      },
+      {
+        "fr": "Utilisez **Modifier** pour corriger un brouillon avant validation.",
+        "en": "Use **Edit** to correct a draft before validating it."
+      },
+      {
+        "fr": "Cliquez sur **Valider le retour**.",
+        "en": "Click **Valider le retour**."
+      },
+      {
+        "fr": "Confirmez avec **Valider le retour**.",
+        "en": "Confirm with **Valider le retour**."
+      },
+      {
+        "fr": "Vérifiez le statut et les lignes dans **Gestion du stock › Historique**.",
+        "en": "Check state and lines in **Stock management › History**."
+      },
+      {
+        "fr": "Revenez à la pièce source pour vérifier les quantités livrées ou retournées.",
+        "en": "Return to the source to check delivered or returned quantities."
+      }
+    ],
+    "result": {
+      "fr": "Le mouvement physique est enregistré une seule fois avec sa référence de document. Une entrée/sortie manuelle supplémentaire créerait un doublon.",
+      "en": "The physical movement is recorded once with its document reference. An additional manual stock entry/exit would duplicate it."
+    },
+    "trouble": {
+      "fr": "Stock insuffisant, lot expiré ou quantité supérieure au reliquat : corrigez le bon ou faites vérifier le stock ; ne forcez pas une quantité négative.",
+      "en": "Insufficient stock, expired lot or quantity above the remaining amount: correct the note or have stock checked; do not force a negative quantity."
+    },
+    "covers": [
+      "biz-vente-retour:validate"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-POS-CASH",
+    "title": {
+      "fr": "Vendre au comptoir : comptant",
+      "en": "Make a counter sale: cash"
+    },
+    "role": {
+      "fr": "Vendeur de boutique",
+      "en": "Shop salesperson"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer les articles remis au client et le montant réellement encaissé.",
+      "en": "Record the goods handed to the customer and the amount actually received."
+    },
+    "before": {
+      "fr": "La caisse est autorisée, ouverte et sa journée n’est pas close. Les articles sont vendables et le stock est suffisant. Partiel/Crédit exigent le droit correspondant.",
+      "en": "The cash desk is authorized, open and its day is not closed. Items are sellable and stock is sufficient. Partial/Credit requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Point de vente** dans Mercantis.",
+        "en": "Open Mercantis **Point of sale**."
+      },
+      {
+        "fr": "Choisissez votre **Caisse**.",
+        "en": "Choose your **Cash desk**."
+      },
+      {
+        "fr": "Dans **Rechercher un article**, saisissez une référence puis appuyez sur Entrée, ou cliquez sur sa vignette.",
+        "en": "In **Search item**, enter a reference and press Enter, or click its tile."
+      },
+      {
+        "fr": "Réglez la quantité avec les boutons + et − du panier.",
+        "en": "Set the quantity using the basket’s + and − buttons."
+      },
+      {
+        "fr": "Choisissez le **Client** réel ; ne laissez pas le client comptoir pour un crédit nominatif.",
+        "en": "Choose the real **Customer**; do not use the walk-in customer for named credit."
+      },
+      {
+        "fr": "Cliquez sur **Comptant**.",
+        "en": "Click **Cash**."
+      },
+      {
+        "fr": "Saisissez **Montant perçu** ; exemple : 10000 XAF pour un total de 8000 au comptant, ou 3000 pour un paiement partiel de 8000.",
+        "en": "Enter **Amount received**; example: XAF 10000 for an 8000 cash total, or 3000 towards an 8000 partial sale."
+      },
+      {
+        "fr": "Vérifiez total et monnaie ou reste dû affichés.",
+        "en": "Check the displayed total and change or outstanding amount."
+      },
+      {
+        "fr": "Cliquez sur **Encaisser** une seule fois.",
+        "en": "Click **Collect** once."
+      },
+      {
+        "fr": "Dans **Ventes du jour**, retrouvez la vente et ouvrez son **Ticket**.",
+        "en": "Find the sale in **Today’s sales** and open its **Ticket**."
+      }
+    ],
+    "result": {
+      "fr": "La vente numérotée figure dans Ventes du jour ; le ticket permet de vérifier le paiement et le reste dû.",
+      "en": "The numbered sale appears in Today’s sales; its ticket shows payment and outstanding amount."
+    },
+    "trouble": {
+      "fr": "Article bloqué : vérifiez stock et prix. Après une erreur technique, consultez les ventes avant de cliquer à nouveau. Un second encaissement peut créer un doublon.",
+      "en": "Blocked item: check stock and price. After a technical error, check recorded sales before clicking again. A second collection can create a duplicate."
+    },
+    "covers": [
+      "business:pos:CASH"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-POS-PARTIAL",
+    "title": {
+      "fr": "Vendre au comptoir : partiel",
+      "en": "Make a counter sale: partial"
+    },
+    "role": {
+      "fr": "Vendeur de boutique",
+      "en": "Shop salesperson"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer les articles remis au client et le montant réellement encaissé.",
+      "en": "Record the goods handed to the customer and the amount actually received."
+    },
+    "before": {
+      "fr": "La caisse est autorisée, ouverte et sa journée n’est pas close. Les articles sont vendables et le stock est suffisant. Partiel/Crédit exigent le droit correspondant.",
+      "en": "The cash desk is authorized, open and its day is not closed. Items are sellable and stock is sufficient. Partial/Credit requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Point de vente** dans Mercantis.",
+        "en": "Open Mercantis **Point of sale**."
+      },
+      {
+        "fr": "Choisissez votre **Caisse**.",
+        "en": "Choose your **Cash desk**."
+      },
+      {
+        "fr": "Dans **Rechercher un article**, saisissez une référence puis appuyez sur Entrée, ou cliquez sur sa vignette.",
+        "en": "In **Search item**, enter a reference and press Enter, or click its tile."
+      },
+      {
+        "fr": "Réglez la quantité avec les boutons + et − du panier.",
+        "en": "Set the quantity using the basket’s + and − buttons."
+      },
+      {
+        "fr": "Choisissez le **Client** réel ; ne laissez pas le client comptoir pour un crédit nominatif.",
+        "en": "Choose the real **Customer**; do not use the walk-in customer for named credit."
+      },
+      {
+        "fr": "Cliquez sur **Partiel**.",
+        "en": "Click **Partial**."
+      },
+      {
+        "fr": "Saisissez **Montant perçu** ; exemple : 10000 XAF pour un total de 8000 au comptant, ou 3000 pour un paiement partiel de 8000.",
+        "en": "Enter **Amount received**; example: XAF 10000 for an 8000 cash total, or 3000 towards an 8000 partial sale."
+      },
+      {
+        "fr": "Vérifiez total et monnaie ou reste dû affichés.",
+        "en": "Check the displayed total and change or outstanding amount."
+      },
+      {
+        "fr": "Cliquez sur **Encaisser** une seule fois.",
+        "en": "Click **Collect** once."
+      },
+      {
+        "fr": "Dans **Ventes du jour**, retrouvez la vente et ouvrez son **Ticket**.",
+        "en": "Find the sale in **Today’s sales** and open its **Ticket**."
+      }
+    ],
+    "result": {
+      "fr": "La vente numérotée figure dans Ventes du jour ; le ticket permet de vérifier le paiement et le reste dû.",
+      "en": "The numbered sale appears in Today’s sales; its ticket shows payment and outstanding amount."
+    },
+    "trouble": {
+      "fr": "Article bloqué : vérifiez stock et prix. Après une erreur technique, consultez les ventes avant de cliquer à nouveau. Un second encaissement peut créer un doublon.",
+      "en": "Blocked item: check stock and price. After a technical error, check recorded sales before clicking again. A second collection can create a duplicate."
+    },
+    "covers": [
+      "business:pos:PARTIAL"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-POS-CREDIT",
+    "title": {
+      "fr": "Vendre au comptoir : crédit",
+      "en": "Make a counter sale: credit"
+    },
+    "role": {
+      "fr": "Vendeur de boutique",
+      "en": "Shop salesperson"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer les articles remis au client et le montant réellement encaissé.",
+      "en": "Record the goods handed to the customer and the amount actually received."
+    },
+    "before": {
+      "fr": "La caisse est autorisée, ouverte et sa journée n’est pas close. Les articles sont vendables et le stock est suffisant. Partiel/Crédit exigent le droit correspondant.",
+      "en": "The cash desk is authorized, open and its day is not closed. Items are sellable and stock is sufficient. Partial/Credit requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Point de vente** dans Mercantis.",
+        "en": "Open Mercantis **Point of sale**."
+      },
+      {
+        "fr": "Choisissez votre **Caisse**.",
+        "en": "Choose your **Cash desk**."
+      },
+      {
+        "fr": "Dans **Rechercher un article**, saisissez une référence puis appuyez sur Entrée, ou cliquez sur sa vignette.",
+        "en": "In **Search item**, enter a reference and press Enter, or click its tile."
+      },
+      {
+        "fr": "Réglez la quantité avec les boutons + et − du panier.",
+        "en": "Set the quantity using the basket’s + and − buttons."
+      },
+      {
+        "fr": "Choisissez le **Client** réel ; ne laissez pas le client comptoir pour un crédit nominatif.",
+        "en": "Choose the real **Customer**; do not use the walk-in customer for named credit."
+      },
+      {
+        "fr": "Cliquez sur **Crédit**.",
+        "en": "Click **Credit**."
+      },
+      {
+        "fr": "Vérifiez total et monnaie ou reste dû affichés.",
+        "en": "Check the displayed total and change or outstanding amount."
+      },
+      {
+        "fr": "Cliquez sur **Encaisser** une seule fois.",
+        "en": "Click **Collect** once."
+      },
+      {
+        "fr": "Dans **Ventes du jour**, retrouvez la vente et ouvrez son **Ticket**.",
+        "en": "Find the sale in **Today’s sales** and open its **Ticket**."
+      }
+    ],
+    "result": {
+      "fr": "La vente numérotée figure dans Ventes du jour ; le ticket permet de vérifier le paiement et le reste dû.",
+      "en": "The numbered sale appears in Today’s sales; its ticket shows payment and outstanding amount."
+    },
+    "trouble": {
+      "fr": "Article bloqué : vérifiez stock et prix. Après une erreur technique, consultez les ventes avant de cliquer à nouveau. Un second encaissement peut créer un doublon.",
+      "en": "Blocked item: check stock and price. After a technical error, check recorded sales before clicking again. A second collection can create a duplicate."
+    },
+    "covers": [
+      "business:pos:CREDIT"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-POS-CLOSE",
+    "title": {
+      "fr": "Fermer la journée de vente de la boutique",
+      "en": "Close the shop’s sales day"
+    },
+    "role": {
+      "fr": "Vendeur de boutique",
+      "en": "Shop salesperson"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Terminer les ventes du jour pour une caisse déterminée.",
+      "en": "End today’s sales for one cash desk."
+    },
+    "before": {
+      "fr": "Toutes les ventes du jour ont été contrôlées et vous pouvez fermer la journée. Cette action n’est pas un transfert de fonds.",
+      "en": "All daily sales have been reviewed and you can close the day. This action does not transfer funds."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Point de vente**.",
+        "en": "Open **Point of sale**."
+      },
+      {
+        "fr": "Choisissez la **Caisse** à fermer.",
+        "en": "Choose the **Cash desk** to close."
+      },
+      {
+        "fr": "Comparez **Ventes du jour**, tickets et encaissements réels.",
+        "en": "Compare **Today’s sales**, tickets and actual receipts."
+      },
+      {
+        "fr": "Cliquez sur **Fermer la journée**.",
+        "en": "Click **Close day**."
+      },
+      {
+        "fr": "Vérifiez le code de caisse dans la confirmation.",
+        "en": "Check the cash-desk code in the confirmation."
+      },
+      {
+        "fr": "Confirmez avec **Fermer la journée**.",
+        "en": "Confirm with **Close day**."
+      },
+      {
+        "fr": "Vérifiez la mention **journée close**.",
+        "en": "Check the **day closed** indicator."
+      }
+    ],
+    "result": {
+      "fr": "Aucune nouvelle vente ne doit être saisie sur cette caisse pour ce jour. Faites ensuite le billetage et le versement selon votre procédure.",
+      "en": "No further sales should be entered for that cash desk and day. Then count and transfer cash according to company procedure."
+    },
+    "trouble": {
+      "fr": "Si une vente doit être corrigée après fermeture, faites examiner la facture et ses règlements par le responsable. Ne changez pas la date du poste.",
+      "en": "If a sale needs correction after closing, ask the manager to review its invoice and settlements. Do not change the workstation date."
+    },
+    "covers": [
+      "business:pos_close"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-STOCK-IN",
+    "title": {
+      "fr": "Enregistrer un stock initial ou une entrée hors livraison",
+      "en": "Record opening stock or an entry outside a delivery"
+    },
+    "role": {
+      "fr": "Magasinier",
+      "en": "Stock clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer uniquement le mouvement réel qui n’est pas déjà couvert par un document lié.",
+      "en": "Record only the real movement not already covered by a linked document."
+    },
+    "before": {
+      "fr": "Vous pouvez réaliser ce mouvement ; articles, unités et magasin existent. Pour une sortie/transformation, le stock utilisable est disponible.",
+      "en": "You can perform this movement; items, units and warehouse exist. For an exit/transformation, usable stock is available."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Gestion du stock › Inventaire**.",
+        "en": "Open **Stock management › Inventory**."
+      },
+      {
+        "fr": "Cliquez sur **Entrée en stock**.",
+        "en": "Click **Entrée en stock**."
+      },
+      {
+        "fr": "Choisissez **Article ou emballage**.",
+        "en": "Choose **Item or packaging**."
+      },
+      {
+        "fr": "Saisissez **Quantité** ; exemple : 5 unités.",
+        "en": "Enter **Quantity**; example: 5 units."
+      },
+      {
+        "fr": "Choisissez le **Magasin** réel.",
+        "en": "Choose the actual **Warehouse**."
+      },
+      {
+        "fr": "Renseignez **Emplacement** ; exemple : R1.",
+        "en": "Enter **Location**; example: R1."
+      },
+      {
+        "fr": "Renseignez **Prix unitaire (coût)** et la **Date de péremption** si applicable.",
+        "en": "Enter **Unit price (cost)** and **Expiry date** where applicable."
+      },
+      {
+        "fr": "Dans **Si un lot identique existe**, choisissez l’ajout au même lot ou **Créer un nouveau lot** selon le comptage.",
+        "en": "In **If an identical lot exists**, choose adding to that lot or **Create a new lot** according to the count."
+      },
+      {
+        "fr": "Saisissez un **Motif** précis ; exemple : casse constatée pièce ST-15.",
+        "en": "Enter a precise **Reason**; example: breakage recorded on ST-15."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Contrôlez quantité et référence dans **Gestion du stock › Historique**.",
+        "en": "Check quantity and reference in **Stock management › History**."
+      }
+    ],
+    "result": {
+      "fr": "Le stock et son historique sont actualisés. Une transformation produit une consommation et une entrée avec coût reporté, pas un simple changement de nom.",
+      "en": "Stock and its history are updated. A transformation creates consumption and an entry with carried cost, not a simple rename."
+    },
+    "trouble": {
+      "fr": "Une livraison déjà validée ne doit pas être doublée ici. Stock insuffisant ou périmé : vérifiez le lot et demandez la décision habilitée ; ne forcez pas un stock négatif.",
+      "en": "Do not duplicate an already validated delivery here. Insufficient or expired stock: check the lot and obtain an authorized decision; do not force negative stock."
+    },
+    "covers": [
+      "business:stock_in"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-STOCK-OUT",
+    "title": {
+      "fr": "Enregistrer une sortie pour casse ou consommation",
+      "en": "Record an exit for breakage or consumption"
+    },
+    "role": {
+      "fr": "Magasinier",
+      "en": "Stock clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer uniquement le mouvement réel qui n’est pas déjà couvert par un document lié.",
+      "en": "Record only the real movement not already covered by a linked document."
+    },
+    "before": {
+      "fr": "Vous pouvez réaliser ce mouvement ; articles, unités et magasin existent. Pour une sortie/transformation, le stock utilisable est disponible.",
+      "en": "You can perform this movement; items, units and warehouse exist. For an exit/transformation, usable stock is available."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Gestion du stock › Inventaire**.",
+        "en": "Open **Stock management › Inventory**."
+      },
+      {
+        "fr": "Cliquez sur **Sortie de stock**.",
+        "en": "Click **Sortie de stock**."
+      },
+      {
+        "fr": "Choisissez **Article ou emballage**.",
+        "en": "Choose **Item or packaging**."
+      },
+      {
+        "fr": "Saisissez **Quantité** ; exemple : 5 unités.",
+        "en": "Enter **Quantity**; example: 5 units."
+      },
+      {
+        "fr": "Choisissez le **Magasin** réel.",
+        "en": "Choose the actual **Warehouse**."
+      },
+      {
+        "fr": "Saisissez un **Motif** précis ; exemple : casse constatée pièce ST-15.",
+        "en": "Enter a precise **Reason**; example: breakage recorded on ST-15."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Contrôlez quantité et référence dans **Gestion du stock › Historique**.",
+        "en": "Check quantity and reference in **Stock management › History**."
+      }
+    ],
+    "result": {
+      "fr": "Le stock et son historique sont actualisés. Une transformation produit une consommation et une entrée avec coût reporté, pas un simple changement de nom.",
+      "en": "Stock and its history are updated. A transformation creates consumption and an entry with carried cost, not a simple rename."
+    },
+    "trouble": {
+      "fr": "Une livraison déjà validée ne doit pas être doublée ici. Stock insuffisant ou périmé : vérifiez le lot et demandez la décision habilitée ; ne forcez pas un stock négatif.",
+      "en": "Do not duplicate an already validated delivery here. Insufficient or expired stock: check the lot and obtain an authorized decision; do not force negative stock."
+    },
+    "covers": [
+      "business:stock_out"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-STOCK-TRANSFORM",
+    "title": {
+      "fr": "Transformer un article en un autre",
+      "en": "Transform one item into another"
+    },
+    "role": {
+      "fr": "Magasinier",
+      "en": "Stock clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer uniquement le mouvement réel qui n’est pas déjà couvert par un document lié.",
+      "en": "Record only the real movement not already covered by a linked document."
+    },
+    "before": {
+      "fr": "Vous pouvez réaliser ce mouvement ; articles, unités et magasin existent. Pour une sortie/transformation, le stock utilisable est disponible.",
+      "en": "You can perform this movement; items, units and warehouse exist. For an exit/transformation, usable stock is available."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Gestion du stock › Inventaire**.",
+        "en": "Open **Stock management › Inventory**."
+      },
+      {
+        "fr": "Cliquez sur **Transformation**.",
+        "en": "Click **Transformation**."
+      },
+      {
+        "fr": "Choisissez **Article utilisé** et **Quantité utilisée** ; exemple : 2 unités.",
+        "en": "Choose **Item used** and **Quantity used**; example: 2 units."
+      },
+      {
+        "fr": "Choisissez **Article produit** et **Quantité produite** ; exemple : 1 kit.",
+        "en": "Choose **Item produced** and **Quantity produced**; example: 1 kit."
+      },
+      {
+        "fr": "Choisissez le **Magasin** réel.",
+        "en": "Choose the actual **Warehouse**."
+      },
+      {
+        "fr": "Renseignez **Emplacement** ; exemple : R1.",
+        "en": "Enter **Location**; example: R1."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Contrôlez quantité et référence dans **Gestion du stock › Historique**.",
+        "en": "Check quantity and reference in **Stock management › History**."
+      }
+    ],
+    "result": {
+      "fr": "Le stock et son historique sont actualisés. Une transformation produit une consommation et une entrée avec coût reporté, pas un simple changement de nom.",
+      "en": "Stock and its history are updated. A transformation creates consumption and an entry with carried cost, not a simple rename."
+    },
+    "trouble": {
+      "fr": "Une livraison déjà validée ne doit pas être doublée ici. Stock insuffisant ou périmé : vérifiez le lot et demandez la décision habilitée ; ne forcez pas un stock négatif.",
+      "en": "Do not duplicate an already validated delivery here. Insufficient or expired stock: check the lot and obtain an authorized decision; do not force negative stock."
+    },
+    "covers": [
+      "business:stock_transform"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-COUNT",
+    "title": {
+      "fr": "Régulariser le stock après comptage physique",
+      "en": "Adjust stock after a physical count"
+    },
+    "role": {
+      "fr": "Magasinier",
+      "en": "Stock clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Faire correspondre les quantités enregistrées au comptage approuvé, lot par lot.",
+      "en": "Match recorded quantities to the approved physical count, lot by lot."
+    },
+    "before": {
+      "fr": "Le comptage est terminé et contrôlé. Vous pouvez réaliser un inventaire physique. Conservez la feuille signée.",
+      "en": "Counting is complete and reviewed. You can perform a physical inventory. Keep the signed count sheet."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Gestion du stock › Inventaire**.",
+        "en": "Open **Stock management › Inventory**."
+      },
+      {
+        "fr": "Cliquez sur **Inventaire physique**.",
+        "en": "Click **Physical inventory**."
+      },
+      {
+        "fr": "Repérez le lot par **Magasin**, **Empl.** et **Réf.**.",
+        "en": "Identify the lot by **Warehouse**, **Loc.** and **Ref.**."
+      },
+      {
+        "fr": "Dans **Compté**, remplacez le théorique par la quantité réellement comptée ; exemple : 8 au lieu de 10.",
+        "en": "In **Counted**, replace the theoretical count with the actual count; example: 8 instead of 10."
+      },
+      {
+        "fr": "Vérifiez **Écart** : −2 dans cet exemple.",
+        "en": "Check **Difference**: −2 in this example."
+      },
+      {
+        "fr": "Relisez toutes les lignes modifiées et le nombre d’écarts.",
+        "en": "Review all changed lines and the discrepancy count."
+      },
+      {
+        "fr": "Cliquez sur **Régulariser** une seule fois.",
+        "en": "Click **Adjust** once."
+      },
+      {
+        "fr": "Contrôlez les mouvements d’Inventaire dans **Historique**.",
+        "en": "Check Inventory movements in **History**."
+      }
+    ],
+    "result": {
+      "fr": "Chaque écart enregistré produit un mouvement de régularisation. Les lignes laissées inchangées ne constituent pas un nouveau comptage réel.",
+      "en": "Each recorded discrepancy produces an adjustment movement. Unchanged rows do not prove a new physical count."
+    },
+    "trouble": {
+      "fr": "Ne remettez pas la même différence une seconde fois après un retour incertain. Vérifiez le nouveau stock et l’historique avant toute reprise.",
+      "en": "Do not apply the same difference again after an uncertain response. Check updated stock and history before retrying."
+    },
+    "covers": [
+      "business:stock_count"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-PAY-vente",
+    "title": {
+      "fr": "Encaisser une facture client",
+      "en": "Collect a customer invoice"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Affecter l’argent réellement reçu ou versé aux factures du bon tiers.",
+      "en": "Allocate money actually received or paid to the correct partner’s invoices."
+    },
+    "before": {
+      "fr": "La facture existe et reste due. Vous pouvez créer un règlement et gérer le compte choisi. Pour une sortie, les fonds sont disponibles.",
+      "en": "The invoice exists and is outstanding. You can create settlements and manage the selected account. An outflow requires available funds."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Règlements clients**.",
+        "en": "Open **Règlements clients**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvel encaissement**.",
+        "en": "Click **Nouvel encaissement**."
+      },
+      {
+        "fr": "Choisissez **Client** ; attendez le rechargement de ses factures.",
+        "en": "Choose **Customer** and wait for its invoices to reload."
+      },
+      {
+        "fr": "Choisissez **Type de règlement : Règlement de factures**.",
+        "en": "Choose **Settlement type: Invoice settlement**."
+      },
+      {
+        "fr": "Vérifiez **Date**, puis choisissez **Mode** et **Trésorerie**.",
+        "en": "Check **Date**, then choose **Method** and **Treasury**."
+      },
+      {
+        "fr": "Saisissez **Montant** ; exemple : 20000 XAF.",
+        "en": "Enter **Amount**; example: XAF 20000."
+      },
+      {
+        "fr": "Recopiez **N° reçu / chèque / virement** si disponible ; saisissez frais et retenue uniquement s’ils sont justifiés.",
+        "en": "Copy **Receipt / cheque / transfer no.** when available; enter fees and withholding only when supported."
+      },
+      {
+        "fr": "Dans **Affecté**, indiquez le montant de chaque facture ; utilisez **Répartir automatiquement** seulement après contrôle de la répartition.",
+        "en": "In **Allocated**, enter the amount for each invoice; use **Allocate automatically** only after checking the allocation."
+      },
+      {
+        "fr": "Vérifiez total Affecté et éventuel **Dépôt sur compte**.",
+        "en": "Check total Allocated and any **Account deposit**."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Ouvrez **Imprimer le reçu** et contrôlez les restes dus des factures.",
+        "en": "Open **Print receipt** and check the invoices’ outstanding amounts."
+      }
+    ],
+    "result": {
+      "fr": "Un règlement comptant ou virement suit son état encaissé ; un chèque/effet reste En portefeuille jusqu’à son traitement. L’excédent non affecté devient un dépôt sur le compte du tiers.",
+      "en": "Cash/transfer settlement follows its collected state; a cheque/bill remains In portfolio until processed. An unallocated excess becomes a deposit on the partner account."
+    },
+    "trouble": {
+      "fr": "Aucune facture ouverte : vérifiez tiers, statut et reliquat. Ne confondez pas la saisie du chèque avec son encaissement ; suivez la tâche de remise/encaissement.",
+      "en": "No open invoices: check partner, state and outstanding amount. Entering a cheque is not collecting it; follow the deposit/collection task."
+    },
+    "covers": [
+      "biz-regl-vente:create",
+      "biz-regl-vente:print"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-PAY-achat",
+    "title": {
+      "fr": "Payer une facture fournisseur",
+      "en": "Pay a supplier invoice"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Affecter l’argent réellement reçu ou versé aux factures du bon tiers.",
+      "en": "Allocate money actually received or paid to the correct partner’s invoices."
+    },
+    "before": {
+      "fr": "La facture existe et reste due. Vous pouvez créer un règlement et gérer le compte choisi. Pour une sortie, les fonds sont disponibles.",
+      "en": "The invoice exists and is outstanding. You can create settlements and manage the selected account. An outflow requires available funds."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Règlements fournisseurs**.",
+        "en": "Open **Règlements fournisseurs**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau paiement**.",
+        "en": "Click **Nouveau paiement**."
+      },
+      {
+        "fr": "Choisissez **Fournisseur** ; attendez le rechargement de ses factures.",
+        "en": "Choose **Supplier** and wait for its invoices to reload."
+      },
+      {
+        "fr": "Choisissez **Type de règlement : Règlement de factures**.",
+        "en": "Choose **Settlement type: Invoice settlement**."
+      },
+      {
+        "fr": "Vérifiez **Date**, puis choisissez **Mode** et **Trésorerie**.",
+        "en": "Check **Date**, then choose **Method** and **Treasury**."
+      },
+      {
+        "fr": "Saisissez **Montant** ; exemple : 20000 XAF.",
+        "en": "Enter **Amount**; example: XAF 20000."
+      },
+      {
+        "fr": "Recopiez **N° reçu / chèque / virement** si disponible ; saisissez frais et retenue uniquement s’ils sont justifiés.",
+        "en": "Copy **Receipt / cheque / transfer no.** when available; enter fees and withholding only when supported."
+      },
+      {
+        "fr": "Dans **Affecté**, indiquez le montant de chaque facture ; utilisez **Répartir automatiquement** seulement après contrôle de la répartition.",
+        "en": "In **Allocated**, enter the amount for each invoice; use **Allocate automatically** only after checking the allocation."
+      },
+      {
+        "fr": "Vérifiez total Affecté et éventuel **Dépôt sur compte**.",
+        "en": "Check total Allocated and any **Account deposit**."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Ouvrez **Imprimer le reçu** et contrôlez les restes dus des factures.",
+        "en": "Open **Print receipt** and check the invoices’ outstanding amounts."
+      }
+    ],
+    "result": {
+      "fr": "Un règlement comptant ou virement suit son état encaissé ; un chèque/effet reste En portefeuille jusqu’à son traitement. L’excédent non affecté devient un dépôt sur le compte du tiers.",
+      "en": "Cash/transfer settlement follows its collected state; a cheque/bill remains In portfolio until processed. An unallocated excess becomes a deposit on the partner account."
+    },
+    "trouble": {
+      "fr": "Aucune facture ouverte : vérifiez tiers, statut et reliquat. Ne confondez pas la saisie du chèque avec son encaissement ; suivez la tâche de remise/encaissement.",
+      "en": "No open invoices: check partner, state and outstanding amount. Entering a cheque is not collecting it; follow the deposit/collection task."
+    },
+    "covers": [
+      "biz-regl-achat:create",
+      "biz-regl-achat:print"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-CHEQUE",
+    "title": {
+      "fr": "Remettre puis encaisser un chèque client",
+      "en": "Deposit and collect a customer cheque"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Suivre un règlement reçu sous forme de chèque jusqu’à son encaissement réel.",
+      "en": "Track a cheque settlement through actual collection."
+    },
+    "before": {
+      "fr": "Le chèque est enregistré avec son numéro, son échéance et une banque. Vous pouvez remettre et encaisser les règlements.",
+      "en": "The cheque is recorded with number, due date and bank. You can deposit and collect settlements."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Règlements clients**.",
+        "en": "Open **Customer settlements**."
+      },
+      {
+        "fr": "Recherchez le numéro du chèque et ouvrez son détail.",
+        "en": "Search for the cheque number and open its detail."
+      },
+      {
+        "fr": "Vérifiez le statut **En portefeuille**.",
+        "en": "Check **In portfolio** status."
+      },
+      {
+        "fr": "Ouvrez **Actions › Remettre à l’encaissement** après remise physique à la banque.",
+        "en": "Use **Actions › Deposit for collection** after physically depositing it with the bank."
+      },
+      {
+        "fr": "Confirmez la remise si la confirmation est proposée.",
+        "en": "Confirm the deposit when prompted."
+      },
+      {
+        "fr": "Après confirmation de la banque, retrouvez le même règlement.",
+        "en": "After the bank confirms collection, find the same settlement."
+      },
+      {
+        "fr": "Cliquez sur **Actions › Encaisser**.",
+        "en": "Click **Actions › Collect**."
+      },
+      {
+        "fr": "Vérifiez le statut **Encaissé**, puis le relevé du compte.",
+        "en": "Check **Collected** status and the account statement."
+      }
+    ],
+    "result": {
+      "fr": "Le chèque suit une seule chaîne de règlement, sans nouveau paiement saisi pour la même facture.",
+      "en": "The cheque follows one settlement chain without a new payment for the same invoice."
+    },
+    "trouble": {
+      "fr": "Action absente : vérifiez le statut précédent et votre droit. Pour un chèque rejeté, faites examiner l’invalidation et les factures liées ; ne le marquez pas encaissé par commodité.",
+      "en": "Missing action: check the previous status and permission. For a rejected cheque, have invalidation and linked invoices reviewed; do not mark it collected for convenience."
+    },
+    "covers": [
+      "biz-regl-vente:submit",
+      "biz-regl-vente:cash_in"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-RECON-IMPORT",
+    "title": {
+      "fr": "Importer un relevé bancaire pour le rapprocher",
+      "en": "Import a bank statement for reconciliation"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Charger les lignes du relevé, sans créer d’écriture ou paiement supplémentaire.",
+      "en": "Load statement lines without creating extra entries or payments."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le rapprochement et gérer la banque. Préparez un CSV UTF-8 avec colonnes date,amount,reference, dates ISO et montants signés XAF.",
+      "en": "You can edit reconciliation and manage the bank. Prepare a UTF-8 CSV with date,amount,reference columns, ISO dates and signed XAF amounts."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Trésorerie › Rapprochement bancaire**.",
+        "en": "Open **Treasury › Bank reconciliation**."
+      },
+      {
+        "fr": "Choisissez **Banque**.",
+        "en": "Choose **Bank**."
+      },
+      {
+        "fr": "Saisissez **Date du relevé**.",
+        "en": "Enter **Statement date**."
+      },
+      {
+        "fr": "Saisissez **Solde d’ouverture** d’après le relevé.",
+        "en": "Enter **Opening balance** from the statement."
+      },
+      {
+        "fr": "Dans **Relevé CSV**, choisissez votre fichier.",
+        "en": "Choose your file in **Statement CSV**."
+      },
+      {
+        "fr": "Cliquez sur **Prévisualiser**.",
+        "en": "Click **Preview**."
+      },
+      {
+        "fr": "Comparez date, référence et signe de chaque montant au fichier.",
+        "en": "Compare each date, reference and amount sign with the file."
+      },
+      {
+        "fr": "Cliquez sur **Confirmer l’import** si l’aperçu est correct.",
+        "en": "Click **Confirm import** if the preview is correct."
+      }
+    ],
+    "result": {
+      "fr": "Le relevé est proposé dans Relevés importés ; ses lignes sont à rapprocher.",
+      "en": "The statement appears in Imported statements with lines awaiting matching."
+    },
+    "trouble": {
+      "fr": "Un format ou une date invalide doit être corrigé dans le CSV puis prévisualisé à nouveau. Ne réimportez pas un fichier déjà présent sans avoir vérifié le relevé existant.",
+      "en": "Correct invalid formats or dates in the CSV and preview again. Check existing statements before importing a file again."
+    },
+    "covers": [
+      "business:reconciliation:import"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-RECON-MATCH",
+    "title": {
+      "fr": "Rapprocher les lignes d’un relevé bancaire",
+      "en": "Match bank-statement lines"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Relier chaque ligne externe au mouvement déjà enregistré correspondant.",
+      "en": "Link each external line to its corresponding recorded movement."
+    },
+    "before": {
+      "fr": "Le relevé MER-RECON-IMPORT existe. Le paiement ou mouvement réel est déjà enregistré.",
+      "en": "The MER-RECON-IMPORT statement exists. The actual payment or movement has already been recorded."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Trésorerie › Rapprochement bancaire**.",
+        "en": "Open **Treasury › Bank reconciliation**."
+      },
+      {
+        "fr": "Choisissez le relevé dans **Relevés importés**.",
+        "en": "Choose it in **Imported statements**."
+      },
+      {
+        "fr": "Cliquez sur **Afficher**.",
+        "en": "Click **Show**."
+      },
+      {
+        "fr": "Repérez une ligne par date, référence et montant.",
+        "en": "Identify a line by date, reference and amount."
+      },
+      {
+        "fr": "Dans son champ **Mouvement**, choisissez le candidat correspondant.",
+        "en": "Choose the matching candidate in its **Movement** field."
+      },
+      {
+        "fr": "Cliquez sur **Rapprocher** sur cette ligne.",
+        "en": "Click **Match** on that row."
+      },
+      {
+        "fr": "Répétez pour les lignes confirmées.",
+        "en": "Repeat for confirmed lines."
+      },
+      {
+        "fr": "Contrôlez les totaux **Rapproché** et **Non rapproché**.",
+        "en": "Check **Matched** and **Unmatched** totals."
+      }
+    ],
+    "result": {
+      "fr": "Chaque ligne rapprochée montre sa référence interne et son auteur. Aucun paiement supplémentaire n’est créé.",
+      "en": "Each matched line shows its internal reference and actor. No additional payment is created."
+    },
+    "trouble": {
+      "fr": "Mauvais choix : cliquez sur **Rouvrir** sur la ligne, puis sélectionnez le bon mouvement. Aucun candidat : cherchez d’abord le mouvement ou la différence de montant ; ne créez pas une écriture fictive pour équilibrer.",
+      "en": "Wrong choice: click **Reopen** on that row and select the correct movement. No candidate: investigate the missing movement or amount difference first; do not create a fictitious entry to balance it."
+    },
+    "covers": [
+      "business:reconciliation:match"
+    ],
+    "fields": []
+  }
+]

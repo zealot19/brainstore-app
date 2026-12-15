@@ -1,0 +1,746 @@
+[
+  {
+    "id": "PERS-01",
+    "title": {
+      "fr": "Se connecter pour commencer son travail",
+      "en": "Sign in to start work"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Ouvrir votre espace avec votre propre compte et la bonne agence.",
+      "en": "Open your workspace with your own account and the correct branch."
+    },
+    "before": {
+      "fr": "Vous avez l’adresse de l’application, un identifiant personnel et un mot de passe fourni séparément par l’administrateur.",
+      "en": "You have the application address, an individual username and a password supplied separately by the administrator."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez l’adresse de BrainStore dans votre navigateur.",
+        "en": "Open the BrainStore address in your browser."
+      },
+      {
+        "fr": "Dans **Identifiant ou e-mail**, saisissez votre identifiant.",
+        "en": "In **Username or email**, enter your username."
+      },
+      {
+        "fr": "Dans **Mot de passe**, saisissez votre mot de passe.",
+        "en": "In **Password**, enter your password."
+      },
+      {
+        "fr": "Dans **Agence de travail**, choisissez votre agence ou **Mon agence principale**.",
+        "en": "In **Work branch**, choose your branch or **My main branch**."
+      },
+      {
+        "fr": "Cliquez sur **Se connecter**.",
+        "en": "Click **Sign in**."
+      },
+      {
+        "fr": "Si un changement de mot de passe est exigé, effectuez PERS-03 avant de continuer.",
+        "en": "If a password change is required, complete PERS-03 before continuing."
+      },
+      {
+        "fr": "Vérifiez votre nom et votre agence en bas de la navigation.",
+        "en": "Check your name and branch at the bottom of navigation."
+      }
+    ],
+    "result": {
+      "fr": "Le tableau de bord autorisé s’ouvre sous votre identité.",
+      "en": "Your authorized dashboard opens under your identity."
+    },
+    "trouble": {
+      "fr": "Identifiant inconnu ou mot de passe refusé : vérifiez clavier et identifiant sans multiplier les essais. Compte verrouillé/désactivé : demandez au responsable de vérifier son état.",
+      "en": "Unknown username or rejected password: check keyboard and username without repeating attempts excessively. Locked/disabled account: ask the administrator to check its state."
+    },
+    "covers": [
+      "iam:login"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-02",
+    "title": {
+      "fr": "Récupérer un mot de passe oublié",
+      "en": "Recover a forgotten password"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Obtenir un lien personnel de réinitialisation.",
+      "en": "Request a personal password-reset link."
+    },
+    "before": {
+      "fr": "Votre adresse professionnelle est connue. La réception d’un lien dépend du service e-mail configuré.",
+      "en": "Your work email is known. Receiving a link depends on the configured email service."
+    },
+    "steps": [
+      {
+        "fr": "À la connexion, cliquez sur **Mot de passe oublié ?**.",
+        "en": "At sign-in, click **Forgot password?**."
+      },
+      {
+        "fr": "Dans **E-mail professionnel**, saisissez votre adresse de compte.",
+        "en": "In **Work email**, enter your account email."
+      },
+      {
+        "fr": "Cliquez sur **Envoyer le lien**.",
+        "en": "Click **Send link**."
+      },
+      {
+        "fr": "Ouvrez le lien de réinitialisation reçu sur votre messagerie professionnelle.",
+        "en": "Open the reset link received in your work mailbox."
+      },
+      {
+        "fr": "Saisissez **Nouveau mot de passe** et **Confirmation**.",
+        "en": "Enter **New password** and **Confirmation**."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**, puis reprenez la connexion PERS-01.",
+        "en": "Click **Save**, then sign in using PERS-01."
+      }
+    ],
+    "result": {
+      "fr": "Le nouveau mot de passe permet la connexion ; l’ancien ne doit plus être utilisé.",
+      "en": "The new password permits sign-in; the old one should no longer be used."
+    },
+    "trouble": {
+      "fr": "Aucun message reçu : vérifiez indésirables et adresse. Demandez une réinitialisation à l’administrateur si le service e-mail n’est pas configuré. Ne demandez jamais le mot de passe d’un collègue.",
+      "en": "No message: check spam and address. Ask the administrator for a reset if email is not configured. Never request a colleague’s password."
+    },
+    "covers": [
+      "iam:reset_request",
+      "iam:reset_confirm"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-03",
+    "title": {
+      "fr": "Changer son mot de passe",
+      "en": "Change your password"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Remplacer votre mot de passe par une valeur individuelle.",
+      "en": "Replace your password with an individual value."
+    },
+    "before": {
+      "fr": "Vous êtes connecté ou sur le formulaire de changement obligatoire. Conservez le mot de passe actuel.",
+      "en": "You are signed in or on the mandatory-change form. Have your current password ready."
+    },
+    "steps": [
+      {
+        "fr": "Cliquez sur votre nom en bas à gauche.",
+        "en": "Click your name at bottom left."
+      },
+      {
+        "fr": "Cliquez sur **Mon profil**.",
+        "en": "Click **My profile**."
+      },
+      {
+        "fr": "Cliquez sur **Changer le mot de passe**.",
+        "en": "Click **Change password**."
+      },
+      {
+        "fr": "Saisissez **Mot de passe actuel**.",
+        "en": "Enter **Current password**."
+      },
+      {
+        "fr": "Saisissez **Nouveau mot de passe**, puis recopiez-le dans **Confirmation**.",
+        "en": "Enter **New password**, then enter it again in **Confirmation**."
+      },
+      {
+        "fr": "Cliquez sur **Changer**.",
+        "en": "Click **Change**."
+      },
+      {
+        "fr": "Conservez le nouveau mot de passe dans votre gestionnaire personnel.",
+        "en": "Keep the new password in your personal password manager."
+      }
+    ],
+    "result": {
+      "fr": "Le changement est confirmé. Si la connexion est redemandée, utilisez le nouveau mot de passe.",
+      "en": "The change is confirmed. Use the new password if sign-in is requested again."
+    },
+    "trouble": {
+      "fr": "Confirmation différente : ressaisissez les deux champs. Politique non respectée : suivez le message du formulaire ; n’ajoutez pas votre mot de passe dans un ticket d’assistance.",
+      "en": "Confirmation differs: re-enter both fields. Policy not met: follow the form message; do not put your password in a support ticket."
+    },
+    "covers": [
+      "iam:password_change"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-04",
+    "title": {
+      "fr": "Trouver le travail à réaliser dans le bon module",
+      "en": "Find your job in the correct module"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Ouvrir l’espace correspondant à votre responsabilité.",
+      "en": "Open the workspace for your responsibility."
+    },
+    "before": {
+      "fr": "Vous êtes connecté et disposez du profil nécessaire.",
+      "en": "You are signed in and have the required profile."
+    },
+    "steps": [
+      {
+        "fr": "Cliquez sur le bloc **Module** en haut de la navigation de gauche.",
+        "en": "Click **Module** at the top of the left navigation."
+      },
+      {
+        "fr": "Choisissez **Transvia · Transport** pour les voyageurs/colis, **Mercantis · Commerce & Stock** pour les achats/ventes, **Talencia · RH & Paie** pour les salariés, **Equilibra · Comptabilité** pour les comptes, ou **Pilotis · Administration** pour les accès.",
+        "en": "Choose **Transvia · Transport** for passengers/parcels, **Mercantis · Commerce & Stock** for purchasing/sales, **Talencia · RH & Paie** for employees, **Equilibra · Comptabilité** for accounts, or **Pilotis · Administration** for access administration."
+      },
+      {
+        "fr": "Ouvrez **Rechercher**, ou appuyez sur Ctrl+K / ⌘K.",
+        "en": "Open **Search**, or press Ctrl+K / ⌘K."
+      },
+      {
+        "fr": "Saisissez le nom de la tâche ou de la liste, puis choisissez le résultat voulu.",
+        "en": "Enter the task or list name and choose the required result."
+      }
+    ],
+    "result": {
+      "fr": "L’espace et le fil d’Ariane correspondent au travail choisi.",
+      "en": "The workspace and breadcrumb match your chosen job."
+    },
+    "trouble": {
+      "fr": "Module absent : le profil ou l’installation peut le limiter. Un module visible ne garantit pas tous les droits de ses fonctions. Demandez l’accès précis nécessaire.",
+      "en": "Missing module: profile or installation may restrict it. A visible module does not grant every function. Ask for the specific access needed."
+    },
+    "covers": [
+      "ui:module_switch",
+      "ui:search"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-05",
+    "title": {
+      "fr": "Retrouver une fiche dans une liste",
+      "en": "Find a record in a list"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Identifier la bonne personne ou pièce avant une modification.",
+      "en": "Identify the correct person or document before editing."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter la liste et connaissez un nom, un numéro ou une référence.",
+      "en": "You can view the list and know a name, number or reference."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez la liste indiquée par votre fiche de tâche.",
+        "en": "Open the list named in your task guide."
+      },
+      {
+        "fr": "Saisissez la référence dans **Rechercher**.",
+        "en": "Enter the reference in **Search**."
+      },
+      {
+        "fr": "Appuyez sur **Entrée**.",
+        "en": "Press **Enter**."
+      },
+      {
+        "fr": "Choisissez le filtre de statut approprié, ou **Tout** pour chercher sans ce filtre.",
+        "en": "Choose the appropriate status filter, or **All** to remove that filter."
+      },
+      {
+        "fr": "Cliquez sur la ligne, ou sur **••• › Détail**.",
+        "en": "Click the row, or **••• › Detail**."
+      },
+      {
+        "fr": "Comparez nom, agence, dates et numéro aux justificatifs avant toute action.",
+        "en": "Compare name, branch, dates and number with evidence before taking action."
+      }
+    ],
+    "result": {
+      "fr": "La bonne fiche s’ouvre. **Modifier** change les données ; **Actions** expose les opérations autorisées sur son état.",
+      "en": "The correct record opens. **Edit** changes its data; **Actions** shows operations permitted in its current state."
+    },
+    "trouble": {
+      "fr": "Aucun résultat : retirez les filtres et vérifiez l’agence. Une fiche hors périmètre ne doit pas être recréée en doublon.",
+      "en": "No result: clear filters and check branch. Do not duplicate a record simply because it is outside your scope."
+    },
+    "covers": [
+      "ui:search_record"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-06",
+    "title": {
+      "fr": "Changer d’agence de travail",
+      "en": "Switch work branch"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Travailler dans une agence déjà autorisée sur votre compte.",
+      "en": "Work in a branch already authorized for your account."
+    },
+    "before": {
+      "fr": "Vous avez terminé ou enregistré le formulaire en cours. Votre compte est autorisé sur plusieurs agences.",
+      "en": "Finish or save your current form first. Your account is authorized for multiple branches."
+    },
+    "steps": [
+      {
+        "fr": "Cliquez sur votre nom en bas à gauche.",
+        "en": "Click your name at bottom left."
+      },
+      {
+        "fr": "Dans **Agence de travail**, cliquez sur l’agence voulue.",
+        "en": "Under **Work branch**, click the required branch."
+      },
+      {
+        "fr": "Attendez le rechargement.",
+        "en": "Wait for the page to reload."
+      },
+      {
+        "fr": "Vérifiez l’agence affichée sous votre nom avant toute nouvelle opération.",
+        "en": "Check the branch below your name before any new operation."
+      }
+    ],
+    "result": {
+      "fr": "Les nouveaux travaux utilisent le contexte de l’agence choisie, dans les limites de vos droits.",
+      "en": "New work uses the selected branch context within your permissions."
+    },
+    "trouble": {
+      "fr": "Agence absente : elle doit être attribuée par l’administrateur. Changer d’agence ne donne pas automatiquement la gestion d’une caisse ou d’un journal.",
+      "en": "Missing branch: an administrator must assign it. Switching branch does not automatically grant management of a cash desk or journal."
+    },
+    "covers": [
+      "iam:switch_branch"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-LOCK",
+    "title": {
+      "fr": "Verrouiller puis reprendre son poste",
+      "en": "Lock and resume your workstation"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Protéger le poste pendant une courte absence.",
+      "en": "Protect the workstation during a short absence."
+    },
+    "before": {
+      "fr": "Vous utilisez votre propre compte. Une fermeture de caisse doit être faite séparément si votre poste la nécessite.",
+      "en": "You are using your own account. Close your cash session separately if your role requires it."
+    },
+    "steps": [
+      {
+        "fr": "Enregistrez ou annulez les formulaires en cours.",
+        "en": "Save or cancel open forms."
+      },
+      {
+        "fr": "Cliquez sur le cadenas de la barre du haut.",
+        "en": "Click the top-bar padlock."
+      },
+      {
+        "fr": "À votre retour, saisissez votre mot de passe dans l’écran verrouillé.",
+        "en": "On return, enter your password on the locked screen."
+      },
+      {
+        "fr": "Cliquez sur la flèche **Déverrouiller**.",
+        "en": "Click the **Unlock** arrow."
+      }
+    ],
+    "result": {
+      "fr": "Le poste est protégé ; une déconnexion revient à l’écran de connexion.",
+      "en": "The workstation is protected; sign-out returns to the sign-in screen."
+    },
+    "trouble": {
+      "fr": "Ne fermez pas simplement l’onglet pour supposer une caisse clôturée. En cas d’oubli du mot de passe, utilisez PERS-02 ou demandez au responsable.",
+      "en": "Do not assume a cash desk is closed merely because the tab is closed. For a forgotten password, use PERS-02 or contact the administrator."
+    },
+    "covers": [
+      "iam:lock"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-LOGOUT",
+    "title": {
+      "fr": "Terminer sa journée et se déconnecter",
+      "en": "Finish work and sign out"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Fermer votre session quand vous avez terminé.",
+      "en": "Close your session when work is finished."
+    },
+    "before": {
+      "fr": "Vous utilisez votre propre compte. Une fermeture de caisse doit être faite séparément si votre poste la nécessite.",
+      "en": "You are using your own account. Close your cash session separately if your role requires it."
+    },
+    "steps": [
+      {
+        "fr": "Enregistrez ou annulez les formulaires en cours.",
+        "en": "Save or cancel open forms."
+      },
+      {
+        "fr": "Cliquez sur votre nom en bas à gauche.",
+        "en": "Click your name at bottom left."
+      },
+      {
+        "fr": "Cliquez sur **Se déconnecter**.",
+        "en": "Click **Sign out**."
+      }
+    ],
+    "result": {
+      "fr": "Le poste est protégé ; une déconnexion revient à l’écran de connexion.",
+      "en": "The workstation is protected; sign-out returns to the sign-in screen."
+    },
+    "trouble": {
+      "fr": "Ne fermez pas simplement l’onglet pour supposer une caisse clôturée. En cas d’oubli du mot de passe, utilisez PERS-02 ou demandez au responsable.",
+      "en": "Do not assume a cash desk is closed merely because the tab is closed. For a forgotten password, use PERS-02 or contact the administrator."
+    },
+    "covers": [
+      "iam:logout"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-PREFS",
+    "title": {
+      "fr": "Régler sa langue et son module de connexion",
+      "en": "Set your language and starting module"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Retrouver vos préférences personnelles lors des prochaines connexions.",
+      "en": "Keep your personal preferences for future sign-ins."
+    },
+    "before": {
+      "fr": "Vous êtes connecté avec votre compte personnel.",
+      "en": "You are signed in with your own account."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez votre nom puis **Mon profil**.",
+        "en": "Open your name, then **My profile**."
+      },
+      {
+        "fr": "Dans **Préférences**, choisissez **Langue favorite**.",
+        "en": "Under **Preferences**, choose **Preferred language**."
+      },
+      {
+        "fr": "Choisissez **Module ouvert à la connexion** parmi les modules autorisés.",
+        "en": "Choose **Module opened on sign-in** from authorized modules."
+      },
+      {
+        "fr": "Choisissez **Fuseau horaire** ou conservez celui de la société.",
+        "en": "Choose **Time zone** or keep the company default."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** dans cette carte.",
+        "en": "Click **Save** in that card."
+      }
+    ],
+    "result": {
+      "fr": "Les préférences personnelles sont enregistrées. La langue des documents peut rester celle définie par la société.",
+      "en": "Personal preferences are saved. Document language may remain the company’s configured language."
+    },
+    "trouble": {
+      "fr": "Un module non autorisé n’accorde pas de nouveaux droits. Si un document reste dans une autre langue, demandez le réglage de langue des documents à l’administrateur.",
+      "en": "Selecting a module does not grant permission. If a document remains in another language, ask the administrator about document-language settings."
+    },
+    "covers": [
+      "espace:profile:prefs"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-LEAVE",
+    "title": {
+      "fr": "Demander un congé et suivre la réponse",
+      "en": "Request leave and track the response"
+    },
+    "role": {
+      "fr": "Salarié",
+      "en": "Employee"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Envoyer sa demande aux RH sans la valider soi-même.",
+      "en": "Send a leave request to HR without approving it yourself."
+    },
+    "before": {
+      "fr": "Votre compte correspond à une personne avec contrat actif. Préparez dates futures et type de congé.",
+      "en": "Your account matches an employee with an active contract. Have future dates and leave type ready."
+    },
+    "steps": [
+      {
+        "fr": "Dans Pilotis, ouvrez **Espace personnel › Mes congés**.",
+        "en": "In Pilotis, open **Personal workspace › My leave**."
+      },
+      {
+        "fr": "Choisissez **Type de congé**.",
+        "en": "Choose **Leave type**."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin**.",
+        "en": "Enter **Start date** and **End date**."
+      },
+      {
+        "fr": "Saisissez **Commentaires** si une explication est nécessaire.",
+        "en": "Enter **Comments** if explanation is needed."
+      },
+      {
+        "fr": "Cliquez sur **Envoyer aux RH**.",
+        "en": "Click **Send to HR**."
+      },
+      {
+        "fr": "Dans **Mes demandes**, vérifiez dates, jours et statut.",
+        "en": "Under **My requests**, check dates, days and status."
+      },
+      {
+        "fr": "Revenez dans Mes demandes pour lire la réponse ou le motif de rejet.",
+        "en": "Return to My requests to read the decision or rejection reason."
+      }
+    ],
+    "result": {
+      "fr": "La demande est visible en attente de décision RH. Le décompte actuel exclut dimanche et jours non ouvrables enregistrés ; le samedi peut compter.",
+      "en": "The request appears awaiting HR decision. Current counting excludes Sundays and registered non-working days; Saturdays can count."
+    },
+    "trouble": {
+      "fr": "Aucun contrat actif relié : transmettez matricule et e-mail professionnel aux RH pour vérifier le rapprochement. Une demande envoyée n’est pas une autorisation de départ.",
+      "en": "No linked active contract: give HR your employee number and work email to check matching. A submitted request is not permission to leave."
+    },
+    "covers": [
+      "espace:my_leaves"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-PAYSLIP",
+    "title": {
+      "fr": "Consulter son bulletin et l’imprimer",
+      "en": "View and print your own payslip"
+    },
+    "role": {
+      "fr": "Salarié",
+      "en": "Employee"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Lire son bulletin validé sans accéder aux dossiers des collègues.",
+      "en": "Read your validated payslip without accessing colleagues’ records."
+    },
+    "before": {
+      "fr": "Votre compte est relié à votre dossier salarié et le bulletin du mois est validé.",
+      "en": "Your account is linked to your employee record and the monthly payslip is validated."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Espace personnel › Mes bulletins**.",
+        "en": "Open **Personal workspace › My payslips**."
+      },
+      {
+        "fr": "Repérez le mois demandé.",
+        "en": "Find the required month."
+      },
+      {
+        "fr": "Ouvrez le bulletin de ce mois.",
+        "en": "Open that month’s payslip."
+      },
+      {
+        "fr": "Vérifiez votre nom, période, gains, retenues et net.",
+        "en": "Check your name, period, earnings, deductions and net."
+      },
+      {
+        "fr": "Cliquez sur **Imprimer** dans le bulletin.",
+        "en": "Click **Print** within the payslip."
+      },
+      {
+        "fr": "Choisissez votre sortie papier ou PDF puis vérifiez le document.",
+        "en": "Choose paper or PDF output and check the document."
+      }
+    ],
+    "result": {
+      "fr": "Votre bulletin est consulté ou imprimé. Sa disponibilité ne prouve pas que le virement est arrivé sur votre compte.",
+      "en": "Your payslip is viewed or printed. Availability does not prove that the transfer has reached your bank account."
+    },
+    "trouble": {
+      "fr": "Aucun bulletin : demandez aux RH de vérifier période, validation et lien de votre compte. Ne demandez pas le compte d’un collègue pour accéder à son bulletin.",
+      "en": "No payslip: ask HR to check period, validation and account matching. Do not request a colleague’s login to access a payslip."
+    },
+    "covers": [
+      "espace:my_payslips"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-INTERNAL",
+    "title": {
+      "fr": "Envoyer un message interne à un collègue",
+      "en": "Send an internal message to a colleague"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Communiquer dans la même société.",
+      "en": "Communicate within the same company."
+    },
+    "before": {
+      "fr": "Le destinataire possède un compte actif de la même société.",
+      "en": "The recipient has an active account in the same company."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Espace personnel › Messagerie**.",
+        "en": "Open **Personal workspace › Mailbox**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau message**.",
+        "en": "Click **New message**."
+      },
+      {
+        "fr": "Activez **Message interne**.",
+        "en": "Switch on **Internal message**."
+      },
+      {
+        "fr": "Dans **À**, saisissez l’identifiant du collègue de la même société ; séparez plusieurs destinataires par des virgules.",
+        "en": "In **To**, enter the username of a colleague in the same company; separate recipients with commas."
+      },
+      {
+        "fr": "Saisissez **Objet** et **Message**.",
+        "en": "Enter **Subject** and **Message**."
+      },
+      {
+        "fr": "Relisez les destinataires et cliquez sur **Envoyer**.",
+        "en": "Review recipients and click **Send**."
+      },
+      {
+        "fr": "Retrouvez le message dans **Messages internes**.",
+        "en": "Find the message in **Internal messages**."
+      }
+    ],
+    "result": {
+      "fr": "Le message interne est enregistré. Dans le parcours actuel, les pièces jointes du formulaire ne sont pas transmises par l’envoi interne.",
+      "en": "The internal message is recorded. The current internal-send path does not transmit files selected in the form."
+    },
+    "trouble": {
+      "fr": "Destinataire introuvable : vérifiez son identifiant ou son e-mail professionnel et sa société.",
+      "en": "Recipient not found: check username/work email and company."
+    },
+    "covers": [
+      "espace:mail_send:INTERNAL"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-EMAIL",
+    "title": {
+      "fr": "Envoyer un e-mail avec une pièce jointe",
+      "en": "Send an email with an attachment"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Envoyer un document depuis le compte e-mail autorisé.",
+      "en": "Send a document from your authorized email account."
+    },
+    "before": {
+      "fr": "Un compte e-mail actif est relié à votre utilisateur et ses paramètres SMTP sont testés.",
+      "en": "An active email account is linked to your user and its SMTP settings have been tested."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Espace personnel › Messagerie**.",
+        "en": "Open **Personal workspace › Mailbox**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau message**.",
+        "en": "Click **New message**."
+      },
+      {
+        "fr": "Choisissez votre **Compte** e-mail et désactivez **Message interne**.",
+        "en": "Choose your email **Account** and switch off **Internal message**."
+      },
+      {
+        "fr": "Dans **À**, saisissez l’adresse e-mail réelle du destinataire.",
+        "en": "In **To**, enter the recipient’s actual email address."
+      },
+      {
+        "fr": "Renseignez **Cc** ou **Cci** uniquement pour les destinataires nécessaires.",
+        "en": "Use **Cc** or **Bcc** only for required recipients."
+      },
+      {
+        "fr": "Saisissez **Objet** et **Message**.",
+        "en": "Enter **Subject** and **Message**."
+      },
+      {
+        "fr": "Si nécessaire, choisissez les fichiers dans **Pièces jointes** et vérifiez leur nom.",
+        "en": "If needed, choose files in **Attachments** and check their names."
+      },
+      {
+        "fr": "Relisez les destinataires et cliquez sur **Envoyer**.",
+        "en": "Review recipients and click **Send**."
+      },
+      {
+        "fr": "Retrouvez le message dans **Envoyés**.",
+        "en": "Find the message in **Sent**."
+      }
+    ],
+    "result": {
+      "fr": "L’envoi passe par le serveur configuré ; la présence dans Envoyés ne garantit pas la lecture par le destinataire.",
+      "en": "Sending uses the configured server; presence in Sent does not guarantee the recipient has read it."
+    },
+    "trouble": {
+      "fr": "Échec SMTP : conservez le brouillon et demandez la vérification du serveur/compte. Ne renvoyez pas avant de vérifier si le premier envoi est parti.",
+      "en": "SMTP failure: keep the draft and request an account/server check. Check whether the first message was sent before repeating it."
+    },
+    "covers": [
+      "espace:mail_send:EMAIL"
+    ],
+    "fields": []
+  }
+]

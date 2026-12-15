@@ -1,5 +1,7 @@
 # Manuels utilisateur — BrainStore ERP
 
+**Révision en cours :** l'édition PDF 1.1 ci-dessous ne constitue pas une documentation complète des tâches. La [révision métier 2.0](REWRITE-2026-12-15.md) remplace les résumés par des procédures détaillées en français et en anglais. Les sources de travail ne sont pas encore une édition PDF validée.
+
 Série française continuée le 14 décembre 2026. Les six guides sont organisés par rôle et par tâche : objectif, prérequis, étapes, résultat et traitement des erreurs. Les exemples utilisent la société de démonstration Amour Mezam ; ils ne remplacent pas les règles métier validées par votre entreprise.
 
 **[Télécharger les six PDF ensemble](Manuels-utilisateur-BrainStore-FR.zip)** — 101 pages, 120 tâches. Le [compte rendu de vérification](VERIFICATION.md) précise les contrôles effectués et leur portée.

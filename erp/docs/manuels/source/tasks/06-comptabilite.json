@@ -1,0 +1,882 @@
+[
+  {
+    "id": "EQU-01",
+    "title": {
+      "fr": "Saisir une écriture manuelle équilibrée",
+      "en": "Enter a balanced manual entry"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer une pièce justifiée en brouillon pour contrôle. Exemple pédagogique : deux lignes de 10000 XAF.",
+      "en": "Record a supported voucher as a draft for review. Training example: two XAF 10000 lines."
+    },
+    "before": {
+      "fr": "L’exercice et le journal sont ouverts. Les comptes existent et sont imputables. Vous pouvez créer des opérations. Le responsable a déterminé l’imputation réelle.",
+      "en": "The year and journal are open. Accounts exist and accept posting. You can create entries. The actual account allocation has been approved."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Saisies comptables › Opérations**.",
+        "en": "Open **Accounting entries › Operations**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle écriture**.",
+        "en": "Click **New entry**."
+      },
+      {
+        "fr": "Choisissez **Agence** et **Journal**.",
+        "en": "Choose **Branch** and **Journal**."
+      },
+      {
+        "fr": "Laissez **Modèle : Aucun modèle** pour cette saisie libre.",
+        "en": "Leave **Template: No template** for this free entry."
+      },
+      {
+        "fr": "Saisissez la **Date** réelle de la pièce.",
+        "en": "Enter the actual voucher **Date**."
+      },
+      {
+        "fr": "Saisissez **Libellé** ; exemple : Achat fournitures pièce FC-15.",
+        "en": "Enter **Label**; example: Supplies purchase FC-15."
+      },
+      {
+        "fr": "Dans la première ligne, saisissez le **Compte** débité et choisissez le compte final proposé.",
+        "en": "On the first line, enter the debited **Account** and select the suggested posting account."
+      },
+      {
+        "fr": "Saisissez son **Libellé** puis **Débit : 10000**, en laissant Crédit vide.",
+        "en": "Enter its **Label**, then **Debit: 10000**, leaving Credit blank."
+      },
+      {
+        "fr": "Sur une deuxième ligne, choisissez le compte crédité ; utilisez **Ajouter une ligne** si nécessaire.",
+        "en": "On a second line, choose the credited account; use **Add a line** if needed."
+      },
+      {
+        "fr": "Saisissez **Crédit : 10000**, en laissant Débit vide.",
+        "en": "Enter **Credit: 10000**, leaving Debit blank."
+      },
+      {
+        "fr": "Vérifiez les totaux et **Écriture équilibrée**.",
+        "en": "Check totals and **Balanced entry**."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer le brouillon**.",
+        "en": "Click **Save draft**."
+      },
+      {
+        "fr": "Notez le numéro de l’écriture pour joindre sa pièce et la valider avec EQU-02.",
+        "en": "Keep the entry number to attach its supporting document and validate using EQU-02."
+      }
+    ],
+    "result": {
+      "fr": "L’écriture apparaît en Brouillon. Un brouillon n’est pas encore retenu par les états des écritures validées.",
+      "en": "The entry appears as Draft. Drafts are not yet included in reports based on validated entries."
+    },
+    "trouble": {
+      "fr": "Montant négatif : saisissez un montant positif dans la colonne débit/crédit correcte. Compte refusé : contrôlez l’état du compte et les préfixes autorisés du journal. Le bouton Équilibrer ne décide pas de l’imputation correcte.",
+      "en": "Negative amount: enter a positive value in the correct debit/credit column. Account refused: check account state and allowed journal prefixes. Balance does not choose the correct accounting allocation."
+    },
+    "covers": [
+      "acc-operations:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-02",
+    "title": {
+      "fr": "Joindre la pièce et valider une écriture",
+      "en": "Attach evidence and validate an entry"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Faire entrer une écriture contrôlée dans les états comptables.",
+      "en": "Include a reviewed entry in accounting reports."
+    },
+    "before": {
+      "fr": "Le brouillon EQU-01 existe. Vous pouvez joindre une pièce et valider. Les documents exigés par le modèle sont disponibles.",
+      "en": "The EQU-01 draft exists. You can attach evidence and validate. Any documents required by its template are available."
+    },
+    "steps": [
+      {
+        "fr": "Dans **Saisies comptables › Opérations**, recherchez le numéro.",
+        "en": "In **Accounting entries › Operations**, search for the number."
+      },
+      {
+        "fr": "Ouvrez le **Détail**.",
+        "en": "Open **Detail**."
+      },
+      {
+        "fr": "Contrôlez agence, date, journal, comptes et égalité débit/crédit.",
+        "en": "Check branch, date, journal, accounts and equal debits/credits."
+      },
+      {
+        "fr": "Lisez **Avant de valider** pour les pièces ou données manquantes.",
+        "en": "Read **Before validating** for missing evidence or data."
+      },
+      {
+        "fr": "Cliquez sur **Envoyer une pièce jointe**.",
+        "en": "Click **Upload attachment**."
+      },
+      {
+        "fr": "Choisissez le PDF, JPG ou PNG de la pièce ; attendez son apparition dans **Pièces jointes**.",
+        "en": "Select the voucher PDF, JPG or PNG and wait for it to appear in **Attachments**."
+      },
+      {
+        "fr": "Cliquez sur **Valider**.",
+        "en": "Click **Validate**."
+      },
+      {
+        "fr": "Confirmez si la boîte de confirmation le demande.",
+        "en": "Confirm if the confirmation dialog requests it."
+      },
+      {
+        "fr": "Vérifiez le statut **Validée**, puis sa présence dans le journal de la période.",
+        "en": "Check **Validated** status, then its presence in the period journal."
+      }
+    ],
+    "result": {
+      "fr": "L’écriture validée est retenue par les états qui incluent sa date, son agence et son journal.",
+      "en": "The validated entry is included in reports covering its date, branch and journal."
+    },
+    "trouble": {
+      "fr": "Valider désactivé : lisez Avant de valider. Une écriture équilibrée peut rester refusée pour justificatif, compte fermé, compte non imputable ou règle de journal. Corrigez la cause ; ne retirez pas une règle pour forcer la validation.",
+      "en": "Validate disabled: read Before validating. A balanced entry can still fail for missing evidence, a closed/non-posting account or a journal rule. Correct the cause; do not remove a rule merely to force validation."
+    },
+    "covers": [
+      "acc-operations:validate",
+      "ui:attachment"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-03",
+    "title": {
+      "fr": "Corriger une écriture en brouillon",
+      "en": "Correct a draft entry"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Rectifier la pièce existante sans en créer une seconde.",
+      "en": "Correct the existing voucher without creating another entry."
+    },
+    "before": {
+      "fr": "L’écriture est Brouillon et sa période reste ouverte. Vous pouvez la modifier.",
+      "en": "The entry is Draft and its period is open. You can edit it."
+    },
+    "steps": [
+      {
+        "fr": "Recherchez l’écriture dans **Saisies comptables › Opérations**.",
+        "en": "Find the entry in **Accounting entries › Operations**."
+      },
+      {
+        "fr": "Ouvrez **Modifier** sur sa ligne.",
+        "en": "Open **Edit** on its row."
+      },
+      {
+        "fr": "Corrigez le champ ou la ligne identifié dans le justificatif.",
+        "en": "Correct the field or line identified by the supporting document."
+      },
+      {
+        "fr": "Utilisez **Ajouter une ligne** pour une ligne manquante, ou **Supprimer la ligne** pour une ligne erronée autorisée.",
+        "en": "Use **Add a line** for a missing line, or **Delete line** for an incorrect removable line."
+      },
+      {
+        "fr": "Vérifiez l’égalité des totaux.",
+        "en": "Check equal totals."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer le brouillon**.",
+        "en": "Click **Save draft**."
+      },
+      {
+        "fr": "Rouvrez la pièce et contrôlez la correction avant EQU-02.",
+        "en": "Reopen the entry and check the correction before EQU-02."
+      }
+    ],
+    "result": {
+      "fr": "Le même numéro conserve les données corrigées et son historique.",
+      "en": "The same entry number retains corrected data and its history."
+    },
+    "trouble": {
+      "fr": "Une écriture validée ou système peut ne pas être modifiable. Utilisez l’invalidation ou la contre-passation autorisée, jamais la suppression du document source pour faire disparaître l’erreur.",
+      "en": "A validated or system entry may not be editable. Use approved invalidation or reversal, never deletion of its source document to hide the error."
+    },
+    "covers": [
+      "acc-operations:edit"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-04",
+    "title": {
+      "fr": "Contre-passer une écriture validée",
+      "en": "Reverse a validated entry"
+    },
+    "role": {
+      "fr": "Responsable comptable",
+      "en": "Accounting manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Créer une écriture inverse traçable avant la correction approuvée.",
+      "en": "Create a traceable reversing entry before an approved correction."
+    },
+    "before": {
+      "fr": "L’écriture est Validée, n’est pas une écriture système et peut être contre-passée. Vous disposez du droit spécifique ; date et journal courants peuvent recevoir l’inverse.",
+      "en": "The entry is Validated, is not a system entry and is eligible for reversal. You have the specific permission; the current date and journal can accept the inverse."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez le **Détail** de l’écriture à corriger.",
+        "en": "Open **Detail** on the entry to correct."
+      },
+      {
+        "fr": "Contrôlez son numéro, sa date et ses montants.",
+        "en": "Check its number, date and amounts."
+      },
+      {
+        "fr": "Cliquez sur **Contre-passer**.",
+        "en": "Click **Reverse**."
+      },
+      {
+        "fr": "Lisez la confirmation : l’inverse sera créé en brouillon à la date du jour et dans le même journal.",
+        "en": "Read the confirmation: the inverse is created as a draft dated today in the same journal."
+      },
+      {
+        "fr": "Confirmez avec **Contre-passer**.",
+        "en": "Confirm with **Reverse**."
+      },
+      {
+        "fr": "Retrouvez la nouvelle écriture et vérifiez sa référence à l’origine.",
+        "en": "Find the new entry and check its reference to the original."
+      },
+      {
+        "fr": "Contrôlez comptes et montants inversés, puis validez-la avec EQU-02 si elle est approuvée.",
+        "en": "Check reversed accounts/amounts and validate it with EQU-02 if approved."
+      }
+    ],
+    "result": {
+      "fr": "Un brouillon inverse lié à l’écriture initiale existe. Sa création seule ne l’intègre pas aux états validés.",
+      "en": "A reversing draft linked to the original exists. Creation alone does not include it in validated reports."
+    },
+    "trouble": {
+      "fr": "Action absente : vérifiez statut, écriture système et droit. Si la date du jour est hors période ouverte, faites traiter la date de correction par le responsable avant toute nouvelle saisie.",
+      "en": "Missing action: check status, system-entry restrictions and permission. If today is outside an open period, ask the manager to resolve the correction date before making another entry."
+    },
+    "covers": [
+      "acc-operations:reverse"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-05",
+    "title": {
+      "fr": "Importer les opérations d’un module métier",
+      "en": "Import operations from a business module"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Reprendre les données déjà contrôlées sans recréer leurs paiements.",
+      "en": "Import reviewed source data without recreating its payments."
+    },
+    "before": {
+      "fr": "Le module source est installé. Les sources, comptes de trésorerie/rubriques et journal d’import ont été vérifiés. Vous pouvez importer les transactions.",
+      "en": "The source module is installed. Sources, treasury/item accounts and import journal have been checked. You can import transactions."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Saisies comptables › Transactions**.",
+        "en": "Open **Accounting entries › Transactions**."
+      },
+      {
+        "fr": "Cliquez sur **Importer**.",
+        "en": "Click **Import**."
+      },
+      {
+        "fr": "Choisissez **Module** : Transvia, Talencia ou Mercantis ; attendez le rechargement des types.",
+        "en": "Choose **Module**: Transvia, Talencia or Mercantis, and wait for types to reload."
+      },
+      {
+        "fr": "Choisissez **Type d’importation** correspondant aux données contrôlées, par exemple les paiements pour la paie réglée.",
+        "en": "Choose the **Import type** matching the reviewed sources, for example payments for settled payroll."
+      },
+      {
+        "fr": "Choisissez **Agence** et **Journal**.",
+        "en": "Choose **Branch** and **Journal**."
+      },
+      {
+        "fr": "Choisissez **Mois** puis mois et année, ou **Dates** puis début et fin.",
+        "en": "Choose **Month** then month/year, or **Dates** then start/end."
+      },
+      {
+        "fr": "Cliquez sur **Aperçu**.",
+        "en": "Click **Preview**."
+      },
+      {
+        "fr": "Contrôlez nombre, dates, comptes, montants et avertissements de chaque écriture.",
+        "en": "Check count, dates, accounts, amounts and warnings for each entry."
+      },
+      {
+        "fr": "Si le périmètre est erroné, cliquez sur **Modifier la source** et reprenez les choix.",
+        "en": "If scope is wrong, click **Change source** and revise the selections."
+      },
+      {
+        "fr": "Cliquez sur **Importer … écriture(s)** lorsque l’aperçu est approuvé.",
+        "en": "Click **Import … entry/entries** when the preview is approved."
+      },
+      {
+        "fr": "Dans Transactions, ouvrez le lot créé et contrôlez son état.",
+        "en": "In Transactions, open the created batch and check its state."
+      }
+    ],
+    "result": {
+      "fr": "Un lot regroupe les écritures générées. Selon le paramétrage, elles sont brouillons ou validées ; l’argent n’est pas payé une seconde fois.",
+      "en": "A batch groups generated entries. Depending on settings, they are drafts or validated; money is not paid again."
+    },
+    "trouble": {
+      "fr": "Import déjà réalisé : consultez le lot existant. Un mois peut produire des écritures au dernier jour du mois ; un état arrêté avant cette date ne les montre pas. Ne multipliez pas les imports pour compenser une différence de filtre.",
+      "en": "Already imported: review the existing batch. Monthly imports may date entries at month-end, so earlier cut-off reports exclude them. Do not repeat imports to compensate for filter differences."
+    },
+    "covers": [
+      "acc-transactions:import"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-06",
+    "title": {
+      "fr": "Valider un lot et retrouver les écritures rejetées",
+      "en": "Validate a batch and find rejected entries"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Contrôler l’import jusqu’à sa validation complète ou identifier précisément les rejets.",
+      "en": "Review an import through full validation or identify specific rejections."
+    },
+    "before": {
+      "fr": "Le lot EQU-05 existe. Vous pouvez consulter ses opérations et valider des transactions.",
+      "en": "The EQU-05 batch exists. You can view its operations and validate transactions."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Saisies comptables › Transactions** et recherchez le numéro du lot.",
+        "en": "Open **Accounting entries › Transactions** and search for the batch number."
+      },
+      {
+        "fr": "Ouvrez **Actions › Voir les opérations**.",
+        "en": "Open **Actions › View operations**."
+      },
+      {
+        "fr": "Contrôlez dates, journaux, comptes et montants des opérations.",
+        "en": "Check entry dates, journals, accounts and amounts."
+      },
+      {
+        "fr": "Revenez au lot et cliquez sur **Valider**.",
+        "en": "Return to the batch and click **Validate**."
+      },
+      {
+        "fr": "Lisez le résultat ; si le lot est Partiel, relevez les numéros et motifs de rejet.",
+        "en": "Read the result; if Partial, note entry numbers and rejection reasons."
+      },
+      {
+        "fr": "Ouvrez chaque opération rejetée et corrigez l’imputation autorisée ou la pièce manquante.",
+        "en": "Open each rejected entry and correct the approved allocation or missing evidence."
+      },
+      {
+        "fr": "Revenez au lot pour reprendre la validation des écritures encore en attente.",
+        "en": "Return to the batch to validate remaining pending entries."
+      },
+      {
+        "fr": "Vérifiez le statut final et l’absence d’écriture rejetée non traitée.",
+        "en": "Check the final state and that no rejection remains unhandled."
+      }
+    ],
+    "result": {
+      "fr": "Les écritures acceptées sont Validées. Un lot Partiel reste un travail à traiter, même si certaines lignes sont équilibrées.",
+      "en": "Accepted entries are Validated. A Partial batch remains unfinished even when some entries are balanced."
+    },
+    "trouble": {
+      "fr": "Exemple Amour Mezam : le journal PAIE refusait un compte ne respectant pas ses préfixes. Faites corriger l’imputation ; n’effectuez pas un deuxième paiement de salaire ou d’impôt pour corriger le lot.",
+      "en": "Amour Mezam example: the PAIE journal rejected an account outside its allowed prefixes. Correct the allocation; do not pay salary or tax again to correct the batch."
+    },
+    "covers": [
+      "acc-transactions:validate",
+      "acc-transactions:ops"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-REPORT-balance",
+    "title": {
+      "fr": "Produire une balance",
+      "en": "Produce a trial balance"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Éditer l’état correspondant à la même période, aux mêmes comptes et au même périmètre que votre contrôle.",
+      "en": "Produce a report with the same period, accounts and scope as your review."
+    },
+    "before": {
+      "fr": "Les écritures à inclure sont Validées. Les soldes d’ouverture sont préparés et vous pouvez consulter les états ; l’export exige le droit correspondant.",
+      "en": "Entries to include are Validated. Opening balances are prepared and you can view reports; export requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **États financiers › Balance**.",
+        "en": "Open **Financial statements › Balance**."
+      },
+      {
+        "fr": "Choisissez **Exercice** ; le choix remplit les dates de cet exercice.",
+        "en": "Choose **Fiscal year**; it fills that year’s dates."
+      },
+      {
+        "fr": "Choisissez **Mode d’affichage** et **Type de compte** ; laissez Tous les comptes pour une vue globale.",
+        "en": "Choose **Display mode** and **Account type**; leave All accounts for an overall view."
+      },
+      {
+        "fr": "Choisissez **Agence** ou Toutes les agences autorisées.",
+        "en": "Choose **Branch** or all authorized branches."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le titre et la période dans le document obtenu.",
+        "en": "Check title and period in the resulting document."
+      },
+      {
+        "fr": "Utilisez **Exporter (CSV)** ou **Imprimer** après contrôle.",
+        "en": "Use **Export (CSV)** or **Print** after review."
+      }
+    ],
+    "result": {
+      "fr": "L’état est calculé sur les écritures validées retenues par ses filtres. Conservez la période et les paramètres avec l’export.",
+      "en": "The report uses validated entries selected by its filters. Keep the period and parameters with the export."
+    },
+    "trouble": {
+      "fr": "Montant manquant : comparez statut, date de pièce, agence, journal et filtres de compte. Une balance filtrée sur une classe n’est pas forcément équilibrée globalement. Bilan et résultat exigent un contrôle comptable avant diffusion.",
+      "en": "Missing amount: compare status, voucher date, branch, journal and account filters. A trial balance limited to one class need not balance overall. Balance sheet and income statement need accounting review before distribution."
+    },
+    "covers": [
+      "accounting:report:balance"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-REPORT-releve",
+    "title": {
+      "fr": "Expliquer le solde d’un compte",
+      "en": "Explain an account balance"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Éditer l’état correspondant à la même période, aux mêmes comptes et au même périmètre que votre contrôle.",
+      "en": "Produce a report with the same period, accounts and scope as your review."
+    },
+    "before": {
+      "fr": "Les écritures à inclure sont Validées. Les soldes d’ouverture sont préparés et vous pouvez consulter les états ; l’export exige le droit correspondant.",
+      "en": "Entries to include are Validated. Opening balances are prepared and you can view reports; export requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **États financiers › Relevé de compte**.",
+        "en": "Open **Financial statements › Relevé de compte**."
+      },
+      {
+        "fr": "Choisissez **Exercice** ; le choix remplit les dates de cet exercice.",
+        "en": "Choose **Fiscal year**; it fills that year’s dates."
+      },
+      {
+        "fr": "Dans **Compte**, saisissez le numéro exact et choisissez sa proposition.",
+        "en": "In **Account**, enter the exact number and select its suggestion."
+      },
+      {
+        "fr": "Choisissez **Agence** ou Toutes les agences autorisées.",
+        "en": "Choose **Branch** or all authorized branches."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le titre et la période dans le document obtenu.",
+        "en": "Check title and period in the resulting document."
+      },
+      {
+        "fr": "Utilisez **Exporter (CSV)** ou **Imprimer** après contrôle.",
+        "en": "Use **Export (CSV)** or **Print** after review."
+      }
+    ],
+    "result": {
+      "fr": "L’état est calculé sur les écritures validées retenues par ses filtres. Conservez la période et les paramètres avec l’export.",
+      "en": "The report uses validated entries selected by its filters. Keep the period and parameters with the export."
+    },
+    "trouble": {
+      "fr": "Montant manquant : comparez statut, date de pièce, agence, journal et filtres de compte. Une balance filtrée sur une classe n’est pas forcément équilibrée globalement. Bilan et résultat exigent un contrôle comptable avant diffusion.",
+      "en": "Missing amount: compare status, voucher date, branch, journal and account filters. A trial balance limited to one class need not balance overall. Balance sheet and income statement need accounting review before distribution."
+    },
+    "covers": [
+      "accounting:report:releve"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-REPORT-journal",
+    "title": {
+      "fr": "Contrôler les écritures d’un journal",
+      "en": "Review entries in a journal"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Éditer l’état correspondant à la même période, aux mêmes comptes et au même périmètre que votre contrôle.",
+      "en": "Produce a report with the same period, accounts and scope as your review."
+    },
+    "before": {
+      "fr": "Les écritures à inclure sont Validées. Les soldes d’ouverture sont préparés et vous pouvez consulter les états ; l’export exige le droit correspondant.",
+      "en": "Entries to include are Validated. Opening balances are prepared and you can view reports; export requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **États financiers › Journal**.",
+        "en": "Open **Financial statements › Journal**."
+      },
+      {
+        "fr": "Choisissez **Exercice** ; le choix remplit les dates de cet exercice.",
+        "en": "Choose **Fiscal year**; it fills that year’s dates."
+      },
+      {
+        "fr": "Choisissez **Journal**, ou Tous les journaux pour le journal général.",
+        "en": "Choose **Journal**, or All journals for the general journal."
+      },
+      {
+        "fr": "Choisissez **Agence** ou Toutes les agences autorisées.",
+        "en": "Choose **Branch** or all authorized branches."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le titre et la période dans le document obtenu.",
+        "en": "Check title and period in the resulting document."
+      },
+      {
+        "fr": "Utilisez **Exporter (CSV)** ou **Imprimer** après contrôle.",
+        "en": "Use **Export (CSV)** or **Print** after review."
+      }
+    ],
+    "result": {
+      "fr": "L’état est calculé sur les écritures validées retenues par ses filtres. Conservez la période et les paramètres avec l’export.",
+      "en": "The report uses validated entries selected by its filters. Keep the period and parameters with the export."
+    },
+    "trouble": {
+      "fr": "Montant manquant : comparez statut, date de pièce, agence, journal et filtres de compte. Une balance filtrée sur une classe n’est pas forcément équilibrée globalement. Bilan et résultat exigent un contrôle comptable avant diffusion.",
+      "en": "Missing amount: compare status, voucher date, branch, journal and account filters. A trial balance limited to one class need not balance overall. Balance sheet and income statement need accounting review before distribution."
+    },
+    "covers": [
+      "accounting:report:journal"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-REPORT-grandlivre",
+    "title": {
+      "fr": "Consulter les mouvements du grand livre",
+      "en": "Review general-ledger movements"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Éditer l’état correspondant à la même période, aux mêmes comptes et au même périmètre que votre contrôle.",
+      "en": "Produce a report with the same period, accounts and scope as your review."
+    },
+    "before": {
+      "fr": "Les écritures à inclure sont Validées. Les soldes d’ouverture sont préparés et vous pouvez consulter les états ; l’export exige le droit correspondant.",
+      "en": "Entries to include are Validated. Opening balances are prepared and you can view reports; export requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **États financiers › Grand livre**.",
+        "en": "Open **Financial statements › Grand livre**."
+      },
+      {
+        "fr": "Choisissez **Exercice** ; le choix remplit les dates de cet exercice.",
+        "en": "Choose **Fiscal year**; it fills that year’s dates."
+      },
+      {
+        "fr": "Choisissez **Type de compte** et renseignez **Comptes commençant par** seulement si vous voulez limiter les comptes.",
+        "en": "Choose **Account type** and use **Accounts beginning with** only to restrict accounts."
+      },
+      {
+        "fr": "Choisissez **Agence** ou Toutes les agences autorisées.",
+        "en": "Choose **Branch** or all authorized branches."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le titre et la période dans le document obtenu.",
+        "en": "Check title and period in the resulting document."
+      },
+      {
+        "fr": "Utilisez **Exporter (CSV)** ou **Imprimer** après contrôle.",
+        "en": "Use **Export (CSV)** or **Print** after review."
+      }
+    ],
+    "result": {
+      "fr": "L’état est calculé sur les écritures validées retenues par ses filtres. Conservez la période et les paramètres avec l’export.",
+      "en": "The report uses validated entries selected by its filters. Keep the period and parameters with the export."
+    },
+    "trouble": {
+      "fr": "Montant manquant : comparez statut, date de pièce, agence, journal et filtres de compte. Une balance filtrée sur une classe n’est pas forcément équilibrée globalement. Bilan et résultat exigent un contrôle comptable avant diffusion.",
+      "en": "Missing amount: compare status, voucher date, branch, journal and account filters. A trial balance limited to one class need not balance overall. Balance sheet and income statement need accounting review before distribution."
+    },
+    "covers": [
+      "accounting:report:grandlivre"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-REPORT-bilan",
+    "title": {
+      "fr": "Produire le bilan à une date donnée",
+      "en": "Produce a balance sheet at a cut-off date"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Éditer l’état correspondant à la même période, aux mêmes comptes et au même périmètre que votre contrôle.",
+      "en": "Produce a report with the same period, accounts and scope as your review."
+    },
+    "before": {
+      "fr": "Les écritures à inclure sont Validées. Les soldes d’ouverture sont préparés et vous pouvez consulter les états ; l’export exige le droit correspondant.",
+      "en": "Entries to include are Validated. Opening balances are prepared and you can view reports; export requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **États financiers › Bilan**.",
+        "en": "Open **Financial statements › Bilan**."
+      },
+      {
+        "fr": "Choisissez **Exercice** ; le choix remplit les dates de cet exercice.",
+        "en": "Choose **Fiscal year**; it fills that year’s dates."
+      },
+      {
+        "fr": "Choisissez **Agence** ou Toutes les agences autorisées.",
+        "en": "Choose **Branch** or all authorized branches."
+      },
+      {
+        "fr": "Saisissez **Date de référence** de l’arrêté ; exemple : 31/12/2026.",
+        "en": "Enter the cut-off **Reference date**; example: 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le titre et la période dans le document obtenu.",
+        "en": "Check title and period in the resulting document."
+      },
+      {
+        "fr": "Utilisez **Exporter (CSV)** ou **Imprimer** après contrôle.",
+        "en": "Use **Export (CSV)** or **Print** after review."
+      }
+    ],
+    "result": {
+      "fr": "L’état est calculé sur les écritures validées retenues par ses filtres. Conservez la période et les paramètres avec l’export.",
+      "en": "The report uses validated entries selected by its filters. Keep the period and parameters with the export."
+    },
+    "trouble": {
+      "fr": "Montant manquant : comparez statut, date de pièce, agence, journal et filtres de compte. Une balance filtrée sur une classe n’est pas forcément équilibrée globalement. Bilan et résultat exigent un contrôle comptable avant diffusion.",
+      "en": "Missing amount: compare status, voucher date, branch, journal and account filters. A trial balance limited to one class need not balance overall. Balance sheet and income statement need accounting review before distribution."
+    },
+    "covers": [
+      "accounting:report:bilan"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-REPORT-resultat",
+    "title": {
+      "fr": "Produire le compte de résultat",
+      "en": "Produce an income statement"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Éditer l’état correspondant à la même période, aux mêmes comptes et au même périmètre que votre contrôle.",
+      "en": "Produce a report with the same period, accounts and scope as your review."
+    },
+    "before": {
+      "fr": "Les écritures à inclure sont Validées. Les soldes d’ouverture sont préparés et vous pouvez consulter les états ; l’export exige le droit correspondant.",
+      "en": "Entries to include are Validated. Opening balances are prepared and you can view reports; export requires the corresponding permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **États financiers › Compte de résultat**.",
+        "en": "Open **Financial statements › Compte de résultat**."
+      },
+      {
+        "fr": "Choisissez **Exercice** ; le choix remplit les dates de cet exercice.",
+        "en": "Choose **Fiscal year**; it fills that year’s dates."
+      },
+      {
+        "fr": "Choisissez **Agence** ou Toutes les agences autorisées.",
+        "en": "Choose **Branch** or all authorized branches."
+      },
+      {
+        "fr": "Saisissez **Date de référence** de l’arrêté ; exemple : 31/12/2026.",
+        "en": "Enter the cut-off **Reference date**; example: 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le titre et la période dans le document obtenu.",
+        "en": "Check title and period in the resulting document."
+      },
+      {
+        "fr": "Utilisez **Exporter (CSV)** ou **Imprimer** après contrôle.",
+        "en": "Use **Export (CSV)** or **Print** after review."
+      }
+    ],
+    "result": {
+      "fr": "L’état est calculé sur les écritures validées retenues par ses filtres. Conservez la période et les paramètres avec l’export.",
+      "en": "The report uses validated entries selected by its filters. Keep the period and parameters with the export."
+    },
+    "trouble": {
+      "fr": "Montant manquant : comparez statut, date de pièce, agence, journal et filtres de compte. Une balance filtrée sur une classe n’est pas forcément équilibrée globalement. Bilan et résultat exigent un contrôle comptable avant diffusion.",
+      "en": "Missing amount: compare status, voucher date, branch, journal and account filters. A trial balance limited to one class need not balance overall. Balance sheet and income statement need accounting review before distribution."
+    },
+    "covers": [
+      "accounting:report:resultat"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-CLOSE",
+    "title": {
+      "fr": "Clôturer un exercice après contrôle",
+      "en": "Close a fiscal year after review"
+    },
+    "role": {
+      "fr": "Responsable comptable",
+      "en": "Accounting manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Exécuter la clôture autorisée avec ses écritures de report.",
+      "en": "Run an approved year-end close with its carry-forward entries."
+    },
+    "before": {
+      "fr": "Les écritures, imports et soldes sont contrôlés. Les comptes et journaux de clôture/ouverture sont configurés. Une sauvegarde vérifiée existe. Vous pouvez clôturer l’exercice.",
+      "en": "Entries, imports and balances are reviewed. Closing/opening accounts and journals are configured. A checked backup exists. You can close the year."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configurations › Exercices**.",
+        "en": "Open **Configuration › Fiscal years**."
+      },
+      {
+        "fr": "Sur l’exercice concerné, ouvrez **Actions › Clôturer l’exercice**.",
+        "en": "On the relevant year, open **Actions › Close fiscal year**."
+      },
+      {
+        "fr": "Lisez les blocages et le programme d’écritures proposé.",
+        "en": "Read blocking issues and the proposed entry plan."
+      },
+      {
+        "fr": "Si un point bloque, cliquez sur **Annuler**, corrigez la cause puis rouvrez le contrôle.",
+        "en": "If blocked, click **Cancel**, correct the cause and reopen the check."
+      },
+      {
+        "fr": "Si la clôture est anticipée et approuvée, cochez la confirmation explicite de clôture anticipée.",
+        "en": "For an approved early close, tick the explicit early-closing confirmation."
+      },
+      {
+        "fr": "Cliquez sur **Clôturer l’exercice** une seule fois.",
+        "en": "Click **Close fiscal year** once."
+      },
+      {
+        "fr": "Vérifiez l’ancien exercice Clôturé et l’exercice suivant.",
+        "en": "Check that the old year is Closed and review the following year."
+      },
+      {
+        "fr": "Contrôlez les écritures de résultat et d’à-nouveaux annoncées dans l’aperçu.",
+        "en": "Check the result and opening entries announced in the preview."
+      }
+    ],
+    "result": {
+      "fr": "L’exercice est clôturé et les reports prévus sont créés. L’affectation ultérieure du résultat reste un travail comptable distinct.",
+      "en": "The year is closed and planned carry-forwards are created. Subsequent profit appropriation remains a separate accounting job."
+    },
+    "trouble": {
+      "fr": "Après une erreur technique, recherchez d’abord les écritures système et le statut des deux exercices avant de relancer. Ne modifiez pas manuellement une écriture système de clôture.",
+      "en": "After a technical error, check system entries and both year states before retrying. Do not manually edit a system closing entry."
+    },
+    "covers": [
+      "acc-exercices:close"
+    ],
+    "fields": []
+  }
+]

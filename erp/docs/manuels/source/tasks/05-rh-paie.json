@@ -1,0 +1,989 @@
+[
+  {
+    "id": "TAL-01",
+    "title": {
+      "fr": "Ajouter un nouvel employé",
+      "en": "Add a new employee"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Créer le dossier qui permettra ensuite de saisir un contrat. Exemple : NANA Aline, arrivée à Douala.",
+      "en": "Create the employee record needed before entering a contract. Example: Aline NANA joins the Douala office."
+    },
+    "before": {
+      "fr": "Vous pouvez créer dans Personnel. Préparez identité, date de naissance et téléphone. La personne ne doit pas déjà exister.",
+      "en": "You have create permission for Personnel. Have identity details, birth date and a phone number ready. Check that the person does not already exist."
+    },
+    "steps": [
+      {
+        "fr": "Dans Talencia, ouvrez **Ressources humaines › Personnel**.",
+        "en": "In Talencia, open **Human resources › Personnel**."
+      },
+      {
+        "fr": "Recherchez **NANA** pour éviter un doublon.",
+        "en": "Search for **NANA** to avoid a duplicate."
+      },
+      {
+        "fr": "Cliquez sur **Nouvel employé**.",
+        "en": "Click **New employee**."
+      },
+      {
+        "fr": "Dans **Présentation**, laissez **Matricule** vide pour la numérotation automatique.",
+        "en": "In **Presentation**, leave **Employee no.** blank to use automatic numbering."
+      },
+      {
+        "fr": "Saisissez **Nom** : NANA et **Prénom** : Aline.",
+        "en": "Enter **Last name**: NANA and **First name**: Aline."
+      },
+      {
+        "fr": "Choisissez **Pays de naissance**, puis saisissez **Date de naissance**, **Sexe**, **Statut civil** et **Nombre d’enfants** d’après les justificatifs.",
+        "en": "Choose **Country of birth**, then enter **Date of birth**, **Sex**, **Marital status** and **Number of children** from the supporting records."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Identification**.",
+        "en": "Click **Next** to open **Identification**."
+      },
+      {
+        "fr": "Saisissez les numéros de pièce et CNPS disponibles ; laissez les renseignements facultatifs inconnus vides.",
+        "en": "Enter the available identity-document and CNPS numbers; leave unknown optional information blank."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Contacts**.",
+        "en": "Click **Next** to open **Contacts**."
+      },
+      {
+        "fr": "Saisissez **Téléphone 1** : 699000001. Ajoutez l’e-mail professionnel réel ; il servira au rapprochement avec le compte utilisateur.",
+        "en": "Enter **Phone 1**: 699000001. Add the real work email; it helps match the employee to a login account."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Autres**.",
+        "en": "Click **Next** to open **Other**."
+      },
+      {
+        "fr": "Ajoutez la personne à prévenir si vous la connaissez.",
+        "en": "Add the emergency contact if known."
+      },
+      {
+        "fr": "Cliquez sur **Créer**, puis recherchez NANA dans la liste.",
+        "en": "Click **Create**, then search for NANA in the list."
+      }
+    ],
+    "result": {
+      "fr": "Le dossier apparaît avec un matricule. Notez-le ; créez ensuite le contrat avec TAL-04. La personne seule ne produit pas de bulletin.",
+      "en": "The record appears with an employee number. Keep it and use TAL-04 to create the contract. A person record alone does not generate a payslip."
+    },
+    "trouble": {
+      "fr": "« Ce champ est requis » : revenez à l’étape indiquée et renseignez le champ signalé. Un téléphone doit comporter 8 à 15 chiffres. Si le matricule existe, recherchez le dossier existant avant de recommencer.",
+      "en": "“This field is required”: return to the indicated step and complete the highlighted field. A phone number needs 8 to 15 digits. If the employee number already exists, find the existing record before trying again."
+    },
+    "covers": [
+      "hr-personnel:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-02",
+    "title": {
+      "fr": "Retrouver le dossier d’un salarié",
+      "en": "Find an employee’s record"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Consulter identité, contrat et événements avant une décision RH.",
+      "en": "Review identity, contract and events before making an HR decision."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter Personnel et le dossier de la personne dans votre périmètre. Munissez-vous de son nom ou matricule.",
+      "en": "You can view Personnel and the employee dossier within your scope. Have the name or employee number ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ressources humaines › Personnel**.",
+        "en": "Open **Human resources › Personnel**."
+      },
+      {
+        "fr": "Saisissez NANA ou le matricule dans **Rechercher**.",
+        "en": "Enter NANA or the employee number in **Search**."
+      },
+      {
+        "fr": "Appuyez sur **Entrée**.",
+        "en": "Press **Enter**."
+      },
+      {
+        "fr": "Sur la bonne ligne, ouvrez le menu **•••**.",
+        "en": "Open the **•••** menu on the correct row."
+      },
+      {
+        "fr": "Cliquez sur **Ouvrir le dossier**.",
+        "en": "Click **Open dossier**."
+      },
+      {
+        "fr": "Contrôlez le nom et le matricule avant de lire contrat, famille, pièces et historique.",
+        "en": "Check the name and employee number before reviewing the contract, family, attachments and history."
+      }
+    ],
+    "result": {
+      "fr": "Le dossier du salarié choisi est ouvert. Une absence dans les résultats peut être un filtre ou une portée d’agence.",
+      "en": "The selected employee’s dossier is open. A missing result can be caused by a filter or branch scope."
+    },
+    "trouble": {
+      "fr": "Retirez les filtres de statut et vérifiez votre agence. Si l’accès reste refusé, demandez au responsable de vérifier le profil et le périmètre ; ne créez pas un deuxième dossier.",
+      "en": "Clear status filters and check your branch. If access remains denied, ask the administrator to check the profile and scope; do not create a second employee record."
+    },
+    "covers": [
+      "hr-personnel:dossier"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-03",
+    "title": {
+      "fr": "Compléter les pièces et coordonnées d’un salarié",
+      "en": "Update an employee’s identity and contact details"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Ajouter une nouvelle pièce ou corriger les coordonnées sans créer une autre personne.",
+      "en": "Add a new identity document or correct contact details without creating another person."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier Personnel. La nouvelle information a été vérifiée avec le salarié.",
+      "en": "You can edit Personnel. Verify the new information with the employee first."
+    },
+    "steps": [
+      {
+        "fr": "Retrouvez la personne avec TAL-02.",
+        "en": "Find the employee using TAL-02."
+      },
+      {
+        "fr": "Revenez à la liste **Personnel**.",
+        "en": "Return to the **Personnel** list."
+      },
+      {
+        "fr": "Sur sa ligne, cliquez sur le crayon **Modifier**.",
+        "en": "Click the row’s **Edit** pencil."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Identification**.",
+        "en": "Click **Next** to open **Identification**."
+      },
+      {
+        "fr": "Renseignez **CNI / Titre de séjour** et les dates **Délivrée le** et **Expire le** de la nouvelle pièce.",
+        "en": "Enter **ID card / residence permit** and its **Issued on** and **Expires on** dates."
+      },
+      {
+        "fr": "Renseignez les informations CNPS confirmées si elles ont changé.",
+        "en": "Update confirmed CNPS details if they have changed."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Contacts**.",
+        "en": "Click **Next** to open **Contacts**."
+      },
+      {
+        "fr": "Corrigez le téléphone, l’e-mail ou le RIB concernés.",
+        "en": "Correct the relevant phone, email or bank-account details."
+      },
+      {
+        "fr": "Allez à la dernière étape, puis cliquez sur **Enregistrer**.",
+        "en": "Go to the last step, then click **Save**."
+      },
+      {
+        "fr": "Rouvrez le dossier pour vérifier la valeur enregistrée.",
+        "en": "Reopen the dossier to verify the saved value."
+      }
+    ],
+    "result": {
+      "fr": "La personne garde son matricule et son historique avec les nouvelles coordonnées.",
+      "en": "The employee keeps the same employee number and history with updated details."
+    },
+    "trouble": {
+      "fr": "Un écran ancien peut provoquer un conflit de version. Fermez-le, rechargez la liste et comparez les valeurs avant de refaire votre correction.",
+      "en": "A stale form can cause a version conflict. Close it, reload the list and compare values before reapplying your correction."
+    },
+    "covers": [
+      "hr-personnel:edit"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-04",
+    "title": {
+      "fr": "Enregistrer le contrat de travail d’un employé",
+      "en": "Register an employee’s employment contract"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Rendre le salarié éligible à la paie aux dates de son contrat.",
+      "en": "Make an employee eligible for payroll during the contract dates."
+    },
+    "before": {
+      "fr": "Le dossier TAL-01 existe. Agence, département, poste, type de contrat, rémunération et mode de paiement ont été approuvés. Vous pouvez créer un contrat.",
+      "en": "The TAL-01 person record exists. The branch, department, position, contract type, pay and payment method have been approved. You can create a contract."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Ressources humaines › Personnel employé**.",
+        "en": "Open **Human resources › Employed personnel**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau contrat**.",
+        "en": "Click **New contract**."
+      },
+      {
+        "fr": "Choisissez NANA Aline dans **Personnel**.",
+        "en": "Choose Aline NANA in **Personnel**."
+      },
+      {
+        "fr": "Choisissez le **Type de contrat** approuvé.",
+        "en": "Choose the approved **Contract type**."
+      },
+      {
+        "fr": "Saisissez **Date d’embauche** et **Début du contrat** : 15/12/2026 dans cet exemple.",
+        "en": "Enter **Hire date** and **Contract start**: 15/12/2026 in this example."
+      },
+      {
+        "fr": "Pour un contrat temporaire, saisissez **Fin du contrat** ; ne laissez pas cette date vide.",
+        "en": "For a temporary contract, enter **Contract end**; do not leave it blank."
+      },
+      {
+        "fr": "Vérifiez **Droit congé (j/mois)** et **Allocation congé (%)** selon les règles validées de votre société.",
+        "en": "Check **Leave entitlement (days/month)** and **Leave allowance (%)** against the company’s approved rules."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Classement**.",
+        "en": "Click **Next** to open **Classification**."
+      },
+      {
+        "fr": "Choisissez **Agence**, **Département**, **Poste** et l’**Emploi du temps** applicable.",
+        "en": "Choose **Branch**, **Department**, **Position** and the applicable **Work schedule**."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Rémunération**.",
+        "en": "Click **Next** to open **Remuneration**."
+      },
+      {
+        "fr": "Choisissez **Rémunération** et la **Catégorie** ; saisissez le **Salaire de base** approuvé, par exemple 180000 XAF.",
+        "en": "Choose **Remuneration** and **Category**; enter the approved **Base salary**, for example XAF 180000."
+      },
+      {
+        "fr": "Choisissez **Mode de paiement**, puis la **Banque** pour un virement ou la **Caisse** pour des espèces.",
+        "en": "Choose **Payment method**, then a **Bank** for transfer or a **Cash desk** for cash."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Avantages**.",
+        "en": "Click **Next** to open **Benefits**."
+      },
+      {
+        "fr": "Utilisez **Ajouter un avantage** uniquement pour chaque avantage permanent approuvé, puis saisissez son montant mensuel.",
+        "en": "Use **Add a benefit** for each approved permanent benefit and enter its monthly amount."
+      },
+      {
+        "fr": "Cliquez sur **Créer**, puis vérifiez dates et statut dans le détail du contrat.",
+        "en": "Click **Create**, then check the dates and status in the contract detail."
+      }
+    ],
+    "result": {
+      "fr": "Le contrat apparaît dans Personnel employé. Il est repris par la simulation de son mois d’activité ; il n’est pas encore payé.",
+      "en": "The contract appears in Employed personnel. Payroll simulation can include it during an active month; no salary has been paid yet."
+    },
+    "trouble": {
+      "fr": "Une banque ou caisse manquante bloque le mode correspondant. Corrigez le compte choisi. Si un contrat incompatible existe, vérifiez ses dates et son arrêt avant de créer un doublon.",
+      "en": "A missing bank or cash desk blocks that payment method. Correct the selected account. If an incompatible contract exists, check its dates and termination before creating a duplicate."
+    },
+    "covers": [
+      "hr-contrats:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-05",
+    "title": {
+      "fr": "Attribuer une prime variable au mois voulu",
+      "en": "Assign a variable bonus to the correct month"
+    },
+    "role": {
+      "fr": "Gestionnaire de paie",
+      "en": "Payroll officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Ajouter une prime ponctuelle sans modifier le salaire permanent. Exemple : 15000 XAF pour décembre 2026.",
+      "en": "Add a one-off bonus without changing permanent salary. Example: XAF 15000 for December 2026."
+    },
+    "before": {
+      "fr": "Le contrat existe ; la rubrique de prime est autorisée et déjà configurée. La période n’est pas clôturée. Vous pouvez attribuer les éléments de paie.",
+      "en": "The contract exists and an approved bonus item is configured. The period is open. You can assign payroll items."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Éléments de paie**.",
+        "en": "Open **Payroll › Payroll items**."
+      },
+      {
+        "fr": "Cliquez sur **Variables du mois**.",
+        "en": "Click **Monthly variables**."
+      },
+      {
+        "fr": "Dans **Mois**, choisissez décembre 2026.",
+        "en": "In **Month**, choose December 2026."
+      },
+      {
+        "fr": "Cliquez sur **Par personnel**.",
+        "en": "Click **By personnel**."
+      },
+      {
+        "fr": "Dans **Salarié**, choisissez le contrat de NANA Aline.",
+        "en": "In **Employee**, choose Aline NANA’s contract."
+      },
+      {
+        "fr": "Dans **Éléments disponibles**, repérez la prime approuvée.",
+        "en": "Find the approved bonus under **Available items**."
+      },
+      {
+        "fr": "Sur sa ligne, cliquez sur la flèche **Ajouter** pour la déplacer dans **Attribués**.",
+        "en": "Click its **Add** arrow to move it into **Assigned**."
+      },
+      {
+        "fr": "Dans la ligne attribuée, remplacez **Montant** par 15000.",
+        "en": "In the assigned row, replace **Amount** with 15000."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** au-dessus des éléments attribués.",
+        "en": "Click **Save** above the assigned items."
+      },
+      {
+        "fr": "Relisez le même mois et salarié pour vérifier la prime avant TAL-06.",
+        "en": "Review the same month and employee to verify the bonus before TAL-06."
+      }
+    ],
+    "result": {
+      "fr": "La prime est disponible pour la simulation de décembre ; aucun paiement n’est effectué par cette attribution.",
+      "en": "The bonus is available to December payroll simulation. Assigning it does not make a payment."
+    },
+    "trouble": {
+      "fr": "Période clôturée : n’affectez pas artificiellement la prime à un autre mois. Faites examiner une réouverture autorisée. Une prime déjà permanente ne doit pas être saisie deux fois.",
+      "en": "Closed period: do not assign the bonus to another month simply to bypass the block. Ask for an approved reopening. Do not enter a benefit twice if it is already permanent."
+    },
+    "covers": [
+      "payroll:items"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-06",
+    "title": {
+      "fr": "Calculer les bulletins du mois",
+      "en": "Calculate this month’s payslips"
+    },
+    "role": {
+      "fr": "Gestionnaire de paie",
+      "en": "Payroll officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Préparer des bulletins simulés pour contrôle, sans les approuver ni les payer.",
+      "en": "Prepare simulated payslips for review without approving or paying them."
+    },
+    "before": {
+      "fr": "Contrats, congés, absences, prêts et variables du mois ont été saisis. La période est ouverte. Vous disposez du droit de simulation.",
+      "en": "Contracts, leave, absences, loans and monthly variables are entered. The period is open. You have simulation permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Salaires**.",
+        "en": "Open **Payroll › Salaries**."
+      },
+      {
+        "fr": "Dans **Période**, choisissez décembre 2026.",
+        "en": "In **Period**, choose December 2026."
+      },
+      {
+        "fr": "Cliquez sur **Lancer la simulation**.",
+        "en": "Click **Run simulation**."
+      },
+      {
+        "fr": "Choisissez l’**Agence** à calculer ; **Toutes** inclut tout votre périmètre autorisé.",
+        "en": "Choose the **Branch** to calculate; **All** includes your permitted scope."
+      },
+      {
+        "fr": "Choisissez le **Type de contrat**, ou **Tous** pour tous les types.",
+        "en": "Choose the **Contract type**, or **All** for all types."
+      },
+      {
+        "fr": "Cliquez sur **Lancer** une seule fois.",
+        "en": "Click **Run** once."
+      },
+      {
+        "fr": "Attendez le retour à **Salaires**.",
+        "en": "Wait to return to **Salaries**."
+      },
+      {
+        "fr": "Ouvrez **Voir** s’il y a des avertissements.",
+        "en": "Open **View** if warnings are present."
+      },
+      {
+        "fr": "Cliquez sur **Bulletin** pour NANA Aline.",
+        "en": "Click **Payslip** for Aline NANA."
+      },
+      {
+        "fr": "Contrôlez jours payés, salaire de base, prime de 15000 XAF, retenues et net.",
+        "en": "Check paid days, base salary, the XAF 15000 bonus, deductions and net pay."
+      }
+    ],
+    "result": {
+      "fr": "Les bulletins calculés portent le statut Simulé. Les bulletins déjà Validés sont conservés.",
+      "en": "Calculated payslips show Simulated status. Previously Validated payslips are retained."
+    },
+    "trouble": {
+      "fr": "Salarié absent : comparez agence, dates de contrat et type choisi. Si la simulation a échoué ou expiré, recherchez d’abord les bulletins et la dernière simulation avant de relancer.",
+      "en": "Missing employee: check branch, contract dates and selected type. If simulation fails or times out, check existing payslips and the latest run before repeating it."
+    },
+    "covers": [
+      "payroll:salaries:simulate"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-07",
+    "title": {
+      "fr": "Approuver les bulletins contrôlés",
+      "en": "Approve reviewed payslips"
+    },
+    "role": {
+      "fr": "Approbateur de paie",
+      "en": "Payroll approver"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Autoriser les bulletins du mois pour la suite du cycle de paiement.",
+      "en": "Approve this month’s payslips so payment preparation can continue."
+    },
+    "before": {
+      "fr": "TAL-06 est terminé et les anomalies sont corrigées. Vous pouvez valider les bulletins. Gardez une séparation entre approbateur et payeur si elle est configurée.",
+      "en": "TAL-06 is complete and discrepancies are corrected. You can validate payslips. Keep approval and payment separate where that rule is enabled."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Salaires**.",
+        "en": "Open **Payroll › Salaries**."
+      },
+      {
+        "fr": "Choisissez la **Période** contrôlée.",
+        "en": "Choose the reviewed **Period**."
+      },
+      {
+        "fr": "Choisissez le statut **Simulé** pour voir les bulletins à approuver.",
+        "en": "Choose **Simulated** status to see payslips awaiting approval."
+      },
+      {
+        "fr": "Ouvrez chaque **Bulletin** qui nécessite encore un contrôle.",
+        "en": "Open each **Payslip** that still needs review."
+      },
+      {
+        "fr": "Cochez les lignes à approuver.",
+        "en": "Select the rows to approve."
+      },
+      {
+        "fr": "Cliquez sur **Valider**.",
+        "en": "Click **Validate**."
+      },
+      {
+        "fr": "Lisez le nombre de bulletins dans la confirmation ; annulez si le périmètre est incorrect.",
+        "en": "Read the payslip count in the confirmation; cancel if the scope is wrong."
+      },
+      {
+        "fr": "Confirmez avec **Valider**.",
+        "en": "Confirm with **Validate**."
+      },
+      {
+        "fr": "Vérifiez le statut **Validé** des lignes sélectionnées.",
+        "en": "Verify **Validated** status on the selected rows."
+      }
+    ],
+    "result": {
+      "fr": "Les bulletins sélectionnés sont approuvés et consultables par les salariés liés. Leur règlement reste distinct.",
+      "en": "The selected payslips are approved and available to linked employees. Payment is still a separate step."
+    },
+    "trouble": {
+      "fr": "Sans sélection, l’action peut concerner tous les bulletins éligibles de la période. Si le compte ne propose pas Valider, faites vérifier son profil au lieu d’utiliser le compte du payeur.",
+      "en": "Without a selection, the action can affect all eligible payslips in the period. If Validate is unavailable, ask for a profile check instead of using the payer’s account."
+    },
+    "covers": [
+      "payroll:salaries:validate"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-08",
+    "title": {
+      "fr": "Corriger un bulletin avant son paiement",
+      "en": "Correct a payslip before payment"
+    },
+    "role": {
+      "fr": "Gestionnaire de paie",
+      "en": "Payroll officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Corriger la donnée source puis recalculer le bulletin concerné.",
+      "en": "Correct source data and recalculate the affected payslip."
+    },
+    "before": {
+      "fr": "Identifiez le salarié, le mois et l’erreur. Un bulletin réglé ou une période clôturée nécessite l’examen des responsables avant toute correction.",
+      "en": "Identify the employee, month and error. A paid payslip or closed period needs management review before correction."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Salaires** au mois concerné.",
+        "en": "Open **Payroll › Salaries** for the affected month."
+      },
+      {
+        "fr": "Repérez le salarié et son **Règlement**.",
+        "en": "Find the employee and check **Settlement**."
+      },
+      {
+        "fr": "Si son bulletin est Validé mais non réglé, sélectionnez uniquement sa ligne.",
+        "en": "If the payslip is Validated but unpaid, select only that row."
+      },
+      {
+        "fr": "Cliquez sur **Invalider**, puis confirmez le salarié et le mois.",
+        "en": "Click **Invalidate**, then confirm the employee and month."
+      },
+      {
+        "fr": "Corrigez la donnée source : contrat, absence ou élément variable.",
+        "en": "Correct the source: contract, absence or variable item."
+      },
+      {
+        "fr": "Revenez au même mois de **Salaires**.",
+        "en": "Return to the same **Salaries** month."
+      },
+      {
+        "fr": "Sur la ligne Simulé, cliquez sur l’icône **Recalculer**.",
+        "en": "On the Simulated row, click **Recalculate**."
+      },
+      {
+        "fr": "Ouvrez **Bulletin** et comparez l’ancien motif d’erreur aux nouvelles lignes.",
+        "en": "Open **Payslip** and check the corrected lines against the original error."
+      },
+      {
+        "fr": "Faites approuver à nouveau le bulletin avec TAL-07.",
+        "en": "Have the payslip approved again using TAL-07."
+      }
+    ],
+    "result": {
+      "fr": "Le bulletin corrigé est recalculé puis réapprouvé. Aucun second bulletin ni paiement en double n’est créé.",
+      "en": "The corrected payslip is recalculated and approved again. No duplicate payslip or payment is created."
+    },
+    "trouble": {
+      "fr": "Invalider refusé : vérifiez si le bulletin est réglé ou si la période est clôturée. Transmettez ses références à RH/finance ; ne supprimez pas le paiement pour contourner le contrôle.",
+      "en": "Invalidation refused: check whether the payslip is paid or the period closed. Give HR/finance the references; do not delete a payment to bypass the control."
+    },
+    "covers": [
+      "payroll:salaries:invalidate",
+      "payroll:salaries:recompute"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-09",
+    "title": {
+      "fr": "Imprimer le bulletin d’un salarié",
+      "en": "Print one employee’s payslip"
+    },
+    "role": {
+      "fr": "Gestionnaire de paie",
+      "en": "Payroll officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire le bulletin vérifié d’un salarié, sans imprimer toute la page ERP.",
+      "en": "Print a reviewed employee payslip without printing the entire ERP page."
+    },
+    "before": {
+      "fr": "Le bulletin existe pour le bon mois et vous pouvez le consulter/imprimer.",
+      "en": "The payslip exists for the correct month and you can view/print it."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Salaires**.",
+        "en": "Open **Payroll › Salaries**."
+      },
+      {
+        "fr": "Choisissez la **Période** voulue.",
+        "en": "Choose the required **Period**."
+      },
+      {
+        "fr": "Recherchez le nom ou le matricule du salarié.",
+        "en": "Search for the employee’s name or number."
+      },
+      {
+        "fr": "Sur sa ligne, cliquez sur **Bulletin**.",
+        "en": "Click **Payslip** on that row."
+      },
+      {
+        "fr": "Vérifiez le salarié et la période dans le bulletin.",
+        "en": "Check the employee and period in the payslip."
+      },
+      {
+        "fr": "Cliquez sur **Imprimer** dans le bulletin.",
+        "en": "Click **Print** within the payslip."
+      },
+      {
+        "fr": "Choisissez l’imprimante ou l’enregistrement PDF proposé par votre poste.",
+        "en": "Choose the printer or PDF destination offered by your workstation."
+      },
+      {
+        "fr": "Contrôlez le document produit avant de le remettre au salarié.",
+        "en": "Check the output before giving it to the employee."
+      }
+    ],
+    "result": {
+      "fr": "Le document correspond au salarié et au mois choisis. L’impression ne valide ni ne paie le bulletin.",
+      "en": "The document matches the selected employee and month. Printing neither validates nor pays the payslip."
+    },
+    "trouble": {
+      "fr": "Si rien ne sort, vérifiez d’abord la file d’impression et le PDF avant de réimprimer. N’utilisez pas l’impression générale de la page Salaires.",
+      "en": "If nothing prints, check the print queue and PDF before retrying. Do not use the Salaries page’s general browser print command."
+    },
+    "covers": [
+      "payroll:payslip"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-10",
+    "title": {
+      "fr": "Imprimer les bulletins d’une agence",
+      "en": "Print a branch’s payslips"
+    },
+    "role": {
+      "fr": "Gestionnaire de paie",
+      "en": "Payroll officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Préparer un lot de bulletins du même mois et du même périmètre.",
+      "en": "Prepare a batch of payslips for one month and scope."
+    },
+    "before": {
+      "fr": "Les bulletins ont été contrôlés ; votre droit d’impression couvre les salariés voulus.",
+      "en": "The payslips have been reviewed and your print permission covers the employees concerned."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Salaires**.",
+        "en": "Open **Payroll › Salaries**."
+      },
+      {
+        "fr": "Sélectionnez la **Période**.",
+        "en": "Select the **Period**."
+      },
+      {
+        "fr": "Choisissez l’**Agence** du lot.",
+        "en": "Choose the batch’s **Branch**."
+      },
+      {
+        "fr": "Cliquez sur **Imprimer les bulletins**.",
+        "en": "Click **Print payslips**."
+      },
+      {
+        "fr": "Vérifiez le mois et les noms dans l’aperçu ouvert.",
+        "en": "Check the month and names in the preview."
+      },
+      {
+        "fr": "Lancez **Imprimer** dans cet aperçu.",
+        "en": "Use **Print** in that preview."
+      },
+      {
+        "fr": "Classez le PDF ou les pages selon la procédure de remise de l’entreprise.",
+        "en": "File the PDF or pages according to the company’s distribution procedure."
+      }
+    ],
+    "result": {
+      "fr": "Un lot de documents est produit pour la période et l’agence demandées.",
+      "en": "A document batch is produced for the requested period and branch."
+    },
+    "trouble": {
+      "fr": "Ce bouton reprend la période et l’agence ; une sélection de cases n’est pas une garantie de filtrage du lot. Vérifiez toujours les noms de l’aperçu.",
+      "en": "This button uses period and branch. Selected checkboxes do not guarantee the batch is limited to those rows. Always check names in the preview."
+    },
+    "covers": [
+      "payroll:payslips_print"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-11",
+    "title": {
+      "fr": "Préparer les ordres de paiement de paie",
+      "en": "Prepare payroll payment orders"
+    },
+    "role": {
+      "fr": "Comptable de paie",
+      "en": "Payroll accountant"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Transformer les bulletins validés non réglés en brouillons de paiement contrôlables.",
+      "en": "Turn validated unpaid payslips into payment drafts that finance can review."
+    },
+    "before": {
+      "fr": "TAL-07 est terminé. Les bénéficiaires, organismes et comptes de trésorerie sont configurés. Vous pouvez générer les paiements.",
+      "en": "TAL-07 is complete. Beneficiaries, agencies and treasury accounts are configured. You can generate payments."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Paiements**.",
+        "en": "Open **Payroll › Payments**."
+      },
+      {
+        "fr": "Cliquez sur **Générer depuis la paie**.",
+        "en": "Click **Generate from payroll**."
+      },
+      {
+        "fr": "Dans **Mois de paie**, choisissez décembre 2026.",
+        "en": "In **Payroll month**, choose December 2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Recherchez les nouveaux brouillons du mois dans Paiements.",
+        "en": "Find the new monthly drafts in Payments."
+      },
+      {
+        "fr": "Ouvrez chaque brouillon et contrôlez bénéficiaire, mode, trésorerie et montant.",
+        "en": "Open each draft and check beneficiary, method, treasury and amount."
+      },
+      {
+        "fr": "Ouvrez **Bulletins réglés** pour vérifier les bulletins associés au paiement de salaires.",
+        "en": "Open **Settled payslips** to check the payslips linked to a salary payment."
+      },
+      {
+        "fr": "Transmettez les références des brouillons contrôlés au payeur.",
+        "en": "Give the payer the references of the reviewed drafts."
+      }
+    ],
+    "result": {
+      "fr": "Des brouillons regroupent les nets par compte/mode et les organismes bénéficiaires selon les données disponibles. Ils ne sont pas encore des paiements validés.",
+      "en": "Drafts group net salaries by account/method and payee agencies where configured. They are not yet validated payments."
+    },
+    "trouble": {
+      "fr": "Si un montant manque, vérifiez bulletins Validés non Réglés, période et organismes. Ne créez pas un paiement manuel pour remplacer un brouillon déjà généré avant de l’avoir recherché.",
+      "en": "If an amount is missing, check Validated unpaid payslips, period and payee agencies. Search for an existing generated draft before replacing it with a manual payment."
+    },
+    "covers": [
+      "hr-paiements:gen",
+      "hr-paiements:slips"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-12",
+    "title": {
+      "fr": "Valider un paiement de salaires",
+      "en": "Validate a salary payment"
+    },
+    "role": {
+      "fr": "Responsable financier",
+      "en": "Finance officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Enregistrer le paiement approuvé et le mouvement de trésorerie associé.",
+      "en": "Record an approved payment and its treasury movement."
+    },
+    "before": {
+      "fr": "Le brouillon TAL-11 a été vérifié. Le compte dispose des fonds. Vous pouvez valider Paiements et respecter la séparation approbateur/payeur.",
+      "en": "The TAL-11 draft has been reviewed and the account has funds. You can validate Payments and comply with approver/payer separation."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Paiements**.",
+        "en": "Open **Payroll › Payments**."
+      },
+      {
+        "fr": "Recherchez la référence du brouillon reçu du comptable.",
+        "en": "Search for the draft reference provided by the accountant."
+      },
+      {
+        "fr": "Ouvrez son détail et vérifiez bénéficiaire, montant, date et trésorerie.",
+        "en": "Open its detail and check beneficiary, amount, date and treasury."
+      },
+      {
+        "fr": "Consultez **Bulletins réglés** pour contrôler les salariés associés.",
+        "en": "Review **Settled payslips** to check the linked employees."
+      },
+      {
+        "fr": "Cliquez sur **Valider**.",
+        "en": "Click **Validate**."
+      },
+      {
+        "fr": "Lisez la confirmation, puis cliquez sur **Valider** une seule fois.",
+        "en": "Read the confirmation, then click **Validate** once."
+      },
+      {
+        "fr": "Vérifiez que le paiement est Validé et possède un numéro de pièce.",
+        "en": "Check that the payment is Validated and has a voucher number."
+      },
+      {
+        "fr": "Vérifiez le Règlement Réglé des bulletins concernés et la pièce de trésorerie.",
+        "en": "Check Settled status on the affected payslips and inspect the treasury voucher."
+      }
+    ],
+    "result": {
+      "fr": "Le paiement validé est lié aux bulletins et à la sortie de trésorerie. Gardez séparément la preuve bancaire ou de remise physique.",
+      "en": "The validated payment is linked to payslips and the treasury outflow. Keep bank or physical-payment evidence separately."
+    },
+    "trouble": {
+      "fr": "Fonds insuffisants : faites financer le compte avant de reprendre. Payeur interdit : utilisez le compte autorisé distinct de l’approbateur. Après une erreur technique, recherchez le paiement avant toute nouvelle validation.",
+      "en": "Insufficient funds: arrange funding before continuing. Payer prohibited: use an authorized account distinct from the approver. After a technical error, check the payment before trying again."
+    },
+    "covers": [
+      "hr-paiements:validate",
+      "hr-paiements:voucher"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-13",
+    "title": {
+      "fr": "Clôturer un mois de paie contrôlé",
+      "en": "Close a reviewed payroll month"
+    },
+    "role": {
+      "fr": "Responsable de paie",
+      "en": "Payroll manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Verrouiller les bulletins et événements du mois après les contrôles prévus.",
+      "en": "Lock the month’s payslips and events after required checks."
+    },
+    "before": {
+      "fr": "Tous les bulletins de la période sont Validés. Les prêts, événements et paiements ont été contrôlés. Vous disposez du droit de clôture.",
+      "en": "All period payslips are Validated. Loans, events and payments have been checked. You have close permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Salaires**.",
+        "en": "Open **Payroll › Salaries**."
+      },
+      {
+        "fr": "Sélectionnez le mois à clôturer dans **Période**.",
+        "en": "Select the month to close in **Period**."
+      },
+      {
+        "fr": "Retirez les filtres qui pourraient masquer des bulletins.",
+        "en": "Clear filters that could hide payslips."
+      },
+      {
+        "fr": "Vérifiez qu’il ne reste aucun bulletin Simulé.",
+        "en": "Check that no payslips remain Simulated."
+      },
+      {
+        "fr": "Cliquez sur **Clôturer la période**.",
+        "en": "Click **Close period**."
+      },
+      {
+        "fr": "Lisez la confirmation sur le verrouillage et les retenues de prêts.",
+        "en": "Read the confirmation about locking and loan deductions."
+      },
+      {
+        "fr": "Confirmez avec **Clôturer la période**.",
+        "en": "Confirm with **Close period**."
+      },
+      {
+        "fr": "Vérifiez l’en-tête **Période clôturée** et les bulletins Clôturés.",
+        "en": "Verify **Period closed** in the heading and Closed payslips."
+      }
+    ],
+    "result": {
+      "fr": "Les événements et éléments de ce mois deviennent non modifiables. Les traitements de clôture des prêts sont réalisés ; cela ne remplace pas un paiement.",
+      "en": "That month’s events and items become read-only. Loan closing treatments are applied; closing does not replace payment."
+    },
+    "trouble": {
+      "fr": "Bulletin non validé : contrôlez-le puis reprenez TAL-07. Ne déplacez pas une absence ou un prêt vers un autre mois pour contourner le verrouillage.",
+      "en": "Unvalidated payslip: review it and follow TAL-07. Do not move an absence or loan to another month to bypass locking."
+    },
+    "covers": [
+      "payroll:salaries:close"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-14",
+    "title": {
+      "fr": "Rouvrir un mois de paie si la correction est autorisée",
+      "en": "Reopen a payroll month for an approved correction"
+    },
+    "role": {
+      "fr": "Responsable de paie",
+      "en": "Payroll manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Lever une clôture autorisée avant de corriger les données du mois.",
+      "en": "Undo an approved closing before correcting that month’s data."
+    },
+    "before": {
+      "fr": "La réouverture est approuvée. Aucun bulletin du mois ne doit déjà être réglé. Vous pouvez annuler la clôture.",
+      "en": "Reopening is approved. No payslip in the month may already be settled. You can cancel closing."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paie › Salaires** et sélectionnez la période Clôturée.",
+        "en": "Open **Payroll › Salaries** and select the Closed period."
+      },
+      {
+        "fr": "Vérifiez les règlements des bulletins.",
+        "en": "Check payslip settlement statuses."
+      },
+      {
+        "fr": "Cliquez sur **Annuler la clôture**.",
+        "en": "Click **Cancel closing**."
+      },
+      {
+        "fr": "Lisez les effets sur les retenues de prêts.",
+        "en": "Read the effects on loan deductions."
+      },
+      {
+        "fr": "Confirmez avec **Annuler la clôture**.",
+        "en": "Confirm with **Cancel closing**."
+      },
+      {
+        "fr": "Vérifiez que les bulletins sont revenus à Validé avant une éventuelle invalidation TAL-08.",
+        "en": "Verify that payslips are Validated again before any TAL-08 invalidation."
+      }
+    ],
+    "result": {
+      "fr": "La clôture est annulée et les retenues de prêts de clôture sont annulées. Les bulletins ne sont pas automatiquement recalculés.",
+      "en": "Closing and its loan deductions are undone. Payslips are not automatically recalculated."
+    },
+    "trouble": {
+      "fr": "Si des bulletins sont déjà payés, la réouverture est refusée. Faites traiter le cas par RH, finance et comptabilité ; ne supprimez pas les règlements pour forcer la réouverture.",
+      "en": "If payslips are already paid, reopening is refused. Refer the case to HR, finance and accounting; do not delete settlements to force reopening."
+    },
+    "covers": [
+      "payroll:salaries:reopen"
+    ],
+    "fields": []
+  }
+]

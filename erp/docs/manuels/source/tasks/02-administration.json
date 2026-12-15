@@ -1,0 +1,744 @@
+[
+  {
+    "id": "PIL-01",
+    "title": {
+      "fr": "Préparer les rôles d’une nouvelle équipe",
+      "en": "Prepare roles for a new team"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Créer des profils de métier avant de distribuer les comptes.",
+      "en": "Create job profiles before issuing login accounts."
+    },
+    "before": {
+      "fr": "Les modules utiles sont installés. Vous pouvez créer des profils et modifier leurs privilèges. La liste des responsabilités est approuvée.",
+      "en": "Required modules are installed. You can create profiles and edit their privileges. The responsibility list is approved."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Sécurité › Profils**.",
+        "en": "Open **Security › Profiles**."
+      },
+      {
+        "fr": "Cliquez sur **Modèles de profils**.",
+        "en": "Click **Profile templates**."
+      },
+      {
+        "fr": "Dépliez **Aperçu des droits** du rôle à créer.",
+        "en": "Expand **Permission preview** for the role to create."
+      },
+      {
+        "fr": "Cochez uniquement les rôles utiles ; exemple : guichetier, responsable RH, comptable.",
+        "en": "Select only needed roles; example: counter clerk, HR officer, accountant."
+      },
+      {
+        "fr": "Si le profil existe et des droits manquent, examinez **Droits manquants**, puis cochez **Compléter** seulement si approuvé.",
+        "en": "If the profile exists with missing rights, review **Missing permissions**, then select **Complete** only if approved."
+      },
+      {
+        "fr": "Cliquez sur **Créer / compléter les profils cochés**.",
+        "en": "Click **Create / complete selected profiles**."
+      },
+      {
+        "fr": "Retrouvez les profils créés et contrôlez leurs **Privilèges**.",
+        "en": "Find the created profiles and check their **Privileges**."
+      }
+    ],
+    "result": {
+      "fr": "Les profils sont disponibles pour les utilisateurs. Un modèle existant n’est pas écrasé ; Compléter ajoute les droits manquants sans supprimer les droits personnalisés.",
+      "en": "Profiles are available for users. An existing profile is not overwritten; Complete adds missing rights without removing custom grants."
+    },
+    "trouble": {
+      "fr": "Aucun modèle : vérifiez modules installés et droits. Ne cochez pas tous les métiers pour contourner un problème d’accès.",
+      "en": "No template: check installed modules and permissions. Do not select every role to bypass access problems."
+    },
+    "covers": [
+      "sec-profils:templates"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-02",
+    "title": {
+      "fr": "Donner un droit précis à un profil",
+      "en": "Grant one specific permission to a profile"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Autoriser le travail demandé en conservant le périmètre approuvé.",
+      "en": "Authorize the requested job within the approved scope."
+    },
+    "before": {
+      "fr": "La demande de droit est approuvée. Vous pouvez modifier les privilèges du profil. Mesurez l’effet sur tous les utilisateurs de ce profil.",
+      "en": "The access request is approved. You can edit profile privileges. Consider every user assigned to that profile."
+    },
+    "steps": [
+      {
+        "fr": "Dans **Sécurité › Profils**, retrouvez le profil exact.",
+        "en": "In **Security › Profiles**, find the exact profile."
+      },
+      {
+        "fr": "Ouvrez **••• › Privilèges**.",
+        "en": "Open **••• › Privileges**."
+      },
+      {
+        "fr": "Activez le module voulu dans la colonne **Modules**.",
+        "en": "Enable the required module in **Modules**."
+      },
+      {
+        "fr": "Cliquez sur la fonction voulue et cochez-la dans **Fonctions**.",
+        "en": "Click the required function and select it in **Functions**."
+      },
+      {
+        "fr": "Dans **Privilèges**, cliquez sur la commande à autoriser, par exemple **Créer** ou **Valider**.",
+        "en": "In **Privileges**, click the permission to grant, for example **Create** or **Validate**."
+      },
+      {
+        "fr": "Vérifiez les autres droits avant de cliquer sur **Enregistrer**.",
+        "en": "Review other grants before clicking **Save**."
+      },
+      {
+        "fr": "Sur un utilisateur du profil, ouvrez **Voir les droits effectifs** pour vérifier le résultat.",
+        "en": "On a user with that profile, open **View effective permissions** to verify the result."
+      }
+    ],
+    "result": {
+      "fr": "Le droit ne s’applique que si module et fonction sont également activés. Les agences et ressources restent à attribuer séparément.",
+      "en": "The grant applies only when module and function are enabled too. Branches and resources still need separate assignment."
+    },
+    "trouble": {
+      "fr": "Un bouton de privilège inactif indique souvent un module ou une fonction non cochés. Évitez **Tout** pour un besoin limité : il accorde davantage que la commande demandée.",
+      "en": "An inactive permission button often means its module or function is not selected. Avoid **All** for a narrow request; it grants more than the requested command."
+    },
+    "covers": [
+      "sec-profils:priv"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-03",
+    "title": {
+      "fr": "Créer le compte d’un nouvel employé et lui donner son rôle",
+      "en": "Create an employee login and assign the role"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Permettre à une personne de travailler avec son identité et ses agences.",
+      "en": "Allow a person to work under their own identity and branch assignments."
+    },
+    "before": {
+      "fr": "Le profil PIL-01 existe. Les agences sont actives. Pour le libre-service RH, le matricule et l’e-mail doivent correspondre au dossier salarié.",
+      "en": "The PIL-01 profile exists and branches are active. For HR self-service, employee number/email must match the employee record."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Sécurité › Utilisateurs** et recherchez le nom pour éviter un doublon.",
+        "en": "Open **Security › Users** and search for the name to avoid duplication."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau**.",
+        "en": "Click **New**."
+      },
+      {
+        "fr": "Dans **Identité**, choisissez **Civilité**, puis saisissez **Nom** et **Prénom**.",
+        "en": "In **Identity**, choose **Title**, then enter **Last name** and **First name**."
+      },
+      {
+        "fr": "Dans **Matricule**, reprenez celui du dossier RH s’il existe ; ne conservez pas un matricule automatique différent pour ce rapprochement.",
+        "en": "In **Employee no.**, use the HR record number if it exists; do not keep a different automatic number for matching."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Contacts**.",
+        "en": "Click **Next** to open **Contacts**."
+      },
+      {
+        "fr": "Saisissez **E-mail professionnel** réel et vérifié, puis le téléphone professionnel si disponible.",
+        "en": "Enter the verified actual **Work email**, then the work phone if available."
+      },
+      {
+        "fr": "Cliquez sur **Suivant** pour ouvrir **Accès**.",
+        "en": "Click **Next** to open **Access**."
+      },
+      {
+        "fr": "Saisissez **Identifiant de connexion** ; exemple : a.nana.",
+        "en": "Enter **Login username**; example: a.nana."
+      },
+      {
+        "fr": "Laissez **Super administrateur** désactivé pour un salarié ordinaire.",
+        "en": "Leave **Super administrator** off for an ordinary employee."
+      },
+      {
+        "fr": "Choisissez les **Profils** correspondant au métier.",
+        "en": "Choose the **Profiles** matching the job."
+      },
+      {
+        "fr": "Choisissez **Agence principale** et **Agences autorisées**.",
+        "en": "Choose **Main branch** and **Authorized branches**."
+      },
+      {
+        "fr": "Laissez **Mot de passe** vide pour un lien d’activation si l’e-mail fonctionne, ou définissez un mot de passe individuel transmis séparément.",
+        "en": "Leave **Password** blank for an activation link when email works, or set an individual password delivered separately."
+      },
+      {
+        "fr": "Cliquez sur **Créer**, puis vérifiez **Voir les droits effectifs** sur ce compte.",
+        "en": "Click **Create**, then check **View effective permissions** on this account."
+      }
+    ],
+    "result": {
+      "fr": "Le compte existe avec profils et agences. L’utilisateur doit réaliser sa première connexion ; une caisse ou un journal nécessitent encore leurs attributions propres.",
+      "en": "The account exists with profiles and branches. The user must complete first sign-in; a cash desk or journal still needs its own assignments."
+    },
+    "trouble": {
+      "fr": "E-mail/identifiant déjà utilisé : retrouvez le compte existant. Libre-service absent : vérifiez matricule, e-mail et contrat actif, sans inventer un second salarié.",
+      "en": "Email/username already used: find the existing account. Self-service missing: check employee number, email and active contract without inventing a second employee."
+    },
+    "covers": [
+      "sec-utilisateurs:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-04",
+    "title": {
+      "fr": "Diagnostiquer un bouton ou une agence absents",
+      "en": "Diagnose a missing action or branch"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Trouver le niveau d’accès manquant sans accorder tous les droits.",
+      "en": "Find the missing access layer without granting every permission."
+    },
+    "before": {
+      "fr": "Demandez utilisateur, tâche, agence, référence et message exact. Ne demandez pas son mot de passe.",
+      "en": "Ask for user, job, branch, reference and exact message. Do not ask for the password."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Sécurité › Utilisateurs** et retrouvez la personne.",
+        "en": "Open **Security › Users** and find the person."
+      },
+      {
+        "fr": "Ouvrez **Voir les droits effectifs**.",
+        "en": "Open **View effective permissions**."
+      },
+      {
+        "fr": "Vérifiez module, fonction et commande demandés.",
+        "en": "Check requested module, function and command."
+      },
+      {
+        "fr": "Ouvrez **Modifier › Accès** pour contrôler profils et agences attribués.",
+        "en": "Open **Edit › Access** to check assigned profiles and branches."
+      },
+      {
+        "fr": "Pour un guichet, contrôlez ses **Gestionnaires** dans la fiche de caisse ; pour un journal, ses utilisateurs autorisés.",
+        "en": "For a counter, check its **Managers** on the cash-desk record; for a journal, its authorized users."
+      },
+      {
+        "fr": "Contrôlez le statut de la pièce et les prérequis de la tâche : une action peut être masquée dans un état incompatible.",
+        "en": "Check record state and task prerequisites: an action may be hidden in an incompatible state."
+      },
+      {
+        "fr": "Corrigez uniquement l’attribution approuvée et faites réessayer la même tâche.",
+        "en": "Correct only the approved assignment and retry the same job."
+      }
+    ],
+    "result": {
+      "fr": "La cause est identifiée : droit, agence, ressource, état ou module indisponible.",
+      "en": "The cause is identified: permission, branch, resource, state or unavailable module."
+    },
+    "trouble": {
+      "fr": "Un administrateur de société ne possède pas nécessairement l’habilitation de console Institutions. Une erreur technique persistante doit être transmise avec référence et heure, pas contournée par un profil universel.",
+      "en": "A company administrator does not necessarily have Institutions console authority. Escalate persistent technical errors with reference and time rather than bypassing them with universal permissions."
+    },
+    "covers": [
+      "sec-utilisateurs:droits"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-HTML",
+    "title": {
+      "fr": "Choisir le contenu et la mise en page d’un document HTML",
+      "en": "Choose an HTML document’s content and layout"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Décider des propriétés imprimées et de leur présentation ; exemple : billet avec nom et siège.",
+      "en": "Choose printed properties and their presentation; example: a ticket showing name and seat."
+    },
+    "before": {
+      "fr": "Vous pouvez créer/modifier les modèles. Choisissez un type de document pris en charge et préparez la présentation attendue.",
+      "en": "You can create/edit templates. Choose a supported document type and prepare the intended layout."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Mise en page HTML**.",
+        "en": "Open **Configuration › HTML layout**."
+      },
+      {
+        "fr": "Repérez la carte du type, par exemple **Billet voyageur**.",
+        "en": "Find the type’s card, for example **Passenger ticket**."
+      },
+      {
+        "fr": "Cliquez sur **Créer le modèle HTML**, ou **Éditer HTML** si un modèle existe.",
+        "en": "Click **Create HTML template**, or **Edit HTML** if one exists."
+      },
+      {
+        "fr": "Dans **HTML et CSS du document**, écrivez une structure HTML simple ; utilisez des titres, paragraphes ou un tableau selon votre besoin.",
+        "en": "In **Document HTML and CSS**, enter a simple HTML structure; use headings, paragraphs or a table as needed."
+      },
+      {
+        "fr": "Placez le curseur à l’endroit voulu, puis cliquez sur une propriété de **Propriétés disponibles** pour insérer son expression exacte.",
+        "en": "Place the caret where needed, then click a property in **Available properties** to insert its exact expression."
+      },
+      {
+        "fr": "Supprimez les expressions des informations que vous ne voulez pas afficher.",
+        "en": "Remove expressions for information you do not want printed."
+      },
+      {
+        "fr": "Supprimez **{{ contenu }}** si vous remplacez entièrement le corps standard ; sinon ce corps peut être réinséré.",
+        "en": "Remove **{{ contenu }}** when replacing the complete standard body; otherwise that body may be inserted again."
+      },
+      {
+        "fr": "Utilisez du CSS dans une balise style pour régler police, marges internes, colonnes et bordures.",
+        "en": "Use CSS in a style tag to set font, internal spacing, columns and borders."
+      },
+      {
+        "fr": "Contrôlez **Aperçu** et corrigez les erreurs signalées.",
+        "en": "Review **Preview** and correct reported errors."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Ouvrez un vrai document du même type et vérifiez le rendu papier/PDF avec ses vraies données.",
+        "en": "Open a real document of the same type and check paper/PDF output with its actual data."
+      }
+    ],
+    "result": {
+      "fr": "Une nouvelle version du modèle contrôle contenu et présentation. Les données d’aperçu sont illustratives ; le vrai document utilise les données du dossier.",
+      "en": "A new template version controls content and presentation. Preview data is illustrative; real output uses the record’s data."
+    },
+    "trouble": {
+      "fr": "Variable vide : vérifiez le type de document et sa propriété disponible. Les champs d’une facture ne sont pas automatiquement utilisables dans un billet. Scripts et ressources externes sont bloqués.",
+      "en": "Empty variable: check document type and its available properties. Invoice fields are not automatically available on a ticket. Scripts and external resources are blocked."
+    },
+    "covers": [
+      "documents:html_layouts",
+      "conf-modeles:edit_file"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-COPY-one",
+    "title": {
+      "fr": "Copier une propriété de document",
+      "en": "Copy one document property"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Copier les expressions exactes sans devoir les retaper.",
+      "en": "Copy exact expressions without retyping them."
+    },
+    "before": {
+      "fr": "L’éditeur du bon type de document est ouvert et les propriétés sont visibles.",
+      "en": "The correct document type’s editor is open and its properties are available."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez l’éditeur HTML du type de document avec PIL-HTML.",
+        "en": "Open the document type’s HTML editor using PIL-HTML."
+      },
+      {
+        "fr": "Repérez la propriété voulue et cliquez sur son icône de copie à droite, pas sur son nom.",
+        "en": "Find the property and click its right-hand copy icon, rather than its name."
+      },
+      {
+        "fr": "Collez le texte à l’emplacement voulu et conservez la syntaxe des expressions et boucles.",
+        "en": "Paste the text where required and preserve expression and loop syntax."
+      }
+    ],
+    "result": {
+      "fr": "Les expressions choisies sont dans le presse-papiers. Cliquer sur un nom de propriété l’insère dans le code ; l’icône copie seulement.",
+      "en": "The selected expressions are on the clipboard. Clicking a property name inserts it into code; its icon only copies."
+    },
+    "trouble": {
+      "fr": "Copie automatique refusée : ouvrez **Liste à copier**, sélectionnez le texte puis utilisez Ctrl+C ou ⌘C. Pour tout copier, sélectionnez toute cette liste.",
+      "en": "Automatic copying refused: open **List to copy**, select the text and use Ctrl+C or ⌘C. To copy everything, select the entire list."
+    },
+    "covers": [
+      "documents:copy:one"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-COPY-selected",
+    "title": {
+      "fr": "Copier plusieurs propriétés choisies",
+      "en": "Copy selected document properties"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Copier les expressions exactes sans devoir les retaper.",
+      "en": "Copy exact expressions without retyping them."
+    },
+    "before": {
+      "fr": "L’éditeur du bon type de document est ouvert et les propriétés sont visibles.",
+      "en": "The correct document type’s editor is open and its properties are available."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez l’éditeur HTML du type de document avec PIL-HTML.",
+        "en": "Open the document type’s HTML editor using PIL-HTML."
+      },
+      {
+        "fr": "Cochez les cases des propriétés voulues dans les groupes.",
+        "en": "Tick the required properties across the groups."
+      },
+      {
+        "fr": "Cliquez sur **Copier la sélection (N)** et vérifiez le nombre.",
+        "en": "Click **Copy selection (N)** and check the count."
+      },
+      {
+        "fr": "Collez le texte à l’emplacement voulu et conservez la syntaxe des expressions et boucles.",
+        "en": "Paste the text where required and preserve expression and loop syntax."
+      }
+    ],
+    "result": {
+      "fr": "Les expressions choisies sont dans le presse-papiers. Cliquer sur un nom de propriété l’insère dans le code ; l’icône copie seulement.",
+      "en": "The selected expressions are on the clipboard. Clicking a property name inserts it into code; its icon only copies."
+    },
+    "trouble": {
+      "fr": "Copie automatique refusée : ouvrez **Liste à copier**, sélectionnez le texte puis utilisez Ctrl+C ou ⌘C. Pour tout copier, sélectionnez toute cette liste.",
+      "en": "Automatic copying refused: open **List to copy**, select the text and use Ctrl+C or ⌘C. To copy everything, select the entire list."
+    },
+    "covers": [
+      "documents:copy:selected"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-COPY-all",
+    "title": {
+      "fr": "Copier toute la liste des propriétés",
+      "en": "Copy the complete property list"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Copier les expressions exactes sans devoir les retaper.",
+      "en": "Copy exact expressions without retyping them."
+    },
+    "before": {
+      "fr": "L’éditeur du bon type de document est ouvert et les propriétés sont visibles.",
+      "en": "The correct document type’s editor is open and its properties are available."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez l’éditeur HTML du type de document avec PIL-HTML.",
+        "en": "Open the document type’s HTML editor using PIL-HTML."
+      },
+      {
+        "fr": "Cliquez sur **Copier toutes les variables**. Les groupes repliés sont inclus.",
+        "en": "Click **Copy all variables**. Collapsed groups are included."
+      },
+      {
+        "fr": "Collez le texte à l’emplacement voulu et conservez la syntaxe des expressions et boucles.",
+        "en": "Paste the text where required and preserve expression and loop syntax."
+      }
+    ],
+    "result": {
+      "fr": "Les expressions choisies sont dans le presse-papiers. Cliquer sur un nom de propriété l’insère dans le code ; l’icône copie seulement.",
+      "en": "The selected expressions are on the clipboard. Clicking a property name inserts it into code; its icon only copies."
+    },
+    "trouble": {
+      "fr": "Copie automatique refusée : ouvrez **Liste à copier**, sélectionnez le texte puis utilisez Ctrl+C ou ⌘C. Pour tout copier, sélectionnez toute cette liste.",
+      "en": "Automatic copying refused: open **List to copy**, select the text and use Ctrl+C or ⌘C. To copy everything, select the entire list."
+    },
+    "covers": [
+      "documents:copy:all"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-HTML-RESTORE",
+    "title": {
+      "fr": "Revenir à une version de présentation enregistrée",
+      "en": "Restore a saved layout version"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Récupérer un rendu antérieur en gardant une trace de restauration.",
+      "en": "Recover an earlier layout while retaining a restoration trace."
+    },
+    "before": {
+      "fr": "Le modèle possède plusieurs versions et vous pouvez le modifier. Choisissez la version approuvée.",
+      "en": "The template has multiple versions and you can edit it. Choose the approved version."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez l’éditeur avec PIL-HTML.",
+        "en": "Open the editor using PIL-HTML."
+      },
+      {
+        "fr": "Cliquez sur **Versions**.",
+        "en": "Click **Versions**."
+      },
+      {
+        "fr": "Choisissez le numéro et la date de la version à reprendre.",
+        "en": "Choose the version number and date to restore."
+      },
+      {
+        "fr": "Cliquez sur **Restaurer** dans la confirmation.",
+        "en": "Click **Restore** in the confirmation."
+      },
+      {
+        "fr": "Vérifiez l’aperçu puis un document réel.",
+        "en": "Check the preview, then a real document."
+      }
+    ],
+    "result": {
+      "fr": "La restauration crée une nouvelle version à partir de l’ancienne.",
+      "en": "Restoration creates a new version from the older one."
+    },
+    "trouble": {
+      "fr": "**Restaurer la version enregistrée** annule seulement les modifications non enregistrées de l’éditeur : ce bouton n’est pas l’historique des versions.",
+      "en": "**Restore saved version** only discards unsaved editor changes; it is not version history."
+    },
+    "covers": [
+      "conf-modeles:restore_version"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-BACKUP",
+    "title": {
+      "fr": "Créer une sauvegarde et vérifier sa fin",
+      "en": "Create a backup and verify completion"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Obtenir une archive terminée pour le module et le type voulus.",
+      "en": "Obtain a completed archive for the required module and type."
+    },
+    "before": {
+      "fr": "Vous pouvez créer les sauvegardes. Le stockage et l’exécuteur des tâches de fond sont disponibles.",
+      "en": "You can create backups. Storage and the background-job executor are available."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Sécurité › Sauvegardes**.",
+        "en": "Open **Security › Backups**."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle sauvegarde**.",
+        "en": "Click **New backup**."
+      },
+      {
+        "fr": "Choisissez **Module**.",
+        "en": "Choose **Module**."
+      },
+      {
+        "fr": "Choisissez **Type : Données** ou **Fichiers** selon le besoin.",
+        "en": "Choose **Type: Data** or **Files** as required."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Ouvrez **Tâches en arrière-plan** et suivez la demande.",
+        "en": "Open **Background jobs** and track the request."
+      },
+      {
+        "fr": "Attendez **Terminée** ; une demande en attente n’est pas une sauvegarde réussie.",
+        "en": "Wait for **Completed**; a queued request is not a successful backup."
+      },
+      {
+        "fr": "Revenez à Sauvegardes pour vérifier type, date, version et taille.",
+        "en": "Return to Backups and check type, date, version and size."
+      },
+      {
+        "fr": "Utilisez **Télécharger** sur l’archive terminée si votre procédure l’exige.",
+        "en": "Use **Download** on the completed archive if required by your procedure."
+      }
+    ],
+    "result": {
+      "fr": "Une archive Terminée peut être téléchargée. La restauration doit être testée séparément dans un environnement prévu.",
+      "en": "A Completed archive can be downloaded. Restoration must be tested separately in a designated environment."
+    },
+    "trouble": {
+      "fr": "En attente persistante : faites vérifier l’exécuteur. Échouée : ouvrez le détail, relevez le message et vérifiez l’espace avant de relancer une tâche identifiée.",
+      "en": "Stuck queued: check the executor. Failed: open details, record the message and check space before rerunning an identified job."
+    },
+    "covers": [
+      "sec-sauvegardes:create",
+      "sec-sauvegardes:dl"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-RESTORE",
+    "title": {
+      "fr": "Restaurer une sauvegarde approuvée",
+      "en": "Restore an approved backup"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Revenir aux données d’une archive après une décision explicite de reprise.",
+      "en": "Restore archive data after an explicit recovery decision."
+    },
+    "before": {
+      "fr": "Le responsable a approuvé la reprise et son périmètre. L’archive est Terminée, la version est compatible et les utilisateurs sont prévenus de l’indisponibilité.",
+      "en": "The manager has approved recovery and its scope. The archive is Completed, its version is compatible and users have been warned of downtime."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Sécurité › Sauvegardes**.",
+        "en": "Open **Security › Backups**."
+      },
+      {
+        "fr": "Vérifiez module, date, type et version de l’archive choisie.",
+        "en": "Check the chosen archive’s module, date, type and version."
+      },
+      {
+        "fr": "Ouvrez **Actions › Restaurer**.",
+        "en": "Open **Actions › Restore**."
+      },
+      {
+        "fr": "Lisez l’avertissement de remplacement et la création de sauvegarde de sécurité.",
+        "en": "Read the replacement warning and safety-backup information."
+      },
+      {
+        "fr": "Saisissez le nom public exact du module affiché, par exemple **Equilibra · Comptabilité**.",
+        "en": "Enter the exact displayed public module name, for example **Equilibra · Comptabilité**."
+      },
+      {
+        "fr": "Cliquez sur **Restaurer**.",
+        "en": "Click **Restore**."
+      },
+      {
+        "fr": "Attendez le résultat puis contrôlez les données et références attendues avec le responsable métier.",
+        "en": "Wait for the result and check expected data and references with the business owner."
+      }
+    ],
+    "result": {
+      "fr": "La restauration est tracée. Vérifiez le fonctionnement des postes avant reprise du travail ; télécharger une archive ne prouve pas une restauration.",
+      "en": "Restoration is logged. Check workstations before resuming work; downloading an archive does not prove restoration."
+    },
+    "trouble": {
+      "fr": "Nom refusé : recopiez le nom public affiché dans votre langue. Version incompatible ou archive invalide : arrêtez la reprise et faites examiner l’archive ; ne choisissez pas une autre archive au hasard.",
+      "en": "Name refused: copy the public name displayed in your language. Incompatible version or invalid archive: stop recovery and have the archive reviewed; do not choose another at random."
+    },
+    "covers": [
+      "sec-sauvegardes:restore"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-PRINTER",
+    "title": {
+      "fr": "Affecter une imprimante aux documents d’un poste",
+      "en": "Assign a workstation printer to document types"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Faire imprimer billets et documents sur le périphérique prévu de ce navigateur.",
+      "en": "Print tickets and documents on the intended device for this browser."
+    },
+    "before": {
+      "fr": "Le service informatique a installé l’agent local et fourni son adresse/code de jumelage. Une imprimante physique est disponible.",
+      "en": "IT has installed the local agent and supplied its address/pairing code. A physical printer is available."
+    },
+    "steps": [
+      {
+        "fr": "Sur le poste concerné, ouvrez **Imprimantes de ce poste**.",
+        "en": "On that workstation, open **This workstation’s printers**."
+      },
+      {
+        "fr": "Dans **Agent local**, saisissez l’adresse fournie.",
+        "en": "In **Local agent**, enter the supplied address."
+      },
+      {
+        "fr": "Saisissez **Code de jumelage**.",
+        "en": "Enter **Pairing code**."
+      },
+      {
+        "fr": "Cliquez sur **Tester / rafraîchir les imprimantes**.",
+        "en": "Click **Test / refresh printers**."
+      },
+      {
+        "fr": "Dans **Affectation des documents**, choisissez l’imprimante de chaque type utile.",
+        "en": "Under **Document assignments**, choose the printer for each required type."
+      },
+      {
+        "fr": "Ouvrez un document réel de ce type et lancez son bouton **Imprimer**.",
+        "en": "Open a real document of that type and use its **Print** button."
+      },
+      {
+        "fr": "Vérifiez papier, marges, lisibilité et absence de coupure.",
+        "en": "Check paper, margins, readability and clipping."
+      }
+    ],
+    "result": {
+      "fr": "Les choix sont conservés dans ce navigateur. Sans agent/imprimante sélectionnée, la boîte d’impression du navigateur peut s’ouvrir.",
+      "en": "Selections are kept in this browser. Without an agent/selected printer, the browser’s print dialog may open."
+    },
+    "trouble": {
+      "fr": "Agent non connecté : vérifiez adresse, service local et jumelage avec IT. Après un envoi incertain, vérifiez file d’impression et papier avant de réimprimer.",
+      "en": "Agent disconnected: check address, local service and pairing with IT. After an uncertain send, check the queue and paper before reprinting."
+    },
+    "covers": [
+      "documents:workstation"
+    ],
+    "fields": []
+  }
+]

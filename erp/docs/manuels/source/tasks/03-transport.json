@@ -1,0 +1,1068 @@
+[
+  {
+    "id": "TRA-01",
+    "title": {
+      "fr": "Ouvrir sa session de caisse",
+      "en": "Open your cash-desk session"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Commencer les encaissements avec le fond réel du guichet.",
+      "en": "Start collecting payments with the counter’s actual opening float."
+    },
+    "before": {
+      "fr": "Votre compte est gestionnaire du guichet. Aucune autre session n’est active pour ce poste. Vous avez compté le fond reçu.",
+      "en": "Your account manages this counter. No other session is active for this desk. You have counted the received float."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Trésorerie › Ma caisse**.",
+        "en": "Open **Treasury › My cash desk**."
+      },
+      {
+        "fr": "Dans **Titre de session**, saisissez Matin Douala.",
+        "en": "In **Session title**, enter Douala morning."
+      },
+      {
+        "fr": "Dans **Caisse**, choisissez votre guichet.",
+        "en": "In **Cash desk**, choose your counter."
+      },
+      {
+        "fr": "Dans **Fond de caisse**, saisissez le montant réellement reçu ; exemple : 20000 XAF.",
+        "en": "In **Opening float**, enter the amount actually received; example: XAF 20000."
+      },
+      {
+        "fr": "Cliquez sur **Ouvrir la session**.",
+        "en": "Click **Open session**."
+      },
+      {
+        "fr": "Vérifiez le numéro de session et le fond affichés.",
+        "en": "Check the displayed session number and opening float."
+      }
+    ],
+    "result": {
+      "fr": "La caisse est ouverte ; les ventes doivent être enregistrées sur cette session et ce guichet.",
+      "en": "The desk is open; sales must use this session and counter."
+    },
+    "trouble": {
+      "fr": "Aucune caisse : faites attribuer le guichet à votre compte. Session expirée : réalisez le comptage et la fermeture de cette session avant d’en ouvrir une autre.",
+      "en": "No cash desk: ask for the counter to be assigned to your account. Expired session: count and close it before opening another."
+    },
+    "covers": [
+      "treasury:till:open"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-02",
+    "title": {
+      "fr": "Vendre et encaisser un billet simple",
+      "en": "Sell and collect a one-way ticket"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Attribuer un siège au bon voyageur et enregistrer le montant reçu.",
+      "en": "Assign a seat to the correct passenger and record the amount received."
+    },
+    "before": {
+      "fr": "TRA-01 est terminé. Un voyage en attente, une catégorie et des sièges vendables existent. Votre profil permet la vente.",
+      "en": "TRA-01 is complete. A waiting trip, fare class and sellable seats exist. Your profile allows sales."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Billetterie › Vente de billets**.",
+        "en": "Open **Ticketing › Ticket sales**."
+      },
+      {
+        "fr": "Choisissez **Type de billet : Aller simple**.",
+        "en": "Choose **Ticket type: One way**."
+      },
+      {
+        "fr": "Choisissez **Trajet** puis **Destination**.",
+        "en": "Choose **Route**, then **Destination**."
+      },
+      {
+        "fr": "Choisissez **Catégorie tarifaire**.",
+        "en": "Choose **Fare class**."
+      },
+      {
+        "fr": "Dans **Jour du voyage**, choisissez la date demandée par le client.",
+        "en": "In **Travel date**, choose the date requested by the customer."
+      },
+      {
+        "fr": "Choisissez **Départ / véhicule / code** après rechargement des voyages.",
+        "en": "Choose **Departure / vehicle / code** after trips reload."
+      },
+      {
+        "fr": "Choisissez **N° de siège** parmi les sièges libres.",
+        "en": "Choose **Seat no.** from the free seats."
+      },
+      {
+        "fr": "Saisissez **Nom du client** ; exemple : NANA Aline.",
+        "en": "Enter **Customer name**; example: Aline NANA."
+      },
+      {
+        "fr": "Saisissez **Téléphone**, puis **Type de pièce** et **N° de pièce** d’après le document présenté.",
+        "en": "Enter **Phone**, then **ID type** and **ID no.** from the presented document."
+      },
+      {
+        "fr": "Choisissez **Mode de paiement** et vérifiez la **Caisse**.",
+        "en": "Choose **Payment method** and check **Cash desk**."
+      },
+      {
+        "fr": "Pour des espèces, saisissez **Montant reçu** ; exemple : 10000 XAF pour un total de 7000.",
+        "en": "For cash, enter **Amount received**; example: XAF 10000 for a 7000 total."
+      },
+      {
+        "fr": "Pour un mode exigeant une preuve, renseignez **Référence de transaction**.",
+        "en": "For a method requiring proof, enter **Transaction reference**."
+      },
+      {
+        "fr": "Vérifiez total, monnaie et option **Imprimer après l’enregistrement**.",
+        "en": "Check total, change and **Print after saving**."
+      },
+      {
+        "fr": "Cliquez une seule fois sur **Encaisser & créer le billet**.",
+        "en": "Click **Collect & create ticket** once."
+      },
+      {
+        "fr": "Retrouvez le billet dans **Billets** et contrôlez voyage, siège et paiement.",
+        "en": "Find the ticket in **Tickets** and check trip, seat and payment."
+      }
+    ],
+    "result": {
+      "fr": "Un billet numéroté est créé avec le siège et le paiement. Remettez la monnaie annoncée et le document au voyageur.",
+      "en": "A numbered ticket is created with its seat and payment. Give the passenger the stated change and document."
+    },
+    "trouble": {
+      "fr": "Siège occupé entre-temps : choisissez un autre siège libre après actualisation. Aucun départ : contrôlez date, trajet et catégorie. Après une erreur, recherchez le billet avant de reprendre l’encaissement.",
+      "en": "Seat taken meanwhile: refresh and choose another free seat. No departure: check date, route and class. After an error, search for the ticket before collecting again."
+    },
+    "covers": [
+      "ticketing:sale",
+      "ticketing:sell"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-03",
+    "title": {
+      "fr": "Réserver un siège sans paiement complet",
+      "en": "Reserve a seat without full payment"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Conserver une place pour un voyageur selon la politique de réservation.",
+      "en": "Hold a passenger seat according to reservation policy."
+    },
+    "before": {
+      "fr": "Les réservations sont autorisées pour ce voyage et votre profil les permet. Préparez le nom et le téléphone du voyageur.",
+      "en": "Reservations are enabled for the trip and allowed by your profile. Have the passenger’s name and phone ready."
+    },
+    "steps": [
+      {
+        "fr": "Préparez trajet, date, départ et siège comme dans TRA-02.",
+        "en": "Prepare route, date, departure and seat as in TRA-02."
+      },
+      {
+        "fr": "Renseignez **Nom du client** et **Téléphone**.",
+        "en": "Enter **Customer name** and **Phone**."
+      },
+      {
+        "fr": "Vérifiez le total et le montant effectivement reçu, s’il y en a un.",
+        "en": "Check the total and any amount actually received."
+      },
+      {
+        "fr": "Cliquez sur **Réserver sans paiement** pour une réservation non encaissée.",
+        "en": "Click **Reserve without payment** for an unpaid reservation."
+      },
+      {
+        "fr": "Retrouvez le billet dans **Billetterie › Billets**.",
+        "en": "Find it in **Ticketing › Tickets**."
+      },
+      {
+        "fr": "Vérifiez **Réservé** et expliquez au client l’échéance prévue par votre agence.",
+        "en": "Check **Reserved** status and explain your branch’s deadline to the customer."
+      }
+    ],
+    "result": {
+      "fr": "Le siège est réservé ; le billet n’est pas une recette intégralement encaissée.",
+      "en": "The seat is reserved; the ticket is not a fully collected receipt."
+    },
+    "trouble": {
+      "fr": "Bouton indisponible : vérifiez le droit et les réservations du voyage. Une réservation expirée ou libérée peut exiger une nouvelle disponibilité ; n’annoncez pas un siège sans contrôle.",
+      "en": "Button unavailable: check permission and trip reservation settings. An expired or released reservation needs an availability check; do not promise a seat without checking."
+    },
+    "covers": [
+      "bk-billets:reserve"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-04",
+    "title": {
+      "fr": "Encaisser le solde d’un billet réservé",
+      "en": "Collect a reserved ticket’s balance"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Compléter le paiement du billet existant, sans vendre un second billet.",
+      "en": "Complete payment on the existing ticket without selling a second ticket."
+    },
+    "before": {
+      "fr": "Le billet n’est pas annulé et reste dû. Votre caisse est ouverte. Vous pouvez encaisser le solde.",
+      "en": "The ticket is not cancelled and has an outstanding balance. Your cash desk is open. You can collect the balance."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Billetterie › Billets**.",
+        "en": "Open **Ticketing › Tickets**."
+      },
+      {
+        "fr": "Recherchez le numéro du billet réservé.",
+        "en": "Search for the reserved ticket number."
+      },
+      {
+        "fr": "Ouvrez son **Détail** et contrôlez voyageur, voyage, tarif et montant déjà payé.",
+        "en": "Open **Detail** and check passenger, trip, fare and amount already paid."
+      },
+      {
+        "fr": "Calculez le solde du tarif moins le montant payé et comptez l’argent réellement remis.",
+        "en": "Calculate the fare minus paid amount and count the money actually handed over."
+      },
+      {
+        "fr": "Quand le solde complet est reçu, cliquez une seule fois sur **Actions › Encaisser le solde**.",
+        "en": "When the full balance is received, click **Actions › Collect balance** once."
+      },
+      {
+        "fr": "Rouvrez le billet pour vérifier son état Payé et l’encaissement dans votre session.",
+        "en": "Reopen the ticket to check Paid status and collection in your session."
+      }
+    ],
+    "result": {
+      "fr": "Le paiement s’ajoute au billet existant et le solde est mis à jour.",
+      "en": "Payment is added to the existing ticket and the balance is updated."
+    },
+    "trouble": {
+      "fr": "Si le solde n’a pas été réellement remis, annulez. Une session fermée ou un solde nul empêche l’action. Vérifiez l’historique avant de relancer après une erreur.",
+      "en": "Cancel if the balance has not actually been paid. A closed session or zero balance prevents collection. Check history before retrying after an error."
+    },
+    "covers": [
+      "bk-billets:pay"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-TICKET-board",
+    "title": {
+      "fr": "Embarquer un voyageur présent",
+      "en": "Board a present passenger"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Mettre à jour la présence réelle sur le bon voyage.",
+      "en": "Update actual attendance for the correct trip."
+    },
+    "before": {
+      "fr": "Le billet et le voyage sont identifiés. Vous êtes autorisé à mettre à jour la présence. Vérifiez physiquement la présence ou l’absence.",
+      "en": "The ticket and trip are identified. You can update attendance. Physically confirm presence or absence."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Billetterie › Billets**.",
+        "en": "Open **Ticketing › Tickets**."
+      },
+      {
+        "fr": "Recherchez le billet du voyageur.",
+        "en": "Search for the passenger ticket."
+      },
+      {
+        "fr": "Vérifiez numéro, date, voyage et siège dans **Détail**.",
+        "en": "Check number, date, trip and seat in **Detail**."
+      },
+      {
+        "fr": "Ouvrez **Actions › Embarquer**.",
+        "en": "Open **Actions › Embarquer**."
+      },
+      {
+        "fr": "Confirmez si la boîte de confirmation est affichée.",
+        "en": "Confirm if the confirmation dialog is shown."
+      },
+      {
+        "fr": "Vérifiez le nouvel état de présence dans le billet ou le manifeste.",
+        "en": "Check the new attendance state in the ticket or manifest."
+      }
+    ],
+    "result": {
+      "fr": "La présence enregistrée correspond au constat réel ; le paiement n’est pas automatiquement remboursé par cette opération.",
+      "en": "Recorded attendance matches the actual situation; this action does not automatically refund payment."
+    },
+    "trouble": {
+      "fr": "Action absente : contrôlez le statut du billet et du voyage. Un voyageur non-partant ne doit pas être automatiquement considéré comme remboursé.",
+      "en": "Missing action: check ticket and trip states. A no-show must not automatically be treated as refunded."
+    },
+    "covers": [
+      "bk-billets:board"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-TICKET-absent",
+    "title": {
+      "fr": "Déclarer un voyageur non-partant",
+      "en": "Mark a passenger as a no-show"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Mettre à jour la présence réelle sur le bon voyage.",
+      "en": "Update actual attendance for the correct trip."
+    },
+    "before": {
+      "fr": "Le billet et le voyage sont identifiés. Vous êtes autorisé à mettre à jour la présence. Vérifiez physiquement la présence ou l’absence.",
+      "en": "The ticket and trip are identified. You can update attendance. Physically confirm presence or absence."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Billetterie › Billets**.",
+        "en": "Open **Ticketing › Tickets**."
+      },
+      {
+        "fr": "Recherchez le billet du voyageur.",
+        "en": "Search for the passenger ticket."
+      },
+      {
+        "fr": "Vérifiez numéro, date, voyage et siège dans **Détail**.",
+        "en": "Check number, date, trip and seat in **Detail**."
+      },
+      {
+        "fr": "Ouvrez **Actions › Déclarer non-partant**.",
+        "en": "Open **Actions › Déclarer non-partant**."
+      },
+      {
+        "fr": "Confirmez si la boîte de confirmation est affichée.",
+        "en": "Confirm if the confirmation dialog is shown."
+      },
+      {
+        "fr": "Vérifiez le nouvel état de présence dans le billet ou le manifeste.",
+        "en": "Check the new attendance state in the ticket or manifest."
+      }
+    ],
+    "result": {
+      "fr": "La présence enregistrée correspond au constat réel ; le paiement n’est pas automatiquement remboursé par cette opération.",
+      "en": "Recorded attendance matches the actual situation; this action does not automatically refund payment."
+    },
+    "trouble": {
+      "fr": "Action absente : contrôlez le statut du billet et du voyage. Un voyageur non-partant ne doit pas être automatiquement considéré comme remboursé.",
+      "en": "Missing action: check ticket and trip states. A no-show must not automatically be treated as refunded."
+    },
+    "covers": [
+      "bk-billets:noshow"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-CHANGE",
+    "title": {
+      "fr": "Déplacer un billet vers un autre départ",
+      "en": "Move a ticket to another departure"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Changer le voyage du billet selon les conditions autorisées.",
+      "en": "Change a ticket’s trip under the allowed conditions."
+    },
+    "before": {
+      "fr": "Le billet peut encore être changé. Un voyage de même trajet et catégorie, en attente et avec place libre, existe.",
+      "en": "The ticket remains eligible for change. A waiting trip of the same route and class with a free seat exists."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Billetterie › Billets** et retrouvez le billet.",
+        "en": "Open **Ticketing › Tickets** and find the ticket."
+      },
+      {
+        "fr": "Vérifiez la demande du voyageur et ouvrez **Actions › Changer de voyage**.",
+        "en": "Check the passenger’s request and open **Actions › Change trip**."
+      },
+      {
+        "fr": "Dans **Nouveau voyage**, choisissez le départ accepté par le voyageur.",
+        "en": "In **New trip**, choose the departure accepted by the passenger."
+      },
+      {
+        "fr": "Vérifiez date et véhicule ; le premier siège libre sera attribué automatiquement.",
+        "en": "Check date and vehicle; the first free seat will be assigned automatically."
+      },
+      {
+        "fr": "Cliquez sur **Confirmer**.",
+        "en": "Click **Confirm**."
+      },
+      {
+        "fr": "Rouvrez le billet pour contrôler nouveau voyage et siège.",
+        "en": "Reopen the ticket to check the new trip and seat."
+      },
+      {
+        "fr": "Utilisez **Réimprimer le billet** pour remettre le document actualisé.",
+        "en": "Use **Reprint ticket** to give the updated document to the passenger."
+      }
+    ],
+    "result": {
+      "fr": "Le billet est rattaché au nouveau départ et l’ancien siège est libéré selon le traitement.",
+      "en": "The ticket is linked to the new departure and the old seat is released by the operation."
+    },
+    "trouble": {
+      "fr": "Aucun voyage disponible : vérifiez même trajet, même catégorie, état en attente et places libres. Ne créez pas un billet indépendant pour contourner le changement.",
+      "en": "No available trip: check the same route, class, waiting state and free seats. Do not create an independent ticket to bypass the change."
+    },
+    "covers": [
+      "bk-billets:change"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-RETURN",
+    "title": {
+      "fr": "Affecter le départ d’un retour ouvert",
+      "en": "Assign an open-return departure"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Réserver le voyage retour sur le billet retour déjà existant.",
+      "en": "Assign a return departure to an existing open-return ticket."
+    },
+    "before": {
+      "fr": "Le billet est un retour ouvert. Un voyage retour compatible avec place libre existe.",
+      "en": "The ticket is an open return. A compatible return trip with a free seat exists."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Billetterie › Billets** et retrouvez le retour ouvert.",
+        "en": "Open **Ticketing › Tickets** and find the open return."
+      },
+      {
+        "fr": "Ouvrez **Actions › Affecter le retour**.",
+        "en": "Open **Actions › Assign return**."
+      },
+      {
+        "fr": "Dans **Voyage retour**, choisissez le départ voulu.",
+        "en": "In **Return trip**, choose the required departure."
+      },
+      {
+        "fr": "Cliquez sur **Confirmer**.",
+        "en": "Click **Confirm**."
+      },
+      {
+        "fr": "Contrôlez le départ et le siège attribués au billet.",
+        "en": "Check the departure and seat assigned to the ticket."
+      },
+      {
+        "fr": "Ouvrez **Réimprimer le billet** pour le document actualisé.",
+        "en": "Use **Reprint ticket** for the updated document."
+      }
+    ],
+    "result": {
+      "fr": "Le retour n’est plus sans départ ; son voyage et son siège sont consultables.",
+      "en": "The return now has a departure and its trip and seat can be reviewed."
+    },
+    "trouble": {
+      "fr": "Si la liste est vide, faites préparer un départ compatible ou vérifiez le périmètre. Ne vendez pas un nouveau retour avant de rechercher le billet déjà payé.",
+      "en": "If the list is empty, arrange a compatible departure or check scope. Search for the already paid return before selling another."
+    },
+    "covers": [
+      "bk-billets:ret"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-CHECK",
+    "title": {
+      "fr": "Contrôler un véhicule avant d’autoriser le départ",
+      "en": "Check a vehicle before authorizing departure"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer le contrôle réel et ne démarrer que si le voyage est conforme.",
+      "en": "Record the actual checks and start only a compliant trip."
+    },
+    "before": {
+      "fr": "Le voyage possède véhicule et équipage. Les documents du véhicule sont enregistrés. Vous pouvez contrôler et démarrer le voyage.",
+      "en": "The trip has a vehicle and crew. Vehicle documents are recorded. You can perform checks and start the trip."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Voyages › Contrôle avant départ**.",
+        "en": "Open **Trips › Pre-departure check**."
+      },
+      {
+        "fr": "Choisissez **Jour**.",
+        "en": "Choose **Day**."
+      },
+      {
+        "fr": "Cliquez sur le bon voyage dans **Départs du jour**.",
+        "en": "Click the correct trip under **Today’s departures**."
+      },
+      {
+        "fr": "Pour chaque point, choisissez l’état réellement constaté ; contrôlez les documents au registre et physiquement.",
+        "en": "For each item, choose the actual observed state; check registered and physical documents."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer le contrôle**.",
+        "en": "Click **Save check**."
+      },
+      {
+        "fr": "Lisez le verdict **Conforme** ou **Non conforme**, les points bloquants et avertissements.",
+        "en": "Read **Compliant** or **Non-compliant**, blocking points and warnings."
+      },
+      {
+        "fr": "Corrigez les problèmes réels, puis enregistrez à nouveau le contrôle.",
+        "en": "Correct the actual problems and save the check again."
+      },
+      {
+        "fr": "Quand le voyage est conforme et prêt, cliquez sur **Autoriser et démarrer**.",
+        "en": "When the trip is compliant and ready, click **Authorize and start**."
+      },
+      {
+        "fr": "Vérifiez le statut Démarré dans **Voyages**.",
+        "en": "Check Started status in **Trips**."
+      }
+    ],
+    "result": {
+      "fr": "Le contrôle est tracé ; le départ n’est lancé qu’après autorisation. Le serveur peut maintenir un blocage pour un document expiré.",
+      "en": "The check is logged; departure starts only after authorization. The server can retain a block for an expired document."
+    },
+    "trouble": {
+      "fr": "Ne cochez pas conforme pour contourner un document absent ou expiré. Mettez le registre à jour et refaites le contrôle après résolution physique du problème.",
+      "en": "Do not mark an absent or expired document compliant to bypass it. Update the registry and repeat checks after physically resolving the issue."
+    },
+    "covers": [
+      "trips:control",
+      "bk-voyages:start"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-BAG",
+    "title": {
+      "fr": "Enregistrer et encaisser un bagage",
+      "en": "Register and collect payment for baggage"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Identifier un bagage, son voyageur et son voyage avant chargement.",
+      "en": "Identify baggage, passenger and trip before loading."
+    },
+    "before": {
+      "fr": "Le voyage existe, le type de bagage est configuré et votre caisse est ouverte. Vous pouvez créer les bagages.",
+      "en": "The trip exists, a baggage type is configured and your cash desk is open. You can create baggage."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Bagages › Bagages**.",
+        "en": "Open **Baggage › Baggage**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau bagage**.",
+        "en": "Click **New baggage**."
+      },
+      {
+        "fr": "Choisissez **Voyage**.",
+        "en": "Choose **Trip**."
+      },
+      {
+        "fr": "Choisissez **Billet du voyageur**, ou **Sans billet** si la règle le permet.",
+        "en": "Choose **Passenger ticket**, or **Without ticket** if permitted."
+      },
+      {
+        "fr": "Sans billet, renseignez **Voyageur** et **Téléphone**.",
+        "en": "Without a ticket, enter **Passenger** and **Phone**."
+      },
+      {
+        "fr": "Choisissez **Type**, puis saisissez **Nombre**, **Poids (kg)** et **Valeur déclarée**.",
+        "en": "Choose **Type**, then enter **Count**, **Weight (kg)** and **Declared value**."
+      },
+      {
+        "fr": "Décrivez le bagage dans **Description** ; exemple : sac bleu fermé, 1 pièce.",
+        "en": "Describe it in **Description**; example: sealed blue bag, 1 piece."
+      },
+      {
+        "fr": "Vérifiez **Montant**, **Mode de paiement** et **Caisse**.",
+        "en": "Check **Amount**, **Payment method** and **Cash desk**."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer & encaisser**.",
+        "en": "Click **Save & collect**."
+      },
+      {
+        "fr": "Retrouvez le numéro du bagage et ouvrez **Imprimer l’étiquette**.",
+        "en": "Find the baggage number and open **Print label**."
+      },
+      {
+        "fr": "Après chargement physique, ouvrez **Actions › Charger**.",
+        "en": "After physically loading it, use **Actions › Load**."
+      }
+    ],
+    "result": {
+      "fr": "Le bagage est enregistré puis Chargé sur son voyage. Son encaissement doit apparaître dans la session correspondante.",
+      "en": "The baggage is recorded and then Loaded on its trip. Its receipt should appear in the corresponding cash session."
+    },
+    "trouble": {
+      "fr": "Sans billet, les coordonnées du propriétaire restent nécessaires. Si l’encaissement renvoie une erreur, recherchez d’abord le numéro et la recette avant de recommencer.",
+      "en": "Owner details remain required without a ticket. If collection returns an error, search for the number and receipt before repeating it."
+    },
+    "covers": [
+      "bk-bagages:create",
+      "bk-bagages:load",
+      "bk-bagages:label"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-BAG-WITHDRAW",
+    "title": {
+      "fr": "Remettre un bagage à son propriétaire",
+      "en": "Release arrived baggage to its owner"
+    },
+    "role": {
+      "fr": "Agent de retrait",
+      "en": "Baggage collection clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Tracer la remise du bagage arrivé à la personne contrôlée.",
+      "en": "Record release of arrived baggage to the verified person."
+    },
+    "before": {
+      "fr": "Le voyage et le bagage sont Arrivés. Vous pouvez remettre le bagage et y accéder dans votre périmètre. Contrôlez l’identité du bénéficiaire.",
+      "en": "The trip and baggage are Arrived. You can release the baggage and access it within your scope. Check the recipient’s identity."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Bagages › Retrait des bagages**.",
+        "en": "Open **Baggage › Baggage collection**."
+      },
+      {
+        "fr": "Dans **Rechercher**, saisissez numéro de bagage ou de billet.",
+        "en": "In **Search**, enter the baggage or ticket number."
+      },
+      {
+        "fr": "Appuyez sur **Entrée**.",
+        "en": "Press **Enter**."
+      },
+      {
+        "fr": "Comparez numéro, propriétaire, voyage et nombre de pièces.",
+        "en": "Compare number, owner, trip and piece count."
+      },
+      {
+        "fr": "Saisissez **N° pièce de la personne** d’après la pièce contrôlée.",
+        "en": "Enter **Person’s ID no.** from the checked document."
+      },
+      {
+        "fr": "Cliquez sur **Remettre**.",
+        "en": "Click **Release**."
+      },
+      {
+        "fr": "Vérifiez le statut Retiré avant de remettre physiquement les pièces.",
+        "en": "Check Collected status before handing over the items."
+      }
+    ],
+    "result": {
+      "fr": "La remise et l’identité saisie sont enregistrées pour ce bagage.",
+      "en": "Release and the entered identity reference are recorded for this baggage."
+    },
+    "trouble": {
+      "fr": "Limite connue : un agent limité à la destination peut ne pas voir un bagage appartenant à l’agence d’origine. Faites traiter le retrait par un responsable déjà habilité ; ne recréez pas le bagage et n’élargissez pas arbitrairement les droits.",
+      "en": "Known limitation: a destination-only clerk may not see baggage owned by the origin branch. Ask an already authorized manager to handle release; do not recreate the baggage or arbitrarily widen permissions."
+    },
+    "covers": [
+      "courier:bag_lookup",
+      "bk-bagages:withdraw"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-PARCEL",
+    "title": {
+      "fr": "Enregistrer un colis à expédier",
+      "en": "Register a parcel for dispatch"
+    },
+    "role": {
+      "fr": "Agent colis",
+      "en": "Parcel clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Créer l’envoi avec expéditeur, destinataire, pièces et paiement.",
+      "en": "Create the shipment with sender, recipient, pieces and payment."
+    },
+    "before": {
+      "fr": "Trajet, destination et type existent. Les identités ont été contrôlées. Votre compte peut créer des colis et utiliser la caisse ouverte.",
+      "en": "Route, destination and parcel type exist. Identities have been checked. Your account can create parcels and use the open cash desk."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Colisage › Colis**.",
+        "en": "Open **Parcels › Parcels**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau colis**.",
+        "en": "Click **New parcel**."
+      },
+      {
+        "fr": "Choisissez **Trajet** et **Destination**.",
+        "en": "Choose **Route** and **Destination**."
+      },
+      {
+        "fr": "Saisissez **Téléphone expéditeur** et **Expéditeur**.",
+        "en": "Enter **Sender phone** and **Sender**."
+      },
+      {
+        "fr": "Renseignez type et numéro de pièce de l’expéditeur si votre procédure l’exige.",
+        "en": "Enter the sender’s ID type and number when required by your procedure."
+      },
+      {
+        "fr": "Saisissez **Téléphone destinataire** et **Destinataire**.",
+        "en": "Enter **Recipient phone** and **Recipient**."
+      },
+      {
+        "fr": "Renseignez **CNI du destinataire** si connue et vérifiée.",
+        "en": "Enter **Recipient ID** when known and verified."
+      },
+      {
+        "fr": "Choisissez **Type** et **Nature**, puis saisissez **Nombre**, **Valeur déclarée**, **Poids** et **Unité**.",
+        "en": "Choose **Type** and **Nature**, then enter **Count**, **Declared value**, **Weight** and **Unit**."
+      },
+      {
+        "fr": "Saisissez **Description** et **Contenu** ; exemple : 3 cartons de filtres.",
+        "en": "Enter **Description** and **Contents**; example: 3 boxes of filters."
+      },
+      {
+        "fr": "Vérifiez **Montant** et choisissez **Mode de paiement**, notamment paiement immédiat ou à l’arrivée selon le choix réel.",
+        "en": "Check **Amount** and choose **Payment method**, including immediate or on-arrival payment as actually agreed."
+      },
+      {
+        "fr": "Choisissez **Caisse** et cliquez sur **Enregistrer & encaisser**.",
+        "en": "Choose **Cash desk** and click **Save & collect**."
+      },
+      {
+        "fr": "Retrouvez le numéro et ouvrez **Imprimer le reçu**.",
+        "en": "Find the number and open **Print receipt**."
+      }
+    ],
+    "result": {
+      "fr": "Le colis est Enregistré. Il faut encore l’expédier sur un voyage ; paiement à l’arrivée ne signifie pas paiement déjà encaissé.",
+      "en": "The parcel is Registered. It still needs dispatch on a trip; on-arrival payment does not mean it has already been collected."
+    },
+    "trouble": {
+      "fr": "Une caisse fermée bloque l’encaissement immédiat. Si le montant semble erroné, vérifiez type, poids, unité et destination avant d’enregistrer, sans créer un envoi supplémentaire.",
+      "en": "A closed cash desk blocks immediate collection. If the amount seems wrong, check type, weight, unit and destination before saving, without creating another shipment."
+    },
+    "covers": [
+      "bk-colis:create",
+      "bk-colis:receipt"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-SHIP",
+    "title": {
+      "fr": "Charger des colis sur un départ",
+      "en": "Load parcels onto a departure"
+    },
+    "role": {
+      "fr": "Agent colis",
+      "en": "Parcel clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Associer les colis physiquement chargés au bon voyage avant son départ.",
+      "en": "Link physically loaded parcels to the correct trip before departure."
+    },
+    "before": {
+      "fr": "Les colis sont Enregistrés. Le voyage est en attente et dessert leurs destinations. Vous pouvez expédier les colis.",
+      "en": "Parcels are Registered. The trip is waiting and serves their destinations. You can dispatch parcels."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Colisage › Expédition**.",
+        "en": "Open **Parcels › Dispatch**."
+      },
+      {
+        "fr": "Dans **Voyage**, choisissez le départ et vérifiez son numéro.",
+        "en": "In **Trip**, choose the departure and check its number."
+      },
+      {
+        "fr": "Dans **À expédier**, comparez les références aux colis présents.",
+        "en": "In **To dispatch**, compare references with the physical parcels."
+      },
+      {
+        "fr": "Cochez uniquement les colis réellement chargés.",
+        "en": "Select only the parcels actually loaded."
+      },
+      {
+        "fr": "Cliquez sur **Charger la sélection**.",
+        "en": "Click **Load selection**."
+      },
+      {
+        "fr": "Vérifiez leur présence dans **Chargés sur** le numéro de voyage choisi.",
+        "en": "Check that they appear in **Loaded on** the selected trip number."
+      }
+    ],
+    "result": {
+      "fr": "Les colis sont associés au voyage ; ils ne sont pas encore réceptionnés à destination.",
+      "en": "Parcels are linked to the trip; they are not yet received at destination."
+    },
+    "trouble": {
+      "fr": "Mauvais chargement avant départ : cochez le colis dans Chargés sur puis **Décharger**. Aucun voyage : vérifiez qu’un départ non démarré existe.",
+      "en": "Wrong loading before departure: select the parcel in Loaded on and use **Unload**. No trip: check that a departure has not yet started."
+    },
+    "covers": [
+      "courier:ship"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-RECEIVE",
+    "title": {
+      "fr": "Réceptionner les colis arrivés",
+      "en": "Receive arrived parcels"
+    },
+    "role": {
+      "fr": "Agent colis",
+      "en": "Parcel clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer le comptage réel à destination, y compris les pertes et dommages.",
+      "en": "Record the actual destination count, including loss and damage."
+    },
+    "before": {
+      "fr": "Le voyage est terminé. Vous pouvez réceptionner dans la bonne agence. Comparez les colis aux documents de transport.",
+      "en": "The trip is finished. You can receive in the correct branch. Compare parcels with transport records."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Colisage › Réception**.",
+        "en": "Open **Parcels › Reception**."
+      },
+      {
+        "fr": "Recherchez le numéro de voyage ou de colis.",
+        "en": "Search for the trip or parcel number."
+      },
+      {
+        "fr": "Sur la ligne du colis, saisissez **Reçus** selon le comptage réel.",
+        "en": "Enter the actual **Received** count on the parcel row."
+      },
+      {
+        "fr": "Saisissez **Perdus** et **Endom.** selon le constat ; zéro si aucun incident.",
+        "en": "Enter **Lost** and **Damaged** from the inspection; zero if none."
+      },
+      {
+        "fr": "Cliquez sur **Réceptionner** sur cette ligne.",
+        "en": "Click **Receive** on that row."
+      },
+      {
+        "fr": "Recherchez ensuite le colis dans **Livraison** pour contrôler sa disponibilité.",
+        "en": "Then find the parcel in **Delivery** to check availability."
+      }
+    ],
+    "result": {
+      "fr": "La réception conserve les pièces reçues et incidents ; le colis devient disponible pour remise selon son état.",
+      "en": "Reception records received pieces and incidents; the parcel becomes available for release according to its state."
+    },
+    "trouble": {
+      "fr": "Rien à réceptionner : vérifiez l’arrivée du voyage et l’agence. Ne marquez pas reçues des pièces physiquement absentes pour débloquer la livraison.",
+      "en": "Nothing to receive: check trip arrival and branch. Do not mark physically missing pieces received to unlock delivery."
+    },
+    "covers": [
+      "courier:receive"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-DELIVER",
+    "title": {
+      "fr": "Remettre tout ou partie d’un colis au destinataire",
+      "en": "Release all or part of a parcel to its recipient"
+    },
+    "role": {
+      "fr": "Agent colis",
+      "en": "Parcel clerk"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Tracer une remise réelle, sa quantité et l’éventuel encaissement à l’arrivée.",
+      "en": "Record actual release, its quantity and any on-arrival payment."
+    },
+    "before": {
+      "fr": "Le colis est Réceptionné. Les retraits partiels sont activés si vous remettez moins que le solde. Une caisse de destination ouverte est nécessaire pour encaisser.",
+      "en": "The parcel is Received. Partial release is enabled if less than the remaining count is handed over. An open destination cash desk is required for collection."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Colisage › Livraison**.",
+        "en": "Open **Parcels › Delivery**."
+      },
+      {
+        "fr": "Recherchez le numéro, le nom ou le téléphone du destinataire.",
+        "en": "Search for recipient number, name or phone."
+      },
+      {
+        "fr": "Vérifiez les compteurs de pièces remises et reçues.",
+        "en": "Check handed-over and received piece counts."
+      },
+      {
+        "fr": "Dans **Retiré par**, saisissez le nom du réceptionnaire contrôlé.",
+        "en": "In **Collected by**, enter the verified recipient name."
+      },
+      {
+        "fr": "Dans **N° pièce**, saisissez sa pièce d’identité.",
+        "en": "In **ID no.**, enter the identity-document reference."
+      },
+      {
+        "fr": "Dans **Quantité à remettre (vide = solde)**, saisissez 1 pour une pièce, ou laissez vide pour tout le solde.",
+        "en": "In **Quantity to hand over (blank = balance)**, enter 1 for one piece, or leave blank for the full balance."
+      },
+      {
+        "fr": "Vérifiez le montant restant à encaisser si le paiement est À l’arrivée.",
+        "en": "Check the remaining amount to collect when payment is On arrival."
+      },
+      {
+        "fr": "Choisissez la **Caisse** ouverte.",
+        "en": "Choose the open **Cash desk**."
+      },
+      {
+        "fr": "Cliquez sur **Remettre le colis** une seule fois.",
+        "en": "Click **Hand over parcel** once."
+      },
+      {
+        "fr": "Contrôlez la nouvelle remise et le compteur mis à jour.",
+        "en": "Check the new handover record and updated counter."
+      }
+    ],
+    "result": {
+      "fr": "Chaque remise a une trace distincte. Le colis n’est Livré entièrement que lorsque toutes les pièces reçues ont été remises. Dans le parcours testé, le port est encaissé au premier retrait.",
+      "en": "Each handover has a separate record. The parcel becomes fully Delivered only after all received pieces are handed over. In the tested flow, freight is collected on the first handover."
+    },
+    "trouble": {
+      "fr": "Quantité excessive : vérifiez le solde. Retrait partiel refusé : faites vérifier l’option de retrait. Caisse fermée : ouvrez la session autorisée avant de reprendre. Ne répétez pas le premier encaissement lors du deuxième retrait.",
+      "en": "Excess quantity: check the balance. Partial release refused: check the partial-release setting. Closed cash desk: open the authorized session before continuing. Do not repeat the first collection on a second handover."
+    },
+    "covers": [
+      "courier:deliver"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-CLOSE",
+    "title": {
+      "fr": "Compter les espèces et fermer sa session",
+      "en": "Count cash and close your session"
+    },
+    "role": {
+      "fr": "Guichetier",
+      "en": "Counter clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Enregistrer le comptage physique, l’écart et le versement choisi.",
+      "en": "Record the physical count, discrepancy and selected transfer."
+    },
+    "before": {
+      "fr": "Les encaissements de la session sont terminés. Vous avez les espèces et justificatifs. La caisse de destination est connue si un versement est prévu.",
+      "en": "Collections for the session are finished. You have cash and evidence. Know the destination account if a transfer is required."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Trésorerie › Ma caisse**.",
+        "en": "Open **Treasury › My cash desk**."
+      },
+      {
+        "fr": "Vérifiez le numéro de session et le **Solde théorique**.",
+        "en": "Check the session number and **Theoretical balance**."
+      },
+      {
+        "fr": "Dans **Billetage**, saisissez le nombre physique de chaque coupure ; exemple : 2 billets de 10000, pas 20000 dans la quantité.",
+        "en": "In **Cash count**, enter the physical count for each denomination; example: 2 notes of 10000, not 20000 in the quantity field."
+      },
+      {
+        "fr": "Saisissez les autres valeurs sous forme de montant si le champ l’indique.",
+        "en": "Enter other values as amounts when the field specifies it."
+      },
+      {
+        "fr": "Contrôlez **Compté** et **Écart**.",
+        "en": "Check **Counted** and **Difference**."
+      },
+      {
+        "fr": "Choisissez **Verser le compté vers**, ou **Garder en caisse** selon la remise réelle.",
+        "en": "Choose **Transfer counted amount to**, or **Keep in cash desk**, according to the actual handover."
+      },
+      {
+        "fr": "Saisissez **Observation** pour expliquer toute différence.",
+        "en": "Enter an **Observation** explaining any discrepancy."
+      },
+      {
+        "fr": "Cliquez sur **Fermer la session**.",
+        "en": "Click **Close session**."
+      },
+      {
+        "fr": "Vérifiez le numéro dans la confirmation et cliquez sur **Fermer**.",
+        "en": "Check the number in the confirmation and click **Close**."
+      },
+      {
+        "fr": "Vérifiez l’état Fermée et le comptage enregistré.",
+        "en": "Check Closed state and the saved count."
+      }
+    ],
+    "result": {
+      "fr": "La session est fermée. Le versement et l’écart sont traités selon le choix et le paramétrage. La clôture du journal par un responsable reste distincte.",
+      "en": "The session is closed. Transfer and discrepancy are processed according to selection and settings. A manager’s journal settlement is a separate step."
+    },
+    "trouble": {
+      "fr": "Un écart doit être expliqué, pas supprimé en changeant artificiellement le nombre de billets. Après un résultat incertain, consultez le journal et les mouvements avant de fermer à nouveau.",
+      "en": "Explain a discrepancy rather than changing denomination counts artificially. After an uncertain response, review the journal and movements before closing again."
+    },
+    "covers": [
+      "treasury:till:close"
+    ],
+    "fields": []
+  }
+]
