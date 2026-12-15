@@ -284,7 +284,7 @@ def remove_items(company, ids, kind, key):
     if kind == "VARIABLE":
         assert_open(company, key)
     return PayItemAssignment.objects.filter(company=company, pk__in=ids, kind=kind,
-        period=key if kind == "VARIABLE" else "").delete()[0]
+        period=key if kind == "VARIABLE" else "").soft_delete()
 
 
 # ─── Paiements ──────────────────────────────────────────────────────────────

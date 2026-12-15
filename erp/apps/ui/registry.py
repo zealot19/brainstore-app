@@ -112,6 +112,8 @@ ENTRIES = [
     Entry("conf-modeles", "conf", "Modèles de documents", "conf-modeles-list",
           "Les gabarits d'impression de chaque module : en-têtes, pieds de page, tickets, bulletins, factures.",
           "ADMIN.modeles.read"),
+    Entry("sec-corbeille", "secu", "Corbeille", "core:recycle_bin",
+          "Examiner et restaurer les fiches supprimées.", "ADMIN.corbeille.read"),
     Entry("sec-profils", "secu", "Profils", "sec-profils-list",
           "Les rôles. Chaque profil ouvre des modules, des fonctions dans ces modules, puis des privilèges sur chaque fonction.",
           "ADMIN.profils.read"),
@@ -421,7 +423,7 @@ for _i,_title in [('bk-denominations','Coupures monétaires'),('bk-value-types',
     ENTRIES.append(Entry(_i,'tres',_title,_i+'-list','Configuration de trésorerie.',T+'tresoreries.read'))
 
 MENU_MODULE = {m["id"]: m["module"] for m in MENUS}
-URL_ALIASES = {"hr:dossier": "hr:dossier_pick"}  # pages qui appartiennent à une entrée de menu sans en être l'URL
+URL_ALIASES = {"core:recycle_preview": "core:recycle_bin", "core:recycle_restore": "core:recycle_bin", "hr:dossier": "hr:dossier_pick"}  # pages qui appartiennent à une entrée de menu sans en être l'URL
 ENTRIES.append(Entry('conf-html-layouts','conf','Mise en page HTML','documents:html_layouts','Choisir les propriétés et la mise en page de chaque document.','ADMIN.modeles.read'))
 BY_ID = {e.id: e for e in ENTRIES}
 

@@ -1,0 +1,9 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">Corbeille · {{ item.title }}</div><h1 class="h1">{{ record }}</h1><p class="sub">Vérifiez la fiche et indiquez le motif de récupération.</p></div><a class="btn btn-s" href="{% url 'core:recycle_bin' %}?type={{ item.key }}">Retour à la corbeille</a></header>
+<section class="group"><div class="list"><div class="row"><b>Identifiant</b><span>{{ record.pk }}</span></div><div class="row"><b>Suppression</b><span>{{ record.deleted_at|default:"Date non disponible" }}</span></div>{% if record.status %}<div class="row"><b>Statut conservé</b><span>{{ record.get_status_display }}</span></div>{% endif %}</div>
+<p>La restauration conserve les données restantes. Elle ne relance aucun paiement, livraison ou calcul de paie. Les comptes et profils sont restaurés inactifs ; vérifiez leurs droits avant de les réactiver.</p>
+{% if error %}<p class="banner" role="alert">{{ error }}</p>{% endif %}
+{% if blocked %}<p class="banner" role="status">{{ blocked }}</p>{% else %}<form method="post" action="{% url 'core:recycle_restore' item.key record.pk %}">{% csrf_token %}<input type="hidden" name="_version" value="{{ revision }}"><div class="row"><label for="reason">Motif de restauration</label><textarea id="reason" name="reason" required maxlength="500" rows="2">{{ reason }}</textarea></div><button class="btn btn-p" type="submit">Restaurer</button></form>{% endif %}
+</section>
+{% endblock %}

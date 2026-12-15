@@ -13,7 +13,7 @@
     {% if can_attach %}<form method="post" action="{% url 'ui:attach' obj|attach_type obj.pk %}" enctype="multipart/form-data" data-ajax style="margin-top:8px">{% csrf_token %}<label class="btn btn-s btn-sm" style="cursor:pointer">{% ic "clip" %}Joindre un document<input type="file" name="file" hidden data-autosubmit></label></form>{% endif %}
   </div>
 </div></div>
-<div class="sh-f"><button class="btn btn-l" {% if not can_delete %}disabled title="{{ delete_reason }}"{% endif %} data-post="{% url screen.id|add:'-delete' obj.pk %}" data-confirm="Supprimer « {{ obj }} » ?" data-text="Cette action est définitive." data-ok="Supprimer">{% ic "trash" %}Supprimer</button><div class="sp"></div>
+<div class="sh-f"><button class="btn btn-l" {% if not can_delete %}disabled title="{{ delete_reason }}"{% endif %} data-post="{% url screen.id|add:'-delete' obj.pk %}" data-confirm="Supprimer « {{ obj }} » ?" data-text="{{ screen.deletion_notice }}" data-ok="Supprimer">{% ic "trash" %}Supprimer</button><div class="sp"></div>
   {% for t in transitions %}<button class="btn {% if t.primary %}btn-p{% else %}btn-o{% endif %}" data-post="{{ t.post }}"{% if t.confirm %} data-confirm="{{ t.confirm }}"{% endif %}{% if t.text %} data-text="{{ t.text }}"{% endif %}{% if t.ask %} data-ask="{{ t.ask }}"{% endif %} data-ok="{{ t.ok }}">{% ic t.icon %}{{ t.label }}</button>{% endfor %}
   {% if can_edit %}<button class="btn {% if transitions %}btn-s{% else %}btn-p{% endif %}" data-sheet="{% url screen.id|add:'-edit' obj.pk %}">{% ic "edit" %}Modifier</button>{% endif %}</div>
 </div>

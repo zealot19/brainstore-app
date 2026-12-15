@@ -5,6 +5,16 @@ Affichés tels quels à l'utilisateur ; traduisibles via gettext.
 from django.utils.translation import gettext_lazy as _
 
 MESSAGES = {
+    "RECYCLE_DEPENDENCY": _("Restaurez d'abord la fiche liée : {name}."),
+    "RECYCLE_MODULE": _("Restaurez ce module depuis la gestion des modules et de ses licences."),
+    "RECYCLE_LEGACY_USER": _("L'identité de cet ancien compte a été effacée. Récupérez-la depuis une sauvegarde vérifiée."),
+    "RECYCLE_CONFLICT": _("Une référence unique est déjà utilisée. La fiche reste dans la corbeille."),
+    "RECYCLE_FINANCIAL": _("Cette opération exige une vérification métier avant récupération. Contactez votre responsable."),
+    "RECYCLE_INVALID": _("Restauration impossible : {detail}"),
+    "RECYCLE_REASON": _("Saisissez un motif de restauration (1 à 500 caractères)."),
+    "RECYCLE_CHANGED": _("Cette fiche a changé. Rechargez la page avant de réessayer."),
+    "RECYCLE_AUDIT": _("L'enregistrement de l'audit a échoué. Aucune restauration effectuée."),
+
     'PAY_REQUEST_REUSED': "Cette demande a déjà été utilisée avec d'autres informations. Vérifiez les règlements avant de réessayer.",
     "REQUIRED": _("Ce champ est requis"),
     "CODE_EXISTS": _("Ce code existe déjà"),

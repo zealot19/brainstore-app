@@ -182,11 +182,11 @@ def delete_user(user):
     if not ok:
         raise BusinessError("NOT_DELETABLE")
     _ensure_superuser_remains(user)
-    user.username = f"{user.username}~{str(user.pk)[:8]}"[:30]
-    user.work_email = f"deleted+{user.pk}@invalid"
-    user.is_deleted = True
     user.status = User.INACTIVE
-    user.save(update_fields=["username", "work_email", "is_deleted", "status"])
+    user.soft_delete()
+    sessions.end_user_sessions(user, "ACCOUNT_DISABLED")
+    from django.utils import timezone
+    user.reset_tokens.filter(used_at__isnull=True).update(used_at=timezone.now())
     emit("ADMIN", "utilisateurs", "delete", obj=user, label=f"Compte supprimé · {user.full_name}")
 
 

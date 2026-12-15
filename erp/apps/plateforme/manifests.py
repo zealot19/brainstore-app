@@ -29,6 +29,7 @@ ADMIN = {
         _f("devises", "Devises", GEN, "Configuration"),
         _f("agences", "Agences", GEN, "Configuration"),
         _f("modeles", "Modèles de documents", GEN + [("edit_file", "Éditer le fichier", False)], "Configuration"),
+        _f("corbeille", "Corbeille", [("read", "Consulter", True), ("restore", "Restaurer", False)], "Sécurité"),
         _f("profils", "Profils", GEN + [("edit_privileges", "Éditer les privilèges", False)], "Sécurité"),
         _f("utilisateurs", "Utilisateurs", GEN + [("reset_password", "Réinitialiser le mot de passe", False),
                                                   ("lock_unlock", "Verrouiller / déverrouiller", False)], "Sécurité"),

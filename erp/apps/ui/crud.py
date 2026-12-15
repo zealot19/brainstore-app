@@ -282,7 +282,7 @@ class CrudScreen:
         if self.has(request, ".delete"):
             items.append({"label": "Supprimer" if ok else (reason or "Suppression non autorisée"), "icon": "trash",
                           "disabled": not ok, "post": self.url("delete", obj),
-                          "confirm": f"Supprimer « {self.label(obj)} » ?", "text": "Cette action est définitive.",
+                          "confirm": f"Supprimer « {self.label(obj)} » ?", "text": self.deletion_notice,
                           "ok": "Supprimer"})
         return items
 
@@ -316,11 +316,17 @@ class CrudScreen:
             out.append(self.action_item(a, None))
         return out
 
+    @property
+    def deletion_notice(self):
+        if hasattr(self.model, "soft_delete"):
+            return "La fiche sera placée dans la corbeille. Sa restauration dépend des droits et des contrôles métier."
+        return "Cette action est définitive."
+
     def bulk_actions(self, request):
         acts = [{"id": t.id, "label": t.label, "confirm": t.confirm} for t in self.transitions
                 if t.bulk and not t.ask and self.has(request, t.priv)]
         if self.has(request, ".delete"):
-            acts.append({"id": "__del", "label": "Supprimer", "confirm": "Cette action est définitive."})
+            acts.append({"id": "__del", "label": "Supprimer", "confirm": self.deletion_notice})
         return acts
 
     # ─── Vues ─────────────────────────────────────────────────────────────

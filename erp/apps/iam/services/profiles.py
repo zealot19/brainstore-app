@@ -45,14 +45,12 @@ def deletable(p):
     return True, ""
 
 
+@transaction.atomic
 def delete_profile(p):
     n = p.users.count()
     if n:
         raise BusinessError("PROFILE_IN_USE", n=n)
     emit("ADMIN", "profils", "delete", obj=p, label=f"Profil supprimé · {p.name}")
-    p.module_grants.all().delete()
-    p.function_grants.all().delete()
-    p.privilege_grants.all().delete()
     p.soft_delete()
 
 
