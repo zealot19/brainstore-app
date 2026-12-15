@@ -62,7 +62,9 @@ def main():
         verified_local_links=link_count,role_sources=dict(overrides),database_access='Blocked by extractor',errors=errors)
     (ROOT/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))
-    raise SystemExit(bool(errors))
+    if errors:
+        raise SystemExit(1)
+    return result
 
 
 if __name__=='__main__':main()
