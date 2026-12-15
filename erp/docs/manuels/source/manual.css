@@ -61,3 +61,19 @@ thead th { background: var(--soft); font-weight: 700; }
 
 /* Encadré « Votre rôle » en tête de partie */
 .role { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0 18px; background: var(--soft); }
+
+/* Edition 2: a new job starts on a fresh page; long entry tables may continue. */
+.tasks-edition { font-size: 10.5pt; line-height: 1.36; }
+.tasks-edition .task-page { break-before: page; }
+.tasks-edition .task-page h2 { margin-top: 0; font-size: 16pt; }
+.tasks-edition .task-page h1.part { break-before: auto; page-break-before: auto; font-size: 17pt; margin-bottom: 12px; }
+.tasks-edition .blk { padding: 6px 9px; margin: 6px 0; }
+.tasks-edition ol > li { margin: 3px 0; }
+.tasks-edition table { break-inside: auto; page-break-inside: auto; font-size: 9.5pt; }
+.tasks-edition tr { break-inside: avoid; page-break-inside: avoid; }
+.tasks-edition th,.tasks-edition td { padding: 5px 7px; }
+.tasks-edition thead { display: table-header-group; }
+.task-illustration { break-before: page; }
+.annotated { position: relative; width: 100%; line-height: 0; }
+.annotated img { display: block; max-height: none; width: 100%; border: 0; border-radius: 0; }
+.target-box { position: absolute; border: 2px solid #d00000; }

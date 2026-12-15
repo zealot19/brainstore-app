@@ -8,7 +8,7 @@ Usage :
 Chaque fichier `<lang>/<nn>-<nom>.md` commence par un bloc d'en-tête :
 
     ---
-    titre: G-Booking · Transport
+    titre: Transvia · Transport
     sous-titre: Manuel utilisateur
     roles: Guichetier, Agent colis, ...
     version: 1.0
@@ -83,10 +83,17 @@ def render(lang, path):
         cls = ' class="part"' if level == 1 else ""
         return f'<h{level} id="{a}"{cls}>{title}</h{level}>'
     html = re.sub(r"<h([1-3])>(.*?)</h\1>", anchor, html)
+    task_pages = meta.get("task_pages") == "true"
+    if task_pages:
+        html = re.sub(r'(<h2 id="[^"]+">.*?)(?=<h[12] |\Z)',
+                      r'<section class="task-page">\1</section>', html, flags=re.S)
+        # A frequency heading belongs with its first task, not on an empty page.
+        html = re.sub(r'(<h1[^>]*>[^<]*</h1>)\s*<section class="task-page">',
+                      r'<section class="task-page">\1', html, flags=re.S)
     toc_html = "".join(f'<li class="l{lv}"><a href="#{a}">{t}</a></li>' for lv, a, t in toc)
     css = (HERE / "manual.css").read_text(encoding="utf-8")
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
-<title>{meta.get('titre', '')} — {meta.get('sous-titre', '')}</title><style>{css}</style></head><body>
+<title>{meta.get('titre', '')} — {meta.get('sous-titre', '')}</title><style>{css}</style></head><body class="{'tasks-edition' if task_pages else ''}">
 <section class="cover">
   <div class="brand"><img src="img/brand.png" alt=""><span>BrainStore ERP</span></div>
   <div class="cover-mid">

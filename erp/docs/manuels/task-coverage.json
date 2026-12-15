@@ -1,0 +1,5886 @@
+[
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-01",
+    "title": {
+      "fr": "Se connecter pour commencer son travail",
+      "en": "Sign in to start work"
+    },
+    "covers": [
+      "iam:login"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-02",
+    "title": {
+      "fr": "Récupérer un mot de passe oublié",
+      "en": "Recover a forgotten password"
+    },
+    "covers": [
+      "iam:reset_request",
+      "iam:reset_confirm"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-03",
+    "title": {
+      "fr": "Changer son mot de passe",
+      "en": "Change your password"
+    },
+    "covers": [
+      "iam:password_change"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-04",
+    "title": {
+      "fr": "Trouver le travail à réaliser dans le bon module",
+      "en": "Find your job in the correct module"
+    },
+    "covers": [
+      "ui:module_switch",
+      "ui:search"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-05",
+    "title": {
+      "fr": "Retrouver une fiche dans une liste",
+      "en": "Find a record in a list"
+    },
+    "covers": [
+      "ui:search_record"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-06",
+    "title": {
+      "fr": "Changer d’agence de travail",
+      "en": "Switch work branch"
+    },
+    "covers": [
+      "iam:switch_branch"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-LOCK",
+    "title": {
+      "fr": "Verrouiller puis reprendre son poste",
+      "en": "Lock and resume your workstation"
+    },
+    "covers": [
+      "iam:lock"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-LOGOUT",
+    "title": {
+      "fr": "Terminer sa journée et se déconnecter",
+      "en": "Finish work and sign out"
+    },
+    "covers": [
+      "iam:logout"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-PREFS",
+    "title": {
+      "fr": "Régler sa langue et son module de connexion",
+      "en": "Set your language and starting module"
+    },
+    "covers": [
+      "espace:profile:prefs"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-LEAVE",
+    "title": {
+      "fr": "Demander un congé et suivre la réponse",
+      "en": "Request leave and track the response"
+    },
+    "covers": [
+      "espace:my_leaves"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-PAYSLIP",
+    "title": {
+      "fr": "Consulter son bulletin et l’imprimer",
+      "en": "View and print your own payslip"
+    },
+    "covers": [
+      "espace:my_payslips"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-INTERNAL",
+    "title": {
+      "fr": "Envoyer un message interne à un collègue",
+      "en": "Send an internal message to a colleague"
+    },
+    "covers": [
+      "espace:mail_send:INTERNAL"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-EMAIL",
+    "title": {
+      "fr": "Envoyer un e-mail avec une pièce jointe",
+      "en": "Send an email with an attachment"
+    },
+    "covers": [
+      "espace:mail_send:EMAIL",
+      "perso-contacts:write"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-CALENDAR",
+    "title": {
+      "fr": "Prévoir un travail dans votre calendrier",
+      "en": "Schedule work in your calendar"
+    },
+    "covers": [
+      "perso-calendrier:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-DONE",
+    "title": {
+      "fr": "Marquer votre travail comme terminé",
+      "en": "Mark your work complete"
+    },
+    "covers": [
+      "perso-calendrier:done"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "01-prise-en-main",
+    "id": "PERS-R01",
+    "title": {
+      "fr": "Ajouter une personne à votre carnet d’adresses",
+      "en": "Add a person to your address book"
+    },
+    "covers": [
+      "perso-contacts:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-01",
+    "title": {
+      "fr": "Préparer les rôles d’une nouvelle équipe",
+      "en": "Prepare roles for a new team"
+    },
+    "covers": [
+      "sec-profils:templates"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-02",
+    "title": {
+      "fr": "Donner un droit précis à un profil",
+      "en": "Grant one specific permission to a profile"
+    },
+    "covers": [
+      "sec-profils:priv"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-03",
+    "title": {
+      "fr": "Créer le compte d’un nouvel employé et lui donner son rôle",
+      "en": "Create an employee login and assign the role"
+    },
+    "covers": [
+      "sec-utilisateurs:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-04",
+    "title": {
+      "fr": "Diagnostiquer un bouton ou une agence absents",
+      "en": "Diagnose a missing action or branch"
+    },
+    "covers": [
+      "sec-utilisateurs:droits",
+      "sec-utilisateurs:hist"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-HTML",
+    "title": {
+      "fr": "Choisir le contenu et la mise en page d’un document HTML",
+      "en": "Choose an HTML document’s content and layout"
+    },
+    "covers": [
+      "documents:html_layouts",
+      "conf-modeles:edit_file"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-COPY-one",
+    "title": {
+      "fr": "Copier une propriété de document",
+      "en": "Copy one document property"
+    },
+    "covers": [
+      "documents:copy:one"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-COPY-selected",
+    "title": {
+      "fr": "Copier plusieurs propriétés choisies",
+      "en": "Copy selected document properties"
+    },
+    "covers": [
+      "documents:copy:selected"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-COPY-all",
+    "title": {
+      "fr": "Copier toute la liste des propriétés",
+      "en": "Copy the complete property list"
+    },
+    "covers": [
+      "documents:copy:all"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-HTML-RESTORE",
+    "title": {
+      "fr": "Revenir à une version de présentation enregistrée",
+      "en": "Restore a saved layout version"
+    },
+    "covers": [
+      "conf-modeles:restore_version"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-BACKUP",
+    "title": {
+      "fr": "Créer une sauvegarde et vérifier sa fin",
+      "en": "Create a backup and verify completion"
+    },
+    "covers": [
+      "sec-sauvegardes:create",
+      "sec-sauvegardes:dl",
+      "sec-sauvegardes:jobs"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-RESTORE",
+    "title": {
+      "fr": "Restaurer une sauvegarde approuvée",
+      "en": "Restore an approved backup"
+    },
+    "covers": [
+      "sec-sauvegardes:restore"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-PRINTER",
+    "title": {
+      "fr": "Affecter une imprimante aux documents d’un poste",
+      "en": "Assign a workstation printer to document types"
+    },
+    "covers": [
+      "documents:workstation"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-CSV",
+    "title": {
+      "fr": "Importer un fichier de données avec une routine",
+      "en": "Import a data file using a routine"
+    },
+    "covers": [
+      "sec-import-export:imp",
+      "sec-import-export:tpl"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-EXPORT",
+    "title": {
+      "fr": "Exporter les données d’une routine",
+      "en": "Export a routine’s data"
+    },
+    "covers": [
+      "sec-import-export:exp"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-IMPORT-BACKUP",
+    "title": {
+      "fr": "Importer une archive de sauvegarde reçue",
+      "en": "Import a received backup archive"
+    },
+    "covers": [
+      "sec-sauvegardes:imp"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-S01",
+    "title": {
+      "fr": "Régler : Paramétrage de l'entreprise",
+      "en": "Set up: Company settings"
+    },
+    "covers": [
+      "conf-parametrage:section-1"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-S02",
+    "title": {
+      "fr": "Régler : Coordonnées",
+      "en": "Set up: Contact details"
+    },
+    "covers": [
+      "conf-parametrage:section-2"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-S03",
+    "title": {
+      "fr": "Régler : Sécurité des sessions",
+      "en": "Set up: Session security"
+    },
+    "covers": [
+      "conf-parametrage:section-3"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-S04",
+    "title": {
+      "fr": "Régler : Régionalisation",
+      "en": "Set up: Regionalisation"
+    },
+    "covers": [
+      "conf-parametrage:section-4"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-S05",
+    "title": {
+      "fr": "Régler : Serveur de réplication",
+      "en": "Set up: Replication server"
+    },
+    "covers": [
+      "conf-parametrage:section-5"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-R01",
+    "title": {
+      "fr": "Ajouter : Devises",
+      "en": "Add: Currencies"
+    },
+    "covers": [
+      "conf-devises:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-R02",
+    "title": {
+      "fr": "Ajouter : Agences",
+      "en": "Add: Branches"
+    },
+    "covers": [
+      "conf-agences:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A01",
+    "title": {
+      "fr": "Fermer l'agence : Agences",
+      "en": "Close the branch: Branches"
+    },
+    "covers": [
+      "conf-agences:close"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A02",
+    "title": {
+      "fr": "Rouvrir : Agences",
+      "en": "Reopen: Branches"
+    },
+    "covers": [
+      "conf-agences:open"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-R03",
+    "title": {
+      "fr": "Ajouter : Modèles de documents",
+      "en": "Add: Document templates"
+    },
+    "covers": [
+      "conf-modeles:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-V01",
+    "title": {
+      "fr": "Consulter : Aperçu — Modèles de documents",
+      "en": "Review: Preview — Document templates"
+    },
+    "covers": [
+      "conf-modeles:preview"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-R04",
+    "title": {
+      "fr": "Ajouter : Profils",
+      "en": "Add: Profiles"
+    },
+    "covers": [
+      "sec-profils:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A03",
+    "title": {
+      "fr": "Désactiver : Profils",
+      "en": "Deactivate: Profiles"
+    },
+    "covers": [
+      "sec-profils:off"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A04",
+    "title": {
+      "fr": "Réactiver : Profils",
+      "en": "Reactivate: Profiles"
+    },
+    "covers": [
+      "sec-profils:on"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A05",
+    "title": {
+      "fr": "Verrouiller le compte : Utilisateurs",
+      "en": "Lock the account: Users"
+    },
+    "covers": [
+      "sec-utilisateurs:lock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A06",
+    "title": {
+      "fr": "Déverrouiller : Utilisateurs",
+      "en": "Unlock: Users"
+    },
+    "covers": [
+      "sec-utilisateurs:unlock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A07",
+    "title": {
+      "fr": "Désactiver : Utilisateurs",
+      "en": "Deactivate: Users"
+    },
+    "covers": [
+      "sec-utilisateurs:off"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A08",
+    "title": {
+      "fr": "Réactiver : Utilisateurs",
+      "en": "Reactivate: Users"
+    },
+    "covers": [
+      "sec-utilisateurs:on"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A09",
+    "title": {
+      "fr": "Réinitialiser le mot de passe : Utilisateurs",
+      "en": "Reset the password: Users"
+    },
+    "covers": [
+      "sec-utilisateurs:pwd"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-R05",
+    "title": {
+      "fr": "Ajouter : Import / Export",
+      "en": "Add: Import / Export"
+    },
+    "covers": [
+      "sec-import-export:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-R06",
+    "title": {
+      "fr": "Ajouter : Serveurs",
+      "en": "Add: Servers"
+    },
+    "covers": [
+      "mail-serveurs:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A10",
+    "title": {
+      "fr": "Tester la connexion : Serveurs",
+      "en": "Test the connection: Servers"
+    },
+    "covers": [
+      "mail-serveurs:test"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-R07",
+    "title": {
+      "fr": "Ajouter : Comptes e-mail",
+      "en": "Add: E-mail accounts"
+    },
+    "covers": [
+      "mail-comptes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A11",
+    "title": {
+      "fr": "Désactiver : Comptes e-mail",
+      "en": "Deactivate: E-mail accounts"
+    },
+    "covers": [
+      "mail-comptes:off"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A12",
+    "title": {
+      "fr": "Activer : Comptes e-mail",
+      "en": "Activate: E-mail accounts"
+    },
+    "covers": [
+      "mail-comptes:on"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A13",
+    "title": {
+      "fr": "Tester le compte : Comptes e-mail",
+      "en": "Test the account: E-mail accounts"
+    },
+    "covers": [
+      "mail-comptes:test"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-R08",
+    "title": {
+      "fr": "Ajouter : Déclencheurs",
+      "en": "Add: Triggers"
+    },
+    "covers": [
+      "surv-declencheurs:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A14",
+    "title": {
+      "fr": "Désactiver : Déclencheurs",
+      "en": "Deactivate: Triggers"
+    },
+    "covers": [
+      "surv-declencheurs:off"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "02-administration",
+    "id": "PIL-A15",
+    "title": {
+      "fr": "Activer : Déclencheurs",
+      "en": "Activate: Triggers"
+    },
+    "covers": [
+      "surv-declencheurs:on"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-01",
+    "title": {
+      "fr": "Ouvrir sa session de caisse",
+      "en": "Open your cash-desk session"
+    },
+    "covers": [
+      "treasury:till:open"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-02",
+    "title": {
+      "fr": "Vendre et encaisser un billet simple",
+      "en": "Sell and collect a one-way ticket"
+    },
+    "covers": [
+      "ticketing:sale",
+      "ticketing:sell"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-03",
+    "title": {
+      "fr": "Réserver un siège sans paiement complet",
+      "en": "Reserve a seat without full payment"
+    },
+    "covers": [
+      "bk-billets:reserve"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-04",
+    "title": {
+      "fr": "Encaisser le solde d’un billet réservé",
+      "en": "Collect a reserved ticket’s balance"
+    },
+    "covers": [
+      "bk-billets:pay"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-TICKET-board",
+    "title": {
+      "fr": "Embarquer un voyageur présent",
+      "en": "Board a present passenger"
+    },
+    "covers": [
+      "bk-billets:board"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-TICKET-absent",
+    "title": {
+      "fr": "Déclarer un voyageur non-partant",
+      "en": "Mark a passenger as a no-show"
+    },
+    "covers": [
+      "bk-billets:noshow"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-CHANGE",
+    "title": {
+      "fr": "Déplacer un billet vers un autre départ",
+      "en": "Move a ticket to another departure"
+    },
+    "covers": [
+      "bk-billets:change",
+      "bk-billets:print"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-RETURN",
+    "title": {
+      "fr": "Affecter le départ d’un retour ouvert",
+      "en": "Assign an open-return departure"
+    },
+    "covers": [
+      "bk-billets:ret"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-CHECK",
+    "title": {
+      "fr": "Contrôler un véhicule avant d’autoriser le départ",
+      "en": "Check a vehicle before authorizing departure"
+    },
+    "covers": [
+      "trips:control",
+      "bk-voyages:start"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-BAG",
+    "title": {
+      "fr": "Enregistrer et encaisser un bagage",
+      "en": "Register and collect payment for baggage"
+    },
+    "covers": [
+      "bk-bagages:create",
+      "bk-bagages:load",
+      "bk-bagages:label"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-BAG-WITHDRAW",
+    "title": {
+      "fr": "Remettre un bagage à son propriétaire",
+      "en": "Release arrived baggage to its owner"
+    },
+    "covers": [
+      "courier:bag_lookup",
+      "bk-bagages:withdraw"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-PARCEL",
+    "title": {
+      "fr": "Enregistrer un colis à expédier",
+      "en": "Register a parcel for dispatch"
+    },
+    "covers": [
+      "bk-colis:create",
+      "bk-colis:receipt"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-SHIP",
+    "title": {
+      "fr": "Charger des colis sur un départ",
+      "en": "Load parcels onto a departure"
+    },
+    "covers": [
+      "courier:ship"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-RECEIVE",
+    "title": {
+      "fr": "Réceptionner les colis arrivés",
+      "en": "Receive arrived parcels"
+    },
+    "covers": [
+      "courier:receive"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-DELIVER",
+    "title": {
+      "fr": "Remettre tout ou partie d’un colis au destinataire",
+      "en": "Release all or part of a parcel to its recipient"
+    },
+    "covers": [
+      "courier:deliver"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-CLOSE",
+    "title": {
+      "fr": "Compter les espèces et fermer sa session",
+      "en": "Count cash and close your session"
+    },
+    "covers": [
+      "treasury:till:close"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-GENERATE",
+    "title": {
+      "fr": "Préparer les départs datés de la semaine",
+      "en": "Prepare the week’s dated departures"
+    },
+    "covers": [
+      "bk-planning:gen",
+      "bk-voyages:gen"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-SEATMAP",
+    "title": {
+      "fr": "Dessiner le plan de sièges d’un bus",
+      "en": "Draw a bus seating plan"
+    },
+    "covers": [
+      "bk-plans:draw"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-TRANSFER",
+    "title": {
+      "fr": "Transborder des voyageurs vers un autre voyage",
+      "en": "Transfer passengers to another trip"
+    },
+    "covers": [
+      "bk-voyages:transfer"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-LATE-late",
+    "title": {
+      "fr": "Garder le siège d’un voyageur attendu",
+      "en": "Keep the seat of an expected late passenger"
+    },
+    "covers": [
+      "bk-voyages:late"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-LATE-no_show",
+    "title": {
+      "fr": "Déclarer plusieurs voyageurs non-partants",
+      "en": "Mark several passengers as no-shows"
+    },
+    "covers": [
+      "bk-voyages:late"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-SMS",
+    "title": {
+      "fr": "Envoyer une information SMS à un voyageur ou une liste",
+      "en": "Send an SMS update to a passenger or list"
+    },
+    "covers": [
+      "bk-sms:new",
+      "bk-smslistes:send",
+      "sms:send"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-HOME-PLAN",
+    "title": {
+      "fr": "Préparer une livraison de colis à domicile",
+      "en": "Schedule a parcel home delivery"
+    },
+    "covers": [
+      "bk-domicile:schedule"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-HOME-HANDOVER",
+    "title": {
+      "fr": "Confirmer la remise à domicile",
+      "en": "Confirm a home handover"
+    },
+    "covers": [
+      "bk-domicile:deliver"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-PLAN-CASH",
+    "title": {
+      "fr": "Planifier votre prochain service de caisse",
+      "en": "Schedule your next cash shift"
+    },
+    "covers": [
+      "bk-planification-caisse:schedule"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REFUND-SEARCH",
+    "title": {
+      "fr": "Rembourser une opération à partir de sa référence",
+      "en": "Refund an operation from its reference"
+    },
+    "covers": [
+      "bk-remboursements:refund"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-voyages",
+    "title": {
+      "fr": "Contrôler les voyages de la période",
+      "en": "Review period trips"
+    },
+    "covers": [
+      "bk-stat-voyages:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-billets",
+    "title": {
+      "fr": "Contrôler les ventes de billets",
+      "en": "Review ticket sales"
+    },
+    "covers": [
+      "bk-stat-billets:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-bagages",
+    "title": {
+      "fr": "Contrôler les bagages enregistrés",
+      "en": "Review registered baggage"
+    },
+    "covers": [
+      "bk-stat-bagages:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-colis",
+    "title": {
+      "fr": "Contrôler l’activité colis",
+      "en": "Review parcel activity"
+    },
+    "covers": [
+      "bk-stat-colis:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-recettes",
+    "title": {
+      "fr": "Analyser les recettes transport",
+      "en": "Analyze transport receipts"
+    },
+    "covers": [
+      "bk-stat-recettes:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-depenses",
+    "title": {
+      "fr": "Analyser les dépenses transport",
+      "en": "Analyze transport expenses"
+    },
+    "covers": [
+      "bk-stat-depenses:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-flux",
+    "title": {
+      "fr": "Contrôler les flux transport",
+      "en": "Review transport cash flows"
+    },
+    "covers": [
+      "bk-stat-flux:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-sessions",
+    "title": {
+      "fr": "Rapprocher les journaux de vente",
+      "en": "Reconcile sales journals"
+    },
+    "covers": [
+      "bk-stat-sessions:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-recap",
+    "title": {
+      "fr": "Préparer la synthèse d’exploitation",
+      "en": "Prepare the operations summary"
+    },
+    "covers": [
+      "bk-stat-recap:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-analyse",
+    "title": {
+      "fr": "Préparer l’analyse financière transport",
+      "en": "Prepare transport financial analysis"
+    },
+    "covers": [
+      "bk-stat-analyse:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-REPORT-fiscal",
+    "title": {
+      "fr": "Préparer l’état fiscal transport",
+      "en": "Prepare the transport tax report"
+    },
+    "covers": [
+      "bk-stat-fiscal:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-S01",
+    "title": {
+      "fr": "Régler : Numérotation",
+      "en": "Set up: Numbering"
+    },
+    "covers": [
+      "bk-parametrage:section-1"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-S02",
+    "title": {
+      "fr": "Régler : Fidélité",
+      "en": "Set up: Loyalty"
+    },
+    "covers": [
+      "bk-parametrage:section-2"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-S03",
+    "title": {
+      "fr": "Régler : Archivage",
+      "en": "Set up: Archiving"
+    },
+    "covers": [
+      "bk-parametrage:section-3"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-S04",
+    "title": {
+      "fr": "Régler : Comptes comptables (Equilibra)",
+      "en": "Set up: Ledger accounts (Equilibra)"
+    },
+    "covers": [
+      "bk-parametrage:section-4"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-S05",
+    "title": {
+      "fr": "Régler : Caisse",
+      "en": "Set up: Cash desk"
+    },
+    "covers": [
+      "bk-parametrage:section-5"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-S06",
+    "title": {
+      "fr": "Régler : Vente",
+      "en": "Set up: Sale"
+    },
+    "covers": [
+      "bk-parametrage:section-6"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-S07",
+    "title": {
+      "fr": "Régler : Annulation des billets",
+      "en": "Set up: Ticket cancellation"
+    },
+    "covers": [
+      "bk-parametrage:section-7"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-S08",
+    "title": {
+      "fr": "Régler : Tarification des colis et bagages",
+      "en": "Set up: Parcel and baggage pricing"
+    },
+    "covers": [
+      "bk-parametrage:section-8"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R01",
+    "title": {
+      "fr": "Ajouter : Plans des bus",
+      "en": "Add: Bus layouts"
+    },
+    "covers": [
+      "bk-plans:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R02",
+    "title": {
+      "fr": "Ajouter : Stations",
+      "en": "Add: Stations"
+    },
+    "covers": [
+      "bk-stations:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R03",
+    "title": {
+      "fr": "Ajouter : Catégories tarifaires",
+      "en": "Add: Fare classes"
+    },
+    "covers": [
+      "bk-categories:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R04",
+    "title": {
+      "fr": "Ajouter : Natures des colis",
+      "en": "Add: Parcel types"
+    },
+    "covers": [
+      "bk-natures:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R05",
+    "title": {
+      "fr": "Ajouter : Types de colis et bagages",
+      "en": "Add: Parcel and baggage types"
+    },
+    "covers": [
+      "bk-types:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R06",
+    "title": {
+      "fr": "Ajouter : Trajets",
+      "en": "Add: Routes"
+    },
+    "covers": [
+      "bk-trajets:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R07",
+    "title": {
+      "fr": "Ajouter : Tarification",
+      "en": "Add: Pricing"
+    },
+    "covers": [
+      "bk-tarifs:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R08",
+    "title": {
+      "fr": "Ajouter : Commissions",
+      "en": "Add: Commissions"
+    },
+    "covers": [
+      "bk-commissions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R09",
+    "title": {
+      "fr": "Ajouter : Frais de route",
+      "en": "Add: Road fees"
+    },
+    "covers": [
+      "bk-frais:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R10",
+    "title": {
+      "fr": "Ajouter : Types d'opération",
+      "en": "Add: Operation types"
+    },
+    "covers": [
+      "bk-typesop:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R11",
+    "title": {
+      "fr": "Ajouter : Plages horaires",
+      "en": "Add: Plages horaires"
+    },
+    "covers": [
+      "bk-plages:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R12",
+    "title": {
+      "fr": "Ajouter : Types de voyage",
+      "en": "Add: Types de voyage"
+    },
+    "covers": [
+      "bk-typesvoyage:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R13",
+    "title": {
+      "fr": "Ajouter : Règles de fidélité",
+      "en": "Add: Règles de fidélité"
+    },
+    "covers": [
+      "bk-reglesfidelite:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R14",
+    "title": {
+      "fr": "Ajouter : Partenaires",
+      "en": "Add: Partners"
+    },
+    "covers": [
+      "bk-partenaires:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-V01",
+    "title": {
+      "fr": "Consulter : Relevé du partenaire — Partenaires",
+      "en": "Review: Partner statement — Partners"
+    },
+    "covers": [
+      "bk-partenaires:stmt"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R15",
+    "title": {
+      "fr": "Ajouter : Véhicules",
+      "en": "Add: Vehicles"
+    },
+    "covers": [
+      "bk-vehicules:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A01",
+    "title": {
+      "fr": "Mettre hors service : Véhicules",
+      "en": "Take out of service: Vehicles"
+    },
+    "covers": [
+      "bk-vehicules:out"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A02",
+    "title": {
+      "fr": "Remettre en service : Véhicules",
+      "en": "Put back into service: Vehicles"
+    },
+    "covers": [
+      "bk-vehicules:in"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R16",
+    "title": {
+      "fr": "Ajouter : Documents",
+      "en": "Add: Documents"
+    },
+    "covers": [
+      "bk-documents:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R17",
+    "title": {
+      "fr": "Ajouter : Pannes",
+      "en": "Add: Breakdowns"
+    },
+    "covers": [
+      "bk-pannes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A03",
+    "title": {
+      "fr": "Marquer traitée : Pannes",
+      "en": "Mark as handled: Breakdowns"
+    },
+    "covers": [
+      "bk-pannes:fix"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A04",
+    "title": {
+      "fr": "Invalider : Pannes",
+      "en": "Invalidate: Breakdowns"
+    },
+    "covers": [
+      "bk-pannes:reopen"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R18",
+    "title": {
+      "fr": "Ajouter : Personnels navigants",
+      "en": "Add: Crew"
+    },
+    "covers": [
+      "bk-personnels:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R19",
+    "title": {
+      "fr": "Ajouter : Planification",
+      "en": "Add: Scheduling"
+    },
+    "covers": [
+      "bk-planning:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R20",
+    "title": {
+      "fr": "Ajouter : Voyages",
+      "en": "Add: Trips"
+    },
+    "covers": [
+      "bk-voyages:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A05",
+    "title": {
+      "fr": "Mettre en attente : Voyages",
+      "en": "Put on hold: Trips"
+    },
+    "covers": [
+      "bk-voyages:ontime"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A06",
+    "title": {
+      "fr": "Mettre en retard : Voyages",
+      "en": "Mark as late: Trips"
+    },
+    "covers": [
+      "bk-voyages:delay"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A07",
+    "title": {
+      "fr": "Suspendre : Voyages",
+      "en": "Suspend: Trips"
+    },
+    "covers": [
+      "bk-voyages:suspend"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A08",
+    "title": {
+      "fr": "Terminer (arrivé) : Voyages",
+      "en": "Finish (arrived): Trips"
+    },
+    "covers": [
+      "bk-voyages:arrive"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A09",
+    "title": {
+      "fr": "Annuler : Voyages",
+      "en": "Cancel: Trips"
+    },
+    "covers": [
+      "bk-voyages:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-V02",
+    "title": {
+      "fr": "Consulter : Bilan du voyage — Voyages",
+      "en": "Review: Trip report — Trips"
+    },
+    "covers": [
+      "bk-voyages:ledger"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-V03",
+    "title": {
+      "fr": "Consulter : Manifeste passagers — Voyages",
+      "en": "Review: Passenger manifest — Trips"
+    },
+    "covers": [
+      "bk-voyages:manifest"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-V04",
+    "title": {
+      "fr": "Consulter : Plan de salle — Voyages",
+      "en": "Review: Seating plan — Trips"
+    },
+    "covers": [
+      "bk-voyages:seats"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A10",
+    "title": {
+      "fr": "Libérer les sièges non payés : Voyages",
+      "en": "Release unpaid seats: Trips"
+    },
+    "covers": [
+      "bk-voyages:release"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-V05",
+    "title": {
+      "fr": "Consulter : Voir les billets — Voyages",
+      "en": "Review: See tickets — Trips"
+    },
+    "covers": [
+      "bk-voyages:tickets"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A11",
+    "title": {
+      "fr": "Annuler le billet : Billets",
+      "en": "Annuler le billet: Tickets"
+    },
+    "covers": [
+      "bk-billets:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A12",
+    "title": {
+      "fr": "Rembourser : Billets",
+      "en": "Refund: Tickets"
+    },
+    "covers": [
+      "bk-billets:refund"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R21",
+    "title": {
+      "fr": "Ajouter : Fidélité",
+      "en": "Add: Loyalty"
+    },
+    "covers": [
+      "bk-clients:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A13",
+    "title": {
+      "fr": "Offrir le cadeau : Fidélité",
+      "en": "Offrir le cadeau: Loyalty"
+    },
+    "covers": [
+      "bk-clients:gift"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A14",
+    "title": {
+      "fr": "Réinitialiser les points : Fidélité",
+      "en": "Réinitialiser les points: Loyalty"
+    },
+    "covers": [
+      "bk-clients:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-V06",
+    "title": {
+      "fr": "Consulter : Historique des voyages — Fidélité",
+      "en": "Review: Historique des voyages — Loyalty"
+    },
+    "covers": [
+      "bk-clients:hist"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A15",
+    "title": {
+      "fr": "Marquer arrivé : Bagages",
+      "en": "Mark as arrived: Baggage"
+    },
+    "covers": [
+      "bk-bagages:arrive"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A16",
+    "title": {
+      "fr": "Annuler : Bagages",
+      "en": "Cancel: Baggage"
+    },
+    "covers": [
+      "bk-bagages:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A17",
+    "title": {
+      "fr": "Annuler : Colis",
+      "en": "Cancel: Parcels"
+    },
+    "covers": [
+      "bk-colis:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A18",
+    "title": {
+      "fr": "Déclarer perdu : Colis",
+      "en": "Déclarer perdu: Parcels"
+    },
+    "covers": [
+      "bk-colis:lost"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A19",
+    "title": {
+      "fr": "Déclarer endommagé : Colis",
+      "en": "Déclarer endommagé: Parcels"
+    },
+    "covers": [
+      "bk-colis:damaged"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-V07",
+    "title": {
+      "fr": "Consulter : Suivi du colis — Colis",
+      "en": "Review: Suivi du colis — Parcels"
+    },
+    "covers": [
+      "bk-colis:track"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A20",
+    "title": {
+      "fr": "Clôturer : Journaux de vente",
+      "en": "Close: Sales journals"
+    },
+    "covers": [
+      "bk-sessions:settle"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A21",
+    "title": {
+      "fr": "Rouvrir : Journaux de vente",
+      "en": "Reopen: Sales journals"
+    },
+    "covers": [
+      "bk-sessions:reopen"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-V08",
+    "title": {
+      "fr": "Consulter : Journal de la session — Journaux de vente",
+      "en": "Review: Session log — Sales journals"
+    },
+    "covers": [
+      "bk-sessions:journal"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R22",
+    "title": {
+      "fr": "Ajouter : Demandes d'explication",
+      "en": "Add: Explanation requests"
+    },
+    "covers": [
+      "bk-demandes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A22",
+    "title": {
+      "fr": "Répondre : Demandes d'explication",
+      "en": "Reply: Explanation requests"
+    },
+    "covers": [
+      "bk-demandes:answer"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A23",
+    "title": {
+      "fr": "Classer : Demandes d'explication",
+      "en": "File: Explanation requests"
+    },
+    "covers": [
+      "bk-demandes:file"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A24",
+    "title": {
+      "fr": "Invalider la réponse : Demandes d'explication",
+      "en": "Invalidate the answer: Explanation requests"
+    },
+    "covers": [
+      "bk-demandes:reopen"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R23",
+    "title": {
+      "fr": "Ajouter : Opérations",
+      "en": "Add: Operations"
+    },
+    "covers": [
+      "bk-operations:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A25",
+    "title": {
+      "fr": "Valider : Opérations",
+      "en": "Validate: Operations"
+    },
+    "covers": [
+      "bk-operations:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A26",
+    "title": {
+      "fr": "Invalider : Opérations",
+      "en": "Invalidate: Operations"
+    },
+    "covers": [
+      "bk-operations:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R24",
+    "title": {
+      "fr": "Ajouter : Caisses et banques",
+      "en": "Add: Cash desks and banks"
+    },
+    "covers": [
+      "bk-caisses:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R25",
+    "title": {
+      "fr": "Ajouter : Banques",
+      "en": "Add: Banks"
+    },
+    "covers": [
+      "bk-banques:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R26",
+    "title": {
+      "fr": "Ajouter : Coupures monétaires",
+      "en": "Add: Coupures monétaires"
+    },
+    "covers": [
+      "bk-denominations:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R27",
+    "title": {
+      "fr": "Ajouter : Autres valeurs",
+      "en": "Add: Other securities"
+    },
+    "covers": [
+      "bk-value-types:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R28",
+    "title": {
+      "fr": "Ajouter : Modes de paiement",
+      "en": "Add: Modes de paiement"
+    },
+    "covers": [
+      "bk-payment-methods:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R29",
+    "title": {
+      "fr": "Ajouter : Politiques de remboursement",
+      "en": "Add: Politiques de remboursement"
+    },
+    "covers": [
+      "bk-refund-policies:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R30",
+    "title": {
+      "fr": "Ajouter : Règles de caisse et retrait",
+      "en": "Add: Règles de caisse et retrait"
+    },
+    "covers": [
+      "bk-treasury-settings:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-A27",
+    "title": {
+      "fr": "Renvoyer : Historique SMS",
+      "en": "Resend: SMS history"
+    },
+    "covers": [
+      "bk-sms:retry"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R31",
+    "title": {
+      "fr": "Ajouter : SMS prédéfinis",
+      "en": "Add: Predefined SMS"
+    },
+    "covers": [
+      "bk-smstpl:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R32",
+    "title": {
+      "fr": "Ajouter : Listes de diffusion",
+      "en": "Add: Mailing lists"
+    },
+    "covers": [
+      "bk-smslistes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R33",
+    "title": {
+      "fr": "Ajouter : Marques",
+      "en": "Add: Brands"
+    },
+    "covers": [
+      "bk-flotte-marques:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R34",
+    "title": {
+      "fr": "Ajouter : Modèles de véhicules",
+      "en": "Add: Modèles de véhicules"
+    },
+    "covers": [
+      "bk-flotte-modeles:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R35",
+    "title": {
+      "fr": "Ajouter : Catégories de véhicules",
+      "en": "Add: Catégories de véhicules"
+    },
+    "covers": [
+      "bk-flotte-categories:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R36",
+    "title": {
+      "fr": "Ajouter : Carburants",
+      "en": "Add: Carburants"
+    },
+    "covers": [
+      "bk-flotte-carburants:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R37",
+    "title": {
+      "fr": "Ajouter : Transmissions",
+      "en": "Add: Transmissions"
+    },
+    "covers": [
+      "bk-flotte-transmissions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R38",
+    "title": {
+      "fr": "Ajouter : Tractions",
+      "en": "Add: Tractions"
+    },
+    "covers": [
+      "bk-flotte-tractions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R39",
+    "title": {
+      "fr": "Ajouter : Étiquettes de véhicules",
+      "en": "Add: Étiquettes de véhicules"
+    },
+    "covers": [
+      "bk-flotte-etiquettes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R40",
+    "title": {
+      "fr": "Ajouter : Types de documents",
+      "en": "Add: Types de documents"
+    },
+    "covers": [
+      "bk-flotte-types-documents:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R41",
+    "title": {
+      "fr": "Ajouter : Types d'interventions",
+      "en": "Add: Types d'interventions"
+    },
+    "covers": [
+      "bk-flotte-types-interventions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R42",
+    "title": {
+      "fr": "Ajouter : Parkings",
+      "en": "Add: Parkings"
+    },
+    "covers": [
+      "bk-flotte-parkings:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R43",
+    "title": {
+      "fr": "Ajouter : Types de personnels",
+      "en": "Add: Types de personnels"
+    },
+    "covers": [
+      "bk-flotte-types-personnels:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R44",
+    "title": {
+      "fr": "Ajouter : Alertes de la flotte",
+      "en": "Add: Alertes de la flotte"
+    },
+    "covers": [
+      "bk-flotte-parametres:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "03-transport",
+    "id": "TRA-R45",
+    "title": {
+      "fr": "Ajouter : Interventions",
+      "en": "Add: Interventions"
+    },
+    "covers": [
+      "bk-flotte-interventions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-demande",
+    "title": {
+      "fr": "Saisir demande de prix : achats",
+      "en": "Enter a purchases price request"
+    },
+    "covers": [
+      "biz-achat-demande:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-devis",
+    "title": {
+      "fr": "Saisir devis : achats",
+      "en": "Enter a purchases quotation"
+    },
+    "covers": [
+      "biz-achat-devis:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-commande",
+    "title": {
+      "fr": "Saisir bon de commande : achats",
+      "en": "Enter a purchases order"
+    },
+    "covers": [
+      "biz-achat-commande:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-livraison",
+    "title": {
+      "fr": "Saisir bon de livraison : achats",
+      "en": "Enter a purchases delivery note"
+    },
+    "covers": [
+      "biz-achat-livraison:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-retour",
+    "title": {
+      "fr": "Saisir bon de retour : achats",
+      "en": "Enter a purchases return note"
+    },
+    "covers": [
+      "biz-achat-retour:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-facture",
+    "title": {
+      "fr": "Saisir facture : achats",
+      "en": "Enter a purchases invoice"
+    },
+    "covers": [
+      "biz-achat-facture:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-avoir",
+    "title": {
+      "fr": "Saisir facture d'avoir : achats",
+      "en": "Enter a purchases credit note"
+    },
+    "covers": [
+      "biz-achat-avoir:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-demande-devis",
+    "title": {
+      "fr": "Préparer un devis depuis une demande — achats",
+      "en": "Prepare a quotation from a request — purchases"
+    },
+    "covers": [
+      "biz-achat-demande:to-QUOTE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-devis-commande",
+    "title": {
+      "fr": "Transformer un devis accepté en commande — achats",
+      "en": "Turn an accepted quotation into an order — purchases"
+    },
+    "covers": [
+      "biz-achat-devis:to-ORDER"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-devis-facture",
+    "title": {
+      "fr": "Facturer un devis accepté — achats",
+      "en": "Invoice an accepted quotation — purchases"
+    },
+    "covers": [
+      "biz-achat-devis:to-INVOICE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-commande-livraison",
+    "title": {
+      "fr": "Réceptionner une partie d’une commande — achats",
+      "en": "Receive part of an order — purchases"
+    },
+    "covers": [
+      "biz-achat-commande:to-DELIVERY"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-commande-facture",
+    "title": {
+      "fr": "Facturer une commande — achats",
+      "en": "Invoice an order — purchases"
+    },
+    "covers": [
+      "biz-achat-commande:to-INVOICE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-livraison-facture",
+    "title": {
+      "fr": "Facturer une livraison existante — achats",
+      "en": "Invoice an existing delivery — purchases"
+    },
+    "covers": [
+      "biz-achat-livraison:to-INVOICE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-livraison-retour",
+    "title": {
+      "fr": "Préparer un retour depuis une livraison — achats",
+      "en": "Prepare a return from a delivery — purchases"
+    },
+    "covers": [
+      "biz-achat-livraison:to-RETURN"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-retour-avoir",
+    "title": {
+      "fr": "Établir un avoir pour un retour — achats",
+      "en": "Issue a credit note for a return — purchases"
+    },
+    "covers": [
+      "biz-achat-retour:to-CREDIT_NOTE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-facture-avoir",
+    "title": {
+      "fr": "Corriger la valeur d’une facture par un avoir — achats",
+      "en": "Correct an invoice value with a credit note — purchases"
+    },
+    "covers": [
+      "biz-achat-facture:to-CREDIT_NOTE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-livraison-validate",
+    "title": {
+      "fr": "Valider la livraison — achats",
+      "en": "Validate delivery — purchases"
+    },
+    "covers": [
+      "biz-achat-livraison:validate"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-achat-retour-validate",
+    "title": {
+      "fr": "Valider le retour — achats",
+      "en": "Validate return — purchases"
+    },
+    "covers": [
+      "biz-achat-retour:validate"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-demande",
+    "title": {
+      "fr": "Saisir demande de prix : ventes",
+      "en": "Enter a sales price request"
+    },
+    "covers": [
+      "biz-vente-demande:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-devis",
+    "title": {
+      "fr": "Saisir devis : ventes",
+      "en": "Enter a sales quotation"
+    },
+    "covers": [
+      "biz-vente-devis:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-commande",
+    "title": {
+      "fr": "Saisir bon de commande : ventes",
+      "en": "Enter a sales order"
+    },
+    "covers": [
+      "biz-vente-commande:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-livraison",
+    "title": {
+      "fr": "Saisir bon de livraison : ventes",
+      "en": "Enter a sales delivery note"
+    },
+    "covers": [
+      "biz-vente-livraison:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-retour",
+    "title": {
+      "fr": "Saisir bon de retour : ventes",
+      "en": "Enter a sales return note"
+    },
+    "covers": [
+      "biz-vente-retour:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-facture",
+    "title": {
+      "fr": "Saisir facture : ventes",
+      "en": "Enter a sales invoice"
+    },
+    "covers": [
+      "biz-vente-facture:create",
+      "biz-clients:inv"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-avoir",
+    "title": {
+      "fr": "Saisir facture d'avoir : ventes",
+      "en": "Enter a sales credit note"
+    },
+    "covers": [
+      "biz-vente-avoir:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-demande-devis",
+    "title": {
+      "fr": "Préparer un devis depuis une demande — ventes",
+      "en": "Prepare a quotation from a request — sales"
+    },
+    "covers": [
+      "biz-vente-demande:to-QUOTE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-devis-commande",
+    "title": {
+      "fr": "Transformer un devis accepté en commande — ventes",
+      "en": "Turn an accepted quotation into an order — sales"
+    },
+    "covers": [
+      "biz-vente-devis:to-ORDER"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-devis-facture",
+    "title": {
+      "fr": "Facturer un devis accepté — ventes",
+      "en": "Invoice an accepted quotation — sales"
+    },
+    "covers": [
+      "biz-vente-devis:to-INVOICE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-commande-livraison",
+    "title": {
+      "fr": "Préparer une livraison partielle de commande — ventes",
+      "en": "Prepare a partial order delivery — sales"
+    },
+    "covers": [
+      "biz-vente-commande:to-DELIVERY"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-commande-facture",
+    "title": {
+      "fr": "Facturer une commande — ventes",
+      "en": "Invoice an order — sales"
+    },
+    "covers": [
+      "biz-vente-commande:to-INVOICE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-livraison-facture",
+    "title": {
+      "fr": "Facturer une livraison existante — ventes",
+      "en": "Invoice an existing delivery — sales"
+    },
+    "covers": [
+      "biz-vente-livraison:to-INVOICE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-livraison-retour",
+    "title": {
+      "fr": "Préparer un retour depuis une livraison — ventes",
+      "en": "Prepare a return from a delivery — sales"
+    },
+    "covers": [
+      "biz-vente-livraison:to-RETURN"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-retour-avoir",
+    "title": {
+      "fr": "Établir un avoir pour un retour — ventes",
+      "en": "Issue a credit note for a return — sales"
+    },
+    "covers": [
+      "biz-vente-retour:to-CREDIT_NOTE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-facture-avoir",
+    "title": {
+      "fr": "Corriger la valeur d’une facture par un avoir — ventes",
+      "en": "Correct an invoice value with a credit note — sales"
+    },
+    "covers": [
+      "biz-vente-facture:to-CREDIT_NOTE"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-livraison-validate",
+    "title": {
+      "fr": "Valider la livraison — ventes",
+      "en": "Validate delivery — sales"
+    },
+    "covers": [
+      "biz-vente-livraison:validate"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-vente-retour-validate",
+    "title": {
+      "fr": "Valider le retour — ventes",
+      "en": "Validate return — sales"
+    },
+    "covers": [
+      "biz-vente-retour:validate"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-POS-CASH",
+    "title": {
+      "fr": "Vendre au comptoir : comptant",
+      "en": "Make a counter sale: cash"
+    },
+    "covers": [
+      "business:pos:CASH"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-POS-PARTIAL",
+    "title": {
+      "fr": "Vendre au comptoir : partiel",
+      "en": "Make a counter sale: partial"
+    },
+    "covers": [
+      "business:pos:PARTIAL"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-POS-CREDIT",
+    "title": {
+      "fr": "Vendre au comptoir : crédit",
+      "en": "Make a counter sale: credit"
+    },
+    "covers": [
+      "business:pos:CREDIT"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-POS-CLOSE",
+    "title": {
+      "fr": "Fermer la journée de vente de la boutique",
+      "en": "Close the shop’s sales day"
+    },
+    "covers": [
+      "business:pos_close"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-STOCK-IN",
+    "title": {
+      "fr": "Enregistrer un stock initial ou une entrée hors livraison",
+      "en": "Record opening stock or an entry outside a delivery"
+    },
+    "covers": [
+      "business:stock_in",
+      "biz-articles:in",
+      "biz-inventaire:in"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-STOCK-OUT",
+    "title": {
+      "fr": "Enregistrer une sortie pour casse ou consommation",
+      "en": "Record an exit for breakage or consumption"
+    },
+    "covers": [
+      "business:stock_out",
+      "biz-inventaire:out"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-STOCK-TRANSFORM",
+    "title": {
+      "fr": "Transformer un article en un autre",
+      "en": "Transform one item into another"
+    },
+    "covers": [
+      "business:stock_transform",
+      "biz-inventaire:tr"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-COUNT",
+    "title": {
+      "fr": "Régulariser le stock après comptage physique",
+      "en": "Adjust stock after a physical count"
+    },
+    "covers": [
+      "business:stock_count",
+      "biz-inventaire:count"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-PAY-vente",
+    "title": {
+      "fr": "Encaisser une facture client",
+      "en": "Collect a customer invoice"
+    },
+    "covers": [
+      "biz-regl-vente:create",
+      "biz-regl-vente:print",
+      "biz-regl-vente:receipt",
+      "biz-vente-facture:pay",
+      "biz-clients:pay",
+      "biz-abo-definitives:pay"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-PAY-achat",
+    "title": {
+      "fr": "Payer une facture fournisseur",
+      "en": "Pay a supplier invoice"
+    },
+    "covers": [
+      "biz-regl-achat:create",
+      "biz-regl-achat:print",
+      "biz-regl-achat:receipt",
+      "biz-achat-facture:pay",
+      "biz-fournisseurs:pay"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-CHEQUE",
+    "title": {
+      "fr": "Remettre puis encaisser un chèque client",
+      "en": "Deposit and collect a customer cheque"
+    },
+    "covers": [
+      "biz-regl-vente:remit",
+      "biz-regl-vente:cash"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-RECON-IMPORT",
+    "title": {
+      "fr": "Importer un relevé bancaire pour le rapprocher",
+      "en": "Import a bank statement for reconciliation"
+    },
+    "covers": [
+      "business:reconciliation:import"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-RECON-MATCH",
+    "title": {
+      "fr": "Rapprocher les lignes d’un relevé bancaire",
+      "en": "Match bank-statement lines"
+    },
+    "covers": [
+      "business:reconciliation:match"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-CASH-COUNT",
+    "title": {
+      "fr": "Compter la caisse et enregistrer un écart",
+      "en": "Count cash and record a discrepancy"
+    },
+    "covers": [
+      "biz-caisses:count"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-PRICES",
+    "title": {
+      "fr": "Définir un prix selon la quantité vendue",
+      "en": "Set a sales price by quantity"
+    },
+    "covers": [
+      "biz-articles:ranges"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-CREDIT-refund",
+    "title": {
+      "fr": "Rembourser un avoir",
+      "en": "Refund a credit note"
+    },
+    "covers": [
+      "biz-achat-avoir:pay",
+      "biz-vente-avoir:pay"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-CREDIT-offset",
+    "title": {
+      "fr": "Compenser un avoir sur des factures",
+      "en": "Offset a credit note against invoices"
+    },
+    "covers": [
+      "biz-achat-avoir:pay",
+      "biz-vente-avoir:pay"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-DEPOSIT",
+    "title": {
+      "fr": "Affecter un dépôt existant aux factures",
+      "en": "Allocate an existing deposit to invoices"
+    },
+    "covers": [
+      "biz-regl-vente:alloc",
+      "biz-regl-achat:alloc"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-SUB-CONTRACT",
+    "title": {
+      "fr": "Créer un abonnement à facturation récurrente",
+      "en": "Create a recurring-billing subscription"
+    },
+    "covers": [
+      "biz-abo-contrats:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-SUB-GENERATE",
+    "title": {
+      "fr": "Générer puis contrôler les factures temporaires",
+      "en": "Generate and review temporary invoices"
+    },
+    "covers": [
+      "biz-abo-temporaires:gen",
+      "biz-abo-temporaires:finalize"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-REPORT-partenaires",
+    "title": {
+      "fr": "Vérifier le solde d’un client ou fournisseur",
+      "en": "Check a customer or supplier balance"
+    },
+    "covers": [
+      "biz-stat-partenaires:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-REPORT-tresorerie",
+    "title": {
+      "fr": "Rapprocher le relevé d’une caisse ou banque",
+      "en": "Review a cash or bank statement"
+    },
+    "covers": [
+      "biz-stat-tresorerie:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-REPORT-articles",
+    "title": {
+      "fr": "Diffuser une liste d’articles ou de prix",
+      "en": "Produce an item or price list"
+    },
+    "covers": [
+      "biz-stat-articles:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-REPORT-stock",
+    "title": {
+      "fr": "Contrôler la valeur et les mouvements de stock",
+      "en": "Review stock value and movements"
+    },
+    "covers": [
+      "biz-stat-stock:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-REPORT-achats",
+    "title": {
+      "fr": "Analyser les achats et factures non réglées",
+      "en": "Analyze purchases and unpaid invoices"
+    },
+    "covers": [
+      "biz-stat-achats:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-REPORT-ventes",
+    "title": {
+      "fr": "Analyser les ventes et les marges",
+      "en": "Analyze sales and margins"
+    },
+    "covers": [
+      "biz-stat-ventes:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-REPORT-reglements",
+    "title": {
+      "fr": "Contrôler les règlements d’une période",
+      "en": "Review a period’s settlements"
+    },
+    "covers": [
+      "biz-stat-reglements:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-REPORT-od",
+    "title": {
+      "fr": "Contrôler les autres mouvements de trésorerie",
+      "en": "Review other treasury movements"
+    },
+    "covers": [
+      "biz-stat-od:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-S01",
+    "title": {
+      "fr": "Régler : Fiscalité",
+      "en": "Set up: Taxation"
+    },
+    "covers": [
+      "biz-parametrage:section-1"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-S02",
+    "title": {
+      "fr": "Régler : Crédit et stock",
+      "en": "Set up: Credit and stock"
+    },
+    "covers": [
+      "biz-parametrage:section-2"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-S03",
+    "title": {
+      "fr": "Régler : Archivage",
+      "en": "Set up: Archiving"
+    },
+    "covers": [
+      "biz-parametrage:section-3"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R01",
+    "title": {
+      "fr": "Ajouter : Clients",
+      "en": "Add: Customers"
+    },
+    "covers": [
+      "biz-clients:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A01",
+    "title": {
+      "fr": "Mettre à la corbeille : Clients",
+      "en": "Move to trash: Customers"
+    },
+    "covers": [
+      "biz-clients:trash"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A02",
+    "title": {
+      "fr": "Restaurer : Clients",
+      "en": "Restore: Customers"
+    },
+    "covers": [
+      "biz-clients:restore"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V01",
+    "title": {
+      "fr": "Consulter : Relevé du client — Clients",
+      "en": "Review: Customer statement — Customers"
+    },
+    "covers": [
+      "biz-clients:rel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R02",
+    "title": {
+      "fr": "Ajouter : Fournisseurs",
+      "en": "Add: Suppliers"
+    },
+    "covers": [
+      "biz-fournisseurs:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A03",
+    "title": {
+      "fr": "Mettre à la corbeille : Fournisseurs",
+      "en": "Move to trash: Suppliers"
+    },
+    "covers": [
+      "biz-fournisseurs:trash"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A04",
+    "title": {
+      "fr": "Restaurer : Fournisseurs",
+      "en": "Restore: Suppliers"
+    },
+    "covers": [
+      "biz-fournisseurs:restore"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V02",
+    "title": {
+      "fr": "Consulter : Relevé du fournisseur — Fournisseurs",
+      "en": "Review: Supplier statement — Suppliers"
+    },
+    "covers": [
+      "biz-fournisseurs:rel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R03",
+    "title": {
+      "fr": "Ajouter : Commerciaux",
+      "en": "Add: Sales reps"
+    },
+    "covers": [
+      "biz-commerciaux:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R04",
+    "title": {
+      "fr": "Ajouter : Banques",
+      "en": "Add: Banks"
+    },
+    "covers": [
+      "biz-banques:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V03",
+    "title": {
+      "fr": "Consulter : Relevé — Banques",
+      "en": "Review: Statement — Banks"
+    },
+    "covers": [
+      "biz-banques:rel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R05",
+    "title": {
+      "fr": "Ajouter : Caisses",
+      "en": "Add: Cash desks"
+    },
+    "covers": [
+      "biz-caisses:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A05",
+    "title": {
+      "fr": "Fermer la caisse : Caisses",
+      "en": "Close the cash desk: Cash desks"
+    },
+    "covers": [
+      "biz-caisses:close"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A06",
+    "title": {
+      "fr": "Ouvrir la caisse : Caisses",
+      "en": "Open the cash desk: Cash desks"
+    },
+    "covers": [
+      "biz-caisses:open"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V04",
+    "title": {
+      "fr": "Consulter : Relevé — Caisses",
+      "en": "Review: Statement — Cash desks"
+    },
+    "covers": [
+      "biz-caisses:rel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R06",
+    "title": {
+      "fr": "Ajouter : Familles",
+      "en": "Add: Families"
+    },
+    "covers": [
+      "biz-familles:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R07",
+    "title": {
+      "fr": "Ajouter : Unités",
+      "en": "Add: Units"
+    },
+    "covers": [
+      "biz-unites:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R08",
+    "title": {
+      "fr": "Ajouter : Promotions et soldes",
+      "en": "Add: Promotions and sales"
+    },
+    "covers": [
+      "biz-promotions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R09",
+    "title": {
+      "fr": "Ajouter : Articles",
+      "en": "Add: Items"
+    },
+    "covers": [
+      "biz-articles:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V05",
+    "title": {
+      "fr": "Consulter : Aperçu de la fiche — Articles",
+      "en": "Review: Item sheet preview — Items"
+    },
+    "covers": [
+      "biz-articles:sheet"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R10",
+    "title": {
+      "fr": "Ajouter : Emballages",
+      "en": "Add: Packaging"
+    },
+    "covers": [
+      "biz-emballages:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R11",
+    "title": {
+      "fr": "Ajouter : Magasins",
+      "en": "Add: Warehouses"
+    },
+    "covers": [
+      "biz-magasins:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R12",
+    "title": {
+      "fr": "Ajouter : Configuration des opérations",
+      "en": "Add: Operation configuration"
+    },
+    "covers": [
+      "biz-od-config:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R13",
+    "title": {
+      "fr": "Ajouter : Dépenses",
+      "en": "Add: Expenses"
+    },
+    "covers": [
+      "biz-od-depenses:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A07",
+    "title": {
+      "fr": "Valider : Dépenses",
+      "en": "Validate: Expenses"
+    },
+    "covers": [
+      "biz-od-depenses:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A08",
+    "title": {
+      "fr": "Invalider : Dépenses",
+      "en": "Invalidate: Expenses"
+    },
+    "covers": [
+      "biz-od-depenses:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R14",
+    "title": {
+      "fr": "Ajouter : Recettes",
+      "en": "Add: Revenue"
+    },
+    "covers": [
+      "biz-od-recettes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A09",
+    "title": {
+      "fr": "Valider : Recettes",
+      "en": "Validate: Revenue"
+    },
+    "covers": [
+      "biz-od-recettes:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A10",
+    "title": {
+      "fr": "Invalider : Recettes",
+      "en": "Invalidate: Revenue"
+    },
+    "covers": [
+      "biz-od-recettes:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R15",
+    "title": {
+      "fr": "Ajouter : Transferts",
+      "en": "Add: Transfers"
+    },
+    "covers": [
+      "biz-od-transferts:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A11",
+    "title": {
+      "fr": "Valider : Transferts",
+      "en": "Validate: Transfers"
+    },
+    "covers": [
+      "biz-od-transferts:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A12",
+    "title": {
+      "fr": "Invalider : Transferts",
+      "en": "Invalidate: Transfers"
+    },
+    "covers": [
+      "biz-od-transferts:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R16",
+    "title": {
+      "fr": "Ajouter : Opérations clients",
+      "en": "Add: Customer operations"
+    },
+    "covers": [
+      "biz-od-clients:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A13",
+    "title": {
+      "fr": "Valider : Opérations clients",
+      "en": "Validate: Customer operations"
+    },
+    "covers": [
+      "biz-od-clients:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A14",
+    "title": {
+      "fr": "Invalider : Opérations clients",
+      "en": "Invalidate: Customer operations"
+    },
+    "covers": [
+      "biz-od-clients:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-R17",
+    "title": {
+      "fr": "Ajouter : Opérations fournisseurs",
+      "en": "Add: Supplier operations"
+    },
+    "covers": [
+      "biz-od-fournisseurs:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A15",
+    "title": {
+      "fr": "Valider : Opérations fournisseurs",
+      "en": "Validate: Supplier operations"
+    },
+    "covers": [
+      "biz-od-fournisseurs:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A16",
+    "title": {
+      "fr": "Invalider : Opérations fournisseurs",
+      "en": "Invalidate: Supplier operations"
+    },
+    "covers": [
+      "biz-od-fournisseurs:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A17",
+    "title": {
+      "fr": "Marquer traitée : Demandes de prix",
+      "en": "Mark as handled: Price requests"
+    },
+    "covers": [
+      "biz-achat-demande:treat"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A18",
+    "title": {
+      "fr": "Annuler : Demandes de prix",
+      "en": "Cancel: Price requests"
+    },
+    "covers": [
+      "biz-achat-demande:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A19",
+    "title": {
+      "fr": "Invalider : Demandes de prix",
+      "en": "Invalidate: Price requests"
+    },
+    "covers": [
+      "biz-achat-demande:reopen"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V06",
+    "title": {
+      "fr": "Consulter : Imprimer — Demandes de prix",
+      "en": "Review: Print — Price requests"
+    },
+    "covers": [
+      "biz-achat-demande:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A20",
+    "title": {
+      "fr": "Valider : Devis",
+      "en": "Validate: Quote"
+    },
+    "covers": [
+      "biz-achat-devis:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A21",
+    "title": {
+      "fr": "Invalider : Devis",
+      "en": "Invalidate: Quote"
+    },
+    "covers": [
+      "biz-achat-devis:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A22",
+    "title": {
+      "fr": "Annuler : Devis",
+      "en": "Cancel: Quote"
+    },
+    "covers": [
+      "biz-achat-devis:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V07",
+    "title": {
+      "fr": "Consulter : Imprimer — Devis",
+      "en": "Review: Print — Quote"
+    },
+    "covers": [
+      "biz-achat-devis:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A23",
+    "title": {
+      "fr": "Annuler : Commandes",
+      "en": "Cancel: Orders"
+    },
+    "covers": [
+      "biz-achat-commande:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V08",
+    "title": {
+      "fr": "Consulter : Imprimer — Commandes",
+      "en": "Review: Print — Orders"
+    },
+    "covers": [
+      "biz-achat-commande:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A24",
+    "title": {
+      "fr": "Valider la livraison : Livraisons",
+      "en": "Validate the delivery: Deliveries"
+    },
+    "covers": [
+      "biz-achat-livraison:deliver"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A25",
+    "title": {
+      "fr": "Invalider : Livraisons",
+      "en": "Invalidate: Deliveries"
+    },
+    "covers": [
+      "biz-achat-livraison:undeliver"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A26",
+    "title": {
+      "fr": "Annuler : Livraisons",
+      "en": "Cancel: Deliveries"
+    },
+    "covers": [
+      "biz-achat-livraison:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V09",
+    "title": {
+      "fr": "Consulter : Imprimer — Livraisons",
+      "en": "Review: Print — Deliveries"
+    },
+    "covers": [
+      "biz-achat-livraison:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A27",
+    "title": {
+      "fr": "Valider le retour : Retours",
+      "en": "Validate the return: Returns"
+    },
+    "covers": [
+      "biz-achat-retour:return"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A28",
+    "title": {
+      "fr": "Annuler : Retours",
+      "en": "Cancel: Returns"
+    },
+    "covers": [
+      "biz-achat-retour:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V10",
+    "title": {
+      "fr": "Consulter : Imprimer — Retours",
+      "en": "Review: Print — Returns"
+    },
+    "covers": [
+      "biz-achat-retour:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A29",
+    "title": {
+      "fr": "Annuler la facture : Factures",
+      "en": "Cancel the invoice: Invoices"
+    },
+    "covers": [
+      "biz-achat-facture:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V11",
+    "title": {
+      "fr": "Consulter : Imprimer — Factures",
+      "en": "Review: Print — Invoices"
+    },
+    "covers": [
+      "biz-achat-facture:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A30",
+    "title": {
+      "fr": "Verrouiller : Factures",
+      "en": "Lock: Invoices"
+    },
+    "covers": [
+      "biz-achat-facture:lock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A31",
+    "title": {
+      "fr": "Déverrouiller : Factures",
+      "en": "Unlock: Invoices"
+    },
+    "covers": [
+      "biz-achat-facture:unlock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A32",
+    "title": {
+      "fr": "Annuler : Avoirs",
+      "en": "Cancel: Credit notes"
+    },
+    "covers": [
+      "biz-achat-avoir:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V12",
+    "title": {
+      "fr": "Consulter : Imprimer — Avoirs",
+      "en": "Review: Print — Credit notes"
+    },
+    "covers": [
+      "biz-achat-avoir:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A33",
+    "title": {
+      "fr": "Marquer traitée : Demandes de prix",
+      "en": "Mark as handled: Price requests"
+    },
+    "covers": [
+      "biz-vente-demande:treat"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A34",
+    "title": {
+      "fr": "Annuler : Demandes de prix",
+      "en": "Cancel: Price requests"
+    },
+    "covers": [
+      "biz-vente-demande:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A35",
+    "title": {
+      "fr": "Invalider : Demandes de prix",
+      "en": "Invalidate: Price requests"
+    },
+    "covers": [
+      "biz-vente-demande:reopen"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V13",
+    "title": {
+      "fr": "Consulter : Imprimer — Demandes de prix",
+      "en": "Review: Print — Price requests"
+    },
+    "covers": [
+      "biz-vente-demande:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A36",
+    "title": {
+      "fr": "Valider : Devis",
+      "en": "Validate: Quote"
+    },
+    "covers": [
+      "biz-vente-devis:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A37",
+    "title": {
+      "fr": "Invalider : Devis",
+      "en": "Invalidate: Quote"
+    },
+    "covers": [
+      "biz-vente-devis:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A38",
+    "title": {
+      "fr": "Annuler : Devis",
+      "en": "Cancel: Quote"
+    },
+    "covers": [
+      "biz-vente-devis:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V14",
+    "title": {
+      "fr": "Consulter : Imprimer — Devis",
+      "en": "Review: Print — Quote"
+    },
+    "covers": [
+      "biz-vente-devis:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A39",
+    "title": {
+      "fr": "Annuler : Commandes",
+      "en": "Cancel: Orders"
+    },
+    "covers": [
+      "biz-vente-commande:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V15",
+    "title": {
+      "fr": "Consulter : Imprimer — Commandes",
+      "en": "Review: Print — Orders"
+    },
+    "covers": [
+      "biz-vente-commande:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A40",
+    "title": {
+      "fr": "Valider la livraison : Livraisons",
+      "en": "Validate the delivery: Deliveries"
+    },
+    "covers": [
+      "biz-vente-livraison:deliver"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A41",
+    "title": {
+      "fr": "Invalider : Livraisons",
+      "en": "Invalidate: Deliveries"
+    },
+    "covers": [
+      "biz-vente-livraison:undeliver"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A42",
+    "title": {
+      "fr": "Annuler : Livraisons",
+      "en": "Cancel: Deliveries"
+    },
+    "covers": [
+      "biz-vente-livraison:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V16",
+    "title": {
+      "fr": "Consulter : Imprimer — Livraisons",
+      "en": "Review: Print — Deliveries"
+    },
+    "covers": [
+      "biz-vente-livraison:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A43",
+    "title": {
+      "fr": "Valider le retour : Retours",
+      "en": "Validate the return: Returns"
+    },
+    "covers": [
+      "biz-vente-retour:return"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A44",
+    "title": {
+      "fr": "Annuler : Retours",
+      "en": "Cancel: Returns"
+    },
+    "covers": [
+      "biz-vente-retour:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V17",
+    "title": {
+      "fr": "Consulter : Imprimer — Retours",
+      "en": "Review: Print — Returns"
+    },
+    "covers": [
+      "biz-vente-retour:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A45",
+    "title": {
+      "fr": "Annuler la facture : Factures",
+      "en": "Cancel the invoice: Invoices"
+    },
+    "covers": [
+      "biz-vente-facture:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V18",
+    "title": {
+      "fr": "Consulter : Imprimer — Factures",
+      "en": "Review: Print — Invoices"
+    },
+    "covers": [
+      "biz-vente-facture:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A46",
+    "title": {
+      "fr": "Verrouiller : Factures",
+      "en": "Lock: Invoices"
+    },
+    "covers": [
+      "biz-vente-facture:lock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A47",
+    "title": {
+      "fr": "Déverrouiller : Factures",
+      "en": "Unlock: Invoices"
+    },
+    "covers": [
+      "biz-vente-facture:unlock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A48",
+    "title": {
+      "fr": "Annuler : Avoirs",
+      "en": "Cancel: Credit notes"
+    },
+    "covers": [
+      "biz-vente-avoir:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V19",
+    "title": {
+      "fr": "Consulter : Imprimer — Avoirs",
+      "en": "Review: Print — Credit notes"
+    },
+    "covers": [
+      "biz-vente-avoir:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A49",
+    "title": {
+      "fr": "Suspendre : Contrats d'abonnement",
+      "en": "Suspend: Subscription contracts"
+    },
+    "covers": [
+      "biz-abo-contrats:suspend"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A50",
+    "title": {
+      "fr": "Reprendre : Contrats d'abonnement",
+      "en": "Reprendre: Subscription contracts"
+    },
+    "covers": [
+      "biz-abo-contrats:resume"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A51",
+    "title": {
+      "fr": "Terminer le contrat : Contrats d'abonnement",
+      "en": "End the contract: Subscription contracts"
+    },
+    "covers": [
+      "biz-abo-contrats:terminate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V20",
+    "title": {
+      "fr": "Consulter : Imprimer — Contrats d'abonnement",
+      "en": "Review: Print — Subscription contracts"
+    },
+    "covers": [
+      "biz-abo-contrats:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V21",
+    "title": {
+      "fr": "Consulter : Factures du contrat — Contrats d'abonnement",
+      "en": "Review: Contract invoices — Subscription contracts"
+    },
+    "covers": [
+      "biz-abo-contrats:invoices"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V22",
+    "title": {
+      "fr": "Consulter : Imprimer — Factures temporaires",
+      "en": "Review: Print — Temporary invoices"
+    },
+    "covers": [
+      "biz-abo-temporaires:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A52",
+    "title": {
+      "fr": "Annuler la facture : Factures définitives",
+      "en": "Cancel the invoice: Final invoices"
+    },
+    "covers": [
+      "biz-abo-definitives:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-V23",
+    "title": {
+      "fr": "Consulter : Imprimer — Factures définitives",
+      "en": "Review: Print — Final invoices"
+    },
+    "covers": [
+      "biz-abo-definitives:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A53",
+    "title": {
+      "fr": "Créer l'avoir : Factures définitives",
+      "en": "Create the credit note: Final invoices"
+    },
+    "covers": [
+      "biz-abo-definitives:to-CREDIT_NOTE"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A54",
+    "title": {
+      "fr": "Verrouiller : Factures définitives",
+      "en": "Lock: Final invoices"
+    },
+    "covers": [
+      "biz-abo-definitives:lock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A55",
+    "title": {
+      "fr": "Déverrouiller : Factures définitives",
+      "en": "Unlock: Final invoices"
+    },
+    "covers": [
+      "biz-abo-definitives:unlock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A56",
+    "title": {
+      "fr": "Invalider : Règlements clients",
+      "en": "Invalidate: Customer payments"
+    },
+    "covers": [
+      "biz-regl-vente:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A57",
+    "title": {
+      "fr": "Remettre à l'encaissement : Règlements fournisseurs",
+      "en": "Remit for collection: Supplier payments"
+    },
+    "covers": [
+      "biz-regl-achat:remit"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A58",
+    "title": {
+      "fr": "Encaisser : Règlements fournisseurs",
+      "en": "Collect: Supplier payments"
+    },
+    "covers": [
+      "biz-regl-achat:cash"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "04-commerce",
+    "id": "MER-A59",
+    "title": {
+      "fr": "Invalider : Règlements fournisseurs",
+      "en": "Invalidate: Supplier payments"
+    },
+    "covers": [
+      "biz-regl-achat:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-01",
+    "title": {
+      "fr": "Ajouter un nouvel employé",
+      "en": "Add a new employee"
+    },
+    "covers": [
+      "hr-personnel:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-02",
+    "title": {
+      "fr": "Retrouver le dossier d’un salarié",
+      "en": "Find an employee’s record"
+    },
+    "covers": [
+      "hr-personnel:dossier",
+      "hr-contrats:dossier"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-03",
+    "title": {
+      "fr": "Compléter les pièces et coordonnées d’un salarié",
+      "en": "Update an employee’s identity and contact details"
+    },
+    "covers": [
+      "hr-personnel:edit"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-04",
+    "title": {
+      "fr": "Enregistrer le contrat de travail d’un employé",
+      "en": "Register an employee’s employment contract"
+    },
+    "covers": [
+      "hr-contrats:create",
+      "hr-personnel:contract"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-05",
+    "title": {
+      "fr": "Attribuer une prime variable au mois voulu",
+      "en": "Assign a variable bonus to the correct month"
+    },
+    "covers": [
+      "payroll:items"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-06",
+    "title": {
+      "fr": "Calculer les bulletins du mois",
+      "en": "Calculate this month’s payslips"
+    },
+    "covers": [
+      "payroll:salaries:simulate"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-07",
+    "title": {
+      "fr": "Approuver les bulletins contrôlés",
+      "en": "Approve reviewed payslips"
+    },
+    "covers": [
+      "payroll:salaries:validate"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-08",
+    "title": {
+      "fr": "Corriger un bulletin avant son paiement",
+      "en": "Correct a payslip before payment"
+    },
+    "covers": [
+      "payroll:salaries:invalidate",
+      "payroll:salaries:recompute"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-09",
+    "title": {
+      "fr": "Imprimer le bulletin d’un salarié",
+      "en": "Print one employee’s payslip"
+    },
+    "covers": [
+      "payroll:payslip"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-10",
+    "title": {
+      "fr": "Imprimer les bulletins d’une agence",
+      "en": "Print a branch’s payslips"
+    },
+    "covers": [
+      "payroll:payslips_print"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-11",
+    "title": {
+      "fr": "Préparer les ordres de paiement de paie",
+      "en": "Prepare payroll payment orders"
+    },
+    "covers": [
+      "hr-paiements:gen",
+      "hr-paiements:slips"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-12",
+    "title": {
+      "fr": "Valider un paiement de salaires",
+      "en": "Validate a salary payment"
+    },
+    "covers": [
+      "hr-paiements:validate",
+      "hr-paiements:voucher",
+      "hr-paiements:slips"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-13",
+    "title": {
+      "fr": "Clôturer un mois de paie contrôlé",
+      "en": "Close a reviewed payroll month"
+    },
+    "covers": [
+      "payroll:salaries:close"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-14",
+    "title": {
+      "fr": "Rouvrir un mois de paie si la correction est autorisée",
+      "en": "Reopen a payroll month for an approved correction"
+    },
+    "covers": [
+      "payroll:salaries:reopen"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-STOP",
+    "title": {
+      "fr": "Arrêter le contrat d’un salarié sortant",
+      "en": "End a departing employee’s contract"
+    },
+    "covers": [
+      "hr-contrats:stop",
+      "hr-contrats:settlement"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-SLOTS",
+    "title": {
+      "fr": "Renseigner les horaires d’un emploi du temps",
+      "en": "Enter a work schedule’s time slots"
+    },
+    "covers": [
+      "hr-emploidutemps:slots"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-BRACKETS",
+    "title": {
+      "fr": "Configurer les tranches d’un barème approuvé",
+      "en": "Configure an approved scale’s brackets"
+    },
+    "covers": [
+      "hr-baremes:brackets"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-FORMULA",
+    "title": {
+      "fr": "Tester une formule avant de l’utiliser en paie",
+      "en": "Test a formula before using it in payroll"
+    },
+    "covers": [
+      "hr-reglementations:test"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-PROMOTE",
+    "title": {
+      "fr": "Préparer puis appliquer une promotion",
+      "en": "Prepare and apply a promotion"
+    },
+    "covers": [
+      "hr-contrats:move",
+      "hr-promotions:create",
+      "hr-promotions:apply"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-TRANSFER",
+    "title": {
+      "fr": "Préparer puis appliquer une mutation",
+      "en": "Prepare and apply a transfer"
+    },
+    "covers": [
+      "hr-contrats:transfer",
+      "hr-transferts:create",
+      "hr-transferts:apply"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-REPORT-presence",
+    "title": {
+      "fr": "Préparer la fiche de présence du mois",
+      "en": "Prepare the monthly attendance sheet"
+    },
+    "covers": [
+      "hr-rap-presence:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-REPORT-paie",
+    "title": {
+      "fr": "Contrôler la fiche récapitulative de paie",
+      "en": "Review the payroll summary"
+    },
+    "covers": [
+      "hr-rap-paie:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-REPORT-depenses",
+    "title": {
+      "fr": "Contrôler les dépenses RH d’une période",
+      "en": "Review period HR expenses"
+    },
+    "covers": [
+      "hr-rap-depenses:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-REPORT-personnel",
+    "title": {
+      "fr": "Produire une liste du personnel",
+      "en": "Produce an employee list"
+    },
+    "covers": [
+      "hr-rap-personnel:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-REPORT-dipe",
+    "title": {
+      "fr": "Préparer le fichier mensuel de télé-déclaration",
+      "en": "Prepare the monthly declaration file"
+    },
+    "covers": [
+      "hr-rap-dipe:report"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-S01",
+    "title": {
+      "fr": "Régler : Immatriculation des employés",
+      "en": "Set up: Employee registration"
+    },
+    "covers": [
+      "hr-parametrage:section-1"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-S02",
+    "title": {
+      "fr": "Régler : Sécurité sociale employeur",
+      "en": "Set up: Employer social security"
+    },
+    "covers": [
+      "hr-parametrage:section-2"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-S03",
+    "title": {
+      "fr": "Régler : Paramètres salaire",
+      "en": "Set up: Salary settings"
+    },
+    "covers": [
+      "hr-parametrage:section-3"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-S04",
+    "title": {
+      "fr": "Régler : Majoration des heures supplémentaires",
+      "en": "Set up: Overtime premium"
+    },
+    "covers": [
+      "hr-parametrage:section-4"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-S05",
+    "title": {
+      "fr": "Régler : Congé annuel",
+      "en": "Set up: Annual leave"
+    },
+    "covers": [
+      "hr-parametrage:section-5"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-S06",
+    "title": {
+      "fr": "Régler : Paramètres rapport",
+      "en": "Set up: Report settings"
+    },
+    "covers": [
+      "hr-parametrage:section-6"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-S07",
+    "title": {
+      "fr": "Régler : Notifications",
+      "en": "Set up: Notifications"
+    },
+    "covers": [
+      "hr-parametrage:section-7"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-S08",
+    "title": {
+      "fr": "Régler : Garde-fous",
+      "en": "Set up: Safeguards"
+    },
+    "covers": [
+      "hr-parametrage:section-8"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R01",
+    "title": {
+      "fr": "Ajouter : Départements",
+      "en": "Add: Departments"
+    },
+    "covers": [
+      "hr-departements:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R02",
+    "title": {
+      "fr": "Ajouter : Postes",
+      "en": "Add: Positions"
+    },
+    "covers": [
+      "hr-postes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R03",
+    "title": {
+      "fr": "Ajouter : Trésorerie",
+      "en": "Add: Treasury"
+    },
+    "covers": [
+      "hr-tresorerie:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R04",
+    "title": {
+      "fr": "Ajouter : Grades",
+      "en": "Add: Grades"
+    },
+    "covers": [
+      "hr-grades:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R05",
+    "title": {
+      "fr": "Ajouter : Grille salariale",
+      "en": "Add: Salary grid"
+    },
+    "covers": [
+      "hr-categories:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R06",
+    "title": {
+      "fr": "Ajouter : Partenaires",
+      "en": "Add: Partners"
+    },
+    "covers": [
+      "hr-partenaires:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R07",
+    "title": {
+      "fr": "Ajouter : Types de contrat",
+      "en": "Add: Contract types"
+    },
+    "covers": [
+      "hr-typescontrat:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R08",
+    "title": {
+      "fr": "Ajouter : Types de dépense",
+      "en": "Add: Expense types"
+    },
+    "covers": [
+      "hr-typesdepense:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R09",
+    "title": {
+      "fr": "Ajouter : Assiettes de salaire",
+      "en": "Add: Salary bases"
+    },
+    "covers": [
+      "hr-assiettes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R10",
+    "title": {
+      "fr": "Ajouter : Avantages de salaire",
+      "en": "Add: Salary benefits"
+    },
+    "covers": [
+      "hr-avantages:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R11",
+    "title": {
+      "fr": "Ajouter : Retenues sur salaire",
+      "en": "Add: Payroll deductions"
+    },
+    "covers": [
+      "hr-retenues:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R12",
+    "title": {
+      "fr": "Ajouter : Permissions",
+      "en": "Add: Leaves of absence"
+    },
+    "covers": [
+      "hr-permissions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R13",
+    "title": {
+      "fr": "Ajouter : Emploi du temps",
+      "en": "Add: Timetable"
+    },
+    "covers": [
+      "hr-emploidutemps:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R14",
+    "title": {
+      "fr": "Ajouter : Barèmes",
+      "en": "Add: Scales"
+    },
+    "covers": [
+      "hr-baremes:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R15",
+    "title": {
+      "fr": "Ajouter : Réglementations",
+      "en": "Add: Regulations"
+    },
+    "covers": [
+      "hr-reglementations:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A01",
+    "title": {
+      "fr": "Désactiver : Personnel",
+      "en": "Deactivate: Staff"
+    },
+    "covers": [
+      "hr-personnel:deactivate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A02",
+    "title": {
+      "fr": "Réactiver : Personnel",
+      "en": "Reactivate: Staff"
+    },
+    "covers": [
+      "hr-personnel:reactivate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A03",
+    "title": {
+      "fr": "Suspendre le contrat : Personnel employé",
+      "en": "Suspend the contract: Employed staff"
+    },
+    "covers": [
+      "hr-contrats:suspend"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A04",
+    "title": {
+      "fr": "Lever la suspension : Personnel employé",
+      "en": "Lift the suspension: Employed staff"
+    },
+    "covers": [
+      "hr-contrats:resume"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A05",
+    "title": {
+      "fr": "Invalider l'arrêt : Personnel employé",
+      "en": "Cancel the suspension: Employed staff"
+    },
+    "covers": [
+      "hr-contrats:reopen"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R16",
+    "title": {
+      "fr": "Ajouter : Personnel extérieur",
+      "en": "Add: External staff"
+    },
+    "covers": [
+      "hr-exterieurs:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A06",
+    "title": {
+      "fr": "Démarrer : Personnel extérieur",
+      "en": "Start: External staff"
+    },
+    "covers": [
+      "hr-exterieurs:start"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A07",
+    "title": {
+      "fr": "Terminer : Personnel extérieur",
+      "en": "Finish: External staff"
+    },
+    "covers": [
+      "hr-exterieurs:end"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A08",
+    "title": {
+      "fr": "Invalider : Personnel extérieur",
+      "en": "Invalidate: External staff"
+    },
+    "covers": [
+      "hr-exterieurs:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R17",
+    "title": {
+      "fr": "Ajouter : Stagiaires",
+      "en": "Add: Interns"
+    },
+    "covers": [
+      "hr-stagiaires:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A09",
+    "title": {
+      "fr": "Démarrer le stage : Stagiaires",
+      "en": "Start the internship: Interns"
+    },
+    "covers": [
+      "hr-stagiaires:start"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A10",
+    "title": {
+      "fr": "Terminer le stage : Stagiaires",
+      "en": "End the internship: Interns"
+    },
+    "covers": [
+      "hr-stagiaires:end"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A11",
+    "title": {
+      "fr": "Invalider : Stagiaires",
+      "en": "Invalidate: Interns"
+    },
+    "covers": [
+      "hr-stagiaires:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-V01",
+    "title": {
+      "fr": "Consulter : Attestation de stage — Stagiaires",
+      "en": "Review: Attestation de stage — Interns"
+    },
+    "covers": [
+      "hr-stagiaires:cert"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R18",
+    "title": {
+      "fr": "Ajouter : Congés",
+      "en": "Add: Leave"
+    },
+    "covers": [
+      "hr-conges:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A12",
+    "title": {
+      "fr": "Valider : Congés",
+      "en": "Validate: Leave"
+    },
+    "covers": [
+      "hr-conges:approve"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A13",
+    "title": {
+      "fr": "Rejeter : Congés",
+      "en": "Rejeter: Leave"
+    },
+    "covers": [
+      "hr-conges:reject"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A14",
+    "title": {
+      "fr": "Invalider : Congés",
+      "en": "Invalidate: Leave"
+    },
+    "covers": [
+      "hr-conges:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A15",
+    "title": {
+      "fr": "Marquer l'allocation payée : Congés",
+      "en": "Mark the allowance paid: Leave"
+    },
+    "covers": [
+      "hr-conges:pay"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R19",
+    "title": {
+      "fr": "Ajouter : Absences",
+      "en": "Add: Absences"
+    },
+    "covers": [
+      "hr-absences:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A16",
+    "title": {
+      "fr": "Valider : Absences",
+      "en": "Validate: Absences"
+    },
+    "covers": [
+      "hr-absences:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A17",
+    "title": {
+      "fr": "Invalider : Absences",
+      "en": "Invalidate: Absences"
+    },
+    "covers": [
+      "hr-absences:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R20",
+    "title": {
+      "fr": "Ajouter : Suspensions",
+      "en": "Add: Suspensions"
+    },
+    "covers": [
+      "hr-suspensions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A18",
+    "title": {
+      "fr": "Lever la suspension : Suspensions",
+      "en": "Lift the suspension: Suspensions"
+    },
+    "covers": [
+      "hr-suspensions:lift"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A19",
+    "title": {
+      "fr": "Invalider : Suspensions",
+      "en": "Invalidate: Suspensions"
+    },
+    "covers": [
+      "hr-suspensions:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R21",
+    "title": {
+      "fr": "Ajouter : Jours non-ouvrables",
+      "en": "Add: Non-working days"
+    },
+    "covers": [
+      "hr-joursnonouvrables:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A20",
+    "title": {
+      "fr": "Invalider : Promotions",
+      "en": "Invalidate: Promotions"
+    },
+    "covers": [
+      "hr-promotions:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A21",
+    "title": {
+      "fr": "Annuler : Promotions",
+      "en": "Cancel: Promotions"
+    },
+    "covers": [
+      "hr-promotions:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A22",
+    "title": {
+      "fr": "Invalider : Transferts",
+      "en": "Invalidate: Transfers"
+    },
+    "covers": [
+      "hr-transferts:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A23",
+    "title": {
+      "fr": "Annuler : Transferts",
+      "en": "Cancel: Transfers"
+    },
+    "covers": [
+      "hr-transferts:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R22",
+    "title": {
+      "fr": "Ajouter : Missions",
+      "en": "Add: Missions"
+    },
+    "covers": [
+      "hr-missions:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A24",
+    "title": {
+      "fr": "Valider : Missions",
+      "en": "Validate: Missions"
+    },
+    "covers": [
+      "hr-missions:validate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A25",
+    "title": {
+      "fr": "Invalider : Missions",
+      "en": "Invalidate: Missions"
+    },
+    "covers": [
+      "hr-missions:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A26",
+    "title": {
+      "fr": "Payer les frais : Missions",
+      "en": "Pay the fees: Missions"
+    },
+    "covers": [
+      "hr-missions:pay"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A27",
+    "title": {
+      "fr": "Annuler : Missions",
+      "en": "Cancel: Missions"
+    },
+    "covers": [
+      "hr-missions:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-V02",
+    "title": {
+      "fr": "Consulter : Imprimer l'ordre de mission — Missions",
+      "en": "Review: Imprimer l'ordre de mission — Missions"
+    },
+    "covers": [
+      "hr-missions:order"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R23",
+    "title": {
+      "fr": "Ajouter : Formations",
+      "en": "Add: Training"
+    },
+    "covers": [
+      "hr-formations:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A28",
+    "title": {
+      "fr": "Démarrer : Formations",
+      "en": "Start: Training"
+    },
+    "covers": [
+      "hr-formations:start"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A29",
+    "title": {
+      "fr": "Valider la fin : Formations",
+      "en": "Validate the end: Training"
+    },
+    "covers": [
+      "hr-formations:finish"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A30",
+    "title": {
+      "fr": "Invalider : Formations",
+      "en": "Invalidate: Training"
+    },
+    "covers": [
+      "hr-formations:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A31",
+    "title": {
+      "fr": "Annuler : Formations",
+      "en": "Cancel: Training"
+    },
+    "covers": [
+      "hr-formations:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R24",
+    "title": {
+      "fr": "Ajouter : Prêts / Avances",
+      "en": "Add: Loans / Advances"
+    },
+    "covers": [
+      "hr-prets:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A32",
+    "title": {
+      "fr": "Valider : Prêts / Avances",
+      "en": "Validate: Loans / Advances"
+    },
+    "covers": [
+      "hr-prets:approve"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A33",
+    "title": {
+      "fr": "Rejeter : Prêts / Avances",
+      "en": "Rejeter: Loans / Advances"
+    },
+    "covers": [
+      "hr-prets:reject"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A34",
+    "title": {
+      "fr": "Invalider : Prêts / Avances",
+      "en": "Invalidate: Loans / Advances"
+    },
+    "covers": [
+      "hr-prets:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A35",
+    "title": {
+      "fr": "Solder : Prêts / Avances",
+      "en": "Settle: Loans / Advances"
+    },
+    "covers": [
+      "hr-prets:settle"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-V03",
+    "title": {
+      "fr": "Consulter : Échéancier — Prêts / Avances",
+      "en": "Review: Échéancier — Loans / Advances"
+    },
+    "covers": [
+      "hr-prets:schedule"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-R25",
+    "title": {
+      "fr": "Ajouter : Paiements",
+      "en": "Add: Payments"
+    },
+    "covers": [
+      "hr-paiements:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A36",
+    "title": {
+      "fr": "Invalider : Paiements",
+      "en": "Invalidate: Payments"
+    },
+    "covers": [
+      "hr-paiements:reset"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "05-rh-paie",
+    "id": "TAL-A37",
+    "title": {
+      "fr": "Annuler : Paiements",
+      "en": "Cancel: Payments"
+    },
+    "covers": [
+      "hr-paiements:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-01",
+    "title": {
+      "fr": "Saisir une écriture manuelle équilibrée",
+      "en": "Enter a balanced manual entry"
+    },
+    "covers": [
+      "acc-operations:create"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-02",
+    "title": {
+      "fr": "Joindre la pièce et valider une écriture",
+      "en": "Attach evidence and validate an entry"
+    },
+    "covers": [
+      "acc-operations:validate",
+      "ui:attachment"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-03",
+    "title": {
+      "fr": "Corriger une écriture en brouillon",
+      "en": "Correct a draft entry"
+    },
+    "covers": [
+      "acc-operations:edit"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-04",
+    "title": {
+      "fr": "Contre-passer une écriture validée",
+      "en": "Reverse a validated entry"
+    },
+    "covers": [
+      "acc-operations:reverse"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-05",
+    "title": {
+      "fr": "Importer les opérations d’un module métier",
+      "en": "Import operations from a business module"
+    },
+    "covers": [
+      "acc-transactions:import"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-06",
+    "title": {
+      "fr": "Valider un lot et retrouver les écritures rejetées",
+      "en": "Validate a batch and find rejected entries"
+    },
+    "covers": [
+      "acc-transactions:validate",
+      "acc-transactions:ops"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-REPORT-balance",
+    "title": {
+      "fr": "Produire une balance",
+      "en": "Produce a trial balance"
+    },
+    "covers": [
+      "accounting:report:balance"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-REPORT-releve",
+    "title": {
+      "fr": "Expliquer le solde d’un compte",
+      "en": "Explain an account balance"
+    },
+    "covers": [
+      "accounting:report:releve",
+      "acc-plan:releve"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-REPORT-journal",
+    "title": {
+      "fr": "Contrôler les écritures d’un journal",
+      "en": "Review entries in a journal"
+    },
+    "covers": [
+      "accounting:report:journal"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-REPORT-grandlivre",
+    "title": {
+      "fr": "Consulter les mouvements du grand livre",
+      "en": "Review general-ledger movements"
+    },
+    "covers": [
+      "accounting:report:grandlivre"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-REPORT-bilan",
+    "title": {
+      "fr": "Produire le bilan à une date donnée",
+      "en": "Produce a balance sheet at a cut-off date"
+    },
+    "covers": [
+      "accounting:report:bilan"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-REPORT-resultat",
+    "title": {
+      "fr": "Produire le compte de résultat",
+      "en": "Produce an income statement"
+    },
+    "covers": [
+      "accounting:report:resultat"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-CLOSE",
+    "title": {
+      "fr": "Clôturer un exercice après contrôle",
+      "en": "Close a fiscal year after review"
+    },
+    "covers": [
+      "acc-exercices:close"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-SUBACCOUNT",
+    "title": {
+      "fr": "Créer un sous-compte dans une branche du plan",
+      "en": "Create a sub-account under an account"
+    },
+    "covers": [
+      "acc-plan:sub"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-TEMPLATE-LINES",
+    "title": {
+      "fr": "Définir les lignes d’une écriture type",
+      "en": "Define the lines of an entry template"
+    },
+    "covers": [
+      "acc-modeles:lines"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-TEMPLATE-USE",
+    "title": {
+      "fr": "Saisir une pièce à partir d’un modèle",
+      "en": "Enter a voucher using a template"
+    },
+    "covers": [
+      "acc-modeles:use"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-S01",
+    "title": {
+      "fr": "Régler : Exercice courant",
+      "en": "Set up: Current fiscal year"
+    },
+    "covers": [
+      "acc-parametrage:section-1"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-S02",
+    "title": {
+      "fr": "Régler : Numérotation",
+      "en": "Set up: Numbering"
+    },
+    "covers": [
+      "acc-parametrage:section-2"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-S03",
+    "title": {
+      "fr": "Régler : Règles de saisie",
+      "en": "Set up: Entry rules"
+    },
+    "covers": [
+      "acc-parametrage:section-3"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-S04",
+    "title": {
+      "fr": "Régler : Clôture",
+      "en": "Set up: Closing"
+    },
+    "covers": [
+      "acc-parametrage:section-4"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-S05",
+    "title": {
+      "fr": "Régler : Alertes",
+      "en": "Set up: Alerts"
+    },
+    "covers": [
+      "acc-parametrage:section-5"
+    ],
+    "authored": true
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-R01",
+    "title": {
+      "fr": "Ajouter : Exercices",
+      "en": "Add: Fiscal years"
+    },
+    "covers": [
+      "acc-exercices:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A01",
+    "title": {
+      "fr": "Rouvrir : Exercices",
+      "en": "Reopen: Fiscal years"
+    },
+    "covers": [
+      "acc-exercices:reopen"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A02",
+    "title": {
+      "fr": "Annuler l'exercice : Exercices",
+      "en": "Cancel the fiscal year: Fiscal years"
+    },
+    "covers": [
+      "acc-exercices:cancel"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A03",
+    "title": {
+      "fr": "Définir comme exercice courant : Exercices",
+      "en": "Set as current fiscal year: Fiscal years"
+    },
+    "covers": [
+      "acc-exercices:current"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-R02",
+    "title": {
+      "fr": "Ajouter : Plan comptable",
+      "en": "Add: Chart of accounts"
+    },
+    "covers": [
+      "acc-plan:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A04",
+    "title": {
+      "fr": "Fermer le compte : Plan comptable",
+      "en": "Close the account: Chart of accounts"
+    },
+    "covers": [
+      "acc-plan:lock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A05",
+    "title": {
+      "fr": "Ouvrir le compte : Plan comptable",
+      "en": "Open the account: Chart of accounts"
+    },
+    "covers": [
+      "acc-plan:unlock"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-R03",
+    "title": {
+      "fr": "Ajouter : Journaux comptables",
+      "en": "Add: Accounting journals"
+    },
+    "covers": [
+      "acc-journaux:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A06",
+    "title": {
+      "fr": "Fermer : Journaux comptables",
+      "en": "Close: Accounting journals"
+    },
+    "covers": [
+      "acc-journaux:close"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A07",
+    "title": {
+      "fr": "Ouvrir : Journaux comptables",
+      "en": "Open: Accounting journals"
+    },
+    "covers": [
+      "acc-journaux:open"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-R04",
+    "title": {
+      "fr": "Ajouter : Modèles de saisie",
+      "en": "Add: Entry templates"
+    },
+    "covers": [
+      "acc-modeles:create"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A08",
+    "title": {
+      "fr": "Désactiver : Modèles de saisie",
+      "en": "Deactivate: Entry templates"
+    },
+    "covers": [
+      "acc-modeles:off"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A09",
+    "title": {
+      "fr": "Activer : Modèles de saisie",
+      "en": "Activate: Entry templates"
+    },
+    "covers": [
+      "acc-modeles:on"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A10",
+    "title": {
+      "fr": "Invalider : Opérations",
+      "en": "Invalidate: Operations"
+    },
+    "covers": [
+      "acc-operations:invalidate"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-V01",
+    "title": {
+      "fr": "Consulter : Imprimer — Opérations",
+      "en": "Review: Print — Operations"
+    },
+    "covers": [
+      "acc-operations:print"
+    ],
+    "authored": false
+  },
+  {
+    "guide": "06-comptabilite",
+    "id": "EQU-A11",
+    "title": {
+      "fr": "Invalider : Transactions",
+      "en": "Invalidate: Transactions"
+    },
+    "covers": [
+      "acc-transactions:invalidate"
+    ],
+    "authored": false
+  }
+]

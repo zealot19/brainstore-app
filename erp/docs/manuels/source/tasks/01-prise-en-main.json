@@ -739,7 +739,128 @@
       "en": "SMTP failure: keep the draft and request an account/server check. Check whether the first message was sent before repeating it."
     },
     "covers": [
-      "espace:mail_send:EMAIL"
+      "espace:mail_send:EMAIL",
+      "perso-contacts:write"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-CALENDAR",
+    "title": {
+      "fr": "Prévoir un travail dans votre calendrier",
+      "en": "Schedule work in your calendar"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Retrouver votre travail à la date prévue.",
+      "en": "Find your work on the planned date."
+    },
+    "before": {
+      "fr": "Vous êtes connecté avec votre compte individuel. Les tâches de ce calendrier vous appartiennent.",
+      "en": "You are logged in with your individual account. Calendar tasks belong to you."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Espace personnel › Calendrier**.",
+        "en": "Open **Personal workspace › Calendar**."
+      },
+      {
+        "fr": "Choisissez le jour ; utilisez **Mois précédent** ou **Mois suivant** si nécessaire.",
+        "en": "Choose the day; use **Previous month** or **Next month** if needed."
+      },
+      {
+        "fr": "Cliquez sur **Nouvelle tâche**.",
+        "en": "Click **New task**."
+      },
+      {
+        "fr": "Choisissez une tâche dans **Partir d’une tâche prédéfinie**, ou laissez Aucune.",
+        "en": "Choose **Start from a predefined task**, or leave None."
+      },
+      {
+        "fr": "Saisissez **Titre** : Vérifier les reçus du guichet.",
+        "en": "Enter **Title**: Check counter receipts."
+      },
+      {
+        "fr": "Choisissez la priorité, la date et l’heure prévues ; exemple : le prochain jour ouvré à 09:00.",
+        "en": "Choose priority, due date and time; example: next working day at 09:00."
+      },
+      {
+        "fr": "Saisissez la description utile. Laissez **Enregistrer comme tâche prédéfinie** décoché pour ce travail ponctuel.",
+        "en": "Enter a useful description. Leave **Save as predefined task** off for this one-time job."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Retrouvez le titre au jour choisi.",
+        "en": "Find the title on the selected day."
+      }
+    ],
+    "result": {
+      "fr": "La tâche apparaît dans votre calendrier et dans les tâches en attente.",
+      "en": "The task appears in your calendar and pending work."
+    },
+    "trouble": {
+      "fr": "Une tâche prédéfinie est un modèle, pas une occurrence de travail. Si vous ne retrouvez pas votre tâche, vérifiez date et compte connecté.",
+      "en": "A predefined task is a template, not a work occurrence. If missing, check date and signed-in account."
+    },
+    "covers": [
+      "perso-calendrier:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PERS-DONE",
+    "title": {
+      "fr": "Marquer votre travail comme terminé",
+      "en": "Mark your work complete"
+    },
+    "role": {
+      "fr": "Tout utilisateur",
+      "en": "Any user"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Retirer un travail effectué de la liste en attente.",
+      "en": "Remove completed work from the pending list."
+    },
+    "before": {
+      "fr": "La tâche existe dans votre calendrier.",
+      "en": "The task exists in your calendar."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Espace personnel › Calendrier**.",
+        "en": "Open **Personal workspace › Calendar**."
+      },
+      {
+        "fr": "Sélectionnez le jour de la tâche et relisez son titre.",
+        "en": "Select its day and read its title."
+      },
+      {
+        "fr": "Sur sa ligne, cliquez sur **Valider**.",
+        "en": "Click **Validate** on its row."
+      },
+      {
+        "fr": "Vérifiez que le titre est barré et que le bouton devient **Rouvrir**.",
+        "en": "Check the crossed-out title and **Reopen** button."
+      }
+    ],
+    "result": {
+      "fr": "La tâche est terminée ; elle reste visible à sa date.",
+      "en": "The task is complete and remains visible on its date."
+    },
+    "trouble": {
+      "fr": "Validation par erreur : cliquez sur **Rouvrir** sur cette même tâche. Supprimer efface la tâche ; ce n’est pas une validation.",
+      "en": "Completed by mistake: click **Reopen** on that task. Delete removes the task; it is not completion."
+    },
+    "covers": [
+      "perso-calendrier:done"
     ],
     "fields": []
   }

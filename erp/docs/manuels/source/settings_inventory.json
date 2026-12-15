@@ -1,0 +1,2679 @@
+[
+  {
+    "id": "conf-parametrage-1",
+    "title": "Paramétrage",
+    "module": "ADMIN",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Nom de l'entreprise",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "short_name",
+        "label": "Sigle",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "legal_name",
+        "label": "Raison sociale",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "business_activity",
+        "label": "Activité",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "share_capital",
+        "label": "Capital (XAF)",
+        "required": false,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "rccm",
+        "label": "Registre de commerce",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "niu",
+        "label": "Numéro de contribuable (NIU)",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "local_currency_code",
+        "label": "Devise locale",
+        "required": true,
+        "help": "",
+        "type": "ChoiceField",
+        "hint": {},
+        "choices": [
+          [
+            "XAF",
+            "XAF"
+          ]
+        ],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "slogan",
+        "label": "Slogan",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "legal_form",
+        "label": "Forme juridique",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "cnps_number",
+        "label": "Numéro CNPS",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "vat_number",
+        "label": "Numéro TVA",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "logo",
+        "label": "Logo",
+        "required": false,
+        "help": "",
+        "type": "ImageField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "conf-parametrage-2",
+    "title": "Paramétrage",
+    "module": "ADMIN",
+    "fields": [
+      {
+        "name": "phone",
+        "label": "Téléphone",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "fax",
+        "label": "Fax",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "email",
+        "label": "E-mail",
+        "required": false,
+        "help": "",
+        "type": "EmailField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "website",
+        "label": "Site web",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "po_box",
+        "label": "Boîte postale",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "postal_code",
+        "label": "Code postal",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "address",
+        "label": "Adresse",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "city",
+        "label": "Ville",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "country_code",
+        "label": "Pays",
+        "required": true,
+        "help": "",
+        "type": "TypedChoiceField",
+        "hint": {},
+        "choices": [
+          [
+            "CM",
+            "Cameroun"
+          ],
+          [
+            "TD",
+            "Tchad"
+          ],
+          [
+            "CF",
+            "RCA"
+          ],
+          [
+            "GA",
+            "Gabon"
+          ],
+          [
+            "CG",
+            "Congo"
+          ],
+          [
+            "GQ",
+            "Guinée équatoriale"
+          ],
+          [
+            "NG",
+            "Nigeria"
+          ],
+          [
+            "FR",
+            "France"
+          ]
+        ],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "conf-parametrage-3",
+    "title": "Paramétrage",
+    "module": "ADMIN",
+    "fields": [
+      {
+        "name": "lock_after_minutes",
+        "label": "Verrouillage après inactivité (min)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "password_min_length",
+        "label": "Longueur minimale du mot de passe",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "password_expiry_days",
+        "label": "Expiration du mot de passe (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "max_failed_logins",
+        "label": "Échecs avant verrouillage du compte",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "max_concurrent_sessions",
+        "label": "Sessions simultanées par utilisateur",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "conf-parametrage-4",
+    "title": "Paramétrage",
+    "module": "ADMIN",
+    "fields": [
+      {
+        "name": "default_language",
+        "label": "Langue des documents imprimés",
+        "required": true,
+        "help": "Factures, bulletins, reçus, tickets et états imprimés sont édités dans cette langue, quelle que soit la langue d'interface de l'utilisateur.",
+        "type": "TypedChoiceField",
+        "hint": {},
+        "choices": [
+          [
+            "fr-FR",
+            "Français"
+          ],
+          [
+            "en-GB",
+            "English"
+          ]
+        ],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "timezone",
+        "label": "Fuseau horaire",
+        "required": true,
+        "help": "",
+        "type": "TypedChoiceField",
+        "hint": {},
+        "choices": [
+          [
+            "Africa/Douala",
+            "Africa/Douala (UTC+1)"
+          ],
+          [
+            "Africa/Lagos",
+            "Africa/Lagos (UTC+1)"
+          ],
+          [
+            "Africa/Ndjamena",
+            "Africa/Ndjamena (UTC+1)"
+          ],
+          [
+            "Africa/Abidjan",
+            "Africa/Abidjan (UTC+0)"
+          ],
+          [
+            "Europe/Paris",
+            "Europe/Paris"
+          ]
+        ],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "date_format",
+        "label": "Format de date",
+        "required": true,
+        "help": "",
+        "type": "TypedChoiceField",
+        "hint": {},
+        "choices": [
+          [
+            "DD/MM/YYYY",
+            "JJ/MM/AAAA"
+          ],
+          [
+            "YYYY-MM-DD",
+            "AAAA-MM-JJ"
+          ]
+        ],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "conf-parametrage-5",
+    "title": "Paramétrage",
+    "module": "ADMIN",
+    "fields": [
+      {
+        "name": "replication_server_name",
+        "label": "Nom du serveur",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "replication_url",
+        "label": "Adresse",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "replication_site_code",
+        "label": "Identifiant du site",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "replication_token",
+        "label": "Jeton de synchronisation",
+        "required": false,
+        "help": "Chiffré ; laissé vide = inchangé.",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "bk-parametrage-1",
+    "title": "Paramétrage",
+    "module": "BOOKING",
+    "fields": [
+      {
+        "name": "ticket_format",
+        "label": "Format n° billet",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "ticket_size",
+        "label": "Taille n° billet",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "last_ticket",
+        "label": "Dernier n° billet",
+        "required": false,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "baggage_format",
+        "label": "Format n° bagage",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "baggage_size",
+        "label": "Taille n° bagage",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "last_baggage",
+        "label": "Dernier n° bagage",
+        "required": false,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "parcel_format",
+        "label": "Format n° colis",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "parcel_size",
+        "label": "Taille n° colis",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "last_parcel",
+        "label": "Dernier n° colis",
+        "required": false,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "trip_format",
+        "label": "Format n° voyage",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "trip_size",
+        "label": "Taille n° voyage",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "last_trip",
+        "label": "Dernier n° voyage",
+        "required": false,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "customer_format",
+        "label": "Format n° client",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "customer_size",
+        "label": "Taille n° client",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "session_format",
+        "label": "Format n° session",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "session_size",
+        "label": "Taille n° session",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "explanation_format",
+        "label": "Format n° demande d'explication",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "explanation_size",
+        "label": "Taille n° demande",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "bk-parametrage-2",
+    "title": "Paramétrage",
+    "module": "BOOKING",
+    "fields": [
+      {
+        "name": "loyalty_enabled",
+        "label": "Programme de fidélité",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "points_one_way",
+        "label": "Points par aller simple",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "points_return",
+        "label": "Points par aller-retour",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "points_for_gift",
+        "label": "Points pour un cadeau",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "gift_label",
+        "label": "Cadeau offert",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "bk-parametrage-3",
+    "title": "Paramétrage",
+    "module": "BOOKING",
+    "fields": [
+      {
+        "name": "archiving_enabled",
+        "label": "Archivage automatique",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_days_trip",
+        "label": "Délai voyages (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_days_ticket",
+        "label": "Délai billets (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_days_baggage",
+        "label": "Délai bagages (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_days_parcel",
+        "label": "Délai colis (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "bk-parametrage-4",
+    "title": "Paramétrage",
+    "module": "BOOKING",
+    "fields": [
+      {
+        "name": "gl_ticket",
+        "label": "Recette billets",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "gl_baggage",
+        "label": "Recette bagages",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "gl_parcel",
+        "label": "Recette colis",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "gl_third_party",
+        "label": "Recette brute tiers",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "gl_commission",
+        "label": "Commission",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "gl_retention",
+        "label": "Retenue",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "gl_surplus",
+        "label": "Excédent de caisse",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "gl_shortage",
+        "label": "Manquant de caisse",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "bk-parametrage-5",
+    "title": "Paramétrage",
+    "module": "BOOKING",
+    "fields": [
+      {
+        "name": "label_session_open",
+        "label": "Libellé ouverture",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "label_session_close",
+        "label": "Libellé fermeture",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "surplus_tolerance",
+        "label": "Excédent toléré (XAF)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "shortage_tolerance",
+        "label": "Manquant toléré (XAF)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "explanation_due_hours",
+        "label": "Délai de réponse (h)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "max_pending_explanations",
+        "label": "Demandes max avant blocage de la caisse",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "subject_surplus",
+        "label": "Objet excédent",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "subject_shortage",
+        "label": "Objet manquant",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "bk-parametrage-6",
+    "title": "Paramétrage",
+    "module": "BOOKING",
+    "fields": [
+      {
+        "name": "auto_print_ticket",
+        "label": "Impression automatique du ticket",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "auto_sms",
+        "label": "SMS automatique au client",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "ticket_expiry_days",
+        "label": "Validité du billet (jours, 0 = illimitée)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "departure_delay_hours",
+        "label": "Délai de démarrage automatique (h)",
+        "required": false,
+        "help": "Vide : utiliser le retard toléré en minutes.",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "arrival_delay_hours",
+        "label": "Délai d'arrêt automatique (h)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "late_tolerance_minutes",
+        "label": "Retard toléré (min)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "release_unpaid_minutes",
+        "label": "Libération des sièges non payés (min avant départ)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "unpaid_reservations_per_trip",
+        "label": "Réservations sans paiement par voyage",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "default_transit_fee",
+        "label": "Frais de transit par défaut (XAF)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "free_baggage_kg",
+        "label": "Franchise bagage (kg)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "predeparture_check_required",
+        "label": "Contrôle avant départ obligatoire",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "driver_required",
+        "label": "Chauffeur affecté obligatoire au départ",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "courier_vat_rate",
+        "label": "Taux de TVA messagerie (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "bk-parametrage-7",
+    "title": "Paramétrage",
+    "module": "BOOKING",
+    "fields": [
+      {
+        "name": "penalty_over_24h",
+        "label": "Pénalité d'annulation ≥ 24 h avant départ (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "penalty_under_24h",
+        "label": "Pénalité d'annulation < 24 h avant départ (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "penalty_after_departure",
+        "label": "Pénalité après départ / non-partant (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "bk-parametrage-8",
+    "title": "Paramétrage",
+    "module": "BOOKING",
+    "fields": [
+      {
+        "name": "parcel_price_per_kg",
+        "label": "Colis : prix par kg au-delà du 1er (XAF)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "parcel_value_rate",
+        "label": "Colis : part de la valeur déclarée (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "parcel_long_distance_km",
+        "label": "Colis : seuil longue distance (km)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "parcel_long_distance_factor",
+        "label": "Colis : coefficient longue distance",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "baggage_extra_piece_price",
+        "label": "Bagage : prix par pièce supplémentaire (XAF)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "biz-parametrage-1",
+    "title": "Paramétrage",
+    "module": "BUSINESS",
+    "fields": [
+      {
+        "name": "vat_rate",
+        "label": "TVA (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "precompte_registered",
+        "label": "Précompte, tiers inscrit (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "precompte_unregistered",
+        "label": "Précompte, tiers non inscrit (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "excise_rate",
+        "label": "Droit d'accise (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "default_payment_days",
+        "label": "Délai de paiement par défaut (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "biz-parametrage-2",
+    "title": "Paramétrage",
+    "module": "BUSINESS",
+    "fields": [
+      {
+        "name": "default_credit_limit",
+        "label": "Seuil d'endettement client par défaut (XAF)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": -9223372036854775808,
+        "max_value": 9223372036854775807,
+        "disabled": false
+      },
+      {
+        "name": "allow_over_limit",
+        "label": "Autoriser une vente au-delà du seuil",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "allow_negative_stock",
+        "label": "Autoriser le stock négatif",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "stock_alerts",
+        "label": "Alertes de stock",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "default_location",
+        "label": "Localisation par défaut",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "biz-parametrage-3",
+    "title": "Paramétrage",
+    "module": "BUSINESS",
+    "fields": [
+      {
+        "name": "archive_request",
+        "label": "Demandes",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_quote",
+        "label": "Devis",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_order",
+        "label": "Commandes",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_delivery",
+        "label": "Livraisons",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_return",
+        "label": "Retours",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_invoice",
+        "label": "Factures DOIT",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_credit_note",
+        "label": "Factures AVOIR",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_settlement",
+        "label": "Règlements",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "archive_operation",
+        "label": "Opérations diverses",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "hr-parametrage-1",
+    "title": "Paramétrage",
+    "module": "HRPAYROLL",
+    "fields": [
+      {
+        "name": "matricule_mode",
+        "label": "Mode d'attribution",
+        "required": true,
+        "help": "",
+        "type": "TypedChoiceField",
+        "hint": {},
+        "choices": [
+          [
+            "AUTO",
+            "Automatique"
+          ],
+          [
+            "MANUAL",
+            "Manuel"
+          ]
+        ],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "matricule_format",
+        "label": "Format du numéro",
+        "required": true,
+        "help": "Le bloc {0000} est remplacé par le numéro.",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "matricule_size",
+        "label": "Taille du numéro",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "matricule_last",
+        "label": "Dernier numéro attribué",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "hr-parametrage-2",
+    "title": "Paramétrage",
+    "module": "HRPAYROLL",
+    "fields": [
+      {
+        "name": "employer_cnps_no",
+        "label": "N° CNPS employeur",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "employer_cnps_date",
+        "label": "Date d'immatriculation",
+        "required": false,
+        "help": "",
+        "type": "DateField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "employer_cnps_centre",
+        "label": "Centre d'enregistrement",
+        "required": false,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "hr-parametrage-3",
+    "title": "Paramétrage",
+    "module": "HRPAYROLL",
+    "fields": [
+      {
+        "name": "period_first_day",
+        "label": "Premier jour de la période",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "cnps_ceiling",
+        "label": "Plafond cotisable (XAF)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "thirteenth_month",
+        "label": "13e mois",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "auto_base_salary",
+        "label": "Salaire de base automatique (grille)",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "use_salary_grid",
+        "label": "Utiliser la grille salariale",
+        "required": false,
+        "help": "Un salaire inférieur au minimum catégoriel est bloquant.",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "hr-parametrage-4",
+    "title": "Paramétrage",
+    "module": "HRPAYROLL",
+    "fields": [
+      {
+        "name": "ot_rate_holiday",
+        "label": "Jours non ouvrables (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "ot_rate_sunday",
+        "label": "Dimanches (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "ot_rate_night",
+        "label": "Heures de nuit (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "night_range",
+        "label": "Plage de nuit",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "hr-parametrage-5",
+    "title": "Paramétrage",
+    "module": "HRPAYROLL",
+    "fields": [
+      {
+        "name": "leave_ref_month",
+        "label": "Mois de référence",
+        "required": true,
+        "help": "",
+        "type": "TypedChoiceField",
+        "hint": {},
+        "choices": [
+          [
+            "1",
+            "Janvier"
+          ],
+          [
+            "2",
+            "Février"
+          ],
+          [
+            "3",
+            "Mars"
+          ],
+          [
+            "4",
+            "Avril"
+          ],
+          [
+            "5",
+            "Mai"
+          ],
+          [
+            "6",
+            "Juin"
+          ],
+          [
+            "7",
+            "Juillet"
+          ],
+          [
+            "8",
+            "Août"
+          ],
+          [
+            "9",
+            "Septembre"
+          ],
+          [
+            "10",
+            "Octobre"
+          ],
+          [
+            "11",
+            "Novembre"
+          ],
+          [
+            "12",
+            "Décembre"
+          ]
+        ],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "leave_days_per_month",
+        "label": "Droit au congé (jours / mois)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "leave_enjoy_after_months",
+        "label": "Début de jouissance (mois)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "leave_allowance_pct",
+        "label": "Allocation (%)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "leave_allowance_method",
+        "label": "Calcul de l'allocation",
+        "required": true,
+        "help": "Moyenne de l'assiette SALCONGE des bulletins clôturés ; à défaut d'historique, salaire actuel.",
+        "type": "TypedChoiceField",
+        "hint": {},
+        "choices": [
+          [
+            "AVERAGE_12M",
+            "Moyenne des 12 derniers mois (légal)"
+          ],
+          [
+            "CURRENT",
+            "Salaire actuel"
+          ]
+        ],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "hr-parametrage-6",
+    "title": "Paramétrage",
+    "module": "HRPAYROLL",
+    "fields": [
+      {
+        "name": "report_absences",
+        "label": "Absences",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "report_leaves",
+        "label": "Congés",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "report_missions",
+        "label": "Missions",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "report_trainings",
+        "label": "Formations",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "report_holidays",
+        "label": "Jours non ouvrables",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "hr-parametrage-7",
+    "title": "Paramétrage",
+    "module": "HRPAYROLL",
+    "fields": [
+      {
+        "name": "notif_contract_end_days",
+        "label": "Fin de contrat (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "notif_trial_end_days",
+        "label": "Fin d'essai (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "notif_birthday_days",
+        "label": "Anniversaire (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "notif_doc_expiry_days",
+        "label": "Expiration documents (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "notif_leave_start_days",
+        "label": "Départ en congé (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "notif_retirement_months",
+        "label": "Départ retraite (mois)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "notif_step_days",
+        "label": "Avancement d'échelon (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "step_delay_years",
+        "label": "Délai avancement d'échelon (ans)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "retirement_age",
+        "label": "Âge de la retraite (ans)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "hr-parametrage-8",
+    "title": "Paramétrage",
+    "module": "HRPAYROLL",
+    "fields": [
+      {
+        "name": "loan_max_ratio",
+        "label": "Quotité cessible (part du salaire de base)",
+        "required": true,
+        "help": "",
+        "type": "DecimalField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "internship_max_months",
+        "label": "Durée maximale d'un stage (mois)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "disciplinary_max_days",
+        "label": "Mise à pied maximale (jours)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "sod_payroll_payment",
+        "label": "Séparation des tâches paie / paiement",
+        "required": false,
+        "help": "Celui qui a validé les bulletins d'un mois ne peut pas valider leur paiement.",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "acc-parametrage-1",
+    "title": "Paramétrage",
+    "module": "ACCOUNTING",
+    "fields": [
+      {
+        "name": "current_year",
+        "label": "Exercice courant",
+        "required": true,
+        "help": "",
+        "type": "ModelChoiceField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "currency",
+        "label": "Devise de tenue",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "acc-parametrage-2",
+    "title": "Paramétrage",
+    "module": "ACCOUNTING",
+    "fields": [
+      {
+        "name": "entry_number_format",
+        "label": "Format n° opération",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "entry_number_size",
+        "label": "Taille n° opération",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "entry_last_number",
+        "label": "Dernier n° opération",
+        "required": false,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "batch_number_format",
+        "label": "Format n° transaction",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "batch_number_size",
+        "label": "Taille n° transaction",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": 0,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "acc-parametrage-3",
+    "title": "Paramétrage",
+    "module": "ACCOUNTING",
+    "fields": [
+      {
+        "name": "post_final_only",
+        "label": "Imputer uniquement des comptes finaux",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "require_balance",
+        "label": "Équilibre débit = crédit obligatoire pour valider",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": true
+      },
+      {
+        "name": "allow_out_of_year",
+        "label": "Autoriser une date hors exercice ouvert",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "allow_edit_validated",
+        "label": "Autoriser la modification d'une écriture validée",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "auto_validate_imports",
+        "label": "Valider automatiquement les écritures importées",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "require_attachment",
+        "label": "Pièce jointe obligatoire pour valider",
+        "required": false,
+        "help": "",
+        "type": "BooleanField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "acc-parametrage-4",
+    "title": "Paramétrage",
+    "module": "ACCOUNTING",
+    "fields": [
+      {
+        "name": "account_profit",
+        "label": "Résultat : bénéfice",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "account_loss",
+        "label": "Résultat : perte",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "account_retained_credit",
+        "label": "Report à nouveau créditeur",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "account_retained_debit",
+        "label": "Report à nouveau débiteur",
+        "required": true,
+        "help": "",
+        "type": "CharField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "opening_journal",
+        "label": "Journal des à-nouveaux",
+        "required": true,
+        "help": "",
+        "type": "ModelChoiceField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      },
+      {
+        "name": "closing_journal",
+        "label": "Journal de clôture",
+        "required": true,
+        "help": "",
+        "type": "ModelChoiceField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": null,
+        "max_value": null,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  },
+  {
+    "id": "acc-parametrage-5",
+    "title": "Paramétrage",
+    "module": "ACCOUNTING",
+    "fields": [
+      {
+        "name": "cash_alert_threshold",
+        "label": "Seuil d'alerte de trésorerie (XAF)",
+        "required": true,
+        "help": "",
+        "type": "IntegerField",
+        "hint": {},
+        "choices": [],
+        "initial": "",
+        "min_value": -9223372036854775808,
+        "max_value": 9223372036854775807,
+        "disabled": false
+      }
+    ],
+    "i18n_ctx": ""
+  }
+]

@@ -442,7 +442,8 @@
       "en": "No available trip: check the same route, class, waiting state and free seats. Do not create an independent ticket to bypass the change."
     },
     "covers": [
-      "bk-billets:change"
+      "bk-billets:change",
+      "bk-billets:print"
     ],
     "fields": []
   },
@@ -1064,5 +1065,1718 @@
       "treasury:till:close"
     ],
     "fields": []
+  },
+  {
+    "id": "TRA-GENERATE",
+    "title": {
+      "fr": "Préparer les départs datés de la semaine",
+      "en": "Prepare the week’s dated departures"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Créer les voyages à partir des créneaux récurrents.",
+      "en": "Create trips from recurring schedule slots."
+    },
+    "before": {
+      "fr": "La planification et les références existent ; vous pouvez générer les voyages.",
+      "en": "Planning and its references exist; you can generate trips."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Voyages › Planification**.",
+        "en": "Open **Trips › Planning**."
+      },
+      {
+        "fr": "Cliquez sur **Générer les voyages**.",
+        "en": "Click **Generate trips**."
+      },
+      {
+        "fr": "Choisissez **Trajet** et **Catégorie**, ou leurs valeurs globales si cela est approuvé.",
+        "en": "Choose **Route** and **Class**, or their all-values options when approved."
+      },
+      {
+        "fr": "Choisissez **Statut** pour les voyages à créer.",
+        "en": "Choose **Status** for trips to create."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** de la semaine.",
+        "en": "Enter the week’s **Start date** and **End date**."
+      },
+      {
+        "fr": "Attendez les nombres **Voyages à créer** et **Déjà existants (ignorés)**.",
+        "en": "Wait for **Trips to create** and **Already existing (skipped)** counts."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Dans **Voyages**, contrôlez dates, trajets, véhicules et équipes créés.",
+        "en": "In **Trips**, check generated dates, routes, vehicles and crews."
+      }
+    ],
+    "result": {
+      "fr": "Des voyages datés existent pour les jours valides des créneaux ; les doublons sont ignorés.",
+      "en": "Dated trips exist for valid schedule days; duplicates are skipped."
+    },
+    "trouble": {
+      "fr": "Aucun voyage : vérifiez jours cochés, dates de validité et filtres. Modifier la grille récurrente ne modifie pas automatiquement les voyages déjà créés.",
+      "en": "No trips: check selected weekdays, validity dates and filters. Editing recurring planning does not automatically update existing trips."
+    },
+    "covers": [
+      "bk-planning:gen",
+      "bk-voyages:gen"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-SEATMAP",
+    "title": {
+      "fr": "Dessiner le plan de sièges d’un bus",
+      "en": "Draw a bus seating plan"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Définir sièges, allée, chauffeur et porte avant utilisation dans les voyages.",
+      "en": "Define seats, aisle, driver and door before using the plan in trips."
+    },
+    "before": {
+      "fr": "La fiche de plan existe. Sa disposition et capacité sont validées avec l’exploitation. Vous pouvez modifier les plans.",
+      "en": "The plan record exists. Layout and capacity are approved by operations. You can edit seating plans."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Plans des bus**.",
+        "en": "Open **Configuration › Bus seat plans**."
+      },
+      {
+        "fr": "Sur le plan choisi, ouvrez **Dessiner le plan**.",
+        "en": "On the selected plan, open **Draw plan**."
+      },
+      {
+        "fr": "Utilisez **Rangée** et **Colonne** pour ajouter les dimensions nécessaires.",
+        "en": "Use **Row** and **Column** to add needed dimensions."
+      },
+      {
+        "fr": "Utilisez **Retirer une rangée** ou **Retirer une colonne** pour supprimer une dimension inutile.",
+        "en": "Use **Remove row** or **Remove column** to remove an unnecessary dimension."
+      },
+      {
+        "fr": "Cliquez plusieurs fois sur une case pour parcourir siège, allée, chauffeur, porte et vide.",
+        "en": "Click a cell repeatedly to cycle through seat, aisle, driver, door and empty."
+      },
+      {
+        "fr": "Contrôlez le nombre de sièges et la numérotation automatique de l’avant vers l’arrière.",
+        "en": "Check the seat count and automatic front-to-back numbering."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer le plan**.",
+        "en": "Click **Save plan**."
+      },
+      {
+        "fr": "Rouvrez le plan pour vérifier la disposition.",
+        "en": "Reopen the plan to verify its layout."
+      }
+    ],
+    "result": {
+      "fr": "Le plan enregistré peut être choisi sur les prochains créneaux/voyages. Vérifiez séparément les voyages déjà préparés.",
+      "en": "The saved plan can be selected for future planning/trips. Check existing prepared trips separately."
+    },
+    "trouble": {
+      "fr": "Une capacité incorrecte doit être corrigée avant vente. Ne renumérotez pas les sièges d’un voyage déjà vendu sans examiner ses billets.",
+      "en": "Correct capacity before sales. Do not renumber seats on a sold trip without reviewing its tickets."
+    },
+    "covers": [
+      "bk-plans:draw"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-TRANSFER",
+    "title": {
+      "fr": "Transborder des voyageurs vers un autre voyage",
+      "en": "Transfer passengers to another trip"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Déplacer les voyageurs autorisés et éventuellement leurs bagages/colis en conservant les liens.",
+      "en": "Move authorized passengers and optionally baggage/parcels while preserving links."
+    },
+    "before": {
+      "fr": "Un voyage de même trajet, en attente et avec places libres existe. La décision est approuvée et vous pouvez transborder.",
+      "en": "A waiting trip of the same route has free seats. The decision is approved and you can transfer passengers."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Voyages › Voyages** et retrouvez le départ d’origine.",
+        "en": "Open **Trips › Trips** and find the original departure."
+      },
+      {
+        "fr": "Ouvrez **Actions › Transbordement**.",
+        "en": "Open **Actions › Passenger transfer**."
+      },
+      {
+        "fr": "Choisissez **Voyage de destination**.",
+        "en": "Choose **Destination trip**."
+      },
+      {
+        "fr": "Cochez les billets réellement concernés ; vérifiez siège, nom et destination.",
+        "en": "Select affected tickets; check seat, name and destination."
+      },
+      {
+        "fr": "Choisissez si **Déplacer aussi bagages et colis** correspond au transfert physique prévu.",
+        "en": "Choose whether **Also move baggage and parcels** matches the planned physical transfer."
+      },
+      {
+        "fr": "Cliquez sur **Transborder**.",
+        "en": "Click **Transfer**."
+      },
+      {
+        "fr": "Contrôlez les billets sur le nouveau voyage et les éléments déplacés.",
+        "en": "Check tickets on the new trip and the moved items."
+      }
+    ],
+    "result": {
+      "fr": "Les voyageurs sélectionnés sont rattachés au départ choisi ; contrôlez les nouveaux sièges avant réimpression.",
+      "en": "Selected passengers are linked to the destination departure; check new seats before reprinting."
+    },
+    "trouble": {
+      "fr": "Aucun voyage disponible ou places insuffisantes : choisissez un départ compatible avec capacité réelle. Ne transbordez pas seulement dans le logiciel si les bagages restent dans le premier bus.",
+      "en": "No available trip or insufficient seats: choose a compatible departure with real capacity. Do not transfer only in software while baggage stays on the first bus."
+    },
+    "covers": [
+      "bk-voyages:transfer"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-LATE-late",
+    "title": {
+      "fr": "Garder le siège d’un voyageur attendu",
+      "en": "Keep the seat of an expected late passenger"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Mettre à jour uniquement les voyageurs dont la présence a été contrôlée.",
+      "en": "Update only passengers whose attendance has been checked."
+    },
+    "before": {
+      "fr": "Les billets non embarqués du bon voyage sont identifiés ; vous pouvez traiter les retardataires.",
+      "en": "Unboarded tickets on the correct trip are identified; you can handle late passengers."
+    },
+    "steps": [
+      {
+        "fr": "Dans **Voyages**, ouvrez le bon départ.",
+        "en": "In **Trips**, open the correct departure."
+      },
+      {
+        "fr": "Ouvrez **Retardataires / non-partants**.",
+        "en": "Open **Late passengers / no-shows**."
+      },
+      {
+        "fr": "Cochez les seuls billets concernés.",
+        "en": "Select only affected tickets."
+      },
+      {
+        "fr": "Cliquez sur **Mettre en retard**.",
+        "en": "Click **Mettre en retard**."
+      },
+      {
+        "fr": "Contrôlez les billets et leur état après retour.",
+        "en": "Check tickets and their states after the action."
+      }
+    ],
+    "result": {
+      "fr": "Mettre en retard garde le siège ; Déclarer non-partants libère le droit au voyage et permet le traitement ultérieur autorisé du billet.",
+      "en": "Mark late keeps the seat; Mark no-shows releases the travel entitlement and permits subsequent authorized ticket handling."
+    },
+    "trouble": {
+      "fr": "Ne confondez pas retard, non-partant et remboursement. Une absence ne prouve pas une sortie d’argent.",
+      "en": "Do not confuse lateness, no-show and refund. Absence does not prove a cash outflow."
+    },
+    "covers": [
+      "bk-voyages:late"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-LATE-no_show",
+    "title": {
+      "fr": "Déclarer plusieurs voyageurs non-partants",
+      "en": "Mark several passengers as no-shows"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Mettre à jour uniquement les voyageurs dont la présence a été contrôlée.",
+      "en": "Update only passengers whose attendance has been checked."
+    },
+    "before": {
+      "fr": "Les billets non embarqués du bon voyage sont identifiés ; vous pouvez traiter les retardataires.",
+      "en": "Unboarded tickets on the correct trip are identified; you can handle late passengers."
+    },
+    "steps": [
+      {
+        "fr": "Dans **Voyages**, ouvrez le bon départ.",
+        "en": "In **Trips**, open the correct departure."
+      },
+      {
+        "fr": "Ouvrez **Retardataires / non-partants**.",
+        "en": "Open **Late passengers / no-shows**."
+      },
+      {
+        "fr": "Cochez les seuls billets concernés.",
+        "en": "Select only affected tickets."
+      },
+      {
+        "fr": "Cliquez sur **Déclarer non-partants**.",
+        "en": "Click **Déclarer non-partants**."
+      },
+      {
+        "fr": "Contrôlez les billets et leur état après retour.",
+        "en": "Check tickets and their states after the action."
+      }
+    ],
+    "result": {
+      "fr": "Mettre en retard garde le siège ; Déclarer non-partants libère le droit au voyage et permet le traitement ultérieur autorisé du billet.",
+      "en": "Mark late keeps the seat; Mark no-shows releases the travel entitlement and permits subsequent authorized ticket handling."
+    },
+    "trouble": {
+      "fr": "Ne confondez pas retard, non-partant et remboursement. Une absence ne prouve pas une sortie d’argent.",
+      "en": "Do not confuse lateness, no-show and refund. Absence does not prove a cash outflow."
+    },
+    "covers": [
+      "bk-voyages:late"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-SMS",
+    "title": {
+      "fr": "Envoyer une information SMS à un voyageur ou une liste",
+      "en": "Send an SMS update to a passenger or list"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Préparer et suivre un envoi autorisé sans confondre file d’attente et livraison.",
+      "en": "Prepare and track an authorized send without confusing queueing and delivery."
+    },
+    "before": {
+      "fr": "Le fournisseur et le compte SMS sont configurés et crédités ; les destinataires sont autorisés. Vous pouvez envoyer.",
+      "en": "The SMS provider/account is configured and funded; recipients are authorized. You can send messages."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Communication › Envoi de SMS**.",
+        "en": "Open **Communication › Send SMS**."
+      },
+      {
+        "fr": "Choisissez une liste dans **Destinataires**, ou **Saisie libre**.",
+        "en": "Choose a list in **Recipients**, or **Free entry**."
+      },
+      {
+        "fr": "En saisie libre, renseignez **Contacts**, un par ligne sous la forme Nom ; téléphone.",
+        "en": "For free entry, fill **Contacts**, one per line as Name ; phone."
+      },
+      {
+        "fr": "Choisissez un **Modèle** si nécessaire et vérifiez son texte.",
+        "en": "Choose a **Template** if needed and check its text."
+      },
+      {
+        "fr": "Saisissez **Nom de l’envoi** puis **Message**.",
+        "en": "Enter **Send name** and **Message**."
+      },
+      {
+        "fr": "Vérifiez nombre de segments SMS et destinataires avant **Envoyer**.",
+        "en": "Check SMS segments and recipients before clicking **Send**."
+      },
+      {
+        "fr": "Dans **Historique SMS**, contrôlez le statut et les erreurs de l’envoi.",
+        "en": "In **SMS history**, check send status and errors."
+      }
+    ],
+    "result": {
+      "fr": "L’historique distingue les messages en file, envoyés ou en erreur selon le fournisseur.",
+      "en": "History distinguishes queued, sent and failed messages according to the provider."
+    },
+    "trouble": {
+      "fr": "Sans fournisseur, l’envoi reste En file. Un caractère spécial peut augmenter le nombre de segments. Vérifiez le statut avant Renvoyer pour éviter un envoi doublé.",
+      "en": "Without a provider, the send remains Queued. Special characters can increase segment count. Check status before Resend to avoid duplicates."
+    },
+    "covers": [
+      "bk-sms:new",
+      "bk-smslistes:send",
+      "sms:send"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-HOME-PLAN",
+    "title": {
+      "fr": "Préparer une livraison de colis à domicile",
+      "en": "Schedule a parcel home delivery"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Inscrire un colis reçu dans la tournée à domicile.",
+      "en": "Put a received parcel on the home-delivery list."
+    },
+    "before": {
+      "fr": "Le colis est reçu à votre agence. Vous pouvez gérer les livraisons à domicile et disposez de l’adresse confirmée.",
+      "en": "The parcel is received at your branch. You can manage home deliveries and have the confirmed address."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Colisage › Livraison à domicile**.",
+        "en": "Open **Parcels › Home delivery**."
+      },
+      {
+        "fr": "Dans **Référence du colis reçu**, saisissez le numéro exact.",
+        "en": "Enter the exact number in **Received parcel reference**."
+      },
+      {
+        "fr": "Saisissez **Adresse de livraison**, avec quartier et repère utiles.",
+        "en": "Enter **Delivery address**, including useful district and landmark."
+      },
+      {
+        "fr": "Cliquez sur **Planifier la livraison**.",
+        "en": "Click **Schedule delivery**."
+      },
+      {
+        "fr": "Retrouvez le colis sous **À livrer** et vérifiez adresse et téléphone.",
+        "en": "Find it under **To deliver** and check address and phone."
+      }
+    ],
+    "result": {
+      "fr": "Le colis apparaît à livrer ; il n’est pas encore remis au destinataire.",
+      "en": "The parcel appears as pending delivery; it has not been handed over."
+    },
+    "trouble": {
+      "fr": "Colis absent ou refusé : vérifiez réception, agence et référence. Ne créez pas une seconde expédition pour planifier une livraison.",
+      "en": "Missing/rejected parcel: check receipt, branch and reference. Do not create a second shipment to schedule delivery."
+    },
+    "covers": [
+      "bk-domicile:schedule"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-HOME-HANDOVER",
+    "title": {
+      "fr": "Confirmer la remise à domicile",
+      "en": "Confirm a home handover"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "daily",
+    "goal": {
+      "fr": "Enregistrer les pièces réellement remises et les frais encaissés.",
+      "en": "Record pieces actually handed over and fees collected."
+    },
+    "before": {
+      "fr": "La livraison est planifiée, l’identité vérifiée et la caisse autorisée ouverte. Un retrait partiel exige l’option correspondante.",
+      "en": "Delivery is scheduled, identity checked and the authorized cash desk open. Partial release requires its option."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Colisage › Livraison à domicile › À livrer**.",
+        "en": "Open **Parcels › Home delivery › To deliver**."
+      },
+      {
+        "fr": "Retrouvez le colis et vérifiez le nombre de pièces restantes.",
+        "en": "Find the parcel and check remaining pieces."
+      },
+      {
+        "fr": "Renseignez **Nom du réceptionnaire** et **Pièce d’identité**.",
+        "en": "Fill **Recipient name** and **Identity document**."
+      },
+      {
+        "fr": "Saisissez **Quantité** réellement remise ; vide signifie toutes les pièces restantes.",
+        "en": "Enter actual **Quantity** handed over; blank means all remaining pieces."
+      },
+      {
+        "fr": "Saisissez **Frais de cette livraison** et choisissez **Caisse**.",
+        "en": "Enter **Fees for this delivery** and choose **Cash desk**."
+      },
+      {
+        "fr": "Après remise et perception du montant dû, cliquez une seule fois sur **Confirmer la livraison**.",
+        "en": "After handover and collection of the amount due, click **Confirm delivery** once."
+      },
+      {
+        "fr": "Contrôlez l’historique des remises, le nombre restant et le mouvement de caisse.",
+        "en": "Check handover history, remaining count and cash movement."
+      }
+    ],
+    "result": {
+      "fr": "La remise est tracée ; le colis entièrement remis passe sous Livrées.",
+      "en": "The handover is recorded; fully released parcels appear under Delivered."
+    },
+    "trouble": {
+      "fr": "Une erreur ne prouve pas l’absence d’encaissement. Relisez historique et caisse avant de recommencer. Les frais de port peuvent être dus au premier retrait en plus des frais de livraison.",
+      "en": "An error does not prove collection failed. Review history and cash before retrying. Freight may be due on the first release in addition to delivery fees."
+    },
+    "covers": [
+      "bk-domicile:deliver"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-PLAN-CASH",
+    "title": {
+      "fr": "Planifier votre prochain service de caisse",
+      "en": "Schedule your next cash shift"
+    },
+    "role": {
+      "fr": "Caissier habilité",
+      "en": "Authorized cashier"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Préparer une session sans l’ouvrir immédiatement.",
+      "en": "Prepare a session without immediately opening it."
+    },
+    "before": {
+      "fr": "Votre caisse est active et attribuée. Vous connaissez vos horaires.",
+      "en": "Your cash desk is active and assigned. You know your shift times."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Trésorerie › Planification des caisses**.",
+        "en": "Open **Treasury › Cash planning**."
+      },
+      {
+        "fr": "Saisissez **Titre** : Service du matin.",
+        "en": "Enter **Title**: Morning shift."
+      },
+      {
+        "fr": "Choisissez **Caisse**.",
+        "en": "Choose **Cash desk**."
+      },
+      {
+        "fr": "Saisissez **Début prévu** et, si connu, **Fin prévue**.",
+        "en": "Enter **Planned start** and, if known, **Planned end**."
+      },
+      {
+        "fr": "Cliquez sur **Planifier ma session**.",
+        "en": "Click **Schedule my session**."
+      },
+      {
+        "fr": "Vérifiez la ligne dans **Sessions planifiées**.",
+        "en": "Check its row under **Planned sessions**."
+      }
+    ],
+    "result": {
+      "fr": "La session est planifiée. Au début du service, son bouton Ouvrir permet son activation ; vérifiez ensuite Ma caisse.",
+      "en": "The session is planned. At shift start, its Open button activates it; then check My cash desk."
+    },
+    "trouble": {
+      "fr": "Une session déjà ouverte peut bloquer l’activation. Contrôlez votre session en cours avant d’en ouvrir une autre.",
+      "en": "An existing open session may block activation. Check your current session before opening another."
+    },
+    "covers": [
+      "bk-planification-caisse:schedule"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REFUND-SEARCH",
+    "title": {
+      "fr": "Rembourser une opération à partir de sa référence",
+      "en": "Refund an operation from its reference"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Retrouver un billet, un bagage ou un colis et appliquer la politique de remboursement.",
+      "en": "Find a ticket, bag or parcel and apply refund policy."
+    },
+    "before": {
+      "fr": "Le remboursement est approuvé. Vous pouvez rembourser la catégorie et disposez de la référence originale.",
+      "en": "The refund is approved. You can refund that category and have the original reference."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Trésorerie › Remboursements**.",
+        "en": "Open **Treasury › Refunds**."
+      },
+      {
+        "fr": "Saisissez **Référence billet, bagage ou colis**.",
+        "en": "Enter **Ticket, baggage or parcel reference**."
+      },
+      {
+        "fr": "Cliquez sur **Rechercher**.",
+        "en": "Click **Search**."
+      },
+      {
+        "fr": "Vérifiez catégorie, numéro, état et identité de l’opération trouvée.",
+        "en": "Check category, number, state and operation identity."
+      },
+      {
+        "fr": "Saisissez **Motif** avec la référence de l’autorisation.",
+        "en": "Enter **Reason** with the approval reference."
+      },
+      {
+        "fr": "Cliquez une seule fois sur **Annuler et rembourser selon la politique**.",
+        "en": "Click **Cancel and refund according to policy** once."
+      },
+      {
+        "fr": "Contrôlez le statut, la pénalité éventuelle et la sortie réelle dans le journal de caisse.",
+        "en": "Check status, any penalty and the actual cash-journal outflow."
+      }
+    ],
+    "result": {
+      "fr": "L’opération est annulée et le remboursement calculé selon la politique applicable.",
+      "en": "The operation is cancelled and the refund calculated under applicable policy."
+    },
+    "trouble": {
+      "fr": "Une opération déjà partie/livrée ou déjà remboursée peut être refusée. Ne saisissez pas une dépense manuelle pour contourner ce contrôle. Après une erreur, vérifiez d’abord le journal.",
+      "en": "Departed/delivered or already refunded operations may be rejected. Do not enter a manual expense to bypass that control. After an error, check the journal first."
+    },
+    "covers": [
+      "bk-remboursements:refund"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-voyages",
+    "title": {
+      "fr": "Contrôler les voyages de la période",
+      "en": "Review period trips"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Voyages**.",
+        "en": "Open **Statistics › Voyages**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-voyages:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-billets",
+    "title": {
+      "fr": "Contrôler les ventes de billets",
+      "en": "Review ticket sales"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Billets**.",
+        "en": "Open **Statistics › Billets**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-billets:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-bagages",
+    "title": {
+      "fr": "Contrôler les bagages enregistrés",
+      "en": "Review registered baggage"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Bagages**.",
+        "en": "Open **Statistics › Bagages**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-bagages:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-colis",
+    "title": {
+      "fr": "Contrôler l’activité colis",
+      "en": "Review parcel activity"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Colisage**.",
+        "en": "Open **Statistics › Colisage**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-colis:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-recettes",
+    "title": {
+      "fr": "Analyser les recettes transport",
+      "en": "Analyze transport receipts"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Recettes**.",
+        "en": "Open **Statistics › Recettes**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-recettes:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-depenses",
+    "title": {
+      "fr": "Analyser les dépenses transport",
+      "en": "Analyze transport expenses"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Dépenses**.",
+        "en": "Open **Statistics › Dépenses**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-depenses:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-flux",
+    "title": {
+      "fr": "Contrôler les flux transport",
+      "en": "Review transport cash flows"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Flux de trésorerie**.",
+        "en": "Open **Statistics › Flux de trésorerie**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-flux:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-sessions",
+    "title": {
+      "fr": "Rapprocher les journaux de vente",
+      "en": "Reconcile sales journals"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Journaux de vente**.",
+        "en": "Open **Statistics › Journaux de vente**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-sessions:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-recap",
+    "title": {
+      "fr": "Préparer la synthèse d’exploitation",
+      "en": "Prepare the operations summary"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › État récapitulatif**.",
+        "en": "Open **Statistics › État récapitulatif**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-recap:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-analyse",
+    "title": {
+      "fr": "Préparer l’analyse financière transport",
+      "en": "Prepare transport financial analysis"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › Analyse financière**.",
+        "en": "Open **Statistics › Analyse financière**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-analyse:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TRA-REPORT-fiscal",
+    "title": {
+      "fr": "Préparer l’état fiscal transport",
+      "en": "Prepare the transport tax report"
+    },
+    "role": {
+      "fr": "Responsable d’exploitation",
+      "en": "Operations manager"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état daté et comparer ses chiffres aux opérations.",
+      "en": "Produce a dated report and compare figures with operations."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et, pour télécharger, exporter les statistiques. Préparez la période à contrôler.",
+      "en": "You can view this report and, for downloads, export statistics. Have the review period ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistique › État fiscal**.",
+        "en": "Open **Statistics › État fiscal**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au** avec les dates de début et fin.",
+        "en": "Enter **From** and **To** as start/end dates."
+      },
+      {
+        "fr": "Si le filtre **Par** est présent, choisissez l’axe de regroupement voulu.",
+        "en": "If **By** is present, choose the grouping axis."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Vérifiez le titre, les bornes, les lignes et le total avec les journaux ou pièces d’origine.",
+        "en": "Check title, boundaries, rows and total against original journals or documents."
+      },
+      {
+        "fr": "Pour conserver la version contrôlée, cliquez sur **CSV**, **Excel (.xlsx)**, **PDF** ou **Imprimer**.",
+        "en": "To keep the reviewed version, click **CSV**, **Excel (.xlsx)**, **PDF** or **Print**."
+      }
+    ],
+    "result": {
+      "fr": "L’état correspond à la période choisie. Son édition n’effectue ni clôture ni déclaration externe.",
+      "en": "The report matches the selected period. Producing it does not close a period or submit an external return."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les dates et votre périmètre d’agences. Un total doit être comparé à la même période et aux mêmes états d’opération. Faites approuver les chiffres fiscaux avant usage externe.",
+      "en": "No data: check dates and branch scope. Compare totals for the same period and operation states. Have tax figures approved before external use."
+    },
+    "covers": [
+      "bk-stat-fiscal:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "SET-bk-parametrage-1",
+    "title": {
+      "fr": "Régler : Numérotation",
+      "en": "Set up: Numbering"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. %a = code agence, %n = numéro séquentiel complété à la taille, %y = année sur 2 chiffres. « Dernier n° » sert à reprendre la numérotation après une panne (en avant seulement).",
+      "en": "Apply approved settings for this section. %a = branch code, %n = sequence number padded to the size, %y = 2-digit year. “Last no.” resumes the numbering after an outage (forward only)."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Numérotation**.",
+        "en": "Click the **Numbering** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "bk-parametrage:section-1"
+    ],
+    "fields": [],
+    "field_screen": "bk-parametrage-1"
+  },
+  {
+    "id": "SET-bk-parametrage-2",
+    "title": {
+      "fr": "Régler : Fidélité",
+      "en": "Set up: Loyalty"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Fidélité**.",
+        "en": "Click the **Loyalty** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "bk-parametrage:section-2"
+    ],
+    "fields": [],
+    "field_screen": "bk-parametrage-2"
+  },
+  {
+    "id": "SET-bk-parametrage-3",
+    "title": {
+      "fr": "Régler : Archivage",
+      "en": "Set up: Archiving"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Au-delà du délai, les éléments terminés quittent les listes (« Archives »).",
+      "en": "Apply approved settings for this section. After the delay, completed items leave the lists (“Archives”)."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Archivage**.",
+        "en": "Click the **Archiving** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "bk-parametrage:section-3"
+    ],
+    "fields": [],
+    "field_screen": "bk-parametrage-3"
+  },
+  {
+    "id": "SET-bk-parametrage-4",
+    "title": {
+      "fr": "Régler : Comptes comptables (Equilibra)",
+      "en": "Set up: Ledger accounts (Equilibra)"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Comptes comptables (Equilibra)**.",
+        "en": "Click the **Ledger accounts (Equilibra)** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "bk-parametrage:section-4"
+    ],
+    "fields": [],
+    "field_screen": "bk-parametrage-4"
+  },
+  {
+    "id": "SET-bk-parametrage-5",
+    "title": {
+      "fr": "Régler : Caisse",
+      "en": "Set up: Cash desk"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Au-delà des seuils, une demande d'explication est créée à la fermeture.",
+      "en": "Apply approved settings for this section. Beyond the thresholds, an explanation request is created at closing."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Caisse**.",
+        "en": "Click the **Cash desk** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "bk-parametrage:section-5"
+    ],
+    "fields": [],
+    "field_screen": "bk-parametrage-5"
+  },
+  {
+    "id": "SET-bk-parametrage-6",
+    "title": {
+      "fr": "Régler : Vente",
+      "en": "Set up: Sale"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Vente**.",
+        "en": "Click the **Sale** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "bk-parametrage:section-6"
+    ],
+    "fields": [],
+    "field_screen": "bk-parametrage-6"
+  },
+  {
+    "id": "SET-bk-parametrage-7",
+    "title": {
+      "fr": "Régler : Annulation des billets",
+      "en": "Set up: Ticket cancellation"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Pénalité retenue sur le montant payé ; un voyage annulé par la compagnie est remboursé sans pénalité.",
+      "en": "Apply approved settings for this section. Penalty withheld from the amount paid; a trip cancelled by the company is refunded without penalty."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Annulation des billets**.",
+        "en": "Click the **Ticket cancellation** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "bk-parametrage:section-7"
+    ],
+    "fields": [],
+    "field_screen": "bk-parametrage-7"
+  },
+  {
+    "id": "SET-bk-parametrage-8",
+    "title": {
+      "fr": "Régler : Tarification des colis et bagages",
+      "en": "Set up: Parcel and baggage pricing"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Prix proposé = minimum du type + kg supplémentaires + part de la valeur, × coefficient au-delà du seuil de distance, arrondi à 500 et borné par le type.",
+      "en": "Apply approved settings for this section. Suggested price = the type's minimum charge + extra kilograms + a share of the declared value, × the coefficient beyond the distance threshold, rounded to 500 and kept within the type's limits."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Tarification des colis et bagages**.",
+        "en": "Click the **Parcel and baggage pricing** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "bk-parametrage:section-8"
+    ],
+    "fields": [],
+    "field_screen": "bk-parametrage-8"
   }
 ]

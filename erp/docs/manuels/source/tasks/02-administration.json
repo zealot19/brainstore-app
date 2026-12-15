@@ -267,7 +267,8 @@
       "en": "A company administrator does not necessarily have Institutions console authority. Escalate persistent technical errors with reference and time rather than bypassing them with universal permissions."
     },
     "covers": [
-      "sec-utilisateurs:droits"
+      "sec-utilisateurs:droits",
+      "sec-utilisateurs:hist"
     ],
     "fields": []
   },
@@ -613,7 +614,8 @@
     },
     "covers": [
       "sec-sauvegardes:create",
-      "sec-sauvegardes:dl"
+      "sec-sauvegardes:dl",
+      "sec-sauvegardes:jobs"
     ],
     "fields": []
   },
@@ -740,5 +742,487 @@
       "documents:workstation"
     ],
     "fields": []
+  },
+  {
+    "id": "PIL-CSV",
+    "title": {
+      "fr": "Importer un fichier de données avec une routine",
+      "en": "Import a data file using a routine"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Charger des lignes contrôlées sans ressaisie.",
+      "en": "Load reviewed rows without retyping them."
+    },
+    "before": {
+      "fr": "La routine existe et vise une table déployée. Vous pouvez importer ses données. Préparez le fichier source et vérifiez les doublons attendus.",
+      "en": "The routine exists and targets a deployed table. You can import its data. Prepare the source file and review expected duplicates."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Sécurité › Import / Export**.",
+        "en": "Open **Security › Import / Export**."
+      },
+      {
+        "fr": "Sur la routine voulue, ouvrez **Télécharger le modèle CSV**.",
+        "en": "On the required routine, use **Download CSV template**."
+      },
+      {
+        "fr": "Complétez les colonnes du modèle dans un fichier CSV ou XLSX, sans changer les en-têtes attendus.",
+        "en": "Fill the template columns in a CSV or XLSX without changing the expected headers."
+      },
+      {
+        "fr": "Revenez à la routine et ouvrez **Importer un fichier**.",
+        "en": "Return to the routine and use **Import file**."
+      },
+      {
+        "fr": "Choisissez le fichier, puis cliquez sur **Continuer**.",
+        "en": "Choose the file and click **Continue**."
+      },
+      {
+        "fr": "Dans **Contrôle**, examinez lignes valides, erreurs et avertissements.",
+        "en": "In **Check**, review valid rows, errors and warnings."
+      },
+      {
+        "fr": "Corrigez le fichier et recommencez le contrôle tant qu’il est refusé.",
+        "en": "Correct the file and repeat checks while it is rejected."
+      },
+      {
+        "fr": "Choisissez **Mode d’import** selon le traitement approuvé des doublons.",
+        "en": "Choose **Import mode** according to the approved duplicate policy."
+      },
+      {
+        "fr": "Cliquez sur **Importer**.",
+        "en": "Click **Import**."
+      },
+      {
+        "fr": "Téléchargez le rapport et vérifiez les fiches créées avant **Terminer**.",
+        "en": "Download the report and check created records before **Finish**."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat distingue lignes importées et rejetées ; le rapport permet de retrouver les erreurs.",
+      "en": "The result separates imported and rejected rows; the report identifies errors."
+    },
+    "trouble": {
+      "fr": "Une table non déployée permet le contrôle mais bloque l’import. Ne changez pas de table cible pour contourner ce blocage.",
+      "en": "An undeployed target allows preview but blocks import. Do not change the target table merely to bypass the block."
+    },
+    "covers": [
+      "sec-import-export:imp",
+      "sec-import-export:tpl"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-EXPORT",
+    "title": {
+      "fr": "Exporter les données d’une routine",
+      "en": "Export a routine’s data"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Produire un fichier des données autorisées par la routine.",
+      "en": "Produce a file of data authorized by the routine."
+    },
+    "before": {
+      "fr": "La routine et sa cible existent ; vous pouvez exporter et protéger le fichier obtenu.",
+      "en": "The routine and target exist; you can export and protect the resulting file."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Sécurité › Import / Export**.",
+        "en": "Open **Security › Import / Export**."
+      },
+      {
+        "fr": "Vérifiez le module, la table cible et les colonnes de la routine.",
+        "en": "Check the routine’s module, target table and columns."
+      },
+      {
+        "fr": "Ouvrez son menu **••• › Exporter**.",
+        "en": "Open its **••• › Export** menu."
+      },
+      {
+        "fr": "Enregistrez le fichier dans l’emplacement autorisé.",
+        "en": "Save the file in an approved location."
+      },
+      {
+        "fr": "Ouvrez-le pour contrôler en-têtes et quelques références connues.",
+        "en": "Open it to check headers and a few known references."
+      }
+    ],
+    "result": {
+      "fr": "Un fichier d’export existe ; ce fichier n’est pas une sauvegarde complète restaurable.",
+      "en": "An export file exists; it is not a complete restorable backup."
+    },
+    "trouble": {
+      "fr": "Si rien ne se télécharge, vérifiez le gestionnaire de téléchargements et le droit d’export avant de relancer.",
+      "en": "If nothing downloads, check browser downloads and export permission before retrying."
+    },
+    "covers": [
+      "sec-import-export:exp"
+    ],
+    "fields": []
+  },
+  {
+    "id": "PIL-IMPORT-BACKUP",
+    "title": {
+      "fr": "Importer une archive de sauvegarde reçue",
+      "en": "Import a received backup archive"
+    },
+    "role": {
+      "fr": "Administrateur habilité",
+      "en": "Authorized administrator"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Enregistrer une archive recevable avant une éventuelle restauration.",
+      "en": "Register an acceptable archive before any restoration."
+    },
+    "before": {
+      "fr": "L’origine, le module et l’archive ont été vérifiés. Vous pouvez importer les sauvegardes. Importer ne vaut pas restaurer.",
+      "en": "Origin, module and archive have been checked. You can import backups. Importing does not restore them."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Sécurité › Sauvegardes**.",
+        "en": "Open **Security › Backups**."
+      },
+      {
+        "fr": "Cliquez sur **Importer**.",
+        "en": "Click **Import**."
+      },
+      {
+        "fr": "Choisissez l’archive de sauvegarde fournie.",
+        "en": "Choose the supplied backup archive."
+      },
+      {
+        "fr": "Cliquez sur **Importer** dans le formulaire.",
+        "en": "Click **Import** in the form."
+      },
+      {
+        "fr": "Vérifiez module, version, date et statut de l’archive ajoutée.",
+        "en": "Check the added archive’s module, version, date and status."
+      },
+      {
+        "fr": "Utilisez PIL-RESTORE seulement si la reprise est approuvée.",
+        "en": "Use PIL-RESTORE only when recovery is approved."
+      }
+    ],
+    "result": {
+      "fr": "L’archive est référencée ; les données de travail ne sont pas remplacées par son simple import.",
+      "en": "The archive is registered; importing alone does not replace working data."
+    },
+    "trouble": {
+      "fr": "Archive invalide : conservez le message et demandez une copie vérifiée. Ne renommez pas un CSV en archive de sauvegarde.",
+      "en": "Invalid archive: keep the message and request a verified copy. Do not rename a CSV as a backup archive."
+    },
+    "covers": [
+      "sec-sauvegardes:imp"
+    ],
+    "fields": []
+  },
+  {
+    "id": "SET-conf-parametrage-1",
+    "title": {
+      "fr": "Régler : Paramétrage de l'entreprise",
+      "en": "Set up: Company settings"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Imprimé dans les en-têtes et pieds de page de tous les documents.",
+      "en": "Apply approved settings for this section. Printed in the headers and footers of all documents."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Paramétrage de l'entreprise**.",
+        "en": "Click the **Company settings** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "conf-parametrage:section-1"
+    ],
+    "fields": [],
+    "field_screen": "conf-parametrage-1"
+  },
+  {
+    "id": "SET-conf-parametrage-2",
+    "title": {
+      "fr": "Régler : Coordonnées",
+      "en": "Set up: Contact details"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Coordonnées**.",
+        "en": "Click the **Contact details** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "conf-parametrage:section-2"
+    ],
+    "fields": [],
+    "field_screen": "conf-parametrage-2"
+  },
+  {
+    "id": "SET-conf-parametrage-3",
+    "title": {
+      "fr": "Régler : Sécurité des sessions",
+      "en": "Set up: Session security"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Remplace le compte à rebours « Verrouiller l'écran » codé en dur.",
+      "en": "Apply approved settings for this section. Replaces the hard-coded “Lock the screen” countdown."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Sécurité des sessions**.",
+        "en": "Click the **Session security** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "conf-parametrage:section-3"
+    ],
+    "fields": [],
+    "field_screen": "conf-parametrage-3"
+  },
+  {
+    "id": "SET-conf-parametrage-4",
+    "title": {
+      "fr": "Régler : Régionalisation",
+      "en": "Set up: Regionalisation"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Régionalisation**.",
+        "en": "Click the **Regionalisation** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "conf-parametrage:section-4"
+    ],
+    "fields": [],
+    "field_screen": "conf-parametrage-4"
+  },
+  {
+    "id": "SET-conf-parametrage-5",
+    "title": {
+      "fr": "Régler : Serveur de réplication",
+      "en": "Set up: Replication server"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Identifie ce site auprès du serveur central. Les échanges se pilotent dans Surveillance › Réplication.",
+      "en": "Apply approved settings for this section. Identifies this site to the central server. Manage exchanges in Monitoring › Replication."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Serveur de réplication**.",
+        "en": "Click the **Replication server** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "conf-parametrage:section-5"
+    ],
+    "fields": [],
+    "field_screen": "conf-parametrage-5"
   }
 ]

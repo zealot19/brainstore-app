@@ -1,0 +1,13 @@
+{
+  "tasks": 486,
+  "authored": 201,
+  "guides": 6,
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "crud_operations": 409,
+  "missing_crud_operations": [],
+  "errors": [],
+  "scope": "Structural and source-action traceability only. No claim of human usability or execution of all transactions."
+}

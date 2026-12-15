@@ -122,7 +122,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "open",
@@ -134,7 +135,8 @@
           "ok": null,
           "from_states": [
             "INACTIVE"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -331,7 +333,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "preview",
@@ -341,7 +344,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -601,7 +605,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [
@@ -613,7 +618,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [
@@ -627,7 +633,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "on",
@@ -639,7 +646,8 @@
           "ok": null,
           "from_states": [
             "INACTIVE"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -772,7 +780,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "pwd",
@@ -782,7 +791,8 @@
           "confirm": "Réinitialiser le mot de passe ?",
           "ask": "",
           "ok": "Envoyer le lien",
-          "from_states": null
+          "from_states": null,
+          "text": "Un lien de réinitialisation valable 24 h sera envoyé. Les sessions ouvertes seront fermées."
         },
         {
           "id": "hist",
@@ -792,7 +802,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -807,7 +818,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "unlock",
@@ -819,7 +831,8 @@
           "ok": null,
           "from_states": [
             "LOCKED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "off",
@@ -832,7 +845,8 @@
           "from_states": [
             "ACTIVE",
             "LOCKED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "on",
@@ -844,7 +858,8 @@
           "ok": null,
           "from_states": [
             "INACTIVE"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -1170,7 +1185,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "restore",
@@ -1180,7 +1196,8 @@
           "confirm": "Restaurer ?",
           "ask": "Nom du module",
           "ok": "Restaurer",
-          "from_states": null
+          "from_states": null,
+          "text": "Les données actuelles seront remplacées par celles de cette sauvegarde. Une sauvegarde de sécurité est créée avant. Le module sera indisponible pendant l'opération. Saisissez le nom du module pour confirmer."
         }
       ],
       "toolbar": [
@@ -1192,7 +1209,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "imp",
@@ -1202,7 +1220,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [],
@@ -1313,7 +1332,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "exp",
@@ -1323,7 +1343,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "tpl",
@@ -1333,7 +1354,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -1540,7 +1562,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -1755,7 +1778,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -1770,7 +1794,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "on",
@@ -1782,7 +1807,8 @@
           "ok": null,
           "from_states": [
             "INACTIVE"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -1916,7 +1942,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "on",
@@ -1928,7 +1955,8 @@
           "ok": null,
           "from_states": [
             "INACTIVE"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -2196,7 +2224,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -2374,7 +2403,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -4050,7 +4080,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -4302,7 +4333,8 @@
           "ok": null,
           "from_states": [
             "IN_SERVICE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "in",
@@ -4314,7 +4346,8 @@
           "ok": null,
           "from_states": [
             "OUT_OF_SERVICE"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -5023,7 +5056,8 @@
           "ok": null,
           "from_states": [
             "OPEN"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reopen",
@@ -5035,7 +5069,8 @@
           "ok": null,
           "from_states": [
             "FIXED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -5351,7 +5386,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [],
@@ -5609,7 +5645,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "manifest",
@@ -5619,7 +5656,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "seats",
@@ -5629,7 +5667,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "transfer",
@@ -5639,7 +5678,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "late",
@@ -5649,7 +5689,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "release",
@@ -5659,7 +5700,8 @@
           "confirm": "Libérer les sièges non payés ?",
           "ask": "",
           "ok": "Libérer",
-          "from_states": null
+          "from_states": null,
+          "text": "Les réservations non soldées sont annulées. Les avances éventuelles restent à rembourser."
         },
         {
           "id": "tickets",
@@ -5669,7 +5711,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [
@@ -5681,7 +5724,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [
@@ -5696,7 +5740,8 @@
           "from_states": [
             "LATE",
             "SUSPENDED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "delay",
@@ -5708,7 +5753,8 @@
           "ok": null,
           "from_states": [
             "SCHEDULED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "start",
@@ -5721,7 +5767,8 @@
           "from_states": [
             "SCHEDULED",
             "LATE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "suspend",
@@ -5735,7 +5782,8 @@
             "SCHEDULED",
             "LATE",
             "DEPARTED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "arrive",
@@ -5747,7 +5795,8 @@
           "ok": null,
           "from_states": [
             "DEPARTED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -5761,7 +5810,8 @@
             "SCHEDULED",
             "LATE",
             "SUSPENDED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -6149,7 +6199,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "change",
@@ -6159,7 +6210,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "ret",
@@ -6169,7 +6221,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -6184,7 +6237,8 @@
           "ok": null,
           "from_states": [
             "RESERVED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "board",
@@ -6196,7 +6250,8 @@
           "ok": null,
           "from_states": [
             "PAID"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "noshow",
@@ -6209,7 +6264,8 @@
           "from_states": [
             "PAID",
             "RESERVED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -6223,7 +6279,8 @@
             "RESERVED",
             "PAID",
             "NO_SHOW"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "refund",
@@ -6235,7 +6292,8 @@
           "ok": null,
           "from_states": [
             "CANCELLED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -6374,7 +6432,8 @@
           "confirm": "Offrir le cadeau ?",
           "ask": "",
           "ok": "Offrir",
-          "from_states": null
+          "from_states": null,
+          "text": "Les points requis seront déduits ; vendez ensuite le billet en mode Gratuit."
         },
         {
           "id": "reset",
@@ -6384,7 +6443,8 @@
           "confirm": "Réinitialiser les points ?",
           "ask": "Motif",
           "ok": "Réinitialiser",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "hist",
@@ -6394,7 +6454,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -6611,7 +6672,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -6626,7 +6688,8 @@
           "ok": null,
           "from_states": [
             "REGISTERED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "arrive",
@@ -6638,7 +6701,8 @@
           "ok": null,
           "from_states": [
             "LOADED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "withdraw",
@@ -6650,7 +6714,8 @@
           "ok": null,
           "from_states": [
             "ARRIVED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -6662,7 +6727,8 @@
           "ok": null,
           "from_states": [
             "REGISTERED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -6921,7 +6987,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "track",
@@ -6931,7 +6998,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -6946,7 +7014,8 @@
           "ok": null,
           "from_states": [
             "REGISTERED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "lost",
@@ -6959,7 +7028,8 @@
           "from_states": [
             "SHIPPED",
             "RECEIVED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "damaged",
@@ -6971,7 +7041,8 @@
           "ok": null,
           "from_states": [
             "RECEIVED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -7389,7 +7460,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -7404,7 +7476,8 @@
           "ok": null,
           "from_states": [
             "CLOSED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reopen",
@@ -7417,7 +7490,8 @@
           "from_states": [
             "CLOSED",
             "SETTLED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -7479,7 +7553,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "file",
@@ -7491,7 +7566,8 @@
           "ok": null,
           "from_states": [
             "ANSWERED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reopen",
@@ -7504,7 +7580,8 @@
           "from_states": [
             "ANSWERED",
             "FILED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -7627,7 +7704,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -7639,7 +7717,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -8675,7 +8754,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [
@@ -8689,7 +8769,8 @@
           "ok": null,
           "from_states": [
             "FAILED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -8918,7 +8999,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -11898,7 +11980,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -11992,7 +12075,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -12055,7 +12139,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -12243,7 +12328,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "contract",
@@ -12253,7 +12339,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -12268,7 +12355,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reactivate",
@@ -12280,7 +12368,8 @@
           "ok": null,
           "from_states": [
             "INACTIVE"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -12897,7 +12986,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "stop",
@@ -12907,7 +12997,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "settlement",
@@ -12917,7 +13008,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "move",
@@ -12927,7 +13019,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "transfer",
@@ -12937,7 +13030,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -12952,7 +13046,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "resume",
@@ -12964,7 +13059,8 @@
           "ok": null,
           "from_states": [
             "SUSPENDED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reopen",
@@ -12976,7 +13072,8 @@
           "ok": null,
           "from_states": [
             "STOPPED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -13427,7 +13524,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "end",
@@ -13439,7 +13537,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -13452,7 +13551,8 @@
           "from_states": [
             "ACTIVE",
             "ENDED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -13849,7 +13949,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -13864,7 +13965,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "end",
@@ -13876,7 +13978,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -13889,7 +13992,8 @@
           "from_states": [
             "ACTIVE",
             "ENDED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -14259,7 +14363,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reject",
@@ -14271,7 +14376,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -14284,7 +14390,8 @@
           "from_states": [
             "APPROVED",
             "REJECTED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "pay",
@@ -14296,7 +14403,8 @@
           "ok": null,
           "from_states": [
             "APPROVED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -14636,7 +14744,8 @@
           "ok": null,
           "from_states": [
             "ENTERED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -14648,7 +14757,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -14844,7 +14954,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -14856,7 +14967,8 @@
           "ok": null,
           "from_states": [
             "LIFTED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -15171,7 +15283,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -15183,7 +15296,8 @@
           "ok": null,
           "from_states": [
             "APPLIED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -15195,7 +15309,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -15454,7 +15569,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -15466,7 +15582,8 @@
           "ok": null,
           "from_states": [
             "APPLIED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -15478,7 +15595,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -15644,7 +15762,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -15659,7 +15778,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -15671,7 +15791,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "pay",
@@ -15683,7 +15804,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -15695,7 +15817,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -16046,7 +16169,8 @@
           "ok": null,
           "from_states": [
             "PLANNED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "finish",
@@ -16058,7 +16182,8 @@
           "ok": null,
           "from_states": [
             "IN_PROGRESS"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -16071,7 +16196,8 @@
           "from_states": [
             "IN_PROGRESS",
             "DONE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -16083,7 +16209,8 @@
           "ok": null,
           "from_states": [
             "PLANNED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -16307,7 +16434,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -16322,7 +16450,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reject",
@@ -16334,7 +16463,8 @@
           "ok": null,
           "from_states": [
             "PENDING"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -16347,7 +16477,8 @@
           "from_states": [
             "APPROVED",
             "REJECTED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "settle",
@@ -16359,7 +16490,8 @@
           "ok": null,
           "from_states": [
             "APPROVED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -16735,7 +16867,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "slips",
@@ -16745,7 +16878,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [
@@ -16757,7 +16891,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [
@@ -16771,7 +16906,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reset",
@@ -16783,7 +16919,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -16795,7 +16932,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -17040,7 +17178,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "current",
@@ -17050,7 +17189,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -17065,7 +17205,8 @@
           "ok": null,
           "from_states": [
             "CLOSED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -17077,7 +17218,8 @@
           "ok": null,
           "from_states": [
             "OPEN"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -17186,7 +17328,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "sub",
@@ -17196,7 +17339,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -17211,7 +17355,8 @@
           "ok": null,
           "from_states": [
             "OPEN"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "unlock",
@@ -17223,7 +17368,8 @@
           "ok": null,
           "from_states": [
             "CLOSED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -17394,7 +17540,8 @@
           "ok": null,
           "from_states": [
             "OPEN"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "open",
@@ -17406,7 +17553,8 @@
           "ok": null,
           "from_states": [
             "CLOSED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -17596,7 +17744,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "use",
@@ -17606,7 +17755,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -17621,7 +17771,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "on",
@@ -17633,7 +17784,8 @@
           "ok": null,
           "from_states": [
             "INACTIVE"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -17821,7 +17973,8 @@
           "confirm": "Contre-passer l'écriture ?",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": "Une écriture inverse est créée en brouillon, datée du jour, dans le même journal."
         },
         {
           "id": "print",
@@ -17831,7 +17984,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -17846,7 +18000,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -17858,7 +18013,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -17979,7 +18135,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [
@@ -17991,7 +18148,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [
@@ -18006,7 +18164,8 @@
           "from_states": [
             "PENDING",
             "PARTIAL"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -18019,7 +18178,8 @@
           "from_states": [
             "VALIDATED",
             "PARTIAL"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -18129,7 +18289,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "inv",
@@ -18139,7 +18300,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "pay",
@@ -18149,7 +18311,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -18164,7 +18327,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "restore",
@@ -18176,7 +18340,8 @@
           "ok": null,
           "from_states": [
             "TRASHED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -18692,7 +18857,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "pay",
@@ -18702,7 +18868,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -18717,7 +18884,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "restore",
@@ -18729,7 +18897,8 @@
           "ok": null,
           "from_states": [
             "TRASHED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -19307,7 +19476,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -19700,7 +19870,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "rel",
@@ -19710,7 +19881,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -19725,7 +19897,8 @@
           "ok": null,
           "from_states": [
             false
-          ]
+          ],
+          "text": null
         },
         {
           "id": "open",
@@ -19737,7 +19910,8 @@
           "ok": null,
           "from_states": [
             true
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -20213,7 +20387,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "sheet",
@@ -20223,7 +20398,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "in",
@@ -20233,7 +20409,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -21036,7 +21213,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [
@@ -21048,7 +21226,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "out",
@@ -21058,7 +21237,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "tr",
@@ -21068,7 +21248,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "count",
@@ -21078,7 +21259,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [],
@@ -21717,7 +21899,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -21729,7 +21912,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -21954,7 +22138,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -21966,7 +22151,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -22191,7 +22377,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -22203,7 +22390,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -22428,7 +22616,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -22440,7 +22629,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -22691,7 +22881,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -22703,7 +22894,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "fields": [
@@ -23010,7 +23202,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-QUOTE",
@@ -23020,7 +23213,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -23035,7 +23229,8 @@
           "ok": null,
           "from_states": [
             "OPEN"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -23047,7 +23242,8 @@
           "ok": null,
           "from_states": [
             "OPEN"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reopen",
@@ -23060,7 +23256,8 @@
           "from_states": [
             "PROCESSED",
             "CANCELLED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -23162,7 +23359,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-ORDER",
@@ -23172,7 +23370,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-INVOICE",
@@ -23182,7 +23381,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -23197,7 +23397,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -23209,7 +23410,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -23222,7 +23424,8 @@
           "from_states": [
             "DRAFT",
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -23324,7 +23527,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-DELIVERY",
@@ -23334,7 +23538,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-INVOICE",
@@ -23344,7 +23549,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -23359,7 +23565,8 @@
           "ok": null,
           "from_states": [
             "NOT_DELIVERED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -23461,7 +23668,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-INVOICE",
@@ -23471,7 +23679,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-RETURN",
@@ -23481,7 +23690,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -23496,7 +23706,8 @@
           "ok": null,
           "from_states": [
             "NOT_DELIVERED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "undeliver",
@@ -23508,7 +23719,8 @@
           "ok": null,
           "from_states": [
             "DELIVERED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -23520,7 +23732,8 @@
           "ok": null,
           "from_states": [
             "NOT_DELIVERED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -23622,7 +23835,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-CREDIT_NOTE",
@@ -23632,7 +23846,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -23647,7 +23862,8 @@
           "ok": null,
           "from_states": [
             "NOT_RETURNED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -23659,7 +23875,8 @@
           "ok": null,
           "from_states": [
             "NOT_RETURNED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -23761,7 +23978,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-CREDIT_NOTE",
@@ -23771,7 +23989,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "pay",
@@ -23781,7 +24000,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "lock",
@@ -23791,7 +24011,8 @@
           "confirm": "Verrouiller la facture ?",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": "Elle ne pourra plus être modifiée, annulée ni supprimée ; toute correction passera par un avoir."
         },
         {
           "id": "unlock",
@@ -23801,7 +24022,8 @@
           "confirm": "Déverrouiller la facture ?",
           "ask": "Motif du déverrouillage",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": "Droit spécifique, tracé."
         }
       ],
       "toolbar": [],
@@ -23816,7 +24038,8 @@
           "ok": null,
           "from_states": [
             "UNPAID"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -23918,7 +24141,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "pay",
@@ -23928,7 +24152,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -23943,7 +24168,8 @@
           "ok": null,
           "from_states": [
             "UNPAID"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -24045,7 +24271,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-QUOTE",
@@ -24055,7 +24282,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -24070,7 +24298,8 @@
           "ok": null,
           "from_states": [
             "OPEN"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -24082,7 +24311,8 @@
           "ok": null,
           "from_states": [
             "OPEN"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "reopen",
@@ -24095,7 +24325,8 @@
           "from_states": [
             "PROCESSED",
             "CANCELLED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -24197,7 +24428,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-ORDER",
@@ -24207,7 +24439,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-INVOICE",
@@ -24217,7 +24450,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -24232,7 +24466,8 @@
           "ok": null,
           "from_states": [
             "DRAFT"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "invalidate",
@@ -24244,7 +24479,8 @@
           "ok": null,
           "from_states": [
             "VALIDATED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -24257,7 +24493,8 @@
           "from_states": [
             "DRAFT",
             "VALIDATED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -24359,7 +24596,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-DELIVERY",
@@ -24369,7 +24607,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-INVOICE",
@@ -24379,7 +24618,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -24394,7 +24634,8 @@
           "ok": null,
           "from_states": [
             "NOT_DELIVERED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -24496,7 +24737,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-INVOICE",
@@ -24506,7 +24748,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-RETURN",
@@ -24516,7 +24759,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -24531,7 +24775,8 @@
           "ok": null,
           "from_states": [
             "NOT_DELIVERED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "undeliver",
@@ -24543,7 +24788,8 @@
           "ok": null,
           "from_states": [
             "DELIVERED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -24555,7 +24801,8 @@
           "ok": null,
           "from_states": [
             "NOT_DELIVERED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -24657,7 +24904,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-CREDIT_NOTE",
@@ -24667,7 +24915,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -24682,7 +24931,8 @@
           "ok": null,
           "from_states": [
             "NOT_RETURNED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -24694,7 +24944,8 @@
           "ok": null,
           "from_states": [
             "NOT_RETURNED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -24796,7 +25047,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-CREDIT_NOTE",
@@ -24806,7 +25058,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "pay",
@@ -24816,7 +25069,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "lock",
@@ -24826,7 +25080,8 @@
           "confirm": "Verrouiller la facture ?",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": "Elle ne pourra plus être modifiée, annulée ni supprimée ; toute correction passera par un avoir."
         },
         {
           "id": "unlock",
@@ -24836,7 +25091,8 @@
           "confirm": "Déverrouiller la facture ?",
           "ask": "Motif du déverrouillage",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": "Droit spécifique, tracé."
         }
       ],
       "toolbar": [],
@@ -24851,7 +25107,8 @@
           "ok": null,
           "from_states": [
             "UNPAID"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -24953,7 +25210,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "pay",
@@ -24963,7 +25221,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -24978,7 +25237,8 @@
           "ok": null,
           "from_states": [
             "UNPAID"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -25080,7 +25340,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "invoices",
@@ -25090,7 +25351,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -25105,7 +25367,8 @@
           "ok": null,
           "from_states": [
             "ACTIVE"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "resume",
@@ -25117,7 +25380,8 @@
           "ok": null,
           "from_states": [
             "SUSPENDED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "terminate",
@@ -25130,7 +25394,8 @@
           "from_states": [
             "ACTIVE",
             "SUSPENDED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -25232,7 +25497,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [
@@ -25244,7 +25510,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "transitions": [
@@ -25258,7 +25525,8 @@
           "ok": null,
           "from_states": [
             "TO_VALIDATE"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -25360,7 +25628,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "to-CREDIT_NOTE",
@@ -25370,7 +25639,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "pay",
@@ -25380,7 +25650,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "lock",
@@ -25390,7 +25661,8 @@
           "confirm": "Verrouiller la facture ?",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": "Elle ne pourra plus être modifiée, annulée ni supprimée ; toute correction passera par un avoir."
         },
         {
           "id": "unlock",
@@ -25400,7 +25672,8 @@
           "confirm": "Déverrouiller la facture ?",
           "ask": "Motif du déverrouillage",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": "Droit spécifique, tracé."
         }
       ],
       "toolbar": [],
@@ -25415,7 +25688,8 @@
           "ok": null,
           "from_states": [
             "UNPAID"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -25461,7 +25735,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "alloc",
@@ -25471,7 +25746,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -25486,7 +25762,8 @@
           "ok": null,
           "from_states": [
             "PORTFOLIO"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cash",
@@ -25499,7 +25776,8 @@
           "from_states": [
             "PORTFOLIO",
             "REMITTED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -25513,7 +25791,8 @@
             "PORTFOLIO",
             "REMITTED",
             "CASHED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"
@@ -25559,7 +25838,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         },
         {
           "id": "alloc",
@@ -25569,7 +25849,8 @@
           "confirm": "",
           "ask": "",
           "ok": "",
-          "from_states": null
+          "from_states": null,
+          "text": ""
         }
       ],
       "toolbar": [],
@@ -25584,7 +25865,8 @@
           "ok": null,
           "from_states": [
             "PORTFOLIO"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cash",
@@ -25597,7 +25879,8 @@
           "from_states": [
             "PORTFOLIO",
             "REMITTED"
-          ]
+          ],
+          "text": null
         },
         {
           "id": "cancel",
@@ -25611,7 +25894,8 @@
             "PORTFOLIO",
             "REMITTED",
             "CASHED"
-          ]
+          ],
+          "text": null
         }
       ],
       "form_error": "'NoneType' object is not callable"

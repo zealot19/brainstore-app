@@ -20,7 +20,7 @@
     },
     "steps": [
       {
-        "fr": "Dans Talencia, ouvrez **Ressources humaines › Personnel**.",
+        "fr": "Dans Talencia, ouvrez **Gestion des RH › Personnel**.",
         "en": "In Talencia, open **Human resources › Personnel**."
       },
       {
@@ -106,7 +106,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Ressources humaines › Personnel**.",
+        "fr": "Ouvrez **Gestion des RH › Personnel**.",
         "en": "Open **Human resources › Personnel**."
       },
       {
@@ -139,7 +139,8 @@
       "en": "Clear status filters and check your branch. If access remains denied, ask the administrator to check the profile and scope; do not create a second employee record."
     },
     "covers": [
-      "hr-personnel:dossier"
+      "hr-personnel:dossier",
+      "hr-contrats:dossier"
     ],
     "fields": []
   },
@@ -238,7 +239,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Ressources humaines › Personnel employé**.",
+        "fr": "Ouvrez **Gestion des RH › Personnel employé**.",
         "en": "Open **Human resources › Employed personnel**."
       },
       {
@@ -307,7 +308,8 @@
       "en": "A missing bank or cash desk blocks that payment method. Correct the selected account. If an incompatible contract exists, check its dates and termination before creating a duplicate."
     },
     "covers": [
-      "hr-contrats:create"
+      "hr-contrats:create",
+      "hr-personnel:contract"
     ],
     "fields": []
   },
@@ -332,7 +334,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Éléments de paie**.",
+        "fr": "Ouvrez **Gestion de la Paie › Éléments de paie**.",
         "en": "Open **Payroll › Payroll items**."
       },
       {
@@ -383,7 +385,11 @@
     "covers": [
       "payroll:items"
     ],
-    "fields": []
+    "fields": [],
+    "illustration": {
+      "fr": "La flèche Ajouter, encadrée en rouge, déplace la rubrique choisie vers Attribués. Exemple d’interface ; sélectionnez votre salarié et votre mois.",
+      "en": "The Add arrow, outlined in red, moves the selected item to Assigned. Interface example; select your own employee and month."
+    }
   },
   {
     "id": "TAL-06",
@@ -406,7 +412,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Salaires**.",
+        "fr": "Ouvrez **Gestion de la Paie › Salaires**.",
         "en": "Open **Payroll › Salaries**."
       },
       {
@@ -480,7 +486,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Salaires**.",
+        "fr": "Ouvrez **Gestion de la Paie › Salaires**.",
         "en": "Open **Payroll › Salaries**."
       },
       {
@@ -550,7 +556,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Salaires** au mois concerné.",
+        "fr": "Ouvrez **Gestion de la Paie › Salaires** au mois concerné.",
         "en": "Open **Payroll › Salaries** for the affected month."
       },
       {
@@ -621,7 +627,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Salaires**.",
+        "fr": "Ouvrez **Gestion de la Paie › Salaires**.",
         "en": "Open **Payroll › Salaries**."
       },
       {
@@ -687,7 +693,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Salaires**.",
+        "fr": "Ouvrez **Gestion de la Paie › Salaires**.",
         "en": "Open **Payroll › Salaries**."
       },
       {
@@ -749,7 +755,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Paiements**.",
+        "fr": "Ouvrez **Gestion de la Paie › Paiements**.",
         "en": "Open **Payroll › Payments**."
       },
       {
@@ -816,7 +822,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Paiements**.",
+        "fr": "Ouvrez **Gestion de la Paie › Paiements**.",
         "en": "Open **Payroll › Payments**."
       },
       {
@@ -858,7 +864,8 @@
     },
     "covers": [
       "hr-paiements:validate",
-      "hr-paiements:voucher"
+      "hr-paiements:voucher",
+      "hr-paiements:slips"
     ],
     "fields": []
   },
@@ -883,7 +890,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Salaires**.",
+        "fr": "Ouvrez **Gestion de la Paie › Salaires**.",
         "en": "Open **Payroll › Salaries**."
       },
       {
@@ -949,7 +956,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **Paie › Salaires** et sélectionnez la période Clôturée.",
+        "fr": "Ouvrez **Gestion de la Paie › Salaires** et sélectionnez la période Clôturée.",
         "en": "Open **Payroll › Salaries** and select the Closed period."
       },
       {
@@ -985,5 +992,1146 @@
       "payroll:salaries:reopen"
     ],
     "fields": []
+  },
+  {
+    "id": "TAL-STOP",
+    "title": {
+      "fr": "Arrêter le contrat d’un salarié sortant",
+      "en": "End a departing employee’s contract"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Enregistrer le départ approuvé et préparer la dernière paie.",
+      "en": "Record the approved departure and prepare final payroll."
+    },
+    "before": {
+      "fr": "Motif et date sont validés par le responsable. Les effets sur congés, primes et prêts ont été examinés. Vous pouvez arrêter le contrat.",
+      "en": "Reason and date are approved. Effects on leave, benefits and loans have been reviewed. You can end the contract."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Gestion des RH › Personnel employé** et retrouvez le contrat.",
+        "en": "Open **Human resources › Employed personnel** and find the contract."
+      },
+      {
+        "fr": "Ouvrez **Actions › Arrêter le contrat**.",
+        "en": "Open **Actions › End contract**."
+      },
+      {
+        "fr": "Choisissez **Motif** et renseignez **Date d’arrêt**.",
+        "en": "Choose **Reason** and enter **End date**."
+      },
+      {
+        "fr": "Lisez les effets sur promotions futures et dernière paie.",
+        "en": "Read the effects on future promotions and final payroll."
+      },
+      {
+        "fr": "Cliquez sur **Arrêter le contrat**.",
+        "en": "Click **End contract**."
+      },
+      {
+        "fr": "Dans la confirmation, cliquez sur **Arrêter** après vérification de la personne.",
+        "en": "In the confirmation, click **Stop** after checking the person."
+      },
+      {
+        "fr": "Ouvrez **Solde de tout compte** et contrôlez l’estimation avec le responsable.",
+        "en": "Open **Final settlement** and review the estimate with the manager."
+      },
+      {
+        "fr": "Traitez ensuite le dernier bulletin et son paiement par TAL-06 à TAL-12.",
+        "en": "Then handle final payslip and payment using TAL-06 through TAL-12."
+      }
+    ],
+    "result": {
+      "fr": "Le contrat est arrêté ; l’aperçu du solde est indicatif. Le net définitif apparaît sur le dernier bulletin, pas dans une simple estimation brute.",
+      "en": "The contract is ended; the settlement preview is indicative. Final net pay appears on the final payslip, not merely in a gross estimate."
+    },
+    "trouble": {
+      "fr": "Une période clôturée ou une dépendance peut bloquer la correction. Ne créez pas un contrat parallèle pour contourner l’arrêt.",
+      "en": "A closed period or dependency may block correction. Do not create a parallel contract to bypass termination."
+    },
+    "covers": [
+      "hr-contrats:stop",
+      "hr-contrats:settlement"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-SLOTS",
+    "title": {
+      "fr": "Renseigner les horaires d’un emploi du temps",
+      "en": "Enter a work schedule’s time slots"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Décrire les plages de travail approuvées par jour.",
+      "en": "Describe approved working time slots by day."
+    },
+    "before": {
+      "fr": "L’emploi du temps existe et vous pouvez modifier ses horaires. Disposez du planning validé.",
+      "en": "The work schedule exists and you can edit time slots. Have the approved timetable ready."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Emploi du temps**.",
+        "en": "Open **Configuration › Work schedule**."
+      },
+      {
+        "fr": "Sur la bonne fiche, ouvrez **Horaires**.",
+        "en": "Open **Time slots** on the correct record."
+      },
+      {
+        "fr": "Dans le jour concerné, saisissez **Plage 1** sous la forme 08h00-12h00.",
+        "en": "For the day, enter **Slot 1** as 08h00-12h00."
+      },
+      {
+        "fr": "Complétez les autres plages de ce jour ; laissez les plages non travaillées vides.",
+        "en": "Complete other slots for that day; leave non-working slots blank."
+      },
+      {
+        "fr": "Utilisez **Copier lundi sur la semaine (lun.–ven.)** seulement si les cinq jours ont les mêmes plages.",
+        "en": "Use **Copy Monday to week (Mon–Fri)** only if all five days share the same slots."
+      },
+      {
+        "fr": "Contrôlez les autres jours et le total d’heures.",
+        "en": "Check other days and total hours."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      }
+    ],
+    "result": {
+      "fr": "Les plages sont enregistrées pour cet emploi du temps. Une plage traversant minuit peut être saisie, par exemple 21h00-05h00.",
+      "en": "Slots are saved for that work schedule. Overnight slots are accepted, for example 21h00-05h00."
+    },
+    "trouble": {
+      "fr": "Un format invalide doit être corrigé ; ne remplacez pas une heure par un nombre d’heures. Vérifiez les contrats utilisant ce planning avant modification.",
+      "en": "Correct invalid formats; do not replace a clock time with an hour count. Review contracts using the schedule before changing it."
+    },
+    "covers": [
+      "hr-emploidutemps:slots"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-BRACKETS",
+    "title": {
+      "fr": "Configurer les tranches d’un barème approuvé",
+      "en": "Configure an approved scale’s brackets"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Saisir les bornes et coefficients fournis par le responsable métier.",
+      "en": "Enter boundaries and coefficients supplied by the business owner."
+    },
+    "before": {
+      "fr": "Le barème existe. La grille de calcul et son test attendu sont approuvés. Vous pouvez modifier les barèmes.",
+      "en": "The scale exists. Its calculation grid and expected test result are approved. You can edit scales."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Barèmes** et retrouvez le code.",
+        "en": "Open **Configuration › Scales** and find the code."
+      },
+      {
+        "fr": "Ouvrez **Configuration des plages**.",
+        "en": "Open **Bracket configuration**."
+      },
+      {
+        "fr": "Saisissez **Plage 1 (de)** et **Plage 2 (à)** de la première tranche.",
+        "en": "Enter the first bracket’s **Range 1 (from)** and **Range 2 (to)**."
+      },
+      {
+        "fr": "Saisissez **Coefficient %** et **Indice** d’après la grille approuvée.",
+        "en": "Enter **Coefficient %** and **Index** from the approved grid."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter une tranche** pour chaque tranche suivante.",
+        "en": "Click **Add bracket** for each following bracket."
+      },
+      {
+        "fr": "Respectez la continuité : le début suivant égale la borne précédente + 1. Laissez la dernière borne vide pour une tranche sans limite.",
+        "en": "Keep brackets continuous: next lower bound equals previous upper bound + 1. Leave the final upper bound blank for an unlimited bracket."
+      },
+      {
+        "fr": "Dans **Tester avec un montant**, saisissez la valeur de contrôle et comparez le résultat attendu.",
+        "en": "In **Test with an amount**, enter the check value and compare the expected result."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** si le test est conforme.",
+        "en": "Click **Save** if the test matches."
+      }
+    ],
+    "result": {
+      "fr": "La grille est enregistrée ; sa conformité métier dépend de l’approbation et du test, pas seulement de l’enregistrement.",
+      "en": "The grid is saved; business correctness depends on approval and testing, not simply saving."
+    },
+    "trouble": {
+      "fr": "Tranches discontinues ou test différent : annulez et faites corriger la grille. Cette procédure ne définit pas les taux réglementaires à appliquer.",
+      "en": "Discontinuous brackets or different result: cancel and have the grid corrected. This procedure does not define applicable statutory rates."
+    },
+    "covers": [
+      "hr-baremes:brackets"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-FORMULA",
+    "title": {
+      "fr": "Tester une formule avant de l’utiliser en paie",
+      "en": "Test a formula before using it in payroll"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Comparer une règle à un cas attendu sans enregistrer le test dans les bulletins.",
+      "en": "Compare a rule with an expected case without saving the test into payslips."
+    },
+    "before": {
+      "fr": "La règle existe et vous pouvez la tester. Préparez un cas de référence approuvé ; n’inventez pas de formule fiscale.",
+      "en": "The rule exists and you can test it. Have an approved reference case; do not invent a tax formula."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Réglementations** et retrouvez la règle.",
+        "en": "Open **Configuration › Regulations** and find the rule."
+      },
+      {
+        "fr": "Cliquez sur **Tester la formule**.",
+        "en": "Click **Test formula**."
+      },
+      {
+        "fr": "Choisissez un **Contrat réel (facultatif)**, ou conservez **Saisie manuelle des variables**.",
+        "en": "Choose an **Actual contract (optional)**, or keep **Manual variable entry**."
+      },
+      {
+        "fr": "En saisie manuelle, renseignez les variables affichées, comme SALBASE ou SALBRUT, d’après votre cas de référence.",
+        "en": "For manual entry, set displayed variables such as SALBASE or SALBRUT from your reference case."
+      },
+      {
+        "fr": "Vérifiez **Paramètres** et **Code source**.",
+        "en": "Check **Parameters** and **Source code**."
+      },
+      {
+        "fr": "Cliquez sur **Évaluer**.",
+        "en": "Click **Evaluate**."
+      },
+      {
+        "fr": "Comparez résultat et erreurs au cas attendu, puis cliquez sur **Fermer**.",
+        "en": "Compare result and errors with the expected case, then click **Close**."
+      }
+    ],
+    "result": {
+      "fr": "Le test est évalué sans enregistrer une nouvelle règle ni modifier des bulletins. Toute modification durable exige la sauvegarde approuvée de la règle.",
+      "en": "The test runs without saving a new rule or changing payslips. A permanent change requires an approved save of the rule."
+    },
+    "trouble": {
+      "fr": "Une erreur de formule doit être corrigée et retestée avant toute simulation. Ne validez pas des salaires pour voir si le calcul « semble bon ».",
+      "en": "Correct and retest formula errors before payroll simulation. Do not validate salaries merely to see whether the calculation “looks right”."
+    },
+    "covers": [
+      "hr-reglementations:test"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-PROMOTE",
+    "title": {
+      "fr": "Préparer puis appliquer une promotion",
+      "en": "Prepare and apply a promotion"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Faire évoluer un contrat avec une décision datée et traçable.",
+      "en": "Update a contract through a dated, traceable decision."
+    },
+    "before": {
+      "fr": "Le contrat est actif. La décision, ses dates et ses nouvelles valeurs sont approuvées ; vous pouvez créer et appliquer ce changement.",
+      "en": "The contract is active. The decision, dates and new values are approved; you can create and apply this change."
+    },
+    "steps": [
+      {
+        "fr": "Dans **Gestion des RH › Personnel employé**, retrouvez le contrat actif.",
+        "en": "In **Human resources › Contracts**, find the active contract."
+      },
+      {
+        "fr": "Ouvrez **Actions › Promotion / reclassement**.",
+        "en": "Open **Actions › Promotion / reclassement**."
+      },
+      {
+        "fr": "Vérifiez **Personne** et choisissez **Type** d’après la décision signée.",
+        "en": "Check **Person** and choose **Type** from the signed decision."
+      },
+      {
+        "fr": "Saisissez **Date d’effet** et complétez les champs du tableau ci-dessous d’après la décision.",
+        "en": "Enter **Date d’effet** and complete the fields in the table below from the decision."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Retrouvez la fiche dans **Gestion des RH › Promotions** et relisez son détail.",
+        "en": "Find the record in **Human resources › Promotions** and review its detail."
+      },
+      {
+        "fr": "Après approbation, ouvrez **Actions › Valider et appliquer** puis confirmez.",
+        "en": "After approval, open **Actions › Validate and apply** and confirm."
+      },
+      {
+        "fr": "Vérifiez la décision et les données du contrat à la date d’effet avant de relancer une paie.",
+        "en": "Check the decision and contract data for its effective date before recalculating payroll."
+      }
+    ],
+    "result": {
+      "fr": "La décision est enregistrée et appliquée selon sa date ; un brouillon seul ne suffit pas. Contrôlez le contrat et la prochaine simulation.",
+      "en": "The decision is saved and applied according to its date; a draft alone is insufficient. Check the contract and next simulation."
+    },
+    "trouble": {
+      "fr": "Un changement futur peut rester sans effet immédiat sur le contrat courant. Un salaire déjà validé ne doit pas être recalculé sans le parcours de correction approuvé.",
+      "en": "A future change may have no immediate effect on the current contract. Do not recalculate validated payroll without the approved correction process."
+    },
+    "covers": [
+      "hr-contrats:move",
+      "hr-promotions:create",
+      "hr-promotions:apply"
+    ],
+    "fields": [],
+    "field_screen": "hr-promotions"
+  },
+  {
+    "id": "TAL-TRANSFER",
+    "title": {
+      "fr": "Préparer puis appliquer une mutation",
+      "en": "Prepare and apply a transfer"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Faire évoluer un contrat avec une décision datée et traçable.",
+      "en": "Update a contract through a dated, traceable decision."
+    },
+    "before": {
+      "fr": "Le contrat est actif. La décision, ses dates et ses nouvelles valeurs sont approuvées ; vous pouvez créer et appliquer ce changement.",
+      "en": "The contract is active. The decision, dates and new values are approved; you can create and apply this change."
+    },
+    "steps": [
+      {
+        "fr": "Dans **Gestion des RH › Personnel employé**, retrouvez le contrat actif.",
+        "en": "In **Human resources › Contracts**, find the active contract."
+      },
+      {
+        "fr": "Ouvrez **Actions › Mutation / affectation**.",
+        "en": "Open **Actions › Mutation / affectation**."
+      },
+      {
+        "fr": "Vérifiez **Personne** et choisissez **Type** d’après la décision signée.",
+        "en": "Check **Person** and choose **Type** from the signed decision."
+      },
+      {
+        "fr": "Saisissez **Date du transfert** et complétez les champs du tableau ci-dessous d’après la décision.",
+        "en": "Enter **Date du transfert** and complete the fields in the table below from the decision."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Retrouvez la fiche dans **Gestion des RH › Transferts** et relisez son détail.",
+        "en": "Find the record in **Human resources › Transferts** and review its detail."
+      },
+      {
+        "fr": "Après approbation, ouvrez **Actions › Valider et appliquer** puis confirmez.",
+        "en": "After approval, open **Actions › Validate and apply** and confirm."
+      },
+      {
+        "fr": "Vérifiez la décision et les données du contrat à la date d’effet avant de relancer une paie.",
+        "en": "Check the decision and contract data for its effective date before recalculating payroll."
+      }
+    ],
+    "result": {
+      "fr": "La décision est enregistrée et appliquée selon sa date ; un brouillon seul ne suffit pas. Contrôlez le contrat et la prochaine simulation.",
+      "en": "The decision is saved and applied according to its date; a draft alone is insufficient. Check the contract and next simulation."
+    },
+    "trouble": {
+      "fr": "Un changement futur peut rester sans effet immédiat sur le contrat courant. Un salaire déjà validé ne doit pas être recalculé sans le parcours de correction approuvé.",
+      "en": "A future change may have no immediate effect on the current contract. Do not recalculate validated payroll without the approved correction process."
+    },
+    "covers": [
+      "hr-contrats:transfer",
+      "hr-transferts:create",
+      "hr-transferts:apply"
+    ],
+    "fields": [],
+    "field_screen": "hr-transferts"
+  },
+  {
+    "id": "TAL-REPORT-presence",
+    "title": {
+      "fr": "Préparer la fiche de présence du mois",
+      "en": "Prepare the monthly attendance sheet"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Préparer un état contrôlé des données RH ou de paie.",
+      "en": "Prepare a reviewed HR or payroll report."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état ; l’export et le fichier DIPE exigent leurs droits. Les données RH, CNPS et de paie doivent être contrôlées au préalable.",
+      "en": "You can access the report; exports and DIPE files need their own permissions. Review HR, CNPS and payroll data first."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Rapports › Fiche de présence**.",
+        "en": "Open **Reports › Fiche de présence**."
+      },
+      {
+        "fr": "Choisissez **Mois**, **Année**, puis **Type de contrat**, **Agence**, **Poste**, **Service** et **Affichage** (Par jour ou Par semaine).",
+        "en": "Choose **Month**, **Year**, then **Contract type**, **Branch**, **Position**, **Department** and **Display** (by day or week)."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Contrôlez la période, les salariés inclus et les totaux avant diffusion.",
+        "en": "Check period, included employees and totals before sharing."
+      },
+      {
+        "fr": "Cliquez sur **Exporter (CSV)** ou **Imprimer** pour conserver la version contrôlée.",
+        "en": "Click **Export (CSV)** or **Print** to keep the reviewed version."
+      }
+    ],
+    "result": {
+      "fr": "L’état reflète les filtres affichés. Générer un fichier DIPE ne le transmet pas à une administration et ne certifie pas son acceptation.",
+      "en": "The report reflects displayed filters. Generating a DIPE file does not transmit it to an authority or certify acceptance."
+    },
+    "trouble": {
+      "fr": "Salarié absent ou total incorrect : vérifiez filtres, contrat, matricule, données de paie et statut du bulletin. Corrigez la source par son parcours autorisé puis actualisez ; ne modifiez pas seulement le CSV pour masquer l’écart.",
+      "en": "Missing employee or incorrect total: check filters, contract, employee number, payroll data and payslip state. Correct the source through its permitted process, then refresh; do not edit only the CSV to hide a discrepancy."
+    },
+    "covers": [
+      "hr-rap-presence:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-REPORT-paie",
+    "title": {
+      "fr": "Contrôler la fiche récapitulative de paie",
+      "en": "Review the payroll summary"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Préparer un état contrôlé des données RH ou de paie.",
+      "en": "Prepare a reviewed HR or payroll report."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état ; l’export et le fichier DIPE exigent leurs droits. Les données RH, CNPS et de paie doivent être contrôlées au préalable.",
+      "en": "You can access the report; exports and DIPE files need their own permissions. Review HR, CNPS and payroll data first."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Rapports › Fiche de paie**.",
+        "en": "Open **Reports › Fiche de paie**."
+      },
+      {
+        "fr": "Choisissez **Mois**, **Année**, **Agence**, **Poste**, **Grade**, **Mode**, **Regroupement** et **Statut**. Pour une paie approuvée, ne confondez pas Simulé et Validé.",
+        "en": "Choose **Month**, **Year**, **Branch**, **Position**, **Grade**, **Method**, **Grouping** and **Status**. Do not confuse simulated and validated payroll."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Contrôlez la période, les salariés inclus et les totaux avant diffusion.",
+        "en": "Check period, included employees and totals before sharing."
+      },
+      {
+        "fr": "Cliquez sur **Exporter (CSV)** ou **Imprimer** pour conserver la version contrôlée.",
+        "en": "Click **Export (CSV)** or **Print** to keep the reviewed version."
+      }
+    ],
+    "result": {
+      "fr": "L’état reflète les filtres affichés. Générer un fichier DIPE ne le transmet pas à une administration et ne certifie pas son acceptation.",
+      "en": "The report reflects displayed filters. Generating a DIPE file does not transmit it to an authority or certify acceptance."
+    },
+    "trouble": {
+      "fr": "Salarié absent ou total incorrect : vérifiez filtres, contrat, matricule, données de paie et statut du bulletin. Corrigez la source par son parcours autorisé puis actualisez ; ne modifiez pas seulement le CSV pour masquer l’écart.",
+      "en": "Missing employee or incorrect total: check filters, contract, employee number, payroll data and payslip state. Correct the source through its permitted process, then refresh; do not edit only the CSV to hide a discrepancy."
+    },
+    "covers": [
+      "hr-rap-paie:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-REPORT-depenses",
+    "title": {
+      "fr": "Contrôler les dépenses RH d’une période",
+      "en": "Review period HR expenses"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Préparer un état contrôlé des données RH ou de paie.",
+      "en": "Prepare a reviewed HR or payroll report."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état ; l’export et le fichier DIPE exigent leurs droits. Les données RH, CNPS et de paie doivent être contrôlées au préalable.",
+      "en": "You can access the report; exports and DIPE files need their own permissions. Review HR, CNPS and payroll data first."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Rapports › Fiche des dépenses**.",
+        "en": "Open **Reports › Fiche des dépenses**."
+      },
+      {
+        "fr": "Saisissez **Du** et **Au**, puis choisissez **Type**, **Mode**, **Trésorerie** et **Statut**.",
+        "en": "Enter **From** and **To**, then choose **Type**, **Method**, **Treasury** and **Status**."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Contrôlez la période, les salariés inclus et les totaux avant diffusion.",
+        "en": "Check period, included employees and totals before sharing."
+      },
+      {
+        "fr": "Cliquez sur **Exporter (CSV)** ou **Imprimer** pour conserver la version contrôlée.",
+        "en": "Click **Export (CSV)** or **Print** to keep the reviewed version."
+      }
+    ],
+    "result": {
+      "fr": "L’état reflète les filtres affichés. Générer un fichier DIPE ne le transmet pas à une administration et ne certifie pas son acceptation.",
+      "en": "The report reflects displayed filters. Generating a DIPE file does not transmit it to an authority or certify acceptance."
+    },
+    "trouble": {
+      "fr": "Salarié absent ou total incorrect : vérifiez filtres, contrat, matricule, données de paie et statut du bulletin. Corrigez la source par son parcours autorisé puis actualisez ; ne modifiez pas seulement le CSV pour masquer l’écart.",
+      "en": "Missing employee or incorrect total: check filters, contract, employee number, payroll data and payslip state. Correct the source through its permitted process, then refresh; do not edit only the CSV to hide a discrepancy."
+    },
+    "covers": [
+      "hr-rap-depenses:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-REPORT-personnel",
+    "title": {
+      "fr": "Produire une liste du personnel",
+      "en": "Produce an employee list"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Préparer un état contrôlé des données RH ou de paie.",
+      "en": "Prepare a reviewed HR or payroll report."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état ; l’export et le fichier DIPE exigent leurs droits. Les données RH, CNPS et de paie doivent être contrôlées au préalable.",
+      "en": "You can access the report; exports and DIPE files need their own permissions. Review HR, CNPS and payroll data first."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Rapports › Liste du personnel**.",
+        "en": "Open **Reports › Liste du personnel**."
+      },
+      {
+        "fr": "Choisissez **Liste**, **Sexe** et **Statut civil**, ou laissez les filtres sur tous pour ne pas restreindre la liste.",
+        "en": "Choose **List**, **Sex** and **Marital status**, or leave filters on all for the unrestricted list."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Contrôlez la période, les salariés inclus et les totaux avant diffusion.",
+        "en": "Check period, included employees and totals before sharing."
+      },
+      {
+        "fr": "Cliquez sur **Exporter (CSV)** ou **Imprimer** pour conserver la version contrôlée.",
+        "en": "Click **Export (CSV)** or **Print** to keep the reviewed version."
+      }
+    ],
+    "result": {
+      "fr": "L’état reflète les filtres affichés. Générer un fichier DIPE ne le transmet pas à une administration et ne certifie pas son acceptation.",
+      "en": "The report reflects displayed filters. Generating a DIPE file does not transmit it to an authority or certify acceptance."
+    },
+    "trouble": {
+      "fr": "Salarié absent ou total incorrect : vérifiez filtres, contrat, matricule, données de paie et statut du bulletin. Corrigez la source par son parcours autorisé puis actualisez ; ne modifiez pas seulement le CSV pour masquer l’écart.",
+      "en": "Missing employee or incorrect total: check filters, contract, employee number, payroll data and payslip state. Correct the source through its permitted process, then refresh; do not edit only the CSV to hide a discrepancy."
+    },
+    "covers": [
+      "hr-rap-personnel:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "TAL-REPORT-dipe",
+    "title": {
+      "fr": "Préparer le fichier mensuel de télé-déclaration",
+      "en": "Prepare the monthly declaration file"
+    },
+    "role": {
+      "fr": "Responsable RH",
+      "en": "HR officer"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Préparer un état contrôlé des données RH ou de paie.",
+      "en": "Prepare a reviewed HR or payroll report."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état ; l’export et le fichier DIPE exigent leurs droits. Les données RH, CNPS et de paie doivent être contrôlées au préalable.",
+      "en": "You can access the report; exports and DIPE files need their own permissions. Review HR, CNPS and payroll data first."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Rapports › Télé-déclaration**.",
+        "en": "Open **Reports › Télé-déclaration**."
+      },
+      {
+        "fr": "Choisissez **Mois**, **Année** et **Régime**. Saisissez les valeurs approuvées dans **Code d’enregistrement**, **Numéro DIPE**, **Clé 1**, **NIU**, **Numéro employeur**, **Clé 2** et **Jours**. Les valeurs proposées ne prouvent pas leur validité.",
+        "en": "Choose **Month**, **Year** and **Scheme**. Enter approved **Registration code**, **DIPE number**, **Key 1**, **NIU**, **Employer number**, **Key 2** and **Days**. Suggested values do not prove validity."
+      },
+      {
+        "fr": "Cliquez sur **Actualiser**.",
+        "en": "Click **Refresh**."
+      },
+      {
+        "fr": "Contrôlez la période, les salariés inclus et les totaux avant diffusion.",
+        "en": "Check period, included employees and totals before sharing."
+      },
+      {
+        "fr": "Après contrôle par le responsable habilité, cliquez sur **Générer le fichier DIPE**.",
+        "en": "After review by the authorized officer, click **Generate DIPE file**."
+      },
+      {
+        "fr": "Enregistrez le fichier texte et faites contrôler son contenu avant transmission hors de l’application.",
+        "en": "Save the text file and have its contents reviewed before transmission outside the app."
+      }
+    ],
+    "result": {
+      "fr": "L’état reflète les filtres affichés. Générer un fichier DIPE ne le transmet pas à une administration et ne certifie pas son acceptation.",
+      "en": "The report reflects displayed filters. Generating a DIPE file does not transmit it to an authority or certify acceptance."
+    },
+    "trouble": {
+      "fr": "Salarié absent ou total incorrect : vérifiez filtres, contrat, matricule, données de paie et statut du bulletin. Corrigez la source par son parcours autorisé puis actualisez ; ne modifiez pas seulement le CSV pour masquer l’écart.",
+      "en": "Missing employee or incorrect total: check filters, contract, employee number, payroll data and payslip state. Correct the source through its permitted process, then refresh; do not edit only the CSV to hide a discrepancy."
+    },
+    "covers": [
+      "hr-rap-dipe:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "SET-hr-parametrage-1",
+    "title": {
+      "fr": "Régler : Immatriculation des employés",
+      "en": "Set up: Employee registration"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Le matricule est généré à la création d'un employé si le mode est Automatique ; {0000} est remplacé par le numéro complété à la taille.",
+      "en": "Apply approved settings for this section. The employee number is generated when an employee is created if the mode is Automatic; {0000} is replaced by the number padded to the size."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Immatriculation des employés**.",
+        "en": "Click the **Employee registration** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "hr-parametrage:section-1"
+    ],
+    "fields": [],
+    "field_screen": "hr-parametrage-1"
+  },
+  {
+    "id": "SET-hr-parametrage-2",
+    "title": {
+      "fr": "Régler : Sécurité sociale employeur",
+      "en": "Set up: Employer social security"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Sécurité sociale employeur**.",
+        "en": "Click the **Employer social security** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "hr-parametrage:section-2"
+    ],
+    "fields": [],
+    "field_screen": "hr-parametrage-2"
+  },
+  {
+    "id": "SET-hr-parametrage-3",
+    "title": {
+      "fr": "Régler : Paramètres salaire",
+      "en": "Set up: Salary settings"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Plafond CNPS mensuel appliqué à l'assiette SALCNPS.",
+      "en": "Apply approved settings for this section. Monthly CNPS ceiling applied to the SALCNPS base."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Paramètres salaire**.",
+        "en": "Click the **Salary settings** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "hr-parametrage:section-3"
+    ],
+    "fields": [],
+    "field_screen": "hr-parametrage-3"
+  },
+  {
+    "id": "SET-hr-parametrage-4",
+    "title": {
+      "fr": "Régler : Majoration des heures supplémentaires",
+      "en": "Set up: Overtime premium"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Majoration des heures supplémentaires**.",
+        "en": "Click the **Overtime premium** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "hr-parametrage:section-4"
+    ],
+    "fields": [],
+    "field_screen": "hr-parametrage-4"
+  },
+  {
+    "id": "SET-hr-parametrage-5",
+    "title": {
+      "fr": "Régler : Congé annuel",
+      "en": "Set up: Annual leave"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Congé annuel**.",
+        "en": "Click the **Annual leave** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "hr-parametrage:section-5"
+    ],
+    "fields": [],
+    "field_screen": "hr-parametrage-5"
+  },
+  {
+    "id": "SET-hr-parametrage-6",
+    "title": {
+      "fr": "Régler : Paramètres rapport",
+      "en": "Set up: Report settings"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Événements reportés sur la fiche de présence.",
+      "en": "Apply approved settings for this section. Events carried over to the attendance sheet."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Paramètres rapport**.",
+        "en": "Click the **Report settings** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "hr-parametrage:section-6"
+    ],
+    "fields": [],
+    "field_screen": "hr-parametrage-6"
+  },
+  {
+    "id": "SET-hr-parametrage-7",
+    "title": {
+      "fr": "Régler : Notifications",
+      "en": "Set up: Notifications"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Délais avant l'échéance à partir desquels une alerte est émise.",
+      "en": "Apply approved settings for this section. Lead times before expiry from which an alert is raised."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Notifications**.",
+        "en": "Click the **Notifications** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "hr-parametrage:section-7"
+    ],
+    "fields": [],
+    "field_screen": "hr-parametrage-7"
+  },
+  {
+    "id": "SET-hr-parametrage-8",
+    "title": {
+      "fr": "Régler : Garde-fous",
+      "en": "Set up: Safeguards"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Avertissements et contrôles internes.",
+      "en": "Apply approved settings for this section. Warnings and internal controls."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configuration › Paramétrage** dans le module.",
+        "en": "Open **Configuration › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Garde-fous**.",
+        "en": "Click the **Safeguards** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "hr-parametrage:section-8"
+    ],
+    "fields": [],
+    "field_screen": "hr-parametrage-8"
   }
 ]

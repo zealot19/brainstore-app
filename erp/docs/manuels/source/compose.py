@@ -20,6 +20,7 @@ locale = json.loads((ERP / "locale/en.json").read_text())
 EN = Translator(locale["exact"], locale["patterns"], "en")
 INVENTORY = json.loads((HERE / "screen_inventory.json").read_text())
 SCREENS = {s["id"]: s for s in INVENTORY["screens"]}
+FIELD_SCREENS = SCREENS | {s["id"]: s for s in json.loads((HERE / "settings_inventory.json").read_text())}
 MENUS = {m["id"]: m["label"] for m in INVENTORY["menus"]}
 GUIDES = {
     "01-prise-en-main": ("Espace personnel et premiers jours", "Personal workspace and first days", "ADMIN"),
@@ -45,7 +46,12 @@ ROLES = {
 
 
 def tr(text, lang, ctx=""):
-    return EN(text, (ctx,) if ctx else ()) if lang == "en" else text
+    if lang != "en":
+        return text
+    result = EN(text, (ctx,) if ctx else ())
+    if result == text and "’" in text:
+        result = EN(text.replace("’", "'"), (ctx,) if ctx else ())
+    return result
 
 
 def pair(fr, en):
@@ -63,6 +69,8 @@ def path_for(s, lang):
 def field_instruction(f, s, lang):
     """Explain every field, including conditional requirements and valid choices."""
     name, typ, hint = f["name"], f["type"], f.get("hint", {})
+    if f.get("disabled"):
+        return "Valeur imposée par le système ; ne peut pas être modifiée ici." if lang == "fr" else "System-enforced value; cannot be changed here."
     choose = "Choisissez" if lang == "fr" else "Choose"
     initial = f.get("initial", "")
     if typ in ("ModelChoiceField", "ModelMultipleChoiceField"):
@@ -87,12 +95,12 @@ def field_instruction(f, s, lang):
         msg = ("Saisissez le nombre approuvé" if lang == "fr" else "Enter the approved number") + (f" ({unit})" if unit else "") + "."
         if initial and len(initial) < 24:
             msg += (" Valeur proposée : " if lang == "fr" else " Suggested value: ") + initial + "."
-        if f.get("min_value") is not None:
+        if f.get("min_value") is not None and abs(f["min_value"]) < 10**12:
             msg += (" Minimum : " if lang == "fr" else " Minimum: ") + str(f["min_value"]) + "."
     elif name in ("code", "ref", "number"):
         msg = "Utilisez un code unique conforme à votre numérotation ; recherchez d'abord un doublon." if lang == "fr" else "Use a unique code following your numbering scheme; search for a duplicate first."
     elif name in ("name", "label", "display_name", "full_name"):
-        msg = "Saisissez une désignation reconnaissable ; exemple : Agence Douala Centre." if lang == "fr" else "Enter a recognizable description; example: Douala Central Branch."
+        msg = "Saisissez la désignation de la pièce ou décision approuvée ; elle doit distinguer cet élément des autres." if lang == "fr" else "Enter the description from the approved source or decision; it must distinguish this record from others."
     elif "gl_account" in name:
         msg = "Indiquez le compte approuvé du plan comptable ; caisse en classe 57, banque en classe 52." if lang == "fr" else "Enter the approved ledger account; cash accounts use class 57, bank accounts class 52."
     elif typ == "JSONField":
@@ -116,7 +124,7 @@ def field_instruction(f, s, lang):
 def reference_task(s):
     key = "REF-" + s["id"]
     fields = s.get("fields", [])
-    title = pair("Créer une fiche : " + s["title"], "Create a record: " + tr(s["title"], "en", s.get("i18n_ctx", "")))
+    title = pair("Ajouter : " + s["title"], "Add: " + tr(s["title"], "en", s.get("i18n_ctx", "")))
     steps = [pair(f"Ouvrez **{path_for(s, 'fr')}**.", f"Open **{path_for(s, 'en')}**."),
              pair("Recherchez le nom ou le code pour vérifier que la fiche n'existe pas.", "Search for the name or code to check that the record does not exist."),
              pair(f"Cliquez sur **{s['new_label']}**.", f"Click **{tr(s['new_label'], 'en')}**.")]
@@ -151,17 +159,37 @@ def transition_task(s, a):
              pair("Ouvrez **Actions**.", "Open **Actions**."),
              pair(f"Cliquez sur **{a['label']}**.", f"Click **{tr(a['label'], 'en')}**.")]
     if a.get("ask"):
-        steps.append(pair(f"Dans **{a['ask']}**, saisissez le motif réel et sa référence de décision ; exemple : correction approuvée dossier RH-15.", f"In **{tr(a['ask'], 'en')}**, enter the actual reason and approval reference; example: approved correction HR-15."))
+        steps.append(pair(f"Dans **{a['ask']}**, saisissez l'information exacte demandée, en décrivant les faits et leur référence vérifiable.", f"In **{tr(a['ask'], 'en')}**, enter the exact information requested, describing the facts and their verifiable reference."))
     if a.get("confirm") or a.get("ask"):
         steps.append(pair(f"Lisez la confirmation, puis confirmez avec **{a['label']}**.", f"Read the confirmation, then confirm with **{tr(a['label'], 'en')}**."))
     steps.append(pair("Rouvrez le détail pour vérifier le nouvel état et la dernière ligne de l'**Historique**.", "Reopen the detail to check the new state and latest **History** entry."))
     return dict(id=task_id, title=pair(a["label"] + " : " + s["title"], tr(a["label"], "en") + ": " + tr(s["title"], "en")),
         role=pair(*ROLES[s["module"]]), frequency="occasional",
         goal=pair(f"Appliquer la décision « {a['label']} » à la bonne fiche et en contrôler la trace.", f"Apply the “{tr(a['label'], 'en')}” decision to the correct record and check its audit trace."),
-        before=pair("La décision a été approuvée et votre profil autorise cette action." + (" Statut de départ autorisé : " + ", ".join(states) + "." if states else ""), "The decision is approved and your profile permits the action." + (" Allowed starting status: " + ", ".join(tr(v, "en") for v in states) + "." if states else "")),
+        before=pair("La décision a été approuvée et votre profil autorise cette action." + (" Statut de départ autorisé : " + ", ".join(states) + "." if states else "") + (" Effet annoncé : " + (a.get("text") or a.get("confirm")) if a.get("text") or a.get("confirm") else ""), "The decision is approved and your profile permits the action." + (" Allowed starting status: " + ", ".join(tr(v, "en") for v in states) + "." if states else "") + (" Announced effect: " + tr(a.get("text") or a.get("confirm"), "en") if a.get("text") or a.get("confirm") else "")),
         steps=steps,
         result=pair("L'action est enregistrée dans l'historique et le détail est actualisé. Vérifiez séparément les effets dans les documents liés, la paie ou la trésorerie avant de poursuivre le travail suivant.", "The action is recorded in history and the detail is refreshed. Check effects on linked documents, payroll or treasury separately before continuing the next job."),
         trouble=pair("Action absente : contrôlez les états de départ ci-dessus et les droits. Si une dépendance, une période clôturée ou un règlement bloque l'opération, relevez la référence et le message exact ; ne supprimez pas les éléments liés pour contourner le contrôle. Après une erreur technique, recherchez d'abord la trace de l'action.", "Action missing: check the starting states above and your permissions. If a dependency, closed period or settlement blocks the operation, record the reference and exact message; do not delete linked records to bypass the control. After a technical error, first look for the action's audit entry."),
+        covers=[s["id"] + ":" + a["id"]])
+
+
+def view_task(s, a):
+    printable = a["id"] in ("print", "label", "receipt", "ledger", "manifest", "journal", "stmt", "cert", "order", "rel", "releve", "sheet", "preview")
+    steps = [pair(f"Ouvrez **{path_for(s, 'fr')}**.", f"Open **{path_for(s, 'en')}**."),
+             pair("Recherchez le nom ou le numéro de la fiche concernée.", "Search for the relevant record's name or number."),
+             pair("Sur sa ligne, ouvrez le menu **•••**.", "Open the **•••** menu on its row."),
+             pair(f"Cliquez sur **{a['label']}**.", f"Click **{tr(a['label'], 'en')}**."),
+             pair("Contrôlez la référence, le nom et les dates du document avant d'utiliser ses chiffres.", "Check the document reference, name and dates before using its figures.")]
+    if printable:
+        steps += [pair("Cliquez sur **Imprimer** dans le document si vous devez le remettre sur papier ou en PDF.", "Click **Print** within the document when paper/PDF output is required."),
+                  pair("Vérifiez le document produit et classez-le avec la référence d'origine.", "Check the produced document and file it with the original reference.")]
+    return dict(id="VIEW-" + s["id"] + "-" + a["id"],
+        title=pair("Consulter : " + a["label"] + " — " + s["title"], "Review: " + tr(a["label"], "en") + " — " + tr(s["title"], "en")),
+        role=pair(*ROLES[s["module"]]), frequency="daily",
+        goal=pair("Retrouver le document ou l'historique lié à la bonne fiche, sans ressaisir ses données.", "Find the document or history linked to the correct record without re-entering its data."),
+        before=pair("Vous pouvez consulter la fiche dans son agence et ouvrir ce document. Préparez sa référence exacte.", "You can view the record in its branch and open this document. Have its exact reference ready."),
+        steps=steps, result=pair("Le document ouvert correspond à la fiche choisie. Une consultation ou une impression ne modifie pas son état ni son règlement.", "The opened document matches the chosen record. Viewing or printing does not change its state or settlement."),
+        trouble=pair("Si le document est vide, vérifiez la référence et les dates. Si le bouton manque, vérifiez le droit et l'état de la fiche. Pour un problème d'impression, contrôlez le PDF ou la file d'attente avant de recommencer.", "If empty, check reference and dates. If the action is missing, check permission and record state. For printing problems, check the PDF or queue before retrying."),
         covers=[s["id"] + ":" + a["id"]])
 
 
@@ -174,15 +202,38 @@ def load_tasks():
     for s in SCREENS.values():
         dest = "01-prise-en-main" if s["id"] == "perso-contacts" else mod_guide[s["module"]]
         if s.get("can_create") and s.get("fields") and s["id"] + ":create" not in covered:
-            groups[dest].append(reference_task(s))
+            record = reference_task(s)
+            if s["id"] == "perso-contacts":
+                record["role"] = pair("Tout utilisateur habilité", "Any authorized user")
+                record["title"] = pair("Ajouter une personne à votre carnet d’adresses", "Add a person to your address book")
+                record["before"] = pair("Préparez les coordonnées autorisées. Choisissez Privée pour votre carnet personnel ; Publique partage la fiche selon les droits de l’entreprise.", "Have approved contact details ready. Choose Private for your personal book; Public shares the record under company permissions.")
+            groups[dest].append(record)
         for a in s.get("transitions", []):
             if s["id"] + ":" + a["id"] not in covered:
                 groups[dest].append(transition_task(s, a))
+        for a in s.get("row_actions", []) + s.get("toolbar", []):
+            if s["id"] + ":" + a["id"] in covered:
+                continue
+            if a.get("kind") == "post":
+                groups[dest].append(transition_task(s, a))
+            elif a["id"] in ("hist", "ledger", "manifest", "seats", "tickets", "print", "label", "receipt", "track", "journal", "stmt", "cert", "order", "schedule", "slips", "ops", "rel", "releve", "sheet", "invoices", "preview"):
+                groups[dest].append(view_task(s, a))
+    # Friendly task IDs keep implementation identifiers out of the printed guides.
+    prefixes = {"01": "PERS", "02": "PIL", "03": "TRA", "04": "MER", "05": "TAL", "06": "EQU"}
+    for guide, tasks in groups.items():
+        counters = {"REF": 0, "ACT": 0, "VIEW": 0, "SET": 0}
+        for t in tasks:
+            kind = t["id"].split("-", 1)[0]
+            if kind in counters:
+                counters[kind] += 1
+                if kind != "SET":
+                    t["generated_from"] = t["id"]
+                t["id"] = f"{prefixes[guide[:2]]}-{kind[0]}{counters[kind]:02d}"
     return groups
 
 
 def field_table(screen_id, lang):
-    s = SCREENS[screen_id]
+    s = FIELD_SCREENS[screen_id]
     rows = ["### " + ("Tableau de saisie" if lang == "fr" else "Entry table"), "",
             "| " + ("Champ | Saisie et contrôle |" if lang == "fr" else "Field | Entry and check |"), "|---|---|"]
     for f in s["fields"]:
@@ -215,7 +266,21 @@ def task_markdown(task, lang):
     for f in task.get("fields", []):
         parts.append(f"- **{f['label']}** : {f[lang]}")
     parts += ["", f"**{labels[2]} :** {task['result'][lang]}", "", f"**{labels[3]} :** {task['trouble'][lang]}", ""]
+    if task.get("illustration"):
+        caption = task["illustration"][lang]
+        parts += [f'<figure class="task-illustration"><h3>{task["id"]} — {"Repère visuel" if lang == "fr" else "Visual aid"}</h3><div class="annotated"><img src="img/{lang}/v2-payroll-items.png" alt="{caption}"><span class="target-box" style="left:38.5%;top:32.8%;width:3.3%;height:4.8%"></span></div><figcaption>{caption}</figcaption></figure>', ""]
     return "\n".join(parts)
+
+
+def link_tasks(text, tasks, lang):
+    """Link task references to the same anchors used by build.py."""
+    anchors = {}
+    for task in tasks:
+        title = task["id"] + " — " + task["title"][lang]
+        anchor = re.sub(r"[^a-z0-9]+", "-", title.lower().encode("ascii", "ignore").decode()).strip("-")
+        anchors[task["id"]] = anchor
+    pattern = re.compile(r"(?<![\w\[/#-])(" + "|".join(re.escape(k) for k in sorted(anchors, key=len, reverse=True)) + r")(?![\w-])")
+    return "\n".join(line if line.startswith(("#", "<")) else pattern.sub(lambda m: f"[{m[0]}](#{anchors[m[0]]})", line) for line in text.splitlines()) + "\n"
 
 
 def main():
@@ -237,8 +302,8 @@ def main():
             if extra.exists():
                 text += extra.read_text()
             (HERE / lang).mkdir(exist_ok=True)
-            (HERE / lang / (guide + ".md")).write_text(text)
-        matrix += [dict(guide=guide, id=t["id"], title=t["title"], covers=t.get("covers", []), authored=not t["id"].startswith(("REF-", "ACT-"))) for t in tasks]
+            (HERE / lang / (guide + ".md")).write_text(link_tasks(text, tasks, lang))
+        matrix += [dict(guide=guide, id=t["id"], title=t["title"], covers=t.get("covers", []), authored="generated_from" not in t) for t in tasks]
     (HERE.parent / "task-coverage.json").write_text(json.dumps(matrix, ensure_ascii=False, indent=2) + "\n")
     for guide, tasks in groups.items():
         print(guide, len(tasks))

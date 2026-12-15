@@ -1,4 +1,4 @@
-"""Author bilingual procedure records; generated Markdown is also editable."""
+"""Author bilingual procedure records; compose.py regenerates Markdown."""
 import json
 from pathlib import Path
 

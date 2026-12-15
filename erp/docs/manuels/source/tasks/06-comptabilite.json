@@ -446,7 +446,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **États financiers › Balance**.",
+        "fr": "Ouvrez **États comptables › Balance**.",
         "en": "Open **Financial statements › Balance**."
       },
       {
@@ -512,7 +512,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **États financiers › Relevé de compte**.",
+        "fr": "Ouvrez **États comptables › Relevé de compte**.",
         "en": "Open **Financial statements › Relevé de compte**."
       },
       {
@@ -553,7 +553,8 @@
       "en": "Missing amount: compare status, voucher date, branch, journal and account filters. A trial balance limited to one class need not balance overall. Balance sheet and income statement need accounting review before distribution."
     },
     "covers": [
-      "accounting:report:releve"
+      "accounting:report:releve",
+      "acc-plan:releve"
     ],
     "fields": []
   },
@@ -578,7 +579,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **États financiers › Journal**.",
+        "fr": "Ouvrez **États comptables › Journal**.",
         "en": "Open **Financial statements › Journal**."
       },
       {
@@ -644,7 +645,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **États financiers › Grand livre**.",
+        "fr": "Ouvrez **États comptables › Grand livre**.",
         "en": "Open **Financial statements › Grand livre**."
       },
       {
@@ -710,7 +711,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **États financiers › Bilan**.",
+        "fr": "Ouvrez **États comptables › Bilan**.",
         "en": "Open **Financial statements › Bilan**."
       },
       {
@@ -772,7 +773,7 @@
     },
     "steps": [
       {
-        "fr": "Ouvrez **États financiers › Compte de résultat**.",
+        "fr": "Ouvrez **États comptables › Compte de résultat**.",
         "en": "Open **Financial statements › Compte de résultat**."
       },
       {
@@ -878,5 +879,494 @@
       "acc-exercices:close"
     ],
     "fields": []
+  },
+  {
+    "id": "EQU-SUBACCOUNT",
+    "title": {
+      "fr": "Créer un sous-compte dans une branche du plan",
+      "en": "Create a sub-account under an account"
+    },
+    "role": {
+      "fr": "Comptable habilité",
+      "en": "Authorized accountant"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Ajouter un compte détaillé approuvé sans modifier les numéros existants.",
+      "en": "Add an approved detailed account without changing existing numbers."
+    },
+    "before": {
+      "fr": "Le compte parent et le numéro de sous-compte sont approuvés. Vous pouvez créer les comptes.",
+      "en": "The parent account and new number are approved. You can create accounts."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configurations › Plan comptable** et recherchez le parent.",
+        "en": "Open **Configuration › Chart of accounts** and find the parent."
+      },
+      {
+        "fr": "Ouvrez **Actions › Créer un sous-compte**.",
+        "en": "Open **Actions › Create sub-account**."
+      },
+      {
+        "fr": "Vérifiez **Numéro de compte** et saisissez le numéro final approuvé.",
+        "en": "Check **Account number** and enter the approved final number."
+      },
+      {
+        "fr": "Saisissez **Intitulé** et l’**Agence** si le compte est limité.",
+        "en": "Enter **Account name** and **Branch** if restricted."
+      },
+      {
+        "fr": "Renseignez **Solde initial (+ débit, − crédit)** uniquement d’après une balance d’ouverture approuvée ; sinon laissez zéro.",
+        "en": "Enter **Opening balance (+ debit, − credit)** only from an approved opening trial balance; otherwise leave zero."
+      },
+      {
+        "fr": "Laissez la création d’une série désactivée pour ce compte unique.",
+        "en": "Leave series creation off for this single account."
+      },
+      {
+        "fr": "Cliquez sur **Créer**, puis vérifiez le compte et sa possibilité d’imputation.",
+        "en": "Click **Create**, then check the account and posting eligibility."
+      }
+    ],
+    "result": {
+      "fr": "Le sous-compte existe sous le numéro choisi. Un compte initial n’est pas une écriture d’ouverture supplémentaire.",
+      "en": "The sub-account exists under the selected number. Its opening balance is not an additional opening entry."
+    },
+    "trouble": {
+      "fr": "Numéro existant : retrouvez le compte avant de recommencer. Un compte non final peut ne pas être imputable selon le paramétrage.",
+      "en": "Existing number: find the account before retrying. A non-final account may not permit posting under current settings."
+    },
+    "covers": [
+      "acc-plan:sub"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-TEMPLATE-LINES",
+    "title": {
+      "fr": "Définir les lignes d’une écriture type",
+      "en": "Define the lines of an entry template"
+    },
+    "role": {
+      "fr": "Responsable comptable",
+      "en": "Accounting manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Préparer les comptes et flux proposés à la saisie récurrente.",
+      "en": "Prepare accounts and flows offered for recurring entry."
+    },
+    "before": {
+      "fr": "Le modèle existe. Le schéma d’écriture est approuvé et vous pouvez modifier ses lignes.",
+      "en": "The template exists. Its accounting scheme is approved and you can edit its lines."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configurations › Modèles de saisie** et retrouvez le modèle.",
+        "en": "Open **Configuration › Entry templates** and find the template."
+      },
+      {
+        "fr": "Cliquez sur **Lignes du modèle (flux)**.",
+        "en": "Click **Template lines (flows)**."
+      },
+      {
+        "fr": "Choisissez **Type de flux** et **Obligatoire** pour la première ligne.",
+        "en": "Choose **Flow type** and **Required** for the first line."
+      },
+      {
+        "fr": "Saisissez **Comptes autorisés** avec les numéros/préfixes approuvés séparés par des virgules.",
+        "en": "Enter **Allowed accounts** as approved numbers/prefixes separated by commas."
+      },
+      {
+        "fr": "Saisissez **Libellé**, **Montant** par défaut si prévu, et **Commentaire** utile.",
+        "en": "Enter **Label**, any default **Amount**, and useful **Comment**."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter une ligne** pour compléter le schéma débit/crédit.",
+        "en": "Click **Add a line** to complete the debit/credit scheme."
+      },
+      {
+        "fr": "Réservez le type Équilibre à la ligne qui doit recevoir la différence prévue par le modèle.",
+        "en": "Use Balance flow for the line intended to receive the template’s difference."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      }
+    ],
+    "result": {
+      "fr": "Les lignes enregistrées sont proposées à la prochaine saisie avec ce modèle ; un modèle contrôlé peut empêcher d’ajouter/supprimer des lignes.",
+      "en": "Saved lines are offered for the next entry using the template; a controlled template can prevent adding/removing lines."
+    },
+    "trouble": {
+      "fr": "Ne saisissez pas un préfixe trop large pour contourner une imputation. Contrôlez le modèle sur un brouillon avant de l’utiliser en série.",
+      "en": "Do not use an excessively broad prefix to bypass allocation rules. Check the template on a draft before repeated use."
+    },
+    "covers": [
+      "acc-modeles:lines"
+    ],
+    "fields": []
+  },
+  {
+    "id": "EQU-TEMPLATE-USE",
+    "title": {
+      "fr": "Saisir une pièce à partir d’un modèle",
+      "en": "Enter a voucher using a template"
+    },
+    "role": {
+      "fr": "Comptable",
+      "en": "Accountant"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Reprendre les lignes approuvées au lieu de reconstruire l’écriture.",
+      "en": "Reuse approved lines instead of rebuilding the entry."
+    },
+    "before": {
+      "fr": "Le modèle est actif, ses lignes sont configurées et les comptes sont ouverts.",
+      "en": "The template is active, lines configured and accounts open."
+    },
+    "steps": [
+      {
+        "fr": "Dans **Configurations › Modèles de saisie**, retrouvez le modèle.",
+        "en": "In **Configuration › Entry templates**, find the template."
+      },
+      {
+        "fr": "Cliquez sur **Saisir avec ce modèle**.",
+        "en": "Click **Enter using this template**."
+      },
+      {
+        "fr": "Vérifiez le **Modèle** choisi dans l’éditeur.",
+        "en": "Check the selected **Template** in the editor."
+      },
+      {
+        "fr": "Choisissez **Agence**, **Journal**, **Date** et saisissez **Libellé**.",
+        "en": "Choose **Branch**, **Journal**, **Date** and enter **Label**."
+      },
+      {
+        "fr": "Vérifiez les comptes proposés et renseignez les montants de votre justificatif sur les lignes autorisées.",
+        "en": "Check suggested accounts and enter supporting-document amounts on permitted lines."
+      },
+      {
+        "fr": "Contrôlez l’équilibre et les pièces attendues.",
+        "en": "Check balance and required evidence."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer le brouillon**.",
+        "en": "Click **Save draft**."
+      },
+      {
+        "fr": "Suivez EQU-02 pour joindre la pièce et valider.",
+        "en": "Use EQU-02 to attach evidence and validate."
+      }
+    ],
+    "result": {
+      "fr": "Un brouillon conserve la référence au modèle et les données propres à la pièce.",
+      "en": "A draft retains its template reference and voucher-specific data."
+    },
+    "trouble": {
+      "fr": "Lignes impossibles à modifier : le modèle peut imposer une édition contrôlée. Demandez un modèle adapté au lieu d’élargir des droits ou de changer une règle comptable.",
+      "en": "Lines cannot be changed: the template may enforce controlled editing. Request a suitable template rather than broadening permissions or changing accounting rules."
+    },
+    "covers": [
+      "acc-modeles:use"
+    ],
+    "fields": []
+  },
+  {
+    "id": "SET-acc-parametrage-1",
+    "title": {
+      "fr": "Régler : Exercice courant",
+      "en": "Set up: Current fiscal year"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. L'exercice courant détermine la période par défaut des saisies et des états.",
+      "en": "Apply approved settings for this section. The current fiscal year sets the default period for entries and statements."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configurations › Paramétrage** dans le module.",
+        "en": "Open **Configurations › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Exercice courant**.",
+        "en": "Click the **Current fiscal year** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "acc-parametrage:section-1"
+    ],
+    "fields": [],
+    "field_screen": "acc-parametrage-1"
+  },
+  {
+    "id": "SET-acc-parametrage-2",
+    "title": {
+      "fr": "Régler : Numérotation",
+      "en": "Set up: Numbering"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. %n = numéro séquentiel complété à la taille, %Y = année sur 4 chiffres, %y %m %d %H %M %S = date et heure. Exemple : 00377/2026. Le dernier numéro porte sur l'exercice courant.",
+      "en": "Apply approved settings for this section. %n = sequence number padded to the specified length; %Y = 4-digit year; %y %m %d %H %M %S = date and time. Example: 00377/2026. The last number applies to the current fiscal year."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configurations › Paramétrage** dans le module.",
+        "en": "Open **Configurations › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Numérotation**.",
+        "en": "Click the **Numbering** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "acc-parametrage:section-2"
+    ],
+    "fields": [],
+    "field_screen": "acc-parametrage-2"
+  },
+  {
+    "id": "SET-acc-parametrage-3",
+    "title": {
+      "fr": "Régler : Règles de saisie",
+      "en": "Set up: Entry rules"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. L'équilibre débit = crédit est garanti par la base de données : il ne peut pas être désactivé.",
+      "en": "Apply approved settings for this section. The debit = credit balance is enforced by the database: it cannot be disabled."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configurations › Paramétrage** dans le module.",
+        "en": "Open **Configurations › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Règles de saisie**.",
+        "en": "Click the **Entry rules** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "acc-parametrage:section-3"
+    ],
+    "fields": [],
+    "field_screen": "acc-parametrage-3"
+  },
+  {
+    "id": "SET-acc-parametrage-4",
+    "title": {
+      "fr": "Régler : Clôture",
+      "en": "Set up: Closing"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Comptes et journaux utilisés par la clôture de l'exercice et les à-nouveaux.",
+      "en": "Apply approved settings for this section. Accounts and journals used by the fiscal-year closing and opening balances."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configurations › Paramétrage** dans le module.",
+        "en": "Open **Configurations › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Clôture**.",
+        "en": "Click the **Closing** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "acc-parametrage:section-4"
+    ],
+    "fields": [],
+    "field_screen": "acc-parametrage-4"
+  },
+  {
+    "id": "SET-acc-parametrage-5",
+    "title": {
+      "fr": "Régler : Alertes",
+      "en": "Set up: Alerts"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Configurations › Paramétrage** dans le module.",
+        "en": "Open **Configurations › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Alertes**.",
+        "en": "Click the **Alerts** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "acc-parametrage:section-5"
+    ],
+    "fields": [],
+    "field_screen": "acc-parametrage-5"
   }
 ]

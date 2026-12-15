@@ -1975,7 +1975,8 @@
       "en": "A missing item or partner must first be created or made accessible. A price below minimum or credit limit can block a sale. Correct the selection or obtain an authorized decision; do not create another partner to bypass the control."
     },
     "covers": [
-      "biz-vente-facture:create"
+      "biz-vente-facture:create",
+      "biz-clients:inv"
     ],
     "fields": []
   },
@@ -3229,7 +3230,9 @@
       "en": "Do not duplicate an already validated delivery here. Insufficient or expired stock: check the lot and obtain an authorized decision; do not force negative stock."
     },
     "covers": [
-      "business:stock_in"
+      "business:stock_in",
+      "biz-articles:in",
+      "biz-inventaire:in"
     ],
     "fields": []
   },
@@ -3295,7 +3298,8 @@
       "en": "Do not duplicate an already validated delivery here. Insufficient or expired stock: check the lot and obtain an authorized decision; do not force negative stock."
     },
     "covers": [
-      "business:stock_out"
+      "business:stock_out",
+      "biz-inventaire:out"
     ],
     "fields": []
   },
@@ -3361,7 +3365,8 @@
       "en": "Do not duplicate an already validated delivery here. Insufficient or expired stock: check the lot and obtain an authorized decision; do not force negative stock."
     },
     "covers": [
-      "business:stock_transform"
+      "business:stock_transform",
+      "biz-inventaire:tr"
     ],
     "fields": []
   },
@@ -3427,7 +3432,8 @@
       "en": "Do not apply the same difference again after an uncertain response. Check updated stock and history before retrying."
     },
     "covers": [
-      "business:stock_count"
+      "business:stock_count",
+      "biz-inventaire:count"
     ],
     "fields": []
   },
@@ -3506,7 +3512,11 @@
     },
     "covers": [
       "biz-regl-vente:create",
-      "biz-regl-vente:print"
+      "biz-regl-vente:print",
+      "biz-regl-vente:receipt",
+      "biz-vente-facture:pay",
+      "biz-clients:pay",
+      "biz-abo-definitives:pay"
     ],
     "fields": []
   },
@@ -3585,7 +3595,10 @@
     },
     "covers": [
       "biz-regl-achat:create",
-      "biz-regl-achat:print"
+      "biz-regl-achat:print",
+      "biz-regl-achat:receipt",
+      "biz-achat-facture:pay",
+      "biz-fournisseurs:pay"
     ],
     "fields": []
   },
@@ -3651,8 +3664,8 @@
       "en": "Missing action: check the previous status and permission. For a rejected cheque, have invalidation and linked invoices reviewed; do not mark it collected for convenience."
     },
     "covers": [
-      "biz-regl-vente:submit",
-      "biz-regl-vente:cash_in"
+      "biz-regl-vente:remit",
+      "biz-regl-vente:cash"
     ],
     "fields": []
   },
@@ -3787,5 +3800,1140 @@
       "business:reconciliation:match"
     ],
     "fields": []
+  },
+  {
+    "id": "MER-CASH-COUNT",
+    "title": {
+      "fr": "Compter la caisse et enregistrer un écart",
+      "en": "Count cash and record a discrepancy"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Comparer les espèces présentes au solde enregistré.",
+      "en": "Compare cash on hand with the recorded balance."
+    },
+    "before": {
+      "fr": "Vous êtes gestionnaire de la caisse et pouvez effectuer le billetage. Tout ajustement de trésorerie doit être approuvé.",
+      "en": "You manage the cash desk and can count cash. Any treasury adjustment needs approval."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Trésorerie › Caisses** et trouvez la caisse.",
+        "en": "Open **Treasury › Cash desks** and find the desk."
+      },
+      {
+        "fr": "Ouvrez **Actions › Billetage**.",
+        "en": "Open **Actions › Cash count**."
+      },
+      {
+        "fr": "Saisissez le nombre de chaque coupure, pas sa valeur totale.",
+        "en": "Enter the number of each denomination, not its total value."
+      },
+      {
+        "fr": "Vérifiez **Compté** et **Écart**.",
+        "en": "Check **Counted** and **Difference**."
+      },
+      {
+        "fr": "Saisissez **Commentaire** avec la référence du comptage.",
+        "en": "Enter **Comment** with the count reference."
+      },
+      {
+        "fr": "Cochez **Régulariser l’écart** seulement si l’opération Manquant/Excédent a été approuvée ; sinon laissez décoché.",
+        "en": "Select **Adjust discrepancy** only when the shortage/surplus operation is approved; otherwise leave it off."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Contrôlez le comptage et, si demandé, l’opération de régularisation dans le relevé.",
+        "en": "Check the count and, if requested, its adjustment operation in the statement."
+      }
+    ],
+    "result": {
+      "fr": "Le comptage est conservé ; la régularisation est distincte d’un simple constat.",
+      "en": "The count is kept; adjustment is separate from merely recording a discrepancy."
+    },
+    "trouble": {
+      "fr": "Ne changez pas les quantités de billets pour forcer un écart nul. Après une erreur, vérifiez le dernier comptage et l’opération avant toute répétition.",
+      "en": "Do not change denomination counts to force zero discrepancy. After an error, check the latest count and operation before repeating it."
+    },
+    "covers": [
+      "biz-caisses:count"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-PRICES",
+    "title": {
+      "fr": "Définir un prix selon la quantité vendue",
+      "en": "Set a sales price by quantity"
+    },
+    "role": {
+      "fr": "Responsable commercial",
+      "en": "Sales manager"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Préparer des tranches de prix ou remises sans les saisir à chaque vente.",
+      "en": "Prepare price/discount brackets instead of entering them for every sale."
+    },
+    "before": {
+      "fr": "L’article et son prix de référence existent. La grille est approuvée et vous pouvez gérer sa gamme de prix.",
+      "en": "The item and reference price exist. Its grid is approved and you can manage price ranges."
+    },
+    "steps": [
+      {
+        "fr": "Dans **Articles › Articles**, retrouvez la référence.",
+        "en": "In **Items › Items**, find the reference."
+      },
+      {
+        "fr": "Ouvrez **Gamme de prix**.",
+        "en": "Open **Price range**."
+      },
+      {
+        "fr": "Saisissez **Qté min** et **Qté max** de la tranche ; exemple : 5 à 9.",
+        "en": "Enter **Min qty** and **Max qty**; example: 5 to 9."
+      },
+      {
+        "fr": "Choisissez **Type : Remise (%)** ou **Prix fixe**.",
+        "en": "Choose **Type: Discount (%)** or **Fixed price**."
+      },
+      {
+        "fr": "Saisissez la remise ou le prix approuvé dans la colonne correspondante.",
+        "en": "Enter the approved discount or price in the matching column."
+      },
+      {
+        "fr": "Cliquez sur **Ajouter une tranche** pour la tranche suivante, sans chevauchement.",
+        "en": "Click **Add range** for another non-overlapping bracket."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Contrôlez une préparation de vente à une quantité de chaque tranche, sans l’encaisser pour ce seul test.",
+        "en": "Check a draft sale at a quantity in each bracket without collecting payment merely for this test."
+      }
+    ],
+    "result": {
+      "fr": "La tranche contenant la quantité est reprise par la saisie. Vérifiez aussi l’effet d’une promotion éventuelle.",
+      "en": "The bracket containing the quantity is used during entry. Also check any promotion effect."
+    },
+    "trouble": {
+      "fr": "Tranches incohérentes ou prix sous minimum : corrigez la grille approuvée. N’utilisez pas un droit de forçage pour masquer une erreur de tarif.",
+      "en": "Inconsistent brackets or below-minimum price: correct the approved grid. Do not use an override permission to hide a pricing mistake."
+    },
+    "covers": [
+      "biz-articles:ranges"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-CREDIT-refund",
+    "title": {
+      "fr": "Rembourser un avoir",
+      "en": "Refund a credit note"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Traiter la valeur de l’avoir sans refaire le retour physique.",
+      "en": "Handle the credit note value without repeating the physical return."
+    },
+    "before": {
+      "fr": "L’avoir est valide et possède un reste disponible. Vous pouvez traiter les règlements. Une sortie de fonds exige un compte autorisé et approvisionné.",
+      "en": "The credit note is valid and has an available balance. You can handle settlements. Any outflow requires an authorized funded account."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Avoirs** ou **Ventes › Avoirs** selon le tiers.",
+        "en": "Open **Purchases › Credit notes** or **Sales › Credit notes** according to the partner."
+      },
+      {
+        "fr": "Ouvrez l’avoir et vérifiez son reste disponible.",
+        "en": "Open the credit note and check its available balance."
+      },
+      {
+        "fr": "Ouvrez **Actions › Rembourser / compenser**.",
+        "en": "Open **Actions › Refund / offset**."
+      },
+      {
+        "fr": "Dans **Action**, choisissez le remboursement.",
+        "en": "In **Action**, choose refund."
+      },
+      {
+        "fr": "Choisissez **Mode**, **Trésorerie**, **Date** et saisissez **Montant** réellement remboursé.",
+        "en": "Choose **Method**, **Treasury**, **Date** and enter the actually refunded **Amount**."
+      },
+      {
+        "fr": "Saisissez la référence de reçu/virement et les frais justifiés si applicables.",
+        "en": "Enter the receipt/transfer reference and supported fees where applicable."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Contrôlez le règlement créé, le solde d’avoir et les factures liées.",
+        "en": "Check the created settlement, credit balance and linked invoices."
+      }
+    ],
+    "result": {
+      "fr": "Le remboursement crée son mouvement réel ; une compensation réduit des factures sans sortie d’argent supplémentaire.",
+      "en": "A refund creates its real movement; an offset reduces invoices without another cash outflow."
+    },
+    "trouble": {
+      "fr": "Aucune facture proposée : vérifiez le même tiers et les restes dus. Ne créez pas un faux remboursement pour compenser une facture.",
+      "en": "No invoices offered: check the same partner and outstanding balances. Do not create a fictitious refund to offset an invoice."
+    },
+    "covers": [
+      "biz-achat-avoir:pay",
+      "biz-vente-avoir:pay"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-CREDIT-offset",
+    "title": {
+      "fr": "Compenser un avoir sur des factures",
+      "en": "Offset a credit note against invoices"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Traiter la valeur de l’avoir sans refaire le retour physique.",
+      "en": "Handle the credit note value without repeating the physical return."
+    },
+    "before": {
+      "fr": "L’avoir est valide et possède un reste disponible. Vous pouvez traiter les règlements. Une sortie de fonds exige un compte autorisé et approvisionné.",
+      "en": "The credit note is valid and has an available balance. You can handle settlements. Any outflow requires an authorized funded account."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Achats › Avoirs** ou **Ventes › Avoirs** selon le tiers.",
+        "en": "Open **Purchases › Credit notes** or **Sales › Credit notes** according to the partner."
+      },
+      {
+        "fr": "Ouvrez l’avoir et vérifiez son reste disponible.",
+        "en": "Open the credit note and check its available balance."
+      },
+      {
+        "fr": "Ouvrez **Actions › Rembourser / compenser**.",
+        "en": "Open **Actions › Refund / offset**."
+      },
+      {
+        "fr": "Dans **Action**, choisissez **Compenser sur des factures**.",
+        "en": "In **Action**, choose **Offset against invoices**."
+      },
+      {
+        "fr": "Dans **Affecté**, saisissez le montant de chaque facture du même tiers à réduire.",
+        "en": "In **Allocated**, enter the amount to reduce on each invoice of the same partner."
+      },
+      {
+        "fr": "Vérifiez le total, qui ne doit pas dépasser le solde d’avoir ni les restes dus des factures.",
+        "en": "Check the total against both available credit and invoice balances."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer**.",
+        "en": "Click **Save**."
+      },
+      {
+        "fr": "Contrôlez le règlement créé, le solde d’avoir et les factures liées.",
+        "en": "Check the created settlement, credit balance and linked invoices."
+      }
+    ],
+    "result": {
+      "fr": "Le remboursement crée son mouvement réel ; une compensation réduit des factures sans sortie d’argent supplémentaire.",
+      "en": "A refund creates its real movement; an offset reduces invoices without another cash outflow."
+    },
+    "trouble": {
+      "fr": "Aucune facture proposée : vérifiez le même tiers et les restes dus. Ne créez pas un faux remboursement pour compenser une facture.",
+      "en": "No invoices offered: check the same partner and outstanding balances. Do not create a fictitious refund to offset an invoice."
+    },
+    "covers": [
+      "biz-achat-avoir:pay",
+      "biz-vente-avoir:pay"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-DEPOSIT",
+    "title": {
+      "fr": "Affecter un dépôt existant aux factures",
+      "en": "Allocate an existing deposit to invoices"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Utiliser l’argent déjà reçu ou versé sans un deuxième encaissement.",
+      "en": "Use money already received or paid without a second collection."
+    },
+    "before": {
+      "fr": "Un règlement possède un dépôt libre et des factures du même tiers sont ouvertes. Vous pouvez affecter ce dépôt.",
+      "en": "A settlement has an available deposit and invoices for the same partner are open. You can allocate it."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Règlements clients** ou **Règlements fournisseurs**.",
+        "en": "Open **Customer settlements** or **Supplier settlements**."
+      },
+      {
+        "fr": "Retrouvez le règlement portant le dépôt disponible.",
+        "en": "Find the settlement holding the available deposit."
+      },
+      {
+        "fr": "Ouvrez **Actions › Affecter le dépôt**.",
+        "en": "Open **Actions › Allocate deposit**."
+      },
+      {
+        "fr": "Contrôlez le montant disponible et le nom du tiers.",
+        "en": "Check available amount and partner name."
+      },
+      {
+        "fr": "Dans **Affecter**, saisissez le montant à utiliser sur chaque facture.",
+        "en": "In **Allocate**, enter the amount to use on each invoice."
+      },
+      {
+        "fr": "Vérifiez que le total ne dépasse ni le dépôt ni les restes dus.",
+        "en": "Check that totals exceed neither deposit nor outstanding invoice amounts."
+      },
+      {
+        "fr": "Cliquez sur **Affecter**.",
+        "en": "Click **Allocate**."
+      },
+      {
+        "fr": "Contrôlez les nouveaux restes dus et le dépôt restant.",
+        "en": "Check new invoice balances and remaining deposit."
+      }
+    ],
+    "result": {
+      "fr": "Les factures sont réduites par une affectation du dépôt existant ; aucun argent supplémentaire n’est déclaré.",
+      "en": "Invoices are reduced by allocating the existing deposit; no additional money is declared."
+    },
+    "trouble": {
+      "fr": "Aucune facture ouverte : vérifiez tiers et état. Si le dépôt n’est pas encore disponible, contrôlez l’état du chèque ou règlement d’origine.",
+      "en": "No open invoices: check partner and state. If the deposit is unavailable, check the original cheque/settlement state."
+    },
+    "covers": [
+      "biz-regl-vente:alloc",
+      "biz-regl-achat:alloc"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-SUB-CONTRACT",
+    "title": {
+      "fr": "Créer un abonnement à facturation récurrente",
+      "en": "Create a recurring-billing subscription"
+    },
+    "role": {
+      "fr": "Gestionnaire d’abonnements",
+      "en": "Subscription clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Préparer les périodes facturables d’un contrat client.",
+      "en": "Prepare billable periods for a customer contract."
+    },
+    "before": {
+      "fr": "Le client et les articles/services existent. Dates, prix, périodicité et conditions sont approuvés. Vous pouvez créer des abonnements.",
+      "en": "Customer and items/services exist. Dates, prices, frequency and terms are approved. You can create subscriptions."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Abonnements › Contrats d’abonnement**.",
+        "en": "Open **Subscriptions › Subscription contracts**."
+      },
+      {
+        "fr": "Cliquez sur **Nouveau contrat**.",
+        "en": "Click **New contract**."
+      },
+      {
+        "fr": "Choisissez **Agence**, **Client** et **Date de signature**.",
+        "en": "Choose **Branch**, **Customer** and **Signing date**."
+      },
+      {
+        "fr": "Saisissez **Début du contrat** et la **Fin du contrat** si prévue.",
+        "en": "Enter **Contract start** and any planned **Contract end**."
+      },
+      {
+        "fr": "Choisissez **Type de contrat : Prépayé** ou **Postpayé** selon le contrat signé.",
+        "en": "Choose **Contract type: Prepaid** or **Postpaid** according to the signed contract."
+      },
+      {
+        "fr": "Choisissez **Périodicité**, **Date de référence** et **Décalage de facturation (j)**.",
+        "en": "Choose **Frequency**, **Reference date** and **Billing offset (days)**."
+      },
+      {
+        "fr": "Ajoutez chaque **Article**, sa **Qté**, son **P.U. HT** et sa remise approuvée.",
+        "en": "Add each **Item**, **Qty**, **Unit price excl. tax** and approved discount."
+      },
+      {
+        "fr": "Vérifiez taxes, transport et conditions de paiement.",
+        "en": "Check taxes, transport and payment terms."
+      },
+      {
+        "fr": "Cliquez sur **Créer**.",
+        "en": "Click **Create**."
+      },
+      {
+        "fr": "Rouvrez le contrat pour vérifier dates, périodicité et lignes avant la génération.",
+        "en": "Reopen the contract and check dates, frequency and lines before generation."
+      }
+    ],
+    "result": {
+      "fr": "Le contrat est enregistré. Il ne faut pas ressaisir une facture indépendante pour chaque échéance ; utilisez les factures temporaires liées.",
+      "en": "The contract is recorded. Do not enter an independent invoice for each due period; use linked temporary invoices."
+    },
+    "trouble": {
+      "fr": "Une période ou une périodicité erronée produit des échéances incorrectes. Corrigez le contrat avant de générer et vérifiez les factures déjà liées avant toute modification.",
+      "en": "Wrong dates/frequency produce wrong billing periods. Correct the contract before generation and review already linked invoices before changes."
+    },
+    "covers": [
+      "biz-abo-contrats:create"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-SUB-GENERATE",
+    "title": {
+      "fr": "Générer puis contrôler les factures temporaires",
+      "en": "Generate and review temporary invoices"
+    },
+    "role": {
+      "fr": "Gestionnaire d’abonnements",
+      "en": "Subscription clerk"
+    },
+    "frequency": "occasional",
+    "goal": {
+      "fr": "Préparer les échéances dues sans facturer deux fois une période.",
+      "en": "Prepare due periods without billing one period twice."
+    },
+    "before": {
+      "fr": "Les contrats sont en cours et leurs périodes sont correctes. Vous pouvez générer les factures temporaires.",
+      "en": "Contracts are active with correct periods. You can generate temporary invoices."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Abonnements › Factures temporaires**.",
+        "en": "Open **Subscriptions › Temporary invoices**."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Saisissez **Périodes commençant avant le** avec la date de contrôle.",
+        "en": "Enter the check date in **Periods starting before**."
+      },
+      {
+        "fr": "Choisissez **Contrats**, ou Tous les contrats en cours pour le périmètre approuvé.",
+        "en": "Choose **Contracts**, or all active contracts for the approved scope."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Ouvrez chaque facture temporaire et vérifiez contrat, période, client, lignes et montant.",
+        "en": "Open each temporary invoice and check contract, period, customer, lines and amount."
+      },
+      {
+        "fr": "Quand elle est approuvée, cliquez sur **Rendre définitive**.",
+        "en": "When approved, click **Make final**."
+      },
+      {
+        "fr": "Retrouvez la facture dans **Factures définitives** et contrôlez numéro et reste dû.",
+        "en": "Find it in **Final invoices** and check number and outstanding amount."
+      }
+    ],
+    "result": {
+      "fr": "Une seule échéance est générée par contrat et période ; les périodes suspendues sont exclues. La facture définitive suit ensuite le parcours de règlement client.",
+      "en": "Only one invoice is generated per contract/period; suspended periods are excluded. A final invoice then follows customer settlement processing."
+    },
+    "trouble": {
+      "fr": "Aucune échéance : vérifiez dates, type prépayé/postpayé, suspension et factures déjà générées. Ne créez pas une facture libre pour contourner le contrôle des doublons.",
+      "en": "No due period: check dates, prepaid/postpaid type, suspension and existing generated invoices. Do not use a standalone invoice to bypass duplicate checks."
+    },
+    "covers": [
+      "biz-abo-temporaires:gen",
+      "biz-abo-temporaires:finalize"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-REPORT-partenaires",
+    "title": {
+      "fr": "Vérifier le solde d’un client ou fournisseur",
+      "en": "Check a customer or supplier balance"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état avec un périmètre explicite et vérifier les écarts.",
+      "en": "Produce a report with explicit scope and investigate differences."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et ses données. Préparez la période et les références à contrôler ; l’export exige son propre droit.",
+      "en": "You can access this report and its data. Have the period and references ready; export needs its own permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistiques › Partenaires** dans Mercantis.",
+        "en": "Open **Statistics › Partenaires** in Mercantis."
+      },
+      {
+        "fr": "Choisissez **État** : Relevé client, Relevé fournisseur ou Relevé commercial.",
+        "en": "Choose **Report**: customer, supplier or sales representative statement."
+      },
+      {
+        "fr": "Choisissez **Tiers** ; après un changement d’état, choisissez à nouveau le tiers.",
+        "en": "Choose **Partner**; select it again after changing the report type."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** de la période ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter the period’s **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le sous-titre, les références et les totaux par rapport aux pièces originales.",
+        "en": "Compare subtitle, references and totals with original records."
+      },
+      {
+        "fr": "Pour conserver le résultat, cliquez sur **Exporter (CSV)** ou **Imprimer** selon votre droit.",
+        "en": "To keep the result, click **Export (CSV)** or **Print** as permitted."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat correspond aux paramètres affichés. Le consulter ne valide ni livraison ni règlement.",
+      "en": "The result matches displayed parameters. Viewing does not validate a delivery or settlement."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les filtres et statuts des documents. La date de fin doit suivre le début. Pour la trésorerie, une banque/caisse doit être choisie. Un changement de paramètres exige une nouvelle génération.",
+      "en": "No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters."
+    },
+    "covers": [
+      "biz-stat-partenaires:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-REPORT-tresorerie",
+    "title": {
+      "fr": "Rapprocher le relevé d’une caisse ou banque",
+      "en": "Review a cash or bank statement"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état avec un périmètre explicite et vérifier les écarts.",
+      "en": "Produce a report with explicit scope and investigate differences."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et ses données. Préparez la période et les références à contrôler ; l’export exige son propre droit.",
+      "en": "You can access this report and its data. Have the period and references ready; export needs its own permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistiques › Trésorerie** dans Mercantis.",
+        "en": "Open **Statistics › Trésorerie** in Mercantis."
+      },
+      {
+        "fr": "Choisissez **Banque ou caisse** correspondant au relevé à vérifier.",
+        "en": "Choose the **Bank or cash desk** being reviewed."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** de la période ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter the period’s **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le sous-titre, les références et les totaux par rapport aux pièces originales.",
+        "en": "Compare subtitle, references and totals with original records."
+      },
+      {
+        "fr": "Pour conserver le résultat, cliquez sur **Exporter (CSV)** ou **Imprimer** selon votre droit.",
+        "en": "To keep the result, click **Export (CSV)** or **Print** as permitted."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat correspond aux paramètres affichés. Le consulter ne valide ni livraison ni règlement.",
+      "en": "The result matches displayed parameters. Viewing does not validate a delivery or settlement."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les filtres et statuts des documents. La date de fin doit suivre le début. Pour la trésorerie, une banque/caisse doit être choisie. Un changement de paramètres exige une nouvelle génération.",
+      "en": "No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters."
+    },
+    "covers": [
+      "biz-stat-tresorerie:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-REPORT-articles",
+    "title": {
+      "fr": "Diffuser une liste d’articles ou de prix",
+      "en": "Produce an item or price list"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état avec un périmètre explicite et vérifier les écarts.",
+      "en": "Produce a report with explicit scope and investigate differences."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et ses données. Préparez la période et les références à contrôler ; l’export exige son propre droit.",
+      "en": "You can access this report and its data. Have the period and references ready; export needs its own permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistiques › Articles** dans Mercantis.",
+        "en": "Open **Statistics › Articles** in Mercantis."
+      },
+      {
+        "fr": "Choisissez **État** : Liste des articles, Fiche de prix ou Liste des emballages.",
+        "en": "Choose **Report**: item list, price sheet or packaging list."
+      },
+      {
+        "fr": "Choisissez **Famille**, ou Toutes pour la liste complète autorisée.",
+        "en": "Choose **Family**, or All for the full permitted list."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le sous-titre, les références et les totaux par rapport aux pièces originales.",
+        "en": "Compare subtitle, references and totals with original records."
+      },
+      {
+        "fr": "Pour conserver le résultat, cliquez sur **Exporter (CSV)** ou **Imprimer** selon votre droit.",
+        "en": "To keep the result, click **Export (CSV)** or **Print** as permitted."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat correspond aux paramètres affichés. Le consulter ne valide ni livraison ni règlement.",
+      "en": "The result matches displayed parameters. Viewing does not validate a delivery or settlement."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les filtres et statuts des documents. La date de fin doit suivre le début. Pour la trésorerie, une banque/caisse doit être choisie. Un changement de paramètres exige une nouvelle génération.",
+      "en": "No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters."
+    },
+    "covers": [
+      "biz-stat-articles:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-REPORT-stock",
+    "title": {
+      "fr": "Contrôler la valeur et les mouvements de stock",
+      "en": "Review stock value and movements"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état avec un périmètre explicite et vérifier les écarts.",
+      "en": "Produce a report with explicit scope and investigate differences."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et ses données. Préparez la période et les références à contrôler ; l’export exige son propre droit.",
+      "en": "You can access this report and its data. Have the period and references ready; export needs its own permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistiques › Stock** dans Mercantis.",
+        "en": "Open **Statistics › Stock** in Mercantis."
+      },
+      {
+        "fr": "Choisissez **État** : Inventaire valorisé ou Historique des mouvements.",
+        "en": "Choose **Report**: valued inventory or movement history."
+      },
+      {
+        "fr": "Choisissez **Magasin**, ou Tous pour la synthèse.",
+        "en": "Choose **Warehouse**, or All for the summary."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** de la période ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter the period’s **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le sous-titre, les références et les totaux par rapport aux pièces originales.",
+        "en": "Compare subtitle, references and totals with original records."
+      },
+      {
+        "fr": "Pour conserver le résultat, cliquez sur **Exporter (CSV)** ou **Imprimer** selon votre droit.",
+        "en": "To keep the result, click **Export (CSV)** or **Print** as permitted."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat correspond aux paramètres affichés. Le consulter ne valide ni livraison ni règlement.",
+      "en": "The result matches displayed parameters. Viewing does not validate a delivery or settlement."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les filtres et statuts des documents. La date de fin doit suivre le début. Pour la trésorerie, une banque/caisse doit être choisie. Un changement de paramètres exige une nouvelle génération.",
+      "en": "No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters."
+    },
+    "covers": [
+      "biz-stat-stock:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-REPORT-achats",
+    "title": {
+      "fr": "Analyser les achats et factures non réglées",
+      "en": "Analyze purchases and unpaid invoices"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état avec un périmètre explicite et vérifier les écarts.",
+      "en": "Produce a report with explicit scope and investigate differences."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et ses données. Préparez la période et les références à contrôler ; l’export exige son propre droit.",
+      "en": "You can access this report and its data. Have the period and references ready; export needs its own permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistiques › Achats** dans Mercantis.",
+        "en": "Open **Statistics › Achats** in Mercantis."
+      },
+      {
+        "fr": "Choisissez **État** : État des achats, Liste des factures ou Analyse par article.",
+        "en": "Choose **Report**: purchases, invoice list or item analysis."
+      },
+      {
+        "fr": "Choisissez **Factures** : Toutes, Réglées ou Non réglées.",
+        "en": "Choose **Invoices**: all, settled or unpaid."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** de la période ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter the period’s **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le sous-titre, les références et les totaux par rapport aux pièces originales.",
+        "en": "Compare subtitle, references and totals with original records."
+      },
+      {
+        "fr": "Pour conserver le résultat, cliquez sur **Exporter (CSV)** ou **Imprimer** selon votre droit.",
+        "en": "To keep the result, click **Export (CSV)** or **Print** as permitted."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat correspond aux paramètres affichés. Le consulter ne valide ni livraison ni règlement.",
+      "en": "The result matches displayed parameters. Viewing does not validate a delivery or settlement."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les filtres et statuts des documents. La date de fin doit suivre le début. Pour la trésorerie, une banque/caisse doit être choisie. Un changement de paramètres exige une nouvelle génération.",
+      "en": "No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters."
+    },
+    "covers": [
+      "biz-stat-achats:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-REPORT-ventes",
+    "title": {
+      "fr": "Analyser les ventes et les marges",
+      "en": "Analyze sales and margins"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état avec un périmètre explicite et vérifier les écarts.",
+      "en": "Produce a report with explicit scope and investigate differences."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et ses données. Préparez la période et les références à contrôler ; l’export exige son propre droit.",
+      "en": "You can access this report and its data. Have the period and references ready; export needs its own permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistiques › Ventes** dans Mercantis.",
+        "en": "Open **Statistics › Ventes** in Mercantis."
+      },
+      {
+        "fr": "Choisissez **État** : État des ventes, Liste des factures ou Analyse par article (marge).",
+        "en": "Choose **Report**: sales, invoice list or item analysis (margin)."
+      },
+      {
+        "fr": "Choisissez **Factures** : Toutes, Réglées ou Non réglées.",
+        "en": "Choose **Invoices**: all, settled or unpaid."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** de la période ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter the period’s **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le sous-titre, les références et les totaux par rapport aux pièces originales.",
+        "en": "Compare subtitle, references and totals with original records."
+      },
+      {
+        "fr": "Pour conserver le résultat, cliquez sur **Exporter (CSV)** ou **Imprimer** selon votre droit.",
+        "en": "To keep the result, click **Export (CSV)** or **Print** as permitted."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat correspond aux paramètres affichés. Le consulter ne valide ni livraison ni règlement.",
+      "en": "The result matches displayed parameters. Viewing does not validate a delivery or settlement."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les filtres et statuts des documents. La date de fin doit suivre le début. Pour la trésorerie, une banque/caisse doit être choisie. Un changement de paramètres exige une nouvelle génération.",
+      "en": "No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters."
+    },
+    "covers": [
+      "biz-stat-ventes:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-REPORT-reglements",
+    "title": {
+      "fr": "Contrôler les règlements d’une période",
+      "en": "Review a period’s settlements"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état avec un périmètre explicite et vérifier les écarts.",
+      "en": "Produce a report with explicit scope and investigate differences."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et ses données. Préparez la période et les références à contrôler ; l’export exige son propre droit.",
+      "en": "You can access this report and its data. Have the period and references ready; export needs its own permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistiques › Règlements** dans Mercantis.",
+        "en": "Open **Statistics › Règlements** in Mercantis."
+      },
+      {
+        "fr": "Choisissez **État** : Règlements clients ou Règlements fournisseurs.",
+        "en": "Choose **Report**: customer or supplier settlements."
+      },
+      {
+        "fr": "Choisissez **Mode**, ou Tous pour ne pas limiter le moyen de paiement.",
+        "en": "Choose **Method**, or All to include every payment method."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** de la période ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter the period’s **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le sous-titre, les références et les totaux par rapport aux pièces originales.",
+        "en": "Compare subtitle, references and totals with original records."
+      },
+      {
+        "fr": "Pour conserver le résultat, cliquez sur **Exporter (CSV)** ou **Imprimer** selon votre droit.",
+        "en": "To keep the result, click **Export (CSV)** or **Print** as permitted."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat correspond aux paramètres affichés. Le consulter ne valide ni livraison ni règlement.",
+      "en": "The result matches displayed parameters. Viewing does not validate a delivery or settlement."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les filtres et statuts des documents. La date de fin doit suivre le début. Pour la trésorerie, une banque/caisse doit être choisie. Un changement de paramètres exige une nouvelle génération.",
+      "en": "No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters."
+    },
+    "covers": [
+      "biz-stat-reglements:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "MER-REPORT-od",
+    "title": {
+      "fr": "Contrôler les autres mouvements de trésorerie",
+      "en": "Review other treasury movements"
+    },
+    "role": {
+      "fr": "Gestionnaire financier",
+      "en": "Finance clerk"
+    },
+    "frequency": "monthly",
+    "goal": {
+      "fr": "Produire un état avec un périmètre explicite et vérifier les écarts.",
+      "en": "Produce a report with explicit scope and investigate differences."
+    },
+    "before": {
+      "fr": "Vous pouvez consulter cet état et ses données. Préparez la période et les références à contrôler ; l’export exige son propre droit.",
+      "en": "You can access this report and its data. Have the period and references ready; export needs its own permission."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Statistiques › Opérations diverses** dans Mercantis.",
+        "en": "Open **Statistics › Opérations diverses** in Mercantis."
+      },
+      {
+        "fr": "Choisissez **Type**, ou Tous pour toutes les catégories autorisées.",
+        "en": "Choose **Type**, or All for all permitted categories."
+      },
+      {
+        "fr": "Saisissez **Date début** et **Date fin** de la période ; exemple : 01/12/2026 au 31/12/2026.",
+        "en": "Enter the period’s **Start date** and **End date**; example: 01/12/2026 to 31/12/2026."
+      },
+      {
+        "fr": "Cliquez sur **Générer**.",
+        "en": "Click **Generate**."
+      },
+      {
+        "fr": "Vérifiez le sous-titre, les références et les totaux par rapport aux pièces originales.",
+        "en": "Compare subtitle, references and totals with original records."
+      },
+      {
+        "fr": "Pour conserver le résultat, cliquez sur **Exporter (CSV)** ou **Imprimer** selon votre droit.",
+        "en": "To keep the result, click **Export (CSV)** or **Print** as permitted."
+      }
+    ],
+    "result": {
+      "fr": "Le résultat correspond aux paramètres affichés. Le consulter ne valide ni livraison ni règlement.",
+      "en": "The result matches displayed parameters. Viewing does not validate a delivery or settlement."
+    },
+    "trouble": {
+      "fr": "Aucune donnée : vérifiez les filtres et statuts des documents. La date de fin doit suivre le début. Pour la trésorerie, une banque/caisse doit être choisie. Un changement de paramètres exige une nouvelle génération.",
+      "en": "No data: check filters and document states. End date must follow start date. Treasury requires a selected bank/desk. Generate again after changing parameters."
+    },
+    "covers": [
+      "biz-stat-od:report"
+    ],
+    "fields": []
+  },
+  {
+    "id": "SET-biz-parametrage-1",
+    "title": {
+      "fr": "Régler : Fiscalité",
+      "en": "Set up: Taxation"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Taux appliqués par défaut aux documents, modifiables par document. À confirmer avec le conseil fiscal.",
+      "en": "Apply approved settings for this section. Rates applied by default to documents, editable per document. To be confirmed with the tax adviser."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paramétrage › Paramétrage** dans le module.",
+        "en": "Open **Settings › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Fiscalité**.",
+        "en": "Click the **Taxation** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "biz-parametrage:section-1"
+    ],
+    "fields": [],
+    "field_screen": "biz-parametrage-1"
+  },
+  {
+    "id": "SET-biz-parametrage-2",
+    "title": {
+      "fr": "Régler : Crédit et stock",
+      "en": "Set up: Credit and stock"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. ",
+      "en": "Apply approved settings for this section. "
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paramétrage › Paramétrage** dans le module.",
+        "en": "Open **Settings › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Crédit et stock**.",
+        "en": "Click the **Credit and stock** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "biz-parametrage:section-2"
+    ],
+    "fields": [],
+    "field_screen": "biz-parametrage-2"
+  },
+  {
+    "id": "SET-biz-parametrage-3",
+    "title": {
+      "fr": "Régler : Archivage",
+      "en": "Set up: Archiving"
+    },
+    "role": {
+      "fr": "Responsable habilité du module",
+      "en": "Authorized module manager"
+    },
+    "frequency": "setup",
+    "goal": {
+      "fr": "Appliquer les réglages approuvés de cette section. Les documents datés au plus tard de ces dates quittent les listes (filtre « Archives ») et passent en lecture seule.",
+      "en": "Apply approved settings for this section. Documents dated up to these dates leave the lists (filter “Archives”) and become read-only."
+    },
+    "before": {
+      "fr": "Vous pouvez modifier le paramétrage du module. Préparez les valeurs approuvées et notez les valeurs actuelles ; ne modifiez que la section voulue.",
+      "en": "You can edit module settings. Have approved values ready and record current values; change only the required section."
+    },
+    "steps": [
+      {
+        "fr": "Ouvrez **Paramétrage › Paramétrage** dans le module.",
+        "en": "Open **Settings › Settings** in the module."
+      },
+      {
+        "fr": "Cliquez sur la section **Archivage**.",
+        "en": "Click the **Archiving** section."
+      },
+      {
+        "fr": "Renseignez les champs du tableau ci-dessous avec les valeurs approuvées. Conservez les autres réglages.",
+        "en": "Complete the fields below using approved values. Keep other settings."
+      },
+      {
+        "fr": "Pour un format de numéro, vérifiez l’exemple proposé et conservez le compteur au moins au plus grand numéro déjà utilisé.",
+        "en": "For a numbering format, check the proposed example and keep the counter at least as high as the greatest number already used."
+      },
+      {
+        "fr": "Cliquez sur **Enregistrer** en haut de page.",
+        "en": "Click **Save** at the top of the page."
+      },
+      {
+        "fr": "Rechargez puis rouvrez la même section et relisez les valeurs conservées.",
+        "en": "Reload, reopen the same section and review the persisted values."
+      }
+    ],
+    "result": {
+      "fr": "Les valeurs sont conservées pour les opérations futures. Un réglage ne réécrit pas automatiquement les documents déjà produits.",
+      "en": "Values persist for future operations. A setting does not automatically rewrite documents already produced."
+    },
+    "trouble": {
+      "fr": "Enregistrer grisé : aucun changement, accès en lecture seule ou champ invalide. Corrigez le message affiché. Un format transport/comptable exige %n ; un matricule RH exige un bloc {0000}. N’abaissez pas un compteur pour réutiliser des numéros.",
+      "en": "Save disabled: no change, read-only access or invalid field. Correct the displayed error. Transport/accounting numbering needs %n; HR employee numbers need a {0000} block. Do not lower counters to reuse numbers."
+    },
+    "covers": [
+      "biz-parametrage:section-3"
+    ],
+    "fields": [],
+    "field_screen": "biz-parametrage-3"
   }
 ]
