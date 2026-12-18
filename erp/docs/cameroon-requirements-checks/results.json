@@ -1,0 +1,33 @@
+{
+  "regression": {
+    "total": 131,
+    "passed": 128,
+    "skipped": [
+      {
+        "test": "apps.plateforme.tests.test_background_jobs.test_postgresql_concurrent_workers_claim_job_once",
+        "reason": "Independent PostgreSQL connection contention check"
+      },
+      {
+        "test": "apps.accounting.tests.test_closing_replays.test_postgresql_opposite_year_edits_do_not_deadlock",
+        "reason": "Requires PostgreSQL row locks and independent connections"
+      },
+      {
+        "test": "apps.business.tests.test_request_idempotency.test_postgresql_receipt_lock_does_not_block_other_company_records",
+        "reason": "Requires independent PostgreSQL foreign-key locks"
+      }
+    ],
+    "failures_or_errors": [],
+    "interpretation": "Existing regression behavior"
+  },
+  "gap_probes": {
+    "total": 2,
+    "passed": 2,
+    "skipped": [],
+    "failures_or_errors": [],
+    "interpretation": "Reproduced gaps; not acceptance passes"
+  },
+  "revision": "f22fd00",
+  "date": "2026-12-18",
+  "database": "isolated SQLite",
+  "historical_migrations": "skipped"
+}
