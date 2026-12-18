@@ -202,3 +202,6 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", "WARNING")},
 }
+
+# Enforced by session middleware even for pre-existing privileged sessions.
+REQUIRE_PRIVILEGED_MFA = True

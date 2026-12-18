@@ -1,5 +1,16 @@
 {
 "exact": {
+"Vérifier": "Verify",
+"Continuer": "Continue",
+"Vérification en deux étapes": "Two-step verification",
+"Conservez ces codes de récupération en lieu sûr. Chaque code fonctionne une seule fois. Ils ne seront plus affichés.": "Store these recovery codes safely. Each code works once. They will not be shown again.",
+"Confirmez votre mot de passe pour continuer.": "Confirm your password to continue.",
+"Ajoutez ce compte dans votre application d'authentification, puis saisissez le code à six chiffres.": "Add this account to your authenticator app, then enter the six-digit code.",
+"Saisissez le code de votre application d'authentification ou un code de récupération.": "Enter the code from your authenticator app or a recovery code.",
+"Clé de configuration manuelle": "Manual setup key",
+"Code de vérification": "Verification code",
+"Mot de passe incorrect.": "Incorrect password.",
+"Code invalide ou déjà utilisé. Attendez le prochain code ou utilisez un code de récupération.": "Invalid or already used code. Wait for the next code or use a recovery code.",
 "La fiche sera placée dans la corbeille. Sa restauration dépend des droits et des contrôles métier.": "The record will be moved to the recycle bin. Recovery depends on permissions and business checks.",
 "Examinez les fiches supprimées avant de les restaurer.": "Inspect deleted records before restoring them.",
 "Type de fiche": "Record type",

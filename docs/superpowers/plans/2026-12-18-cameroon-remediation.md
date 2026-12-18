@@ -8,7 +8,7 @@
 
 **Tech Stack:** Django 6, SQLite/PostgreSQL, Python cryptography, existing vanilla JavaScript and FR/EN catalog.
 
-**Spec:** `erp/Cameroon-ERP-Requirements.md`; technical findings in `erp/docs/cameroon-requirements-assessment-2026-12-18.md`.
+**Spec:** `docs/superpowers/specs/2026-12-18-cameroon-requirements.md` (unchanged snapshot of the user-owned local requirements file); technical findings in `erp/docs/cameroon-requirements-assessment-2026-12-18.md`.
 
 ## Global Constraints
 

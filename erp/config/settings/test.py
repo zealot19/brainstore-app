@@ -12,3 +12,6 @@ LOG_ROOT = _TMP / "logs"
 PUBLISHER_PUBLIC_KEY_FILE = str(_TMP / "publisher" / "public.pem")
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 ALLOWED_HOSTS = ["*"]
+
+# Existing functional fixtures omit interactive possession proof. MFA security tests explicitly enable enforcement.
+REQUIRE_PRIVILEGED_MFA = False

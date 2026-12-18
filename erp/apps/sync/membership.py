@@ -19,6 +19,7 @@ BLOCKLIST_MODELS = {
     "core.draft",                  # brouillons de formulaires (poste local)
     "core.notification",           # cloche de notifications (instance)
     "core.companysettingsversion", # historique local des enregistrements
+    "iam.mfadevice",              # facteur local : jamais transmis à une agence
     "iam.loginattempt",
     "iam.usersession",
     "iam.passwordresettoken",

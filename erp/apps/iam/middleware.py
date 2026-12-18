@@ -62,7 +62,12 @@ class SessionSecurityMiddleware:
             s.last_seen_at = now
             s.save(update_fields=["last_seen_at", "updated_at"])
 
-        if passwords.is_expired(user) and not path.startswith(_PWD_ALLOWED):
+        from apps.iam.mfa import requires_mfa, assured
+        if not path.startswith(('/moi/securite/mfa/', '/deconnexion/', '/ui/langue/', '/ui/i18n/')) and requires_mfa(user) and not assured(request):
+            if _is_ajax(request) or request.method != 'GET':
+                return JsonResponse({'code':'MFA_REQUIRED','redirect':reverse('iam:mfa')},status=403)
+            return redirect('iam:mfa')
+        if passwords.is_expired(user) and not path.startswith(_PWD_ALLOWED + ('/moi/securite/mfa/',)) :
             if _is_ajax(request):
                 return JsonResponse({"code": "PASSWORD_CHANGE_REQUIRED", "redirect": reverse("iam:password_change")},
                                     status=403)

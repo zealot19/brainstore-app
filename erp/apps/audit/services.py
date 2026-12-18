@@ -14,7 +14,7 @@ from django.db import connection
 from apps.core import context
 
 log = logging.getLogger(__name__)
-_SECRET = re.compile(r"password|passwd|secret|token|licen[cs]e|iban|rib|cni|card|csrf", re.I)
+_SECRET = re.compile(r"password|passwd|secret|token|otp|recovery|licen[cs]e|iban|rib|cni|card|csrf", re.I)
 _MAX = 16 * 1024
 
 

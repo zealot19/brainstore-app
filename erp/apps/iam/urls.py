@@ -1,9 +1,10 @@
 from django.urls import path
 
-from apps.iam import views
+from apps.iam import views, mfa_views
 
 app_name = "iam"
 urlpatterns = [
+    path("moi/securite/mfa/", mfa_views.challenge, name="mfa"),
     path("connexion/", views.login_view, name="login"),
     path("deconnexion/", views.logout_view, name="logout"),
     path("mot-de-passe/changer/", views.password_change, name="password_change"),

@@ -88,14 +88,24 @@ def login(request, username, password, branch_code=None):
         _attempt(username, request, False, "branch_closed")
         raise BusinessError("BRANCH_CLOSED", field="branch")
 
+    import time
+    request.session.pop("mfa_generation", None)
+    request.session.pop("mfa_pending", None)
     dj_login(request, user, backend="apps.iam.backends.UsernameOrEmailBackend")
+    request.session["mfa_password_at"] = time.time()
     request.session["branch_id"] = str(branch.pk) if branch else ""
     sessions.start_session(request, user, branch)
-    user.failed_logins = 0
-    user.last_login_at = timezone.now()
-    user.save(update_fields=["failed_logins", "last_login_at"])
-    _attempt(username, request, True)
-    emit("ADMIN", "utilisateurs", "login", obj=user, label=f"Connexion · {user.username}", user=user, security=True)
+    from apps.iam.mfa import requires_mfa
+    if requires_mfa(user):
+        request.session['mfa_pending_login']=True
+        _attempt(username,request,True,'password_verified')
+        emit('ADMIN','utilisateurs','password_verified',obj=user,label=f'Mot de passe vérifié · {user.username}',user=user,security=True)
+    else:
+        user.failed_logins = 0
+        user.last_login_at = timezone.now()
+        user.save(update_fields=["failed_logins", "last_login_at"])
+        _attempt(username, request, True)
+        emit("ADMIN", "utilisateurs", "login", obj=user, label=f"Connexion · {user.username}", user=user, security=True)
     return user
 
 

@@ -33,6 +33,10 @@ def login_view(request):
         except BusinessError as e:
             ctx["error"] = e.message
         else:
+            from apps.iam.mfa import requires_mfa
+            if requires_mfa(user):
+                if nxt and url_has_allowed_host_and_scheme(nxt, {request.get_host()}):request.session['mfa_next']=nxt
+                return redirect('iam:mfa')
             if passwords.is_expired(user):
                 return redirect("iam:password_change")
             if nxt and url_has_allowed_host_and_scheme(nxt, {request.get_host()}):

@@ -304,3 +304,14 @@ class PasswordResetToken(models.Model):
     expires_at = models.DateTimeField()
     used_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
+
+
+class MfaDevice(models.Model):
+    """Instance-local authenticator; never sent to a branch replica."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='mfa_device')
+    secret_enc = models.BinaryField(editable=False)
+    enabled_at = models.DateTimeField(null=True, blank=True)
+    last_counter = models.BigIntegerField(default=-1)
+    recovery_hashes = models.JSONField(default=list, blank=True, editable=False)
+    generation = models.UUIDField(default=uuid.uuid4, editable=False)
