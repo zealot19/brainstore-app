@@ -140,3 +140,31 @@ class SyncConflict(models.Model):
     resolution = models.CharField(max_length=12, default=LOCAL_WINS)
     details = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
+
+
+class SyncPeer(models.Model):
+    """Locally provisioned replica identity; the raw bearer credential is never stored."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey('core.Company', on_delete=models.PROTECT, related_name='sync_peers')
+    branch = models.ForeignKey('core.Branch', on_delete=models.PROTECT, related_name='sync_peers')
+    node_id = models.CharField(max_length=100, unique=True)
+    token_digest = models.CharField(max_length=64, unique=True, editable=False)
+    read_entities = models.JSONField(default=list, blank=True)
+    write_entities = models.JSONField(default=list, blank=True)
+    expires_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['branch'], condition=models.Q(revoked_at__isnull=True), name='uniq_live_peer_branch')]
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.branch_id and self.company_id and self.branch.company_id != self.company_id:
+            raise ValidationError('Peer branch must belong to its company.')
+        for field in ('read_entities', 'write_entities'):
+            value = getattr(self, field)
+            if not isinstance(value, list) or any(not isinstance(v, str) for v in value):
+                raise ValidationError({field: 'An explicit list of model labels is required.'})
+        if not set(self.write_entities).issubset(self.read_entities):
+            raise ValidationError('Writable entities must also be readable.')

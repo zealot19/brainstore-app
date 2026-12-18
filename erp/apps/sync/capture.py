@@ -22,7 +22,7 @@ from django.utils import timezone
 # Au-delà, seul le chemin est synchronisé (le fichier suit un autre canal).
 _MEDIA_CAP = 3 * 1024 * 1024
 
-from apps.sync import membership
+from apps.sync import membership, registry
 from apps.sync.models import ChangeLog
 
 # Namespace fixe pour dériver un object_id (UUID) stable d'un lien M2M (couple de FK).
@@ -99,12 +99,15 @@ def record_change(instance, op):
     if not getattr(settings, "SYNC_ENABLED", False) or _suspended() \
             or not membership.is_syncable_model(type(instance)):
         return None
+    spec = registry.spec_for(label)
+    if getattr(settings, 'NODE_ROLE', 'master') == 'agency' and spec and spec.direction == registry.DOWN:
+        return None
     version = getattr(instance, "updated_at", None) or timezone.now()
     return ChangeLog.objects.create(
         entity=label,
         object_id=instance.pk,
         op=op,
-        payload=snapshot(instance) if op == ChangeLog.OP_UPSERT else {},
+        payload=snapshot(instance),
         version=version,
         origin_node=_node(),
     )

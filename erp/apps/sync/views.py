@@ -3,7 +3,7 @@ import json
 import logging
 
 from django.conf import settings
-from django.core.exceptions import BadRequest
+from django.core.exceptions import BadRequest, PermissionDenied, ValidationError
 from django.db import transaction
 from django.http import JsonResponse
 from django.utils import timezone
@@ -14,26 +14,33 @@ from django.views.decorators.http import require_GET, require_POST
 from apps.sync.apply import apply_change
 from apps.sync.models import ChangeLog
 from apps.sync.schema import schema_fingerprint
+from apps.sync.security import authenticate_peer, authorize_entry, readable_entry, scoped_snapshot
 from apps.sync.serializers import entry_to_dict
 
 log = logging.getLogger(__name__)
 _PULL_BATCH = 500
 
 
-def _peer_ok(request):
-    tok = getattr(settings, "SYNC_TOKEN", "")
-    return bool(tok) and request.headers.get("Authorization", "") == f"Bearer {tok}"
-
-
 def peer_view(fn):
-    """Jeton valide + parité de schéma (sinon 401 / 409)."""
+    """A scoped, unexpired credential and matching schema are both mandatory."""
     def wrapped(request, *a, **kw):
-        if not _peer_ok(request):
-            return JsonResponse({"detail": "Jeton de synchronisation invalide."}, status=401)
+        peer = authenticate_peer(request)
+        if peer is None:
+            return JsonResponse({"detail": "Jeton de synchronisation invalide ou révoqué."}, status=401)
+        if getattr(settings, 'NODE_ROLE', 'master') != 'master':
+            return JsonResponse({"detail": "Point d'accès réservé au serveur central."}, status=403)
         if request.headers.get("X-Schema-Version", "") != schema_fingerprint():
-            return JsonResponse({"detail": "Schéma incompatible entre instances : mettez à jour puis migrez "
-                                           "avant de synchroniser."}, status=409)
-        return fn(request, *a, **kw)
+            return JsonResponse({"detail": "Schéma incompatible entre instances."}, status=409)
+        request.sync_peer = peer
+        if int(request.META.get('CONTENT_LENGTH') or 0) > 4 * 1024 * 1024:
+            return JsonResponse({"detail": "Lot trop volumineux."}, status=413)
+        try:
+            with transaction.atomic():
+                return fn(request, *a, **kw)
+        except PermissionDenied:
+            return JsonResponse({"detail": "Ce pair ne peut pas accéder à ces données."}, status=403)
+        except (ValidationError, ValueError, TypeError):
+            return JsonResponse({"detail": "Données de synchronisation invalides."}, status=400)
     wrapped.__name__ = fn.__name__
     return csrf_exempt(wrapped)
 
@@ -72,8 +79,11 @@ def push(request):
     changes = _body(request).get("changes", [])
     if not isinstance(changes, list) or any(not isinstance(entry, dict) for entry in changes):
         raise BadRequest("La liste des changements est invalide.")
+    if len(changes) > _PULL_BATCH:
+        raise BadRequest("Lot limité à 500 changements.")
     applied = failed = 0
     for entry in changes:
+        authorize_entry(request.sync_peer, entry, writing=True)
         try:
             with transaction.atomic():
                 if apply_change(entry) == "applied":
@@ -92,18 +102,19 @@ def pull(request):
         since = int(request.GET.get("since", 0))
     except (TypeError, ValueError):
         since = 0
-    node = request.GET.get("node", "")
+    node = request.sync_peer.node_id
     window = list(ChangeLog.objects.filter(id__gt=since).order_by("id")[:_PULL_BATCH])
     cursor = window[-1].id if window else since
-    entries = [entry_to_dict(c) for c in window if c.origin_node != node]
+    entries = [entry_to_dict(c) for c in window if c.origin_node != node and readable_entry(request.sync_peer, entry_to_dict(c))]
+    for entry in entries:
+        if entry["entity"] == "core.companysettings":entry["payload"].pop("replication_secret_enc", None)
     return JsonResponse({"changes": entries, "cursor": cursor})
 
 
 @require_GET
 @peer_view
 def snapshot(request):
-    from apps.sync.snapshot import full_snapshot
-    entries = full_snapshot()
+    entries = scoped_snapshot(request.sync_peer)
     cursor = ChangeLog.objects.order_by("-id").values_list("id", flat=True).first() or 0
     return JsonResponse({"changes": entries, "cursor": cursor})
 
@@ -115,6 +126,7 @@ def heartbeat(request):
     agency_id = _body(request).get("agency_id")
     if not agency_id:
         return JsonResponse({"detail": "agency_id requis."}, status=400)
+    if str(agency_id) != str(request.sync_peer.branch_id):raise PermissionDenied
     touch(agency_id)
     return JsonResponse({"ok": True})
 
@@ -126,6 +138,7 @@ def jobs_poll(request):
     agency_id = request.GET.get("agency_id")
     if not agency_id:
         return JsonResponse({"detail": "agency_id requis."}, status=400)
+    if str(agency_id) != str(request.sync_peer.branch_id):raise PermissionDenied
     jobs = OnlineBookingJob.objects.filter(agency_id=agency_id, status=OnlineBookingJob.PENDING,
                                            expires_at__gt=timezone.now())
     return JsonResponse({"jobs": [{
@@ -139,11 +152,15 @@ def jobs_poll(request):
 def jobs_result(request):
     from apps.sync.models import OnlineBookingJob
     data = _body(request)
-    job = OnlineBookingJob.objects.filter(id=data.get("job_id")).first()
+    job = OnlineBookingJob.objects.select_for_update().filter(id=data.get("job_id"), agency_id=request.sync_peer.branch_id).first()
     if not job:
         return JsonResponse({"detail": "Tâche introuvable."}, status=404)
     if data.get("status") not in (OnlineBookingJob.DONE, OnlineBookingJob.FAILED):
         return JsonResponse({"detail": "statut invalide."}, status=400)
+    if job.status != OnlineBookingJob.PENDING:
+        if job.status == data["status"] and job.result == (data.get("result") or {}):return JsonResponse({"ok": True})
+        return JsonResponse({"detail": "Tâche déjà terminée."}, status=409)
+    if job.expires_at <= timezone.now():return JsonResponse({"detail": "Tâche expirée."}, status=409)
     job.status = data["status"]
     job.result = data.get("result") or {}
     job.error = data.get("error") or ""

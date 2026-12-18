@@ -12,9 +12,12 @@ from apps.sync.schema import schema_fingerprint
 
 @pytest.mark.parametrize("payload", [[], "invalid", {"changes": [1]}, {"changes": "bad"}])
 def test_push_rejects_invalid_shapes(db, settings, client, payload):
-    settings.SYNC_TOKEN = "peer"
+    from tests_support.sync import provision_peer
+    company=Company.objects.create(code="BOUNDARY")
+    branch=Branch.objects.create(company=company,code="HQ",name="HQ",city="Douala")
+    provision_peer(company,branch)
     response = client.post("/api/v1/sync/push/", json.dumps(payload), content_type="application/json",
-                           HTTP_AUTHORIZATION="Bearer peer", HTTP_X_SCHEMA_VERSION=schema_fingerprint())
+                           HTTP_AUTHORIZATION="Bearer test-scoped-peer-credential", HTTP_X_SCHEMA_VERSION=schema_fingerprint())
     assert response.status_code == 400
 
 

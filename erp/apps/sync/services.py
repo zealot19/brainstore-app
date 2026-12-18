@@ -56,8 +56,23 @@ def central_site(company=None):
     return site
 
 
-def pending_count():
-    return ChangeLog.objects.filter(synced_at__isnull=True, origin_node=node_id()).count()
+def outbound_changes(company):
+    from types import SimpleNamespace
+    from apps.core.models import Branch
+    from apps.sync.security import _WRITABLE, readable_entry
+    branch_id = getattr(settings, 'NODE_AGENCY_ID', '')
+    branch = Branch.objects.filter(pk=branch_id,company=company).first() if branch_id else None
+    if branch is None:
+        raise SyncUnavailable("NODE_AGENCY_ID doit désigner une agence de cette société.")
+    peer = SimpleNamespace(company_id=company.pk,branch_id=branch.pk,read_entities=_WRITABLE)
+    rows = ChangeLog.objects.filter(synced_at__isnull=True,origin_node=node_id(),entity__in=_WRITABLE).order_by('id')
+    return (row for row in rows.iterator() if readable_entry(peer,entry_to_dict(row)))
+
+
+def pending_count(company=None):
+    if company is None or is_master():return 0
+    try:return sum(1 for row in outbound_changes(company))
+    except SyncUnavailable:return 0
 
 
 def status(company):
@@ -69,7 +84,7 @@ def status(company):
         "endpoint": master_endpoint(company),
         "has_token": bool(token(company)),
         "site": site,
-        "pending": pending_count(),
+        "pending": pending_count(company),
         "cursor": SyncCursor.get().pull_cursor,
         "batches": list(SyncBatch.objects.all()[:20]),
         "conflicts": SyncConflict.objects.count(),
@@ -144,7 +159,8 @@ def push(company, user=None):
     """PUSH : envoie les changements locaux non synchronisés (lots de 500)."""
     url, tok = _require_peer(company)
     site = central_site(company)
-    pending = list(ChangeLog.objects.filter(synced_at__isnull=True, origin_node=node_id()).order_by("id")[:BATCH])
+    from itertools import islice
+    pending = list(islice(outbound_changes(company), BATCH))
     batch = SyncBatch.objects.create(direction=SyncBatch.SEND, ops_count=len(pending), user=user)
     if not pending:
         return _finish(batch, site, 0, 0)

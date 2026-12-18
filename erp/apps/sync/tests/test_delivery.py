@@ -14,12 +14,23 @@ def agency(db, settings):
     settings.NODE_ROLE = "agency"
     settings.SYNC_MASTER_URL = "https://central.example/api/v1"
     settings.SYNC_TOKEN = "test-peer-token"
-    return Company.objects.create(code="SYNC-TEST")
+    from apps.core.models import Branch
+    company=Company.objects.create(code="SYNC-TEST")
+    branch=Branch.objects.create(company=company,code="HQ",name="HQ",city="Douala")
+    settings.NODE_AGENCY_ID=str(branch.pk)
+    return company
 
 
 def test_push_does_not_acknowledge_failed_batch(agency, monkeypatch):
-    row = ChangeLog.objects.create(entity="core.branch", object_id=uuid.uuid4(), op="upsert",
-                                   payload={}, version=timezone.now(), origin_node=services.node_id())
+    from apps.iam.models import User
+    from apps.espace.models import Task
+    from apps.core.models import Branch
+    from apps.sync.capture import snapshot
+    branch=Branch.objects.get(company=agency)
+    user=User.objects.create(company=agency,username='sender',work_email='sender@example.test',last_name='Sender',default_branch=branch)
+    task=Task.objects.create(company=agency,user=user,title='Unsent task')
+    row = ChangeLog.objects.create(entity="espace.task", object_id=task.pk, op="upsert",
+                                   payload=snapshot(task), version=task.updated_at, origin_node=services.node_id())
     monkeypatch.setattr(services, "request_json", lambda *a, **kw: {"received": 1, "applied": 0, "failed": 1})
     batch = services.push(agency)
     row.refresh_from_db()

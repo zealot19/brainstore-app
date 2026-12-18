@@ -27,8 +27,10 @@ def test_capture_and_idempotent_apply(seeded):
 
 @override_settings(SYNC_TOKEN="secret")
 def test_endpoints_require_token_and_schema(seeded, client):
+    from tests_support.sync import provision_peer
+    provision_peer(seeded,Branch.objects.filter(company=seeded).first())
     assert client.get("/api/v1/sync/ping/").status_code == 401
-    h = {"HTTP_AUTHORIZATION": "Bearer secret", "HTTP_X_SCHEMA_VERSION": "x"}
+    h = {"HTTP_AUTHORIZATION": "Bearer test-scoped-peer-credential", "HTTP_X_SCHEMA_VERSION": "x"}
     assert client.get("/api/v1/sync/ping/", **h).status_code == 409
     h["HTTP_X_SCHEMA_VERSION"] = schema_fingerprint()
     assert client.get("/api/v1/sync/ping/", **h).status_code == 200
