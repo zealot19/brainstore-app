@@ -1,0 +1,1 @@
+{% extends "ui/crud/form.html" %}{% block form_extra %}{% if obj %}<div class="f s6"><p class="banner">La formule, les paramètres et l'activation se modifient par une version datée.</p><a class="btn btn-o" href="{% url 'hr-reglementations-schedules' obj.pk %}">Programmer une version</a></div>{% endif %}{% endblock %}

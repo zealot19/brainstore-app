@@ -217,11 +217,14 @@ def test_rule_versioning_and_schedule_validation(hr, admin_client):
     from apps.hr.models import Rule, WorkSchedule
     r = Rule.objects.get(company=hr["admin"].company, code="PRMANC")
     data = {"code": "PRMANC", "label": r.label, "active": "on", "params": "seuil=2;taux=5;pas=2", "source": r.source}
-    assert admin_client.post(reverse("hr-reglementations-edit", args=[r.pk]), dict(data, _version=r.version), **H).status_code == 200
+    original_params=r.params
+    scheduled=dict(data,effective_from="2040-01-01",effective_until="",reason="Approved future change")
+    assert admin_client.post(reverse("hr-reglementations-schedules", args=[r.pk]), scheduled, **H).status_code == 200
     r.refresh_from_db()
-    assert r.current_version == 2 and r.versions.count() == 2
-    bad = admin_client.post(reverse("hr-reglementations-edit", args=[r.pk]),
-                            dict(data, source="return (1;", _version=r.version), **H)
+    assert r.current_version == 1 and r.versions.count() == 2 and r.params==original_params
+    assert r.schedules.get().version.params=="seuil=2;taux=5;pas=2"
+    bad = admin_client.post(reverse("hr-reglementations-schedules", args=[r.pk]),
+                            dict(scheduled, source="return (1;"), **H)
     assert bad.status_code == 422
     sc = WorkSchedule.objects.get(company=hr["admin"].company, code="DEFAUT")
     r = admin_client.post(reverse("hr-emploidutemps-slots", args=[sc.pk]), {"d1_1": "08h00-12h00", "d1_2": "11h00-13h00"}, **H)

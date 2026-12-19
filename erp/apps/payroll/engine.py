@@ -16,7 +16,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.hr import scales
-from apps.hr.models import Allowance, Contract, Deduction, Rule, SalaryBase, Scale
+from apps.hr.models import Allowance, Contract, Deduction, Rule, RuleSchedule, SalaryBase, Scale
 from apps.hr.rules import compile_rule, parse_params, run
 from apps.hr.services import settings_for
 from apps.hr.scales import r0
@@ -26,7 +26,7 @@ LOAN_CODE = {"LOYER": "LOYER"}
 
 
 class Context:
-    def __init__(self, company):
+    def __init__(self, company,on=None):
         self.company = company
         self.settings = settings_for(company)
         self.scales = {s.code: s.brackets for s in Scale.objects.filter(company=company)}
@@ -37,9 +37,31 @@ class Context:
         self.allowances = {a.code: a for a in Allowance.objects.filter(company=company)}
         self.deductions = list(Deduction.objects.filter(company=company, active=True)
                                .select_related("base", "scale", "rule", "beneficiary").order_by("sort_order", "code"))
-        self.rules = {r.pk: r for r in Rule.objects.filter(company=company)}
+        self._base_rules = {r.pk: r for r in Rule.objects.filter(company=company)}
         self._trees = {}
         self.warnings = []
+        self.select_rules(on or timezone.localdate())
+
+    def select_rules(self,on):
+        import copy
+        from django.db.models import Q
+        self.as_of=on
+        self.rules={key:copy.copy(rule) for key,rule in self._base_rules.items()}
+        scheduled=RuleSchedule.objects.filter(rule__company=self.company,status='SCHEDULED',effective_from__lte=on).filter(
+            Q(effective_until__isnull=True)|Q(effective_until__gte=on)).select_related('version')
+        seen=set()
+        for item in scheduled:
+            if item.rule_id in seen or item.version.rule_id!=item.rule_id:
+                from apps.core.errors import BusinessError
+                raise BusinessError('RULE_SCHEDULE_OVERLAP')
+            seen.add(item.rule_id)
+            rule=self.rules.get(item.rule_id)
+            if rule is None:continue
+            rule.source=item.version.source;rule.params=item.version.params;rule.current_version=item.version.version
+            rule.active=item.active;rule.effective_from=item.effective_from;rule.effective_until=item.effective_until
+        for deduction in self.deductions:
+            if deduction.rule_id and deduction.rule_id in self.rules:deduction.rule=self.rules[deduction.rule_id]
+        self._trees={}
 
     def tree(self, rule):
         if rule.pk not in self._trees:
@@ -50,6 +72,7 @@ class Context:
         return scales.apply(self.scales.get(code, []), x)
 
     def eval_rule(self, rule, variables, who):
+        rule=self.rules.get(rule.pk,rule)
         if not rule.active:
             self.warn(f"Réglementation {rule.code} inactive : {who} vaut 0")
             return Decimal(0)
@@ -69,7 +92,12 @@ class Context:
                                 d.rule.code if d.rule_id else "", d.base.code if d.base_id else "", d.depends_on]
                                for d in self.deductions],
                 "scales": self.scales,
-                "rules": {r.code: r.current_version for r in self.rules.values()}}
+                "rules": {r.code: r.current_version for r in self.rules.values()},
+                "rules_as_of":self.as_of.isoformat(),
+                "rule_sources":{r.code:{"version":r.current_version,"source":r.source,"params":r.params,"active":r.active,
+                    "effective_from":getattr(r,'effective_from',None).isoformat() if getattr(r,'effective_from',None) else None,
+                    "effective_until":getattr(r,'effective_until',None).isoformat() if getattr(r,'effective_until',None) else None}
+                    for r in self.rules.values()}}
 
 
 def eligible_contracts(company, period, filters=None):
@@ -100,6 +128,7 @@ def paid_days(c, period):
 
 
 def compute(ctx: Context, c: Contract, period):
+    if ctx.as_of!=period.start_date:ctx.select_rules(period.start_date)
     """Calcule un bulletin (sans l'enregistrer) : dict d'en-tête + lignes."""
     st = ctx.settings
     days = paid_days(c, period)

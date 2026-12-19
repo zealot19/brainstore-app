@@ -166,3 +166,10 @@ class MfaTests(TestCase):
         catalog=self.client.get(reverse('ui:i18n_js',args=['en']))
         assert catalog.status_code==200 and 'javascript' in catalog['Content-Type']
         assert self.client.get('/securite/profils/').status_code==302
+
+    def test_payroll_rule_editor_requires_possession_proof(self):
+        from unittest.mock import patch
+        from apps.iam.mfa import requires_mfa
+        self.user.is_superuser=False
+        with patch('apps.iam.services.privileges.effective',return_value={'HRPAYROLL.reglementations.edit'}):
+            assert requires_mfa(self.user)

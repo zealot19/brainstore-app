@@ -475,20 +475,21 @@ class ScaleScreen(HrScreen):
 class RuleScreen(HrScreen):
     id, menu, title, base, function = "hr-reglementations", "hr-conf", "Réglementations", "rh/configuration/reglementations", "reglementations"
     model, form_class = M.Rule, F.RuleForm
+    form_template="hr/rule_form.html"
     code_field, upper_fields = "code", ("code",)
     search_fields = ["code", "label"]
     wide_form = True
     columns = [Col("code", "Code", "code", sort="code"), Col("label", "Libellé"),
                Col("scale", "Barème", value=lambda o: o.scale.code if o.scale_id else "—"),
-               Col("current_version", "Version", "num"), Col("active", "Actif", "bool")]
-    row_actions = [Action("test", "Tester la formule", "bolt", "sheet", lambda s, o: reverse("hr-reglementations-test", args=[o.pk]),
-                          priv=".read")]
+               Col("current_version", "Version de base", "num"), Col("active", "Actif", "bool")]
+    row_actions = [Action("schedule", "Programmer une version", "calendar", "link", lambda s,o:reverse("hr-reglementations-schedules",args=[o.pk]),priv=".edit"),
+                   Action("test", "Tester la formule", "bolt", "sheet", lambda s, o: reverse("hr-reglementations-test", args=[o.pk]),priv=".read")]
 
     def label(self, o):
         return o.code
 
     def after_save(self, request, obj, form, is_new):
-        if is_new or {"source", "params"} & set(form.changed_data):
+        if is_new:
             last = obj.versions.first()
             v = (last.version + 1) if last else 1
             M.RuleVersion.objects.create(rule=obj, version=v, source=obj.source, params=obj.params, created_by=request.user)
@@ -499,7 +500,35 @@ class RuleScreen(HrScreen):
         return (False, "Réglementation utilisée par des rubriques") if used else (True, "")
 
     def extra_urls(self):
-        return [path(f"{self.base}/<uuid:pk>/tester/", login_required(self.test_view), name=f"{self.id}-test")]
+        return [path(f"{self.base}/<uuid:pk>/tester/", login_required(self.test_view), name=f"{self.id}-test"),
+                path(f"{self.base}/<uuid:pk>/programmations/",login_required(self.schedule_view),name=f"{self.id}-schedules"),
+                path(f"{self.base}/<uuid:pk>/programmations/<uuid:schedule_id>/annuler/",login_required(self.cancel_schedule_view),name=f"{self.id}-cancel-schedule")]
+
+    def schedule_view(self,request,pk):
+        from apps.hr.rule_schedule import schedule_rule
+        self.need(request,'.edit' if request.method=='POST' else '.read')
+        rule=self.get_object(request,pk)
+        form=F.RuleScheduleForm(request.POST if request.method=='POST' else None,initial={'source':rule.source,'params':rule.params,'active':rule.active})
+        if request.method=='POST' and form.is_valid():
+            data=form.cleaned_data
+            try:
+                schedule_rule(request.company,request.user,rule,data['effective_from'],data['effective_until'],data['source'],data['params'],data['reason'],active=data['active'])
+            except BusinessError as error:form.add_error(None,error.message)
+            else:return done(request,reverse('hr-reglementations-schedules',args=[rule.pk]),'Version programmée. Les paies antérieures sont conservées.')
+        return render(request,'hr/rule_schedules.html',{'rule':rule,'form':form,'schedules':rule.schedules.select_related('version','created_by','cancelled_by'),
+            'can_schedule':request.user.has_priv('HRPAYROLL.reglementations.edit'),'today':timezone.localdate()},status=422 if request.method=='POST' and form.errors else 200)
+
+    def cancel_schedule_view(self,request,pk,schedule_id):
+        from apps.hr.rule_schedule import cancel_schedule
+        from django.shortcuts import get_object_or_404
+        from django.http import HttpResponseNotAllowed
+        if request.method!='POST':return HttpResponseNotAllowed(['POST'])
+        self.need(request,'.edit');rule=self.get_object(request,pk)
+        item=get_object_or_404(M.RuleSchedule,rule=rule,pk=schedule_id)
+        target=reverse('hr-reglementations-schedules',args=[rule.pk])
+        try:cancel_schedule(item,request.user,request.POST.get('reason',''))
+        except BusinessError as error:return fail(request,error.message,target)
+        return done(request,target,'Programmation annulée ; son historique est conservé.')
 
     def test_view(self, request, pk):
         from apps.hr.rules import evaluate

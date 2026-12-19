@@ -5,6 +5,11 @@ Affichés tels quels à l'utilisateur ; traduisibles via gettext.
 from django.utils.translation import gettext_lazy as _
 
 MESSAGES = {
+    "RULE_SCHEDULE_SUCCESSOR": _("Annulez d’abord les programmations ultérieures de cette réglementation."),
+    "RULE_SCHEDULE_DATE": _("Saisissez une date future, une fin cohérente et un motif de programmation."),
+    "RULE_SCHEDULE_OVERLAP": _("Cette période chevauche une programmation existante de la réglementation."),
+    "RULE_SCHEDULE_STARTED": _("Cette programmation a commencé ou figure dans une paie validée : conservez son historique."),
+    "RULE_SCHEDULE_AUDIT": _("Audit indisponible : la programmation n'a pas été enregistrée."),
     "MOMO_VERIFIED_ONLY": _("Utilisez le remboursement Mobile Money vérifié par le prestataire."),
     "MOMO_CONFIGURATION": _("Configurez un compte marchand MTN Cameroun actif en XAF."),
     "MOMO_INPUT": _("Vérifiez le montant, le numéro camerounais et la référence de paiement."),

@@ -55,7 +55,7 @@ def simulate(company, key, user, filters=None, only=None):
         if PayRun.objects.filter(period=period, status="RUNNING",
                                  started_at__gt=timezone.now() - timezone.timedelta(minutes=10)).exists():
             raise BusinessError("SIMULATION_RUNNING")
-        ctx = Context(company)
+        ctx = Context(company,on=period.start_date)
         run = PayRun.objects.create(period=period, filters={k: str(v) for k, v in filters.items() if v}, user=user,
                                     settings_snapshot={f.name: str(getattr(ctx.settings, f.name))
                                                        for f in ctx.settings._meta.fields if f.name not in ("id", "company")},

@@ -11,6 +11,8 @@ FUNCTIONS = [
     ("attrib", "Attribution"), ("simulation", "Simulation"), ("open", "Ouverture"), ("close", "Fermeture"),
     ("update", "Mise à jour"), ("deliver", "Livraison"), ("cancel", "Annulation"), ("login", "Connexion"),
     ("reverse", "Contre-passation"), ("correct", "Correction"),
+    ("schedule", "Programmation"), ("cancel_schedule", "Annulation de programmation"),
+    ("validate", "Validation"), ("refund", "Remboursement"), ("reject", "Rejet"),
     ("restore", "Restauration"), ("suspend", "Suspension"), ("stop", "Arrêt"),
 ]
 REPLICATION = [("NONE", "Non"), ("SEND", "Envoi"), ("RECEIVE", "Réception"), ("BOTH", "Envoi/Réception")]

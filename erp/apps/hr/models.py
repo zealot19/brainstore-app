@@ -817,3 +817,26 @@ class Training(BaseModel):
 
 def period_key(d: date):
     return f"{d.year:04d}-{d.month:02d}"
+
+
+class RuleSchedule(models.Model):
+    """Future dated overlay; the legacy rule remains the fallback baseline."""
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    rule=models.ForeignKey(Rule,on_delete=models.PROTECT,related_name='schedules')
+    version=models.OneToOneField(RuleVersion,on_delete=models.PROTECT,related_name='schedule')
+    supersedes=models.ForeignKey('self',null=True,blank=True,on_delete=models.PROTECT,related_name='successors')
+    effective_from=models.DateField("Date d'effet")
+    effective_until=models.DateField("Dernier jour d'effet",null=True,blank=True)
+    active=models.BooleanField('Réglementation active',default=True)
+    status=models.CharField(max_length=10,default='SCHEDULED',choices=[('SCHEDULED','Programmée'),('CANCELLED','Annulée')])
+    reason=models.CharField('Motif',max_length=500)
+    created_by=models.ForeignKey(dj_settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='+')
+    created_at=models.DateTimeField(default=timezone.now)
+    cancelled_at=models.DateTimeField(null=True,blank=True)
+    cancelled_by=models.ForeignKey(dj_settings.AUTH_USER_MODEL,null=True,blank=True,on_delete=models.PROTECT,related_name='+')
+    cancellation_reason=models.CharField(max_length=500,blank=True)
+
+    class Meta:
+        ordering=['effective_from','created_at']
+        constraints=[models.CheckConstraint(condition=Q(effective_until__isnull=True)|Q(effective_until__gte=models.F('effective_from')),name='hr_rule_schedule_dates'),
+            models.UniqueConstraint(fields=['rule','effective_from'],condition=Q(status='SCHEDULED'),name='uniq_hr_rule_schedule_start')]

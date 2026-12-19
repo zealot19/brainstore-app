@@ -270,6 +270,12 @@ class RuleForm(HrForm):
         model = M.Rule
         fields = ["code", "label", "active", "scale", "params", "source"]
 
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        if self.instance and self.instance.pk:
+            # Existing formulas/activation change only through effective-dated versions.
+            for name in ('source','params','active'):self.fields.pop(name,None)
+
     def clean_source(self):
         from apps.core.errors import BusinessError
         from apps.hr.rules import compile_rule
@@ -618,3 +624,22 @@ class HrSettingsForm(forms.ModelForm):
             if nums and last < max(nums):
                 self.add_error("matricule_last", f"Inférieur au plus grand matricule existant ({max(nums)})")
         return d
+
+
+class RuleScheduleForm(forms.Form):
+    effective_from=forms.DateField(label="Date d'effet",widget=D(),help_text='La version est choisie selon le début de chaque période de paie.')
+    effective_until=forms.DateField(label="Dernier jour d'effet",widget=D(),required=False,help_text='Vide : sans fin prévue. Une nouvelle version peut terminer la précédente.')
+    params=forms.CharField(label='Paramètres',max_length=200,required=False)
+    source=forms.CharField(label='Formule',widget=TA(7))
+    active=forms.BooleanField(label='Réglementation active',required=False,initial=True)
+    reason=forms.CharField(label='Motif de programmation',max_length=500,widget=TA(2))
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        for field in self.fields.values():field.widget.attrs['class']='in'
+    def clean_source(self):
+        from apps.hr.rules import compile_rule
+        from apps.core.errors import BusinessError
+        source=self.cleaned_data['source']
+        try:compile_rule(source)
+        except BusinessError as error:raise forms.ValidationError(error.message)
+        return source

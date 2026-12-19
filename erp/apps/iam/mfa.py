@@ -59,6 +59,7 @@ def requires_mfa(user):
     sensitive={'validate','invalidate','approve','refund','reverse','close','reopen','open_close','close_day','restore','install','uninstall','licence','edit_privileges','apply'}
     return any((code.startswith('ADMIN.') and code.rsplit('.',1)[-1] not in {'read','print','export'})
         or code.startswith(('ACCOUNTING.','HRPAYROLL.salaires.','HRPAYROLL.paiements.'))
+        or (code.startswith('HRPAYROLL.reglementations.') and code.rsplit('.',1)[-1]!='read')
         or code.rsplit('.',1)[-1] in sensitive for code in effective(user))
 
 
