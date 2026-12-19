@@ -301,18 +301,32 @@ def template_csv(routine):
     return ";".join(routine.header_list) + "\r\n"
 
 
+@transaction.atomic
 def export(routine, user):
     """Export CSV : même correspondance, en sens inverse."""
+    from django.core.exceptions import PermissionDenied
+    from django.db.models import Q
+    from apps.transport.scope import all_branches
+    if not user.is_active or routine.company_id!=user.company_id or not user.has_priv('ADMIN.routines.export_data'):
+        raise PermissionDenied
+    routine=ImportRoutine.objects.filter(pk=routine.pk,company=user.company).first()
+    if routine is None:raise PermissionDenied
+    privileges={'core_branch':'ADMIN.agences.export','core_currency':'ADMIN.devises.export',
+                'ws_contact':'ADMIN.contacts.manage','std_routines':'ADMIN.routines.export_data'}
+    if not user.has_priv(privileges.get(routine.main_table,'')):raise PermissionDenied
     target = targets.get(routine.main_table)
     if target is None:
         raise BusinessError("IMPORT_TARGET", table=routine.main_table)
     model = django_apps.get_model(target.model_label)
     mapping = mapping_for(routine)
+    queryset=model.objects.filter(company=routine.company)
+    if routine.main_table=='ws_contact':queryset=queryset.filter(Q(scope='PUBLIC')|Q(owner=user))
+    if routine.main_table=='core_branch' and not all_branches(user):queryset=queryset.filter(pk__in=user.branches.all())
     buf = io.StringIO()
     w = csv.writer(buf, delimiter=";")
     w.writerow([m.source_column for m in mapping])
     n = 0
-    for obj in model.objects.filter(company=routine.company):
+    for obj in queryset:
         vals = []
         for m in mapping:
             fname = targets.resolve_field(target, m.target_field.split(".", 1)[-1])
@@ -322,7 +336,8 @@ def export(routine, user):
     ExportJob.objects.create(routine=routine, rows=n, user=user)
     routine.last_run_at = timezone.now()
     routine.save(update_fields=["last_run_at"])
-    emit("ADMIN", "routines", "export", obj=routine, label=f"Export « {routine.label} » : {n} ligne(s)")
+    event=emit("ADMIN", "routines", "export", obj=routine,user=user,company=routine.company,label=f"Export « {routine.label} » : {n} ligne(s)")
+    if event is None:raise BusinessError('EXPORT_AUDIT')
     return buf.getvalue(), n
 
 

@@ -191,3 +191,33 @@ def test_correction_links_are_translated_in_english(acc):
     translated=translate_html(body,catalog('en'),None)
     assert 'reversed by' in translated
     assert 'contre-passée par' not in translated
+
+
+def test_report_parameters_reject_out_of_branch_and_default_to_assigned_branch(acc):
+    from apps.core.models import Branch
+    from apps.accounting.views import report_params
+    from django.test import RequestFactory
+    from django.core.exceptions import PermissionDenied
+    original=entry(acc)
+    other=Branch.objects.filter(company=original.company).exclude(pk=original.branch_id).first()
+    user=delegated_accountant(acc,other)
+    request=RequestFactory().get('/comptabilite/etats/balance/',{'agence':str(original.branch_id)})
+    request.user,request.company,request.branch=user,original.company,other
+    with pytest.raises(PermissionDenied):report_params(request,'balance')
+    request=RequestFactory().get('/comptabilite/etats/balance/')
+    request.user,request.company,request.branch=user,original.company,other
+    assert report_params(request,'balance')['branch'].pk==other.pk
+
+
+def test_accounting_dashboard_does_not_aggregate_other_branches(acc,client):
+    from apps.core.models import Branch
+    from tests_support.roles import user_with_rights
+    from conftest import PWD
+    original=entry(acc)
+    other=Branch.objects.filter(company=original.company).exclude(pk=original.branch_id).first()
+    user=user_with_rights(original.company,'local-finance-viewer',other,['ACCOUNTING.tableau_de_bord.read'])
+    user.set_password(PWD);user.save()
+    assert client.post('/connexion/',{'username':user.username,'password':PWD}).status_code==302
+    response=client.get('/comptabilite/')
+    assert response.status_code==200
+    assert response.context['n_valid']==0

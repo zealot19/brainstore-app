@@ -18,6 +18,7 @@ from apps.accounting.forms import AccSettingsForm
 from apps.core.errors import BusinessError
 from apps.core.models import Branch
 from apps.iam.decorators import require_priv
+from apps.transport.scope import all_branches
 from apps.ui.crud import uid
 
 MONTHS = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"]
@@ -41,12 +42,13 @@ def dashboard(request):
     st = S.settings_for(c)
     y = S.current_year(c)
     today = timezone.localdate()
-    ctx = {"y": y, "today": today}
+    branch=report_branch(request)
+    ctx = {"y": y, "today": today,"branch":branch}
     if y is None:
         return render(request, "accounting/dashboard.html", ctx)
     # Un seul arrêté pour toute la page (tuiles, graphique, alertes) : aujourd'hui, borné à l'exercice.
     cutoff = max(min(today, y.end_date), y.start_date)
-    bal = S.full_balances(c, y, date_to=cutoff, exclude_closing=True)
+    bal = S.full_balances(c, y, date_to=cutoff, branch=branch,exclude_closing=True)
     ca = -S.solde(bal, "70")
     result = -S.solde(bal, ("6", "7", "8"))
     treasury = []
@@ -60,6 +62,7 @@ def dashboard(request):
     cash = sum(t["s"] for t in treasury)  # trésorerie nette : soldes débiteurs − découverts (soldes créditeurs)
     overdraft = -sum(t["s"] for t in treasury if t["s"] < 0)
     entries = M.Entry.objects.filter(company=c, fiscal_year=y)
+    if branch is not None:entries=entries.filter(branch=branch)
     n_valid = entries.filter(status="VALIDATED", date__lte=cutoff).count()
     future = entries.filter(status="VALIDATED", date__gt=cutoff)
     drafts = entries.filter(status="DRAFT")
@@ -67,8 +70,9 @@ def dashboard(request):
     # produits et charges par mois (écritures validées, hors détermination du résultat)
     rows = M.EntryLine.objects.filter(entry__company=c, entry__fiscal_year=y, entry__status="VALIDATED", entry__is_deleted=False,
                                          entry__date__lte=cutoff) \
-        .exclude(entry__system_kind="CLOSING").filter(Q(account__class_digit="6") | Q(account__class_digit="7")) \
-        .values("entry__date__month", "account__class_digit").annotate(d=Sum("debit"), cr=Sum("credit"))
+        .exclude(entry__system_kind="CLOSING").filter(Q(account__class_digit="6") | Q(account__class_digit="7"))
+    if branch is not None:rows=rows.filter(entry__branch=branch)
+    rows=rows.values("entry__date__month", "account__class_digit").annotate(d=Sum("debit"),cr=Sum("credit"))
     per = {m: [0, 0] for m in range(1, 13)}
     for r in rows:
         m = r["entry__date__month"]
@@ -102,6 +106,7 @@ def dashboard(request):
         alerts.append({"icon": "scale", "title": f"Écriture déséquilibrée · {e.number}",
                        "text": f"{e.label} · écart {S.money(abs(e.gap))} XAF", "url": "acc-operations-list", "q": f"q={e.number}"})
     pend = M.ImportBatch.objects.filter(company=c).exclude(status="VALIDATED")
+    if branch is not None:pend=pend.filter(branch=branch)
     if pend.exists():
         alerts.append({"icon": "down", "title": f"{pend.count()} transaction(s) importée(s) non validée(s)",
                        "text": ", ".join(sorted({b.get_module_display() for b in pend})), "url": "acc-transactions-list", "q": ""})
@@ -169,6 +174,25 @@ def _d(v, default):
         return default
 
 
+def report_branches(request):
+    if request.user.company_id!=request.company.pk:raise PermissionDenied
+    branches=Branch.objects.filter(company=request.company)
+    return branches if all_branches(request.user) else branches.filter(pk__in=request.user.branches.all())
+
+
+def report_branch(request):
+    branches=report_branches(request)
+    raw=request.GET.get('agence')
+    if raw:
+        branch=branches.filter(pk=uid(raw)).first()
+        if branch is None:raise PermissionDenied
+        return branch
+    if all_branches(request.user):return None
+    branch=branches.filter(pk=getattr(getattr(request,'branch',None),'pk',None)).first() or branches.first()
+    if branch is None:raise PermissionDenied
+    return branch
+
+
 def report_params(request, key):
     """Paramètres d'un état ; période par défaut = exercice courant jusqu'à aujourd'hui."""
     c, G = request.company, request.GET
@@ -177,7 +201,7 @@ def report_params(request, key):
     default_to = min(today, cur.end_date) if cur else today
     default_from = cur.start_date if cur else date(today.year, 1, 1)
     p = {"du": _d(G.get("du"), default_from), "au": _d(G.get("au"), default_to),
-         "branch": Branch.objects.filter(company=c, pk=uid(G.get("agence"))).first() if G.get("agence") else None,
+         "branch": report_branch(request),
          "mode": G.get("mode") or "final", "classe": G.get("classe", ""), "prefixe": G.get("prefixe", "")}
     if key in ("bilan", "resultat"):
         p["year"] = S.year_of(c, p["au"]) or cur
@@ -230,7 +254,8 @@ def report(request, key):
     accounts = [(a.number, f"{a.number} · {a.label}") for a in M.Account.objects.filter(company=c, is_leaf=True).order_by("number")] \
         if key == "releve" else []
     ctx = {"key": key, "title": titles[key][0], "p": p, "data": data, "error": error, "today": timezone.localdate(),
-           "branches": Branch.objects.filter(company=c).order_by("code"), "accounts": accounts,
+           "branches": report_branches(request).order_by("code"), "accounts": accounts,
+           "all_branches":all_branches(request.user),
            "journals": M.Journal.objects.filter(company=c).order_by("code"), "classes": sorted(R.CLASSES.items()),
            "years": M.FiscalYear.objects.filter(company=c).exclude(status="CANCELLED").order_by("-year"),
            "modes": [("final", "Comptes finaux"), ("all", "Tous les comptes"), ("2", "Comptes principaux (2 chiffres)"),

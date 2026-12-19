@@ -5,6 +5,7 @@ Affichés tels quels à l'utilisateur ; traduisibles via gettext.
 from django.utils.translation import gettext_lazy as _
 
 MESSAGES = {
+    "EXPORT_AUDIT": _("Audit indisponible : l’export a été annulé."),
     "RULE_SCHEDULE_SUCCESSOR": _("Annulez d’abord les programmations ultérieures de cette réglementation."),
     "RULE_SCHEDULE_DATE": _("Saisissez une date future, une fin cohérente et un motif de programmation."),
     "RULE_SCHEDULE_OVERLAP": _("Cette période chevauche une programmation existante de la réglementation."),
