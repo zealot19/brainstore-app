@@ -143,7 +143,7 @@ class Operation(BaseModel):
               ("BUSINESS", "Gestion commerciale")]
     SOURCES = [("MANUAL", "Saisie"), ("ROAD_FEE_AUTO", "Frais de route automatiques"), ("REFUND", "Remboursement"),
                ("CASH_GAP", "Écart de caisse"), ("SESSION_TRANSFER", "Fermeture de caisse"), ("REVERSAL", "Contre-passation"),
-               ("PAYROLL", "Paiement Talencia"), ("BUSINESS", "Mercantis")]
+               ("PAYROLL", "Paiement Talencia"), ("BUSINESS", "Mercantis"), ("MOBILE_MONEY", "Mobile Money vérifié")]
     DRAFT, VALIDATED, INVALIDATED = "DRAFT", "VALIDATED", "INVALIDATED"
     number = models.CharField("Pièce", max_length=20, blank=True)
     kind = models.CharField("Nature", max_length=8, choices=KINDS, default=EXPENSE)
@@ -176,6 +176,7 @@ class Operation(BaseModel):
 
     class Meta:
         ordering = ["-date", "-created_at"]
+        constraints=[models.UniqueConstraint(fields=['company','source_ref'],condition=models.Q(source='MOBILE_MONEY'),name='uniq_momo_operation_reference')]
 
     def __str__(self):
         return self.number or "Brouillon"
@@ -272,3 +273,59 @@ class RefundPolicy(BaseModel):
 
     def __str__(self):
         return self.get_category_display()
+
+
+class MobileMoneyAccount(BaseModel):
+    """Explicit merchant onboarding; disabled by default, never replicated to branches."""
+    label=models.CharField('Désignation',max_length=120)
+    treasury=models.OneToOneField(Treasury,on_delete=models.PROTECT,related_name='mobile_money_account')
+    provider=models.CharField(max_length=12,default='MTN',choices=[('MTN','MTN MoMo')])
+    enabled=models.BooleanField('Actif',default=False)
+    base_url=models.URLField(default='https://momoapi.momo.africa')
+    target=models.CharField(max_length=20,default='mtncameroon')
+    credentials_enc=models.BinaryField(null=True,blank=True,editable=False)
+
+    def __str__(self):return self.label
+
+
+class MobileMoneyIntent(models.Model):
+    """Durable reference and receipt/refund evidence, independent of HTTP delivery."""
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    company=models.ForeignKey('core.Company',on_delete=models.PROTECT,related_name='+')
+    account=models.ForeignKey(MobileMoneyAccount,on_delete=models.PROTECT,related_name='intents')
+    provider_reference=models.UUIDField(default=uuid.uuid4,unique=True,editable=False)
+    request_key=models.CharField(max_length=64)
+    request_hash=models.CharField(max_length=64,editable=False)
+    kind=models.CharField(max_length=8,default='COLLECT',choices=[('COLLECT','Encaissement'),('REFUND','Remboursement')])
+    amount=models.PositiveBigIntegerField('Montant')
+    currency=models.CharField(max_length=3,default='XAF')
+    payer_enc=models.BinaryField(editable=False)
+    payer_hint=models.CharField(max_length=4,blank=True,editable=False)
+    state=models.CharField('Statut',max_length=12,default='PENDING',choices=[('PENDING','En attente'),('SUCCEEDED','Confirmé'),('FAILED','Échoué'),('REVERSED','Remboursé'),('REVIEW','À vérifier')])
+    provider_status=models.CharField(max_length=16,blank=True)
+    financial_id=models.CharField(max_length=120,blank=True)
+    operation=models.OneToOneField(Operation,null=True,blank=True,on_delete=models.PROTECT,related_name='mobile_money_intent')
+    refund_of=models.OneToOneField('self',null=True,blank=True,on_delete=models.PROTECT,related_name='refund_intent')
+    reason=models.CharField('Motif',max_length=500,blank=True)
+    created_by=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='+')
+    created_at=models.DateTimeField(default=timezone.now)
+    updated_at=models.DateTimeField(auto_now=True)
+    submitted_at=models.DateTimeField(null=True,blank=True)
+    checked_at=models.DateTimeField(null=True,blank=True)
+    next_check_at=models.DateTimeField(default=timezone.now,db_index=True)
+    last_error=models.CharField(max_length=32,blank=True)
+    lease_token=models.UUIDField(null=True,blank=True,editable=False)
+    lease_until=models.DateTimeField(null=True,blank=True,editable=False)
+
+    @property
+    def error_label(self):
+        return {'SUBMISSION_UNCERTAIN':'Envoi incertain : vérifiez la même référence.',
+                'STATUS_UNVERIFIED':'Résultat du prestataire indisponible.',
+                'IDENTITY_MISMATCH':'Résultat incohérent : contrôle requis.',
+                'POSTING_FAILED':'Confirmation reçue : comptabilisation à vérifier.'}.get(self.last_error,'')
+
+    class Meta:
+        ordering=['-created_at']
+        constraints=[models.UniqueConstraint(fields=['company','request_key'],name='uniq_momo_request'),
+                     models.UniqueConstraint(fields=['account','financial_id'],condition=~models.Q(financial_id=''),name='uniq_momo_financial_id'),
+                     models.CheckConstraint(condition=models.Q(amount__gt=0),name='momo_positive_amount')]

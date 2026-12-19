@@ -208,7 +208,7 @@ def _restore_data(company, code, payload):
             raise BusinessError("BACKUP_CORRUPT", detail="identifiant appartenant à une autre société")
     # Deserializers save raw and bypass model.save(): preflight evidence explicitly.
     # Existing work is append-only across module rollback; no credential/session rollback.
-    retain_existing={"audit.auditevent","core.draft"}
+    retain_existing={"audit.auditevent","core.draft","treasury.mobilemoneyintent","treasury.mobilemoneyaccount"}
     unchanged=set()
     def same_fields(left,right):
         # Match the archive representation (Django emits millisecond datetimes).
@@ -217,6 +217,7 @@ def _restore_data(company, code, payload):
         obj=d.object;label=obj._meta.label_lower
         existing=obj.__class__._base_manager.filter(pk=obj.pk).first()
         posted=label=="accounting.entry" and existing and existing.status=="VALIDATED"
+        if label=="treasury.operation" and existing and existing.source=="MOBILE_MONEY" and existing.status=="VALIDATED":posted=True
         if label=="accounting.entryline":
             from apps.accounting.models import Entry
             parent=Entry.all_objects.filter(pk=obj.entry_id,status="VALIDATED").exists()
@@ -242,6 +243,8 @@ def _restore_data(company, code, payload):
             extra = scoped_queryset(model, company).exclude(pk__in=ids)
             if model._meta.label_lower in ({"core.company"} | retain_existing):
                 continue
+            if model._meta.label_lower=="treasury.operation" and extra.filter(source="MOBILE_MONEY",status="VALIDATED").exists():
+                raise BusinessError("BACKUP_CORRUPT",detail="encaissements vérifiés plus récents ; restauration isolée requise")
             if hasattr(model, "is_deleted"):
                 for o in extra.filter(is_deleted=False):
                     o.is_deleted = True

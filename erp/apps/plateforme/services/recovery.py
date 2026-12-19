@@ -32,6 +32,11 @@ def recovery_status(company,now=None):
         missing('central_postgresql','Central deployment uses no PostgreSQL PITR evidence; module archives are insufficient.')
     if not getattr(settings,'RECOVERY_PITR_EVIDENCE','') or not Path(getattr(settings,'RECOVERY_PITR_EVIDENCE','')).is_file():
         missing('pitr_evidence','No readable point-in-time recovery verification evidence.')
+    from django.db.models import Q
+    from apps.treasury.models import MobileMoneyIntent
+    unresolved=MobileMoneyIntent.objects.filter(company=company).filter(
+        Q(state='REVIEW')|Q(state='PENDING',created_at__lte=now-timedelta(minutes=5))).count()
+    if unresolved:missing('unresolved_payments',str(unresolved)+' payment reference(s) require reconciliation.')
     return {'company_id':str(company.pk),'checked_at':now.isoformat(),'ready':not issues,
             'meaning':'Readiness indicators only; operator evidence and measured drills require independent review.',
             'targets':{'rpo_minutes':15,'rto_minutes':240},'modules':modules,'issues':issues}

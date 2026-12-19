@@ -1,0 +1,5 @@
+{% extends "ui/base.html" %}{% block content %}
+<header class="ph"><div class="ph-txt"><div class="eyebrow">Mobile Money</div><h1 class="h1">Compte marchand MTN</h1><p class="sub">Utilisez les identifiants approuvés pour cette société et cette trésorerie.</p></div></header>
+<p class="banner">L’activation autorise des demandes réelles en XAF. Les identifiants restent chiffrés et ne sont jamais réaffichés. Laissez un champ d’identifiant vide pour conserver sa valeur actuelle.</p>
+<form method="post" class="card">{% csrf_token %}<div class="card-b">{{ form.non_field_errors }}<div class="fg">{% for field in form %}<div class="f s4">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}</div><button class="btn btn-p" type="submit">Enregistrer</button></div></form>
+{% endblock %}

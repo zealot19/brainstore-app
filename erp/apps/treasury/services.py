@@ -292,6 +292,7 @@ def validate_operation(op: Operation, user, check_manager=True):
 @transaction.atomic
 def invalidate_operation(op: Operation, user, reason, check_manager=True):
     op.refresh_from_db(from_queryset=Operation.objects.select_for_update())
+    if op.source=='MOBILE_MONEY':raise BusinessError('MOMO_VERIFIED_ONLY')
     lock_treasuries(op.company, op.treasury, op.counter_treasury)
     if op.status != Operation.VALIDATED:
         raise BusinessError("STATUS_INCOMPATIBLE")

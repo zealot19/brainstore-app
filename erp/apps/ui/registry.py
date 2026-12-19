@@ -203,6 +203,7 @@ ENTRIES += [
           "Pointer les colis arrivés : complets, perdus ou endommagés.", T + "colis.receive"),
     Entry("bk-livraison", "col", "Livraison", "courier:deliver",
           "Retrouver un colis et le remettre au destinataire.", T + "colis.deliver"),
+    Entry("bk-mobile-money", "tres", "Mobile Money", "treasury:mobile_money", "Suivre les demandes et confirmations du prestataire.", T + "mobilemoney.read"),
     Entry("bk-caisse", "tres", "Ma caisse", "treasury:till",
           "Ouvrir la session de vente, suivre l'encaissé, compter le billetage et fermer.", T + "macaisse.open"),
     Entry("bk-sessions", "tres", "Journaux de vente", "bk-sessions-list",

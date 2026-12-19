@@ -47,6 +47,7 @@ MANIFEST = {
         _f("colis", "Colis", _p(("read", "Consulter"), ("create", "Créer"), ("edit", "Modifier"), ("ship", "Expédier"),
                                 ("receive", "Réceptionner"), ("deliver", "Livrer"), ("cancel", "Annuler"),
                                 ("incident", "Déclarer perdu / endommagé")), "Colisage"),
+        _f("mobilemoney", "Mobile Money", _p(("read", "Consulter"), ("validate", "Demander un paiement"), ("refund", "Rembourser")), "Trésorerie"),
         _f("macaisse", "Ma caisse", _p(("open", "Ouvrir"), ("close", "Fermer")), "Trésorerie"),
         _f("sessions", "Journaux de vente", _p(("read", "Consulter"), ("settle", "Clôturer"), ("reopen", "Rouvrir")),
            "Trésorerie"),

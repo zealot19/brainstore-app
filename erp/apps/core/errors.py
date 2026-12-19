@@ -5,6 +5,11 @@ Affichés tels quels à l'utilisateur ; traduisibles via gettext.
 from django.utils.translation import gettext_lazy as _
 
 MESSAGES = {
+    "MOMO_VERIFIED_ONLY": _("Utilisez le remboursement Mobile Money vérifié par le prestataire."),
+    "MOMO_CONFIGURATION": _("Configurez un compte marchand MTN Cameroun actif en XAF."),
+    "MOMO_INPUT": _("Vérifiez le montant, le numéro camerounais et la référence de paiement."),
+    "MOMO_REPLAY": _("Cette référence de paiement est déjà liée à une autre demande."),
+    "MOMO_AUDIT": _("Audit de paiement indisponible : aucune écriture n'a été comptabilisée."),
     "RECYCLE_DEPENDENCY": _("Restaurez d'abord la fiche liée : {name}."),
     "RECYCLE_MODULE": _("Restaurez ce module depuis la gestion des modules et de ses licences."),
     "RECYCLE_LEGACY_USER": _("L'identité de cet ancien compte a été effacée. Récupérez-la depuis une sauvegarde vérifiée."),
