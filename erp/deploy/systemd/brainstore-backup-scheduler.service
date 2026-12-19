@@ -1,0 +1,13 @@
+[Unit]
+Description=Queue due Brainstore backups
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=brainstore
+WorkingDirectory=/opt/brainstore/erp
+EnvironmentFile=/etc/brainstore/application.env
+ExecStart=/opt/brainstore/erp/.venv/bin/python manage.py schedule_due_backups --settings=config.settings.production
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077

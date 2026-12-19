@@ -47,6 +47,8 @@ def module_models(code):
         for model in cfg.get_models():
             if model._meta.label_lower not in excl:
                 out.append(model)
+    from apps.audit.models import AuditEvent
+    if AuditEvent not in out:out.append(AuditEvent)
     return out
 
 
@@ -71,7 +73,9 @@ def scoped_queryset(model, company):
 def _dump_data(code, company):
     objs, rows = [], 0
     for model in module_models(code):
-        items = list(scoped_queryset(model, company))
+        qs=scoped_queryset(model, company)
+        if model._meta.label_lower=="audit.auditevent" and code!="ADMIN":qs=qs.filter(module_code=code)
+        items = list(qs)
         rows += len(items)
         objs.extend(items)
     return serializers.serialize("json", objs).encode(), rows
@@ -116,7 +120,7 @@ def run_backup(company, code, kind=Backup.DATA, origin="MANUAL", user=None):
                               origin=origin, created_by=user if getattr(user, "pk", None) else None)
     try:
         payload, rows = _dump_data(code, company) if kind == Backup.DATA else _dump_files(code, company)
-        man = {"company": company.code, "module": code, "version": mod.semver, "kind": kind,
+        man = {"company": company.code, "company_id": str(company.pk), "module": code, "version": mod.semver, "kind": kind,
                "created_at": b.started_at.isoformat(), "rows": rows}
         data = archive.pack(man, payload)
         quota = (mod.quota_max_mb or 0) * 1048576
@@ -149,7 +153,7 @@ def run_backup(company, code, kind=Backup.DATA, origin="MANUAL", user=None):
 def import_backup(company, uploaded, user=None):
     data = uploaded.read()
     man, _payload = archive.unpack(data)
-    if man.get("company") != company.code:
+    if man.get("company") != company.code or man.get("company_id", str(company.pk)) != str(company.pk):
         raise BusinessError("BACKUP_CORRUPT", detail="l'archive appartient à une autre société")
     code = man.get("module")
     _module(company, code)
@@ -202,17 +206,41 @@ def _restore_data(company, code, payload):
         existing = obj.__class__._base_manager.filter(pk=obj.pk).first()
         if existing is not None and owner(existing) not in (None, company.pk):
             raise BusinessError("BACKUP_CORRUPT", detail="identifiant appartenant à une autre société")
+    # Deserializers save raw and bypass model.save(): preflight evidence explicitly.
+    # Existing work is append-only across module rollback; no credential/session rollback.
+    retain_existing={"audit.auditevent","core.draft"}
+    unchanged=set()
+    def same_fields(left,right):
+        # Match the archive representation (Django emits millisecond datetimes).
+        return serializers.serialize("json",[left])==serializers.serialize("json",[right])
+    for d in objs:
+        obj=d.object;label=obj._meta.label_lower
+        existing=obj.__class__._base_manager.filter(pk=obj.pk).first()
+        posted=label=="accounting.entry" and existing and existing.status=="VALIDATED"
+        if label=="accounting.entryline":
+            from apps.accounting.models import Entry
+            parent=Entry.all_objects.filter(pk=obj.entry_id,status="VALIDATED").exists()
+            old_parent=bool(existing and Entry.all_objects.filter(pk=existing.entry_id,status="VALIDATED").exists())
+            posted=parent or old_parent
+        if posted:
+            if not existing or not same_fields(existing,obj):
+                raise BusinessError("BACKUP_CORRUPT",detail="restauration incompatible avec des écritures validées ; utilisez un environnement isolé")
+            unchanged.add((obj.__class__,obj.pk))
+        if label in retain_existing and existing:
+            if label=="audit.auditevent" and not same_fields(existing,obj):
+                raise BusinessError("BACKUP_CORRUPT",detail="conflit d'identité dans le journal d'audit")
+            unchanged.add((obj.__class__,obj.pk))
     keep = {}
     with transaction.atomic():
         with connection.constraint_checks_disabled():
             for d in objs:
-                d.save()
+                if (d.object.__class__,d.object.pk) not in unchanged:d.save()
                 keep.setdefault(d.object.__class__, set()).add(d.object.pk)
         # Lignes créées après la sauvegarde : retirées (logiquement si possible)
         for model in module_models(code):
             ids = keep.get(model, set())
             extra = scoped_queryset(model, company).exclude(pk__in=ids)
-            if model._meta.label_lower in ("core.company",):
+            if model._meta.label_lower in ({"core.company"} | retain_existing):
                 continue
             if hasattr(model, "is_deleted"):
                 for o in extra.filter(is_deleted=False):
@@ -252,24 +280,34 @@ def restore(backup: Backup, confirm_name, user=None):
         raise BusinessError("VERSION_MISMATCH", a=backup.module_version, b=mod.semver)
     data = Path(backup.file_path).read_bytes()
     _man, payload = archive.unpack(data)
+    if (_man.get("company") != company.code
+            or _man.get("company_id", str(company.pk)) != str(company.pk)
+            or _man.get("module") != backup.module_code
+            or _man.get("kind") != backup.kind
+            or _man.get("version") != backup.module_version):
+        raise BusinessError("BACKUP_CORRUPT", detail="identité de l'archive incohérente")
     pre = run_backup(company, mod.code, backup.kind, origin="PRE_RESTORE", user=user)
     if pre.status != Backup.DONE:
         raise BusinessError("BACKUP_CORRUPT", detail="la sauvegarde de sécurité préalable a échoué")
     prev_status = mod.status
     InstalledModule.objects.filter(pk=mod.pk).update(status=InstalledModule.MAINTENANCE)
     try:
-        n = _restore_data(company, mod.code, payload) if backup.kind == Backup.DATA else _restore_files(payload)
+        with transaction.atomic():
+            event=emit("ADMIN", "sauvegardes", "restore", obj=backup,
+                       label=f"Restauration {mod.display_name}", company=company,user=user,
+                       params={"backup_id":str(backup.pk),"pre_restore_id":str(pre.pk)})
+            if event is None:
+                raise BusinessError("BACKUP_CORRUPT",detail="audit indisponible ; restauration annulée")
+            n = _restore_data(company, mod.code, payload) if backup.kind == Backup.DATA else _restore_files(payload)
+            backup.refresh_from_db()
+            backup.restored_at, backup.restored_by = timezone.now(), user
+            backup.save(update_fields=["restored_at", "restored_by", "updated_at"])
     finally:
         mod.refresh_from_db()
         mod.status = prev_status if prev_status != InstalledModule.MAINTENANCE else InstalledModule.ACTIVE
         mod.save(update_fields=["status"])
-    backup.refresh_from_db()
-    backup.restored_at, backup.restored_by = timezone.now(), user
-    backup.save(update_fields=["restored_at", "restored_by", "updated_at"])
     from apps.iam.services.privileges import invalidate
     invalidate(company.pk)
-    emit("ADMIN", "sauvegardes", "restore", obj=backup, label=f"Restauration {mod.display_name} · {n} élément(s)",
-         company=company, user=user)
     from apps.core.services.notifications import notify_admins
     notify_admins(company, "MODULE_RESTORED", f"{mod.display_name} restauré",
                   f"Données ramenées au {timezone.localtime(backup.started_at):%d/%m/%Y %H:%M}.")

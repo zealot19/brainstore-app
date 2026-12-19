@@ -1,0 +1,18 @@
+[Unit]
+Description=Process Brainstore backup jobs
+After=network-online.target
+
+[Service]
+Type=simple
+User=brainstore
+WorkingDirectory=/opt/brainstore/erp
+EnvironmentFile=/etc/brainstore/application.env
+ExecStart=/opt/brainstore/erp/.venv/bin/python manage.py run_background_jobs --max-seconds 300 --poll-seconds 2 --settings=config.settings.production
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

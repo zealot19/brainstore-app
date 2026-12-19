@@ -176,6 +176,10 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "no-reply@brainstore.local")
 FIELD_ENCRYPTION_KEY = env("FIELD_ENCRYPTION_KEY", "")
 # Clé AES-256 des archives de sauvegarde (.bsk). Dérivée de SECRET_KEY si absente.
 BACKUP_ENCRYPTION_KEY = env("BACKUP_ENCRYPTION_KEY", "")
+# Paths to operator evidence, never credentials. Readiness reports their absence.
+RECOVERY_OFFSITE_EVIDENCE = env("RECOVERY_OFFSITE_EVIDENCE", "")
+RECOVERY_RESTORE_DRILL_EVIDENCE = env("RECOVERY_RESTORE_DRILL_EVIDENCE", "")
+RECOVERY_PITR_EVIDENCE = env("RECOVERY_PITR_EVIDENCE", "")
 
 # Éditeur : clé publique Ed25519 (PEM) qui signe les paquets de modules,
 # secret HMAC des codes de licence. En dev, var/publisher/ est généré à la demande.

@@ -10,9 +10,9 @@ from django.utils import timezone
 from apps.core.models_base import BaseModel
 from apps.core.module_names import module_label
 
-BACKUP_FREQ = [("NEVER", "Jamais"), ("DAILY", "Chaque jour"), ("1W", "Après 1 semaine"), ("2W", "Après 2 semaines"),
+BACKUP_FREQ = [("NEVER", "Jamais"), ("15MIN", "Toutes les 15 minutes"), ("DAILY", "Chaque jour"), ("1W", "Après 1 semaine"), ("2W", "Après 2 semaines"),
                ("3W", "Après 3 semaines"), ("1M", "Après 1 mois"), ("2M", "Après 2 mois")]
-FREQ_DAYS = {"NEVER": None, "DAILY": 1, "1W": 7, "2W": 14, "3W": 21, "1M": 30, "2M": 60}
+FREQ_DAYS = {"NEVER": None, "15MIN": 1 / 96, "DAILY": 1, "1W": 7, "2W": 14, "3W": 21, "1M": 30, "2M": 60}
 
 
 class InstalledModule(BaseModel):

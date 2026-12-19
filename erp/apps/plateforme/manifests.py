@@ -59,8 +59,8 @@ ADMIN = {
     },
     # Applications Django dont les données forment la sauvegarde « Données » du module
     "backup_apps": ["core", "iam", "documents", "dataio", "messagerie", "espace", "plateforme", "audit"],
-    "backup_exclude": ["plateforme.backgroundjob", "plateforme.backup", "plateforme.moduleupdatejob", "audit.auditevent", "iam.usersession",
-                       "iam.loginattempt", "iam.passwordresettoken", "core.draft", "core.notification",
+    "backup_exclude": ["plateforme.backgroundjob", "plateforme.backup", "plateforme.moduleupdatejob", "iam.usersession", "iam.mfadevice",
+                       "iam.loginattempt", "iam.passwordresettoken", "core.notification",
                        "messagerie.mailmessage", "messagerie.mailattachment"],
     "files_prefixes": ["attachments", "company", "avatars", "audit"],
     "importable_tables": {
