@@ -10,6 +10,7 @@ FUNCTIONS = [
     ("invalid", "Invalidation"), ("lock", "Verrouillage / clôture"), ("unlock", "Réouverture"),
     ("attrib", "Attribution"), ("simulation", "Simulation"), ("open", "Ouverture"), ("close", "Fermeture"),
     ("update", "Mise à jour"), ("deliver", "Livraison"), ("cancel", "Annulation"), ("login", "Connexion"),
+    ("reverse", "Contre-passation"), ("correct", "Correction"),
     ("restore", "Restauration"), ("suspend", "Suspension"), ("stop", "Arrêt"),
 ]
 REPLICATION = [("NONE", "Non"), ("SEND", "Envoi"), ("RECEIVE", "Réception"), ("BOTH", "Envoi/Réception")]

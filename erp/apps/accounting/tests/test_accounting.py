@@ -67,19 +67,21 @@ def test_database_guarantees(acc):
         d.save()
 
 
-def test_invalidate_keeps_number_and_reverse(acc):
+def test_posted_entry_keeps_number_and_reverses_without_invalidation(acc):
     c, u = C(acc), acc["admin"]
     e = post(acc, [("6053", 20000, 0), ("5711", 0, 20000)])
     no = e.journal_number
-    S.invalidate_entry(c, u, e, "erreur de compte")
-    assert e.status == "DRAFT"
+    with pytest.raises(BusinessError):
+        S.invalidate_entry(c, u, e, "erreur de compte")
+    e.refresh_from_db()
+    assert e.status == "VALIDATED"
     S.validate_entry(c, u, e)
     assert e.journal_number == no  # numérotation sans trou
-    rev = S.reverse_entry(c, u, e, on=date(acc["year"].year, 3, 20))
+    rev = S.reverse_entry(c, u, e, on=date(acc["year"].year, 3, 20), reason="Erreur de compte")
     assert rev.status == "DRAFT" and rev.reversal_of == e
     assert [(l.account.number, l.debit, l.credit) for l in rev.lines.all()] == [("6053", 0, 20000), ("5711", 20000, 0)]
     with pytest.raises(BusinessError):
-        S.reverse_entry(c, u, e)
+        S.reverse_entry(c, u, e, reason="Repeated request")
 
 
 def test_account_tree_and_series(acc):
@@ -163,7 +165,11 @@ def test_close_and_reopen_year(acc):
     assert b["ok"] and b["net"] == 1_300_000 and b["result"] == 0
     S.reopen_year(c, u, y, "correction")
     y.refresh_from_db()
-    assert y.status == "OPEN" and not Entry.objects.filter(system_kind__in=["CLOSING", "OPENING"]).exists()
+    assert y.status == "OPEN" and S.settings_for(c).current_year == y
+    for original in (out['closing'],out['opening']):
+        original.refresh_from_db()
+        assert original.status=='VALIDATED' and not original.is_deleted
+        assert Entry.objects.get(reversal_of=original).status=='VALIDATED'
 
 
 def test_import_booking_idempotent_and_batch_lifecycle(acc):
@@ -193,10 +199,16 @@ def test_import_booking_idempotent_and_batch_lifecycle(acc):
     batch.refresh_from_db()
     assert batch.status == "VALIDATED" and batch.entries.get().status == "VALIDATED"
     assert not S.can_delete_batch(batch)[0]
-    S.invalidate_batch(c, u, batch, "reprise")
-    S.delete_batch(c, u, batch)
-    assert not Entry.objects.filter(batch=batch).exists()
-    I.preview(c, "G_BOOKING", "TICKETS", d1, d2)  # la source redevient importable
+    with pytest.raises(BusinessError):S.invalidate_batch(c,u,batch,"reprise")
+    with pytest.raises(BusinessError):S.delete_batch(c,u,batch)
+    assert S.reverse_batch(c,u,batch,"reprise") == 1
+    assert S.reverse_batch(c,u,batch,"reprise") == 0
+    S.validate_batch(c,u,batch)
+    e.refresh_from_db()
+    assert e.status=='VALIDATED' and not e.is_deleted
+    assert batch.entries.get(reversal_of=e).status=='VALIDATED'
+    with pytest.raises(BusinessError) as replay:I.preview(c,"G_BOOKING","TICKETS",d1,d2)
+    assert replay.value.code=='DUPLICATE_IMPORT' # preserved evidence never becomes a fresh import
 
 
 def test_import_payroll_matches_payslip(acc):

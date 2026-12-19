@@ -19,7 +19,18 @@ from apps.accounting.models import (Account, AccountingSettings, AccountingSetti
 
 def acc_emit(function, verb, obj=None, label="", **kw):
     """Trace G-Accounting : création, modification, validation, invalidation, clôture… (§14)."""
-    return emit("ACCOUNTING", function, verb, obj=obj, label=label, force=True, **kw)
+    event=emit("ACCOUNTING", function, verb, obj=obj, label=label, force=True, **kw)
+    if event is None:raise BusinessError('ACCOUNTING_AUDIT')
+    return event
+
+
+def require_branch(company,user,branch):
+    from django.core.exceptions import PermissionDenied
+    from apps.transport.scope import all_branches
+    if user is None or user.company_id!=company.pk or not user.is_active:raise PermissionDenied
+    if branch is None:raise BusinessError('REQUIRED',field='branch')
+    if branch.company_id!=company.pk:raise PermissionDenied
+    if not all_branches(user) and not user.branches.filter(pk=branch.pk).exists():raise PermissionDenied
 
 
 def money(v):
@@ -31,6 +42,7 @@ def settings_for(company) -> AccountingSettings:
     return s
 
 
+@transaction.atomic
 def save_settings(company, user, form):
     obj = form.save(commit=False)
     if obj.current_year_id and obj.current_year.status != FiscalYear.OPEN:
@@ -45,7 +57,7 @@ def save_settings(company, user, form):
         set_last_entry_number(company, obj, obj.current_year, last)
     AccountingSettingsVersion.objects.create(settings=obj, user=user,
                                              data={k: str(form.cleaned_data.get(k)) for k in form.cleaned_data})
-    acc_emit("parametrage", "edit", obj=obj, label="Paramétrage comptable modifié",
+    acc_emit("parametrage", "edit", obj=obj, user=user, label="Paramétrage comptable modifié",
              diff={k: str(form.cleaned_data.get(k)) for k in form.changed_data})
     return obj
 
@@ -177,15 +189,17 @@ def check_year(company, y):
             raise BusinessError("YEAR_DATES_LOCKED", field="start_date")
 
 
+@transaction.atomic
 def set_current_year(company, user, y):
     if y.status != FiscalYear.OPEN:
         raise BusinessError("CURRENT_YEAR_OPEN")
     st = settings_for(company)
     st.current_year = y
     st.save(update_fields=["current_year", "updated_at"])
-    acc_emit("exercices", "edit", obj=y, label=f"Exercice courant : {y.year}")
+    acc_emit("exercices", "edit", obj=y, user=user, label=f"Exercice courant : {y.year}")
 
 
+@transaction.atomic
 def cancel_year(company, user, y, note):
     if Entry.objects.filter(fiscal_year=y).exists():
         raise BusinessError("YEAR_NOT_EMPTY")
@@ -195,7 +209,7 @@ def cancel_year(company, user, y, note):
     if st.current_year_id == y.pk:
         st.current_year = None
         st.save(update_fields=["current_year", "updated_at"])
-    acc_emit("exercices", "cancel", obj=y, label=f"Exercice {y.year} annulé · {note}")
+    acc_emit("exercices", "cancel", obj=y, user=user, label=f"Exercice {y.year} annulé · {note}")
 
 
 # ─── Plan comptable (§11.1) ────────────────────────────────────────────────
@@ -243,6 +257,7 @@ def check_account(company, acc, is_new):
             raise BusinessError("ACCOUNT_NUMBER_LOCKED", field="number")
 
 
+@transaction.atomic
 def create_series(company, user, base, count, start):
     """Créer une série : préfixe = compte enregistré, numéros préfixe + lpad(début+i, 3)."""
     if not 1 <= count <= 500:
@@ -258,7 +273,7 @@ def create_series(company, user, base, count, start):
         Account.objects.create(company=company, number=no, label=f"{base.label} {i + 1}", branch=base.branch)
         made += 1
     rebuild_tree(company)
-    acc_emit("plan_comptable", "create", obj=base, label=f"Série de {made} sous-compte(s) sous {base.number}")
+    acc_emit("plan_comptable", "create", obj=base, user=user, label=f"Série de {made} sous-compte(s) sous {base.number}")
     return made
 
 
@@ -473,7 +488,8 @@ def _lock_entry(company, entry, target_date=None):
     """Acquire all relevant years in UUID order before the entry itself."""
     current_id = Entry.objects.filter(company=company, pk=entry.pk).values_list('fiscal_year_id', flat=True).get()
     target = year_of(company, target_date) if target_date else None
-    ids = {pk for pk in (current_id, getattr(target, 'pk', None)) if pk}
+    related=Entry.objects.filter(company=company,pk=entry.pk).values_list('correction_of__fiscal_year_id','reversal_of__fiscal_year_id').first() or ()
+    ids = {pk for pk in (current_id, getattr(target, 'pk', None), *related) if pk}
     years = {year.pk: year for year in FiscalYear.objects.select_for_update(no_key=True).filter(
         company=company, pk__in=ids).order_by('pk')}
     entry.refresh_from_db(from_queryset=Entry.objects.select_for_update().filter(company=company))
@@ -489,19 +505,14 @@ def save_entry(company, user, entry, header, lines, validate=False, manual=True)
     """Crée ou met à jour une écriture brouillon (lignes comprises) puis la valide si demandé.
 
     header = {date, journal, branch, template, label, detail} ; lines = [{account (n°), label, debit, credit}].
-    Une écriture validée n'est modifiable que si le Paramétrage l'autorise : invalidation automatique
-    puis re-validation, tracées (§5.1)."""
+    Les écritures validées sont conservées. Une correction crée de nouvelles écritures liées."""
     if entry is not None:
         _lock_entry(company, entry, header.get('date'))
+    require_branch(company,user,header.get("branch"))
     st = settings_for(company)
     is_new = entry is None
     was_validated = not is_new and entry.status == Entry.VALIDATED
-    if was_validated:
-        if not st.allow_edit_validated:
-            raise BusinessError("ENTRY_VALIDATED")
-        if entry.system_kind:
-            raise BusinessError("ENTRY_SYSTEM")
-        validate = True
+    if was_validated:raise BusinessError("ENTRY_VALIDATED")
     errors = []
     label = (header.get("label") or "").strip()
     if not label:
@@ -540,10 +551,6 @@ def save_entry(company, user, entry, header, lines, validate=False, manual=True)
     if errors or line_errs:
         raise EntryInvalid(errors, line_errs)
     with transaction.atomic():
-        if was_validated:
-            entry.status = Entry.DRAFT
-            entry.save(update_fields=["status", "updated_at"])
-            acc_emit("ecritures", "invalidate", obj=entry, label=f"Invalidée pour modification · {entry.number}")
         if is_new:
             entry = Entry(company=company, number=next_entry_number(company, year), template=tpl)
         entry.date, entry.journal, entry.branch, entry.fiscal_year = d, journal, branch, year
@@ -554,7 +561,7 @@ def save_entry(company, user, entry, header, lines, validate=False, manual=True)
                                                  debit=l["debit"], credit=l["credit"]) for i, l in enumerate(resolved)])
         entry.recompute_totals()
         entry.save(update_fields=["total_debit", "total_credit", "updated_at"])
-        acc_emit("ecritures", "create" if is_new else "edit", obj=entry,
+        acc_emit("ecritures", "create" if is_new else "edit", obj=entry, user=user,
                  label=f"{'Saisie' if is_new else 'Modification'} · {entry.number} · {entry.label}")
         if validate:
             validate_entry(company, user, entry, manual=manual)
@@ -565,6 +572,7 @@ def validation_errors(company, entry, st=None, manual=True):
     """Contrôles de validation (§11.3) ; liste vide = validable."""
     st = st or settings_for(company)
     errs = []
+    if (entry.reversal_of_id or entry.correction_of_id) and not 1<=len((entry.correction_reason or '').strip())<=500:errs.append(msg('CORRECTION_REASON'))
     if entry.fiscal_year is None or entry.fiscal_year.status != FiscalYear.OPEN:
         errs.append(msg("YEAR_CLOSED") if entry.fiscal_year and entry.fiscal_year.status == FiscalYear.CLOSED
                     else msg("YEAR_NOT_OPEN"))
@@ -595,43 +603,91 @@ def validation_errors(company, entry, st=None, manual=True):
 @transaction.atomic
 def validate_entry(company, user, entry, manual=True, note=""):
     _lock_entry(company, entry)
+    require_branch(company,user,entry.branch)
     if entry.status == Entry.VALIDATED:
         return entry
     errs = validation_errors(company, entry, manual=manual)
     if errs:
         raise EntryInvalid(errs)
+    if entry.reversal_of_id:
+        from collections import Counter
+        expected=Counter((line.account_id,line.credit,line.debit) for line in entry.reversal_of.lines.all())
+        actual=Counter((line.account_id,line.debit,line.credit) for line in entry.lines.all())
+        if expected!=actual:raise BusinessError('REVERSE_CHANGED')
+    if entry.correction_of_id:
+        original=entry.correction_of
+        inverse=Entry.objects.filter(company=company,reversal_of=original).first()
+        if original.company_id!=company.pk or original.status!=Entry.VALIDATED or inverse is None:raise BusinessError('REVERSE_NOT_VALIDATED')
+        validate_entry(company,user,inverse,manual=False,note=entry.correction_reason)
     assign_journal_number(entry)
     entry.status = Entry.VALIDATED
     entry.validated_at, entry.validated_by = timezone.now(), user
     entry.recompute_totals()
     entry.save(update_fields=["status", "journal_number", "validated_at", "validated_by", "total_debit", "total_credit",
                               "updated_at"])
-    acc_emit("ecritures", "validate", obj=entry, label=f"Validée · {entry.number} · pièce {entry.journal_number}"
+    acc_emit("ecritures", "validate", obj=entry, user=user, label=f"Validée · {entry.number} · pièce {entry.journal_number}"
              + (f" · {note}" if note else ""))
     return entry
 
 
 @transaction.atomic
 def invalidate_entry(company, user, entry, note, from_batch=False):
-    """Validée → Brouillon (§11.4) : motif, exercice ouvert ; le n° de pièce est conservé."""
-    _lock_entry(company, entry)
-    if entry.system_kind:
-        raise BusinessError("ENTRY_SYSTEM")
-    if entry.fiscal_year is None or entry.fiscal_year.status != FiscalYear.OPEN:
-        raise BusinessError("YEAR_CLOSED")
-    if entry.batch_id and not from_batch and entry.batch.status == ImportBatch.VALIDATED:
-        raise BusinessError("ENTRY_IN_BATCH", n=entry.batch.number)
-    entry.status = Entry.DRAFT
-    entry.save(update_fields=["status", "updated_at"])
-    acc_emit("ecritures", "invalidate", obj=entry, label=f"Invalidée · {entry.number} · {note}")
+    """Legacy callers may not reopen posted evidence; use a linked correction."""
+    _lock_entry(company,entry)
+    raise BusinessError('ENTRY_VALIDATED')
+
+
+def correction_date(company,on=None):
+    if on:return on
+    today=timezone.localdate()
+    year=year_of(company,today)
+    if year and year.status==FiscalYear.OPEN:return today
+    year=current_year(company)
+    if year and year.status==FiscalYear.OPEN:return max(year.start_date,min(today,year.end_date))
+    raise BusinessError('YEAR_NOT_OPEN')
 
 
 @transaction.atomic
-def reverse_entry(company, user, entry, on=None):
+def prepare_correction(company,user,entry,reason,on=None):
+    from django.core.exceptions import PermissionDenied
+    if user.company_id!=company.pk or not user.has_priv('ACCOUNTING.ecritures.edit') or not user.has_priv('ACCOUNTING.ecritures.reverse'):raise PermissionDenied
+    on=correction_date(company,on)
+    _lock_entry(company,entry,on)
+    require_branch(company,user,entry.branch)
+    reason=(reason or '').strip()
+    if not reason or len(reason)>500:raise BusinessError('CORRECTION_REASON')
+    if entry.status!=Entry.VALIDATED or entry.system_kind:raise BusinessError('REVERSE_NOT_VALIDATED')
+    if not can_use_journal(user,entry.journal):raise BusinessError('JOURNAL_MANAGER',j=entry.journal.code)
+    existing=Entry.objects.filter(company=company,correction_of=entry).first()
+    if existing:
+        if existing.correction_reason==reason:return existing
+        raise BusinessError('CORRECTION_EXISTS',n=existing.number)
+    inverse=Entry.all_objects.filter(reversal_of=entry).first()
+    if inverse and inverse.is_deleted:raise BusinessError('REVERSE_DELETED')
+    if inverse is None:inverse=reverse_entry(company,user,entry,on=on,reason=reason)
+    year=_year_for_entry(company,settings_for(company),on,manual=False)
+    replacement=Entry.objects.create(company=company,number=next_entry_number(company,year),fiscal_year=year,date=on,
+        journal=entry.journal,branch=entry.branch,label=('Correction · '+entry.number)[:200],detail=entry.detail,
+        correction_of=entry,correction_reason=reason,created_by=user,source_ref='CORRECTION:'+str(entry.pk))
+    EntryLine.objects.bulk_create([EntryLine(entry=replacement,position=line.position,account=line.account,label=line.label,
+        debit=line.debit,credit=line.credit) for line in entry.lines.select_related('account')])
+    replacement.recompute_totals();replacement.save(update_fields=['total_debit','total_credit','updated_at'])
+    acc_emit('ecritures','correct',obj=replacement,user=user,label='Correction de '+entry.number,
+             params={'reason':reason,'original_id':str(entry.pk),'reversal_id':str(inverse.pk)})
+    return replacement
+
+
+@transaction.atomic
+def reverse_entry(company, user, entry, on=None, reason=""):
     """Contre-passation : écriture brouillon inverse, même journal et agence, datée du jour (ou de `on`)."""
-    _lock_entry(company, entry)
+    on = correction_date(company,on)
+    _lock_entry(company, entry,on)
+    require_branch(company,user,entry.branch)
     if entry.status != Entry.VALIDATED:
         raise BusinessError("REVERSE_NOT_VALIDATED")
+    if entry.system_kind:raise BusinessError('ENTRY_SYSTEM')
+    reason=(reason or '').strip()
+    if not reason or len(reason)>500:raise BusinessError('CORRECTION_REASON')
     existing = Entry.objects.filter(reversal_of=entry).first()
     if existing:
         raise BusinessError("REVERSE_EXISTS", n=existing.number)
@@ -639,13 +695,14 @@ def reverse_entry(company, user, entry, on=None):
     st = settings_for(company)
     year = _year_for_entry(company, st, on, manual=False)
     rev = Entry.objects.create(company=company, number=next_entry_number(company, year), fiscal_year=year, date=on,
-                               journal=entry.journal, branch=entry.branch, reversal_of=entry,
+                               journal=entry.journal, branch=entry.branch, reversal_of=entry, correction_reason=reason, created_by=user,
                                label=f"Contre-passation de {entry.number} · {entry.label}"[:200], detail=entry.detail)
     EntryLine.objects.bulk_create([EntryLine(entry=rev, position=l.position, account=l.account, label=l.label,
                                              debit=l.credit, credit=l.debit) for l in entry.lines.all()])
     rev.recompute_totals()
     rev.save(update_fields=["total_debit", "total_credit", "updated_at"])
-    acc_emit("ecritures", "reverse", obj=rev, label=f"Contre-passation de {entry.number} · {rev.number}")
+    acc_emit("ecritures", "reverse", obj=rev, user=user, label=f"Contre-passation de {entry.number} · {rev.number}",
+             params={'reason':reason,'original_id':str(entry.pk)})
     return rev
 
 
@@ -658,6 +715,7 @@ def can_delete_entry(entry):
 
 
 # ─── Transactions (§10.3) ──────────────────────────────────────────────────
+@transaction.atomic
 def validate_batch(company, user, batch):
     ok, ko = 0, []
     st = settings_for(company)
@@ -669,34 +727,50 @@ def validate_batch(company, user, batch):
         validate_entry(company, user, e, manual=False, note=f"transaction {batch.number}")
         ok += 1
     batch.status = ImportBatch.PARTIAL if ko else ImportBatch.VALIDATED
-    batch.report = {"validated": ok, "rejected": ko}
+    batch.report = {**batch.report,"validated": ok, "rejected": ko}
     batch.save(update_fields=["status", "report", "updated_at"])
-    acc_emit("transactions", "validate", obj=batch, label=f"Transaction {batch.number} : {ok} validée(s), {len(ko)} rejetée(s)")
+    acc_emit("transactions", "validate", obj=batch, user=user, label=f"Transaction {batch.number} : {ok} validée(s), {len(ko)} rejetée(s)")
     return ok, ko
 
 
-def invalidate_batch(company, user, batch, note):
-    n = 0
-    for e in batch.entries.filter(status=Entry.VALIDATED).select_related("fiscal_year"):
-        invalidate_entry(company, user, e, f"transaction {batch.number} · {note}", from_batch=True)
-        n += 1
-    batch.status = ImportBatch.PENDING
-    batch.report = {}
-    batch.save(update_fields=["status", "report", "updated_at"])
-    acc_emit("transactions", "invalidate", obj=batch, label=f"Transaction {batch.number} invalidée ({n}) · {note}")
-    return n
+@transaction.atomic
+def invalidate_batch(company,user,batch,note):
+    raise BusinessError('ENTRY_VALIDATED')
+
+
+@transaction.atomic
+def reverse_batch(company,user,batch,note):
+    note=(note or '').strip()
+    if not note or len(note)>500:raise BusinessError('CORRECTION_REASON')
+    batch=ImportBatch.objects.select_for_update().get(company=company,pk=batch.pk)
+    originals=list(batch.entries.filter(status=Entry.VALIDATED,reversal_of__isnull=True,correction_of__isnull=True))
+    if not originals:raise BusinessError('REVERSE_NOT_VALIDATED')
+    created=[]
+    for original in originals:
+        if Entry.all_objects.filter(reversal_of=original).exists():continue
+        rev=reverse_entry(company,user,original,reason=note)
+        rev.batch=batch;rev.save(update_fields=['batch','updated_at'])
+        created.append(str(rev.pk))
+    if created:
+        batch.status=ImportBatch.PARTIAL
+        batch.report={**batch.report,'corrections':list(batch.report.get('corrections',[]))+created}
+        batch.save(update_fields=['status','report','updated_at'])
+        acc_emit('transactions','reverse',obj=batch,user=user,label=f'Corrections de {batch.number}',params={'reason':note,'entries':created})
+    return len(created)
 
 
 def can_delete_batch(batch):
-    if batch.entries.filter(status=Entry.VALIDATED).exists():
-        return False, "Écritures validées : invalidez la transaction"
+    if Entry.all_objects.filter(batch=batch,status=Entry.VALIDATED).exists():
+        return False, "Écritures validées conservées : utilisez une contre-passation."
     return True, ""
 
 
+@transaction.atomic
 def delete_batch(company, user, batch):
+    if not can_delete_batch(batch)[0]:raise BusinessError('ENTRY_VALIDATED')
     for e in batch.entries.all():
         e.soft_delete()
-    acc_emit("transactions", "delete", obj=batch, label=f"Transaction {batch.number} supprimée")
+    acc_emit("transactions", "delete", obj=batch, user=user, label=f"Transaction {batch.number} supprimée")
     batch.soft_delete()
 
 
@@ -748,9 +822,10 @@ def resolve_closing(company, number):
     return a if a and not postable_reason(a, settings_for(company)) else None
 
 
-def _system_entry(company, user, year, journal, d, label, kind, rows):
+def _system_entry(company, user, year, journal, d, label, kind, rows, reversal_of=None, reason=""):
     e = Entry.objects.create(company=company, number=next_entry_number(company, year), fiscal_year=year, date=d,
-                             journal=journal, branch=_head_branch(company), label=label, system_kind=kind)
+                             journal=journal, branch=_head_branch(company), label=label[:200], system_kind=kind,
+                             reversal_of=reversal_of,correction_reason=reason,created_by=user)
     accounts = {a.number: a for a in Account.objects.filter(company=company, number__in=[r[0] for r in rows])}
     EntryLine.objects.bulk_create([EntryLine(entry=e, position=i, account=accounts[n], label=lab, debit=dv, credit=cv)
                                    for i, (n, lab, dv, cv) in enumerate(rows)])
@@ -802,7 +877,7 @@ def close_year(company, user, y, early_ok=False):
         nxt = FiscalYear.objects.create(company=company, year=y.year + 1, start_date=start,
                                         end_date=date(start.year + 1, start.month, start.day) - timedelta(days=1),
                                         tax_regime=y.tax_regime)
-        acc_emit("exercices", "create", obj=nxt, label=f"Exercice {nxt.year} ouvert par la clôture {y.year}")
+        acc_emit("exercices", "create", obj=nxt, user=user, label=f"Exercice {nxt.year} ouvert par la clôture {y.year}")
     after = full_balances(company, y)
     an = [(n, "À-nouveau", d - c if d > c else 0, c - d if c > d else 0)
           for n, (d, c) in sorted(after.items()) if n[:1] in "12345" and d != c]
@@ -816,7 +891,7 @@ def close_year(company, user, y, early_ok=False):
     if st.current_year_id in (None, y.pk):
         st.current_year = nxt
         st.save(update_fields=["current_year", "updated_at"])
-    acc_emit("exercices", "close", obj=y, label=f"Exercice {y.year} clôturé · résultat {money(result)} XAF · "
+    acc_emit("exercices", "close", obj=y, user=user, label=f"Exercice {y.year} clôturé · résultat {money(result)} XAF · "
              f"{len(an)} à-nouveau(x) sur {nxt.year}")
     return {"result": result, "next": nxt, "closing": closing, "opening": opening, "an": len(an)}
 
@@ -833,15 +908,27 @@ def reopen_year(company, user, y, note):
         raise BusinessError("STATUS_INCOMPATIBLE")
     nxt = FiscalYear.objects.select_for_update(no_key=True).filter(company=company, start_date=y.end_date + timedelta(days=1)).exclude(
         status=FiscalYear.CANCELLED).first()
+    previous_snapshot=y.snapshot
+    note=(note or '').strip()
+    if not note or len(note)>500:raise BusinessError('CORRECTION_REASON')
     if nxt is not None:
         if nxt.status == FiscalYear.CLOSED:
             raise BusinessError("NEXT_YEAR_POSTED", y=nxt.year)
         if Entry.objects.filter(fiscal_year=nxt, status=Entry.VALIDATED).exclude(system_kind="OPENING").exists():
             raise BusinessError("NEXT_YEAR_POSTED", y=nxt.year)
-        for e in Entry.objects.filter(fiscal_year=nxt, system_kind="OPENING"):
-            e.soft_delete()
-    for e in Entry.objects.filter(fiscal_year=y, system_kind="CLOSING"):
-        e.soft_delete()
+    y.status=FiscalYear.OPEN
+    y.save(update_fields=['status','updated_at'])
+    generated=list(Entry.objects.filter(fiscal_year=y,system_kind='CLOSING',reversal_of__isnull=True,reversal__isnull=True))
+    if nxt is not None:
+        generated+=list(Entry.objects.filter(fiscal_year=nxt,system_kind='OPENING',reversal_of__isnull=True,reversal__isnull=True))
+    corrections=[]
+    for original in generated:
+        rows=[(line.account.number,'Annulation de '+original.number,line.credit,line.debit) for line in original.lines.select_related('account')]
+        rev=_system_entry(company,user,original.fiscal_year,original.journal,original.date,
+            'Réouverture · '+original.number,original.system_kind,rows,reversal_of=original,reason=note)
+        corrections.append(str(rev.pk))
     y.status, y.closed_at, y.closed_by, y.result_amount, y.snapshot = FiscalYear.OPEN, None, None, None, None
     y.save(update_fields=["status", "closed_at", "closed_by", "result_amount", "snapshot", "updated_at"])
-    acc_emit("exercices", "reopen", obj=y, label=f"Exercice {y.year} rouvert · {note}")
+    st=settings_for(company);st.current_year=y;st.save(update_fields=['current_year','updated_at'])
+    acc_emit("exercices", "reopen", obj=y, user=user,label=f"Exercice {y.year} rouvert · {note}",
+             params={'reason':note,'previous_snapshot':previous_snapshot,'corrections':corrections})

@@ -423,19 +423,24 @@ class EntryScreen(AccScreen):
                Col("status", "Statut", "status")]
     transitions = [Transition("validate", "Valider", "check", ["DRAFT"],
                               lambda o, n, rq: S.validate_entry(rq.company, rq.user, o), priv=".validate", primary=True),
-                   Transition("invalidate", "Invalider", "undo", ["VALIDATED"],
-                              lambda o, n, rq: S.invalidate_entry(rq.company, rq.user, o, n), priv=".invalidate",
-                              ask="Motif de l'invalidation", bulk=False)]
+]
     row_actions = [Action("reverse", "Contre-passer", "undo", "post", lambda s, o: reverse("acc-operations-reverse", args=[o.pk]),
                           priv=".reverse", confirm="Contre-passer l'écriture ?",
-                          text="Une écriture inverse est créée en brouillon, datée du jour, dans le même journal.",
+                          text="Une écriture inverse est créée en brouillon, datée du jour, dans le même journal.", ask="Motif de correction",
                           visible=lambda o, u: o.status == "VALIDATED" and not o.system_kind),
+                   Action("correct", "Corriger", "edit", "post", lambda s,o: reverse("acc-operations-correct",args=[o.pk]),
+                          priv=".edit",ask="Motif de correction",text="L'original est conservé. Une contre-passation et une écriture de remplacement seront préparées.",
+                          visible=lambda o,u:o.status=="VALIDATED" and not o.system_kind and u.has_priv("ACCOUNTING.ecritures.reverse")),
                    Action("print", "Imprimer", "doc", "link", lambda s, o: reverse("acc-operations-print", args=[o.pk]))]
+
+    def row_editable(self,obj):
+        return obj.status=='DRAFT' and not obj.system_kind and not obj.reversal_of_id and bool(obj.fiscal_year and obj.fiscal_year.status=='OPEN')
 
     def get_queryset(self, request):
         pj = Attachment.objects.filter(object_type="accounting.entry", object_id=OuterRef("pk")).order_by().values(
             "object_id").annotate(n=Count("id")).values("n")[:1]
-        qs = M.Entry.objects.filter(company=request.company).select_related("journal", "branch", "template", "batch").annotate(
+        from apps.transport.scope import scope
+        qs = scope(M.Entry.objects.filter(company=request.company),request).select_related("journal", "branch", "template", "batch", "fiscal_year").annotate(
             pj=Coalesce(Subquery(pj, output_field=IntegerField()), Value(0)))
         if not getattr(request, "_acc_listing", False):  # fiche, édition, actions groupées : pas de filtre d'affichage
             return qs.order_by("-date", "-number")
@@ -479,7 +484,8 @@ class EntryScreen(AccScreen):
         obj.soft_delete()
 
     def extra_urls(self):
-        return [path(f"{self.base}/<uuid:pk>/contre-passer/", login_required(self.reverse_view), name=f"{self.id}-reverse"),
+        return [path(f"{self.base}/<uuid:pk>/corriger/", login_required(self.correct_view), name=f"{self.id}-correct"),
+                path(f"{self.base}/<uuid:pk>/contre-passer/", login_required(self.reverse_view), name=f"{self.id}-reverse"),
                 path(f"{self.base}/<uuid:pk>/imprimer/", login_required(self.print_view), name=f"{self.id}-print")]
 
     # ── éditeur d'écriture
@@ -508,7 +514,8 @@ class EntryScreen(AccScreen):
         return {"screen": self, "entry": entry, "h": header, "rows": rows, "accounts": accounts,
                 "names_json": names, "journals": journals, "templates": templates, "tpl": tpl,
                 "controlled": bool(tpl and tpl.edit_mode == M.EntryTemplate.CONTROLLED),
-                "branches": Branch.objects.filter(company=request.company).order_by("code"),
+                "branches": Branch.objects.filter(company=request.company).filter(pk__in=request.user.branches.values('pk')).order_by('code')
+                    if not request.user.is_superuser and not request.user.has_priv('BOOKING.portee.all_branches') else Branch.objects.filter(company=request.company).order_by('code'),
                 "errors": errors or [], "st": st, "is_new": entry is None,
                 "action": self.url("edit", entry) if entry else self.url("new"),
                 "reload_url": self.url("new"), "can_validate": self.has(request, ".validate")}
@@ -593,7 +600,7 @@ class EntryScreen(AccScreen):
         self.need(request, ".edit")
         obj = self.get_object(request, pk)
         st = S.settings_for(request.company)
-        locked = obj.system_kind or (obj.status == "VALIDATED" and not st.allow_edit_validated) or \
+        locked = obj.system_kind or obj.reversal_of_id or obj.status == "VALIDATED" or \
             (obj.fiscal_year and obj.fiscal_year.status != "OPEN")
         if request.method == "POST":
             if locked:
@@ -616,14 +623,24 @@ class EntryScreen(AccScreen):
         st = S.settings_for(request.company)
         ctx["lines"] = obj.lines.select_related("account")
         ctx["st"] = st
-        ctx["editable"] = not obj.system_kind and (obj.status == "DRAFT" or st.allow_edit_validated) and \
+        ctx["editable"] = not obj.system_kind and not obj.reversal_of_id and (obj.status == "DRAFT") and \
             obj.fiscal_year and obj.fiscal_year.status == "OPEN" and self.has(request, ".edit")
         ctx["can_reverse"] = obj.status == "VALIDATED" and not obj.system_kind and self.has(request, ".reverse") and \
             not M.Entry.objects.filter(reversal_of=obj).exists()
         ctx["reversal"] = M.Entry.objects.filter(reversal_of=obj).first()
+        ctx["replacement"] = M.Entry.objects.filter(correction_of=obj).first()
+        ctx["can_correct"] = obj.status=="VALIDATED" and not obj.system_kind and self.has(request,".edit") and self.has(request,".reverse")
         ctx["missing"] = S.validation_errors(request.company, obj, st) if obj.status == "DRAFT" else []
         ctx["can_attach"] = self.has(request, ".attach")
         return ctx
+
+    def correct_view(self,request,pk):
+        if request.method != 'POST':raise Http404
+        self.need(request,'.edit');self.need(request,'.reverse')
+        obj=self.get_object(request,pk)
+        try:replacement=S.prepare_correction(request.company,request.user,obj,request.POST.get('note',''))
+        except BusinessError as exc:return fail(request,exc.message,self.url('list'))
+        return done(request,self.url('list',flash=replacement.pk)+'&'+urlencode({'open':self.url('edit',replacement)}))
 
     def reverse_view(self, request, pk):
         if request.method != "POST":
@@ -632,7 +649,7 @@ class EntryScreen(AccScreen):
         obj = self.get_object(request, pk)
         try:
             with transaction.atomic():
-                rev = S.reverse_entry(request.company, request.user, obj)
+                rev = S.reverse_entry(request.company, request.user, obj, reason=request.POST.get("note", ""))
         except BusinessError as e:
             return fail(request, e.message, self.url("list"))
         from django.contrib import messages
@@ -670,9 +687,8 @@ class BatchScreen(AccScreen):
     transitions = [Transition("validate", "Valider", "check", ["PENDING", "PARTIAL"],
                               lambda o, n, rq: S.validate_batch(rq.company, rq.user, o), priv=".validate", primary=True,
                               confirm="Toutes les écritures équilibrées de la transaction sont validées."),
-                   Transition("invalidate", "Invalider", "undo", ["VALIDATED", "PARTIAL"],
-                              lambda o, n, rq: S.invalidate_batch(rq.company, rq.user, o, n), priv=".invalidate", ask="Motif",
-                              bulk=False)]
+                   Transition("reverse", "Préparer les contre-passations", "undo", ["VALIDATED", "PARTIAL"],
+                              lambda o,n,rq:S.reverse_batch(rq.company,rq.user,o,n),priv=".invalidate",ask="Motif de correction",bulk=False)]
     row_actions = [Action("ops", "Voir les opérations", "list", "link",
                           lambda s, o: reverse("acc-operations-list") + "?" + urlencode({"q": o.number, "annee": "*"}),
                           priv="ACCOUNTING.ecritures.read")]

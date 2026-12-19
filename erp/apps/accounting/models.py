@@ -9,7 +9,8 @@ from django.db import models
 from django.db.models import Q
 from django.utils import timezone
 
-from apps.core.models_base import BaseModel
+from apps.core.models_base import BaseModel, LiveManager, AllManager
+from apps.accounting.guards import EntryQuerySet, LineQuerySet
 from apps.core.module_names import MODULE_LABELS
 
 YES_NO = [(True, "Oui"), (False, "Non")]
@@ -35,7 +36,7 @@ class AccountingSettings(models.Model):
     post_final_only = models.BooleanField("Imputer uniquement des comptes finaux", default=True)
     require_balance = models.BooleanField("Équilibre débit = crédit obligatoire pour valider", default=True)
     allow_out_of_year = models.BooleanField("Autoriser une date hors exercice ouvert", default=False)
-    allow_edit_validated = models.BooleanField("Autoriser la modification d'une écriture validée", default=False)
+    allow_edit_validated = models.BooleanField("Ancienne option de modification (désactivée)", default=False, editable=False)
     auto_validate_imports = models.BooleanField("Valider automatiquement les écritures importées", default=False)
     require_attachment = models.BooleanField("Pièce jointe obligatoire pour valider", default=False)
     account_profit = models.CharField("Résultat : bénéfice", max_length=12, default="131")
@@ -260,6 +261,11 @@ class Entry(BaseModel):
                                    choices=[("OPENING", "À-nouveaux"), ("CLOSING", "Clôture")])
     reversal_of = models.OneToOneField("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="reversal",
                                        editable=False)
+    correction_of = models.ForeignKey('self',null=True,blank=True,on_delete=models.PROTECT,related_name='corrections',editable=False)
+    correction_reason = models.CharField("Motif de correction", max_length=500, blank=True, editable=False)
+    objects = LiveManager.from_queryset(EntryQuerySet)()
+    all_objects = AllManager.from_queryset(EntryQuerySet)()
+
     total_debit = models.BigIntegerField(default=0, editable=False)
     total_credit = models.BigIntegerField(default=0, editable=False)
     validated_at = models.DateTimeField(null=True, blank=True, editable=False)
@@ -267,8 +273,11 @@ class Entry(BaseModel):
                                      on_delete=models.SET_NULL, related_name="+")
 
     class Meta:
+        base_manager_name = "all_objects"
         ordering = ["-date", "-number"]
-        constraints = [uniq("uniq_acc_entry_no", "number")]
+        constraints = [uniq("uniq_acc_entry_no", "number"),
+            models.UniqueConstraint(fields=['company','correction_of'],condition=Q(is_deleted=False,correction_of__isnull=False),name='uniq_live_entry_correction'),
+            models.CheckConstraint(condition=Q(reversal_of__isnull=True)|Q(correction_of__isnull=True),name='entry_correction_or_reversal')]
         indexes = [models.Index(fields=["company", "fiscal_year", "date"]), models.Index(fields=["journal", "date"]),
                    models.Index(fields=["status"])]
 
@@ -284,7 +293,19 @@ class Entry(BaseModel):
         self.total_debit, self.total_credit = agg["d"] or 0, agg["c"] or 0
 
     def save(self, *args, **kwargs):
-        # Garantie « base » (§8.3) : une écriture validée est équilibrée et compte au moins deux lignes.
+        from apps.core.errors import BusinessError
+        if self.pk and not self._state.adding:
+            previous=Entry.all_objects.filter(pk=self.pk).values().first()
+            if previous and previous['status']==self.VALIDATED:
+                selected=kwargs.get('update_fields')
+                for f in self._meta.concrete_fields:
+                    if f.name in {'updated_at','updated_by','version'}:continue
+                    if selected is not None and f.name not in selected and f.attname not in selected:continue
+                    convert=f.target_field.to_python if f.is_relation else f.to_python
+                    if convert(getattr(self,f.attname))!=previous[f.attname]:raise BusinessError('ENTRY_VALIDATED')
+        if self.status==self.VALIDATED and (self.reversal_of_id or self.correction_of_id) and not 1<=len((self.correction_reason or '').strip())<=500:
+            raise BusinessError('CORRECTION_REASON')
+        # Garantie applicative : une écriture validée est équilibrée et compte au moins deux lignes.
         if self.status == self.VALIDATED and self.pk and not self._state.adding:
             agg = self.lines.aggregate(d=models.Sum("debit"), c=models.Sum("credit"), n=models.Count("id"))
             if (agg["d"] or 0) != (agg["c"] or 0) or (agg["n"] or 0) < 2:
@@ -292,8 +313,15 @@ class Entry(BaseModel):
                 raise BusinessError("ENTRY_UNBALANCED_DB")
         super().save(*args, **kwargs)
 
+    def delete(self,*args,**kwargs):
+        if Entry.all_objects.filter(pk=self.pk,status=self.VALIDATED).exists():
+            from apps.core.errors import BusinessError
+            raise BusinessError('ENTRY_VALIDATED')
+        return super().delete(*args,**kwargs)
+
 
 class EntryLine(models.Model):
+    objects = models.Manager.from_queryset(LineQuerySet)()
     entry = models.ForeignKey(Entry, on_delete=models.CASCADE, related_name="lines")
     position = models.PositiveSmallIntegerField(default=0)
     account = models.ForeignKey(Account, on_delete=models.PROTECT, related_name="lines")
@@ -302,6 +330,7 @@ class EntryLine(models.Model):
     credit = models.BigIntegerField(default=0)
 
     class Meta:
+        base_manager_name = "objects"
         ordering = ["position"]
         indexes = [models.Index(fields=["account", "entry"])]
         constraints = [models.CheckConstraint(
@@ -311,8 +340,11 @@ class EntryLine(models.Model):
     def _guard(self):
         """Immutabilité (§8.3) : pas d'écriture sur les lignes d'une écriture validée ou d'un exercice clôturé."""
         from apps.core.errors import BusinessError
-        e = Entry.all_objects.filter(pk=self.entry_id).values("status", "fiscal_year__status").first()
-        if e and (e["status"] == Entry.VALIDATED or e["fiscal_year__status"] == FiscalYear.CLOSED):
+        ids={self.entry_id}
+        if self.pk:
+            old=type(self).objects.filter(pk=self.pk).values_list('entry_id',flat=True).first()
+            if old:ids.add(old)
+        if Entry.all_objects.filter(pk__in=ids).filter(Q(status=Entry.VALIDATED)|Q(fiscal_year__status=FiscalYear.CLOSED)).exists():
             raise BusinessError("ENTRY_VALIDATED")
 
     def save(self, *args, **kwargs):

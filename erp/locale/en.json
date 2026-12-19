@@ -1,5 +1,20 @@
 {
 "exact": {
+"contre-passation de": "reversal of",
+"contre-passée par": "reversed by",
+"Correction historique : motif non enregistré": "Historical correction: reason not recorded",
+"Écriture validée et conservée : utilisez une contre-passation motivée.": "This validated entry is preserved. Use a reversal with a reason.",
+"Saisissez un motif de correction (1 à 500 caractères).": "Enter a correction reason (1–500 characters).",
+"Audit comptable indisponible : aucune modification n'a été conservée.": "Accounting audit unavailable: no changes were retained.",
+"Restaurez d'abord la contre-passation supprimée avant de préparer une correction.": "Restore the deleted reversal before preparing a correction.",
+"Les montants et comptes de la contre-passation doivent inverser exactement l'écriture d'origine.": "Reversal amounts and accounts must exactly reverse the original entry.",
+"Validez les écritures depuis le circuit de validation comptable.": "Post entries through the accounting validation workflow.",
+"Corriger": "Correct",
+"Motif de correction": "Correction reason",
+"Préparer les contre-passations": "Prepare reversals",
+"L'original est conservé. Une contre-passation et une écriture de remplacement seront préparées.": "The original is preserved. A reversal and replacement entry will be prepared.",
+"Écritures validées conservées : utilisez une contre-passation.": "Validated entries are preserved: use a reversal.",
+"Ancienne invalidation (désactivée)": "Legacy unposting (disabled)",
 "Vérifier": "Verify",
 "Continuer": "Continue",
 "Vérification en deux étapes": "Two-step verification",
@@ -3047,6 +3062,8 @@
 "Ces profils existent déjà et sont à jour": "These profiles already exist and are up to date"
 },
 "patterns": [
+["Une correction existe déjà ({0}).", "A correction already exists ({0})."],
+["Correction de {0}. La validation comptabilise également sa contre-passation.", "Correction of {0}. Validation also posts its reversal."],
 ["Restaurez d'abord la fiche liée : {0}.", "Restore the linked record first: {0}."],
 ["Restauration impossible : {0}", "Unable to restore: {0}"],
 [

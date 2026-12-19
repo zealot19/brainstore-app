@@ -37,7 +37,7 @@ SETTINGS_SECTIONS = [
                      "et heure. Exemple : 00377/2026. Le dernier numéro porte sur l'exercice courant.",
      ["entry_number_format", "entry_number_size", "entry_last_number", "batch_number_format", "batch_number_size"]),
     ("Règles de saisie", "L'équilibre débit = crédit est garanti par la base de données : il ne peut pas être désactivé.",
-     ["post_final_only", "require_balance", "allow_out_of_year", "allow_edit_validated", "auto_validate_imports",
+     ["post_final_only", "require_balance", "allow_out_of_year", "auto_validate_imports",
       "require_attachment"]),
     ("Clôture", "Comptes et journaux utilisés par la clôture de l'exercice et les à-nouveaux.",
      ["account_profit", "account_loss", "account_retained_credit", "account_retained_debit", "opening_journal",
