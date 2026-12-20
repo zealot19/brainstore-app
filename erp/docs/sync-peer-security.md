@@ -39,3 +39,9 @@ Revocation takes effect on the next request. Provision a new node identity/token
 - All peer models/credentials are instance-local and cannot be modified through replication.
 
 Use TLS on the central endpoint and encrypted storage/host access controls on branch machines. Token scoping does not itself encrypt a local database. After network revocation, an already-offline device still possesses its old local copy; host encryption and device recovery remain necessary.
+
+## Branch transfers and previously delivered data
+
+Pull authorization checks both the current record and the historical snapshot's branch/FK ownership. Moving a record from A to B does not authorize B to receive its old A-only snapshots. Snapshots use the same check; unclassifiable or out-of-scope dependencies fail closed.
+
+Treat a change of branch ownership or peer grants as a controlled replica migration. Pause the affected workflow, reconcile and preserve unsent work, revoke the affected peer credentials, prepare a clean scoped replica and explicitly sanitize the old copy under the retention policy before reprovisioning. Verify record/FK graphs before restarting. Filtering later responses cannot erase information already delivered while A legitimately owned it. The protocol does not manufacture destructive tombstones for transfers: doing so could erase financial/history evidence or unsent work. Historical deletions without enough ownership/FK evidence remain hidden and require operator reconciliation. Do not describe a normal incremental pull as automatic historical-data revocation.

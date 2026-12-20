@@ -148,19 +148,37 @@ def authorize_entry(peer,entry,writing=False):
             if not keys or m2m_object_id(label,keys)!=str(entry['object_id']):raise PermissionDenied
             return True
         if not writing:
-            if 'company_id' in payload and str(payload['company_id'])!=str(peer.company_id):return False
-            if qs.filter(pk=entry['object_id']).exists():return True
-            if op != 'delete' or not payload:return False
-            if model._base_manager.filter(pk=entry['object_id']).exists():return False
-            obj=model(pk=entry['object_id'])
+            existing=qs.filter(pk=entry['object_id']).first()
+            if existing is None:
+                if op!='delete' or not payload:return False
+                if model._base_manager.filter(pk=entry['object_id']).exists():return False
+            obj=copy(existing) if existing is not None else model(pk=entry['object_id'])
             for f in model._meta.concrete_fields:
-                if f.attname in payload:
-                    value=payload[f.attname]
-                    setattr(obj,f.attname,f.target_field.to_python(value) if f.is_relation else f.to_python(value))
+                if f.attname not in payload:continue
+                value=payload[f.attname]
+                if f.is_relation and value is not None:
+                    related=f.remote_field.model
+                    target=related._base_manager.filter(pk=value).first()
+                    if target is None:return False
+                    if related._meta.label_lower=='core.company':
+                        if target.pk!=peer.company_id:return False
+                    elif hasattr(target,'company_id') and target.company_id!=peer.company_id:return False
+                    if f.name not in _AUDIT and not scope_queryset(related,peer).filter(pk=target.pk).exists():return False
+                setattr(obj,f.attname,f.target_field.to_python(value) if f.is_relation else f.to_python(value))
             if label=='core.company':return str(obj.pk)==str(peer.company_id)
-            if str(getattr(obj,'company_id',''))!=str(peer.company_id):return False
+            if hasattr(obj,'company_id') and str(obj.company_id)!=str(peer.company_id):return False
             if label in _SHARED or label=='core.branch':return True
-            return _candidate_in_scope(obj,peer)
+            # Reverse ownership is established by the current scoped queryset;
+            # forward ownership must also match the historical payload itself.
+            path=_BRANCH_PATH.get(label) or ('branch' if hasattr(obj,'branch_id') else None)
+            if path:
+                owner_model=model
+                for name in path.split('__'):
+                    field=owner_model._meta.get_field(name)
+                    if field.one_to_many or field.many_to_many:return existing is not None
+                    owner_model=field.related_model
+                return _candidate_in_scope(obj,peer)
+            return existing is not None
         version=parse_datetime(entry.get('version') or '')
         if version is None or timezone.is_naive(version):raise PermissionDenied
         if 'updated_at' in payload and parse_datetime(payload['updated_at']) != version:raise PermissionDenied
@@ -170,6 +188,7 @@ def authorize_entry(peer,entry,writing=False):
         if model._meta.auto_created:raise PermissionDenied # links are DOWN until explicitly supported
         existing=model._base_manager.filter(pk=entry['object_id']).first()
         if existing is not None and not qs.filter(pk=existing.pk).exists():raise PermissionDenied
+        if label=='treasury.operation' and existing is not None and existing.source=='MOBILE_MONEY':raise PermissionDenied
         if op=='delete' and existing is None:raise PermissionDenied
         obj=copy(existing) if existing else model(pk=entry['object_id'])
         fields={f.attname:f for f in model._meta.concrete_fields}
@@ -214,5 +233,6 @@ def scoped_snapshot(peer):
                 pk=m2m_object_id(label,payload)
             else:pk=str(obj.pk)
             version=getattr(obj,'updated_at',None)
-            result.append({'entity':label,'object_id':pk,'op':'upsert','payload':payload,'version':version.isoformat() if version else None})
+            entry={'entity':label,'object_id':pk,'op':'upsert','payload':payload,'version':version.isoformat() if version else None}
+            if readable_entry(peer,entry):result.append(entry)
     return result

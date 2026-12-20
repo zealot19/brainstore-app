@@ -199,3 +199,62 @@ class PeerSecurityTests(TestCase):
         ChangeLog.objects.create(entity=label,object_id=pk,op='upsert',payload=payload,version=timezone.now(),origin_node='central')
         response=self.client.get('/api/v1/sync/pull/',**self.headers())
         assert any(e['object_id']==pk for e in response.json()['changes'])
+
+    def provider_operation(self):
+        from apps.treasury.models import Treasury,Operation
+        desk=Treasury.objects.create(company=self.company,branch=self.branch,code='MOMO',kind='MOBILE_MONEY',label='Verified merchant')
+        operation=Operation.objects.create(company=self.company,treasury=desk,kind='RECEIPT',amount=10000,
+            source='MOBILE_MONEY',source_ref='provider-confirmed-reference',status='VALIDATED')
+        self.peer(read_entities=['core.company','core.branch','treasury.treasury','treasury.operation'],write_entities=['treasury.operation'])
+        return operation
+
+    def test_peer_cannot_relabel_and_rewrite_existing_provider_money(self):
+        operation=self.provider_operation();stamp=timezone.now()+timedelta(seconds=1)
+        response=self.push({'entity':'treasury.operation','object_id':str(operation.pk),'op':'upsert',
+            'payload':{'source':'MANUAL','amount':1,'updated_at':stamp.isoformat()},
+            'version':stamp.isoformat(),'origin_node':'test-agency'})
+        assert response.status_code==403
+        operation.refresh_from_db();assert operation.source=='MOBILE_MONEY' and operation.amount==10000
+
+    def test_peer_cannot_relabel_and_delete_existing_provider_money(self):
+        operation=self.provider_operation();stamp=timezone.now()+timedelta(seconds=1)
+        response=self.push({'entity':'treasury.operation','object_id':str(operation.pk),'op':'delete',
+            'payload':{'source':'MANUAL','updated_at':stamp.isoformat()},
+            'version':stamp.isoformat(),'origin_node':'test-agency'})
+        assert response.status_code==403
+        operation.refresh_from_db();assert not operation.is_deleted and operation.source=='MOBILE_MONEY'
+
+    def test_pull_never_returns_a_transferred_contracts_old_branch_payload(self):
+        from datetime import date
+        from apps.hr.models import Person,ContractType,Contract,Department,Position,PersonChild
+        from apps.sync.models import ChangeLog
+        from apps.sync.capture import snapshot
+        destination=Branch.objects.create(company=self.company,code='DEST',name='Destination',city='Yaoundé')
+        person=Person.objects.create(company=self.company,matricule='TRANSFER',last_name='Transfer',first_name='QA',birth_date=date(1990,1,1))
+        kind=ContractType.objects.create(company=self.company,code='PERM',label='Permanent')
+        department=Department.objects.create(company=self.company,code='OPS',name='Operations')
+        position=Position.objects.create(company=self.company,code='STAFF',label='Staff')
+        contract=Contract.objects.create(company=self.company,person=person,contract_type=kind,branch=self.branch,department=department,position=position,
+            hired_on=date(2020,1,1),start_date=date(2020,1,1),base_salary=100000)
+        before=ChangeLog.objects.create(entity='hr.contract',object_id=contract.pk,op='upsert',payload=snapshot(contract),
+            version=contract.updated_at,origin_node='central')
+        contract.branch=destination;contract.base_salary=200000;contract.save()
+        after=ChangeLog.objects.create(entity='hr.contract',object_id=contract.pk,op='upsert',payload=snapshot(contract),
+            version=contract.updated_at,origin_node='central')
+        child=PersonChild.objects.create(person=person,full_name='Dependent QA',birth_date=date(2015,1,1))
+        ChangeLog.objects.create(entity='hr.personchild',object_id=child.pk,op='upsert',payload=snapshot(child),version=child.updated_at,origin_node='central')
+        from apps.treasury.models import Treasury
+        private_bank=Treasury.objects.create(company=self.company,branch=self.branch,code='A-PRIVATE',kind='BANK',label='Private A')
+        foreign_link=dict(snapshot(contract),bank_id=str(private_bank.pk))
+        ChangeLog.objects.create(entity='hr.contract',object_id=contract.pk,op='upsert',payload=foreign_link,version=contract.updated_at,origin_node='central')
+        self.peer(branch=destination,read_entities=['core.company','core.branch','hr.contract','hr.person','hr.personchild','hr.contracttype','hr.department','hr.position','treasury.treasury'])
+        response=self.client.get('/api/v1/sync/pull/',**self.headers())
+        assert response.status_code==200
+        records=[row for row in response.json()['changes'] if row['entity']=='hr.contract']
+        assert records and all(row['payload']['branch_id']==str(destination.pk) for row in records)
+        assert all(row['payload']['base_salary']==200000 for row in records)
+        assert all(row['payload']['bank_id'] is None for row in records)
+        assert any(row['object_id']==str(child.pk) for row in response.json()['changes'])
+        assert response.json()['cursor']>=after.pk
+        snapshot_response=self.client.get('/api/v1/sync/snapshot/',**self.headers())
+        assert any(row['object_id']==str(child.pk) for row in snapshot_response.json()['changes'])

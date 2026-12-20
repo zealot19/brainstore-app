@@ -6,11 +6,11 @@ Goal: move a documented copy of business evidence out of the ERP and verify its 
 
 Before you start: sign in as a company administrator with **ADMIN.routines.export_data**, **ADMIN.routines.import** and **ADMIN.historique.export**. Complete MFA. Protect downloaded ZIPs: they contain personal and financial information in plaintext. Use an encrypted disk and an approved transfer channel.
 
-1. Open **Administration → Portabilité**.
+1. Open **Administration → Portability**.
 2. Choose one or more modules and, if needed, a single branch. Leave branch empty only for an authorized company-wide export.
-3. Choose the page size, then click **Exporter une page**. Save the ZIP.
-4. Read `manifest.json`. If `next_cursor` is present, paste it into **Curseur de continuation** with the same modules and branch, and export again. Repeat until it is empty. Pause business writes throughout the export for a consistent dataset.
-5. For verification, select a ZIP under **Inspection** and click **Importer pour contrôle**. The source company UUID must match this installation's company.
+3. Choose the page size, then click **Export a page**. Save the ZIP.
+4. Read `manifest.json`. If `next_cursor` is present, paste it into **Continuation cursor** with the same modules and branch, and export again. Repeat until it is empty. Pause business writes throughout the export for a consistent dataset.
+5. For verification, select a ZIP under **Inspection** and click **Import for inspection**. The source company UUID must match this installation's company.
 6. Verify record, audit and file counts in the saved inspection receipt. Download the retained copy to compare the original SHA-256 checksum.
 
 Result: the inspection copy retains original IDs, amounts, attachments and audit references. Uploading the identical ZIP again returns the same receipt. It creates no operational records or money movements. Stored inspection files use the existing encrypted archive format under the private backup directory. Back up the encryption keys separately.
