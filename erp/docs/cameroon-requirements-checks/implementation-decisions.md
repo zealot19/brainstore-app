@@ -1,6 +1,6 @@
 # Implementation decisions and practical limits
 
-20 December 2026. These are the implementation ledger rulings in chronological order. Current production acceptance remains closed; the requirements status report identifies the external gates.
+20 December 2026. Ledger rulings in chronological order. The production acceptance gate remains closed; see the current requirements status and final verification report.
 
 1. Ruling: User explicitly said to implement fixes after reviewing the assessment; proceed inline without another plan approval. Standing authorization includes checkpoint commits/pushes. Work stays on existing codex/reference-adoption-20261211 feature branch; preserve unrelated work and the untracked user requirements file.
 
@@ -45,5 +45,9 @@
 21. Final Ruling: reviewer set aside operational bundle activation under the inspection-only ruling — retain explicit prepared-destination migration requirement; no generic financial deserializer. Cost if wrong: a customer expecting one-click live migration requires a separate reviewed adapter.
 
 22. Final Ruling: reviewer set aside final generated documentation and full-suite outcome — parent owns schema/link validation and the fresh post-fix complete suite, with exact totals in final record. Cost if wrong: documentation or regression claims could be stale; do not claim completion until those commands pass. No deferred minors were raised.
+
+23. Task8 Ruling: reuse the observed completed fresh post-fix full suite rather than run it again merely through task-done — developer requires avoiding repeat verification without new changes; completion command validates its JUnit and that runtime paths have not changed since13946d8. Cost if wrong: stale evidence could be accepted, so explicitly compare runtime diff and require710cases/0errors/0failures/4knownskips. Final evidence is committed separately from source fixes.
+
+24. Final Ruling: retain the existing feature branch/worktree and recovery ledger, with every substantial checkpoint pushed, under the user's standing commit/push instruction; no merge, production deployment, or removal of unrelated working files — the existing workspace is shared with the user and still hosts the LAN demos. Cost if wrong: integration/cleanup remains for a separately authorized step; preserving the user's active test environment takes precedence over a generic finish menu/scratch cleanup.
 
 No Minor findings were deferred by the independent reviewer.
