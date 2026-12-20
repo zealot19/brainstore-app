@@ -36,17 +36,19 @@ class ChangeLog(models.Model):
 
 
 class SyncCursor(models.Model):
+    company=models.OneToOneField("core.Company",null=True,blank=True,on_delete=models.PROTECT,related_name="sync_cursor")
     """Agency-side watermark: last ChangeLog id pulled from the master."""
     pull_cursor = models.BigIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)
 
     @classmethod
-    def get(cls):
-        obj, _ = cls.objects.get_or_create(pk=1)
+    def get(cls,company=None):
+        obj, _ = cls.objects.get_or_create(company=company)
         return obj
 
 
 class Site(models.Model):
+    company=models.ForeignKey("core.Company",null=True,blank=True,on_delete=models.PROTECT,related_name='+')
     """Site de réplication (agence ou serveur central) — « Bafoussam(2) »."""
     CONNECTED, DISCONNECTED, ERROR = "CONNECTED", "DISCONNECTED", "ERROR"
     STATUS = [(CONNECTED, "Connecté"), (DISCONNECTED, "Déconnecté"), (ERROR, "Erreur")]
@@ -102,6 +104,8 @@ class OnlineBookingJob(models.Model):
 
 
 class SyncBatch(models.Model):
+    company=models.ForeignKey("core.Company",null=True,blank=True,on_delete=models.PROTECT,related_name='+')
+    branch=models.ForeignKey("core.Branch",null=True,blank=True,on_delete=models.PROTECT,related_name='+')
     """Journal « Derniers lots » de l'écran Réplication."""
     SEND, RECEIVE = "SEND", "RECEIVE"
     DIRECTIONS = [(SEND, "Envoi"), (RECEIVE, "Réception")]
@@ -130,6 +134,12 @@ class SyncBatch(models.Model):
 
 
 class SyncConflict(models.Model):
+    company=models.ForeignKey("core.Company",null=True,blank=True,on_delete=models.PROTECT,related_name='+')
+    branch=models.ForeignKey("core.Branch",null=True,blank=True,on_delete=models.PROTECT,related_name='+')
+    fingerprint=models.CharField(max_length=64,blank=True,default='')
+    resolved_at=models.DateTimeField(null=True,blank=True)
+    resolved_by=models.ForeignKey(settings.AUTH_USER_MODEL,null=True,blank=True,on_delete=models.PROTECT,related_name='+')
+    resolution_reason=models.CharField(max_length=500,blank=True)
     REMOTE_WINS, LOCAL_WINS, MANUAL = "REMOTE_WINS", "LOCAL_WINS", "MANUAL"
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     batch = models.ForeignKey(SyncBatch, null=True, on_delete=models.SET_NULL, related_name="conflicts")
@@ -140,6 +150,14 @@ class SyncConflict(models.Model):
     resolution = models.CharField(max_length=12, default=LOCAL_WINS)
     details = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
+
+    @property
+    def entity_label(self):
+        return {'business.stocklot':'Lot de stock','business.stockmove':'Mouvement de stock',
+                'business.stockcount':'Inventaire','business.transformation':'Transformation'}.get(self.entity,self.entity)
+
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['fingerprint'],condition=~models.Q(fingerprint=''),name='uniq_sync_conflict_fingerprint')]
 
 
 class SyncPeer(models.Model):
@@ -168,3 +186,9 @@ class SyncPeer(models.Model):
                 raise ValidationError({field: 'An explicit list of model labels is required.'})
         if not set(self.write_entities).issubset(self.read_entities):
             raise ValidationError('Writable entities must also be readable.')
+
+
+class RejectedStockAttempt(models.Model):
+    fingerprint=models.CharField(primary_key=True,max_length=64)
+    conflict=models.ForeignKey(SyncConflict,on_delete=models.PROTECT,related_name='rejected_attempts')
+    created_at=models.DateTimeField(default=timezone.now)

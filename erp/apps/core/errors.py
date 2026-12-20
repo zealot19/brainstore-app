@@ -5,6 +5,12 @@ Affichés tels quels à l'utilisateur ; traduisibles via gettext.
 from django.utils.translation import gettext_lazy as _
 
 MESSAGES = {
+    "BUNDLE_FORMAT": _("Archive portable invalide ou incomplète : vérifiez son manifeste et ses fichiers."),
+    "BUNDLE_LIMIT": _("Archive trop volumineuse : réduisez la page ou le périmètre de l’export."),
+    "BUNDLE_FILE": _("Une pièce jointe référencée est indisponible : contrôlez les fichiers avant de migrer."),
+    "BUNDLE_CURSOR": _("La suite de l’export ne correspond pas à la société ou au périmètre sélectionné."),
+    "SYNC_REVIEW_REASON": _("Renseignez le contrôle de stock et le rapprochement des pièces avant de rejeter ces tentatives."),
+    "SYNC_REVIEW_AUDIT": _("Audit indisponible : la décision de réconciliation a été annulée."),
     "EXPORT_AUDIT": _("Audit indisponible : l’export a été annulé."),
     "RULE_SCHEDULE_SUCCESSOR": _("Annulez d’abord les programmations ultérieures de cette réglementation."),
     "RULE_SCHEDULE_DATE": _("Saisissez une date future, une fin cohérente et un motif de programmation."),

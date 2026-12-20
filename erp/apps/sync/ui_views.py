@@ -11,10 +11,10 @@ from apps.ui.crud import done, fail
 
 @require_priv("ADMIN.replication.read")
 def replication(request):
-    st = services.status(request.company)
+    st = services.status(request.company,request.user)
     return render(request, "sync/replication.html", {"st": st, "s": request.company.settings,
                                                       "can": {k: request.user.has_priv(f"ADMIN.replication.{k}")
-                                                              for k in ("connect", "push", "pull")}})
+                                                              for k in ("connect", "push", "pull", "review")}})
 
 
 @require_POST
@@ -61,4 +61,44 @@ urlpatterns = [
     path("surveillance/replication/tester/", test, name="test"),
     path("surveillance/replication/exporter/", push, name="push"),
     path("surveillance/replication/importer/", pull, name="pull"),
+]
+
+
+def _conflict(request,pk):
+    from django.shortcuts import get_object_or_404
+    from apps.sync.models import SyncConflict
+    from apps.transport.scope import all_branches
+    qs=SyncConflict.objects.filter(company=request.company)
+    if not all_branches(request.user):qs=qs.filter(branch__in=request.user.branches.all())
+    return get_object_or_404(qs,pk=pk)
+
+
+@require_priv('ADMIN.replication.read','ADMIN.replication.review')
+def conflict_json(request,pk):
+    from django.http import JsonResponse
+    obj=_conflict(request,pk)
+    event=emit('ADMIN','replication','export',obj=obj,company=obj.company,user=request.user,force=True,label='Export des tentatives de stock')
+    if event is None:return JsonResponse({'detail':'Audit indisponible : export annulé.'},status=503)
+    response=JsonResponse({'id':str(obj.pk),'company_id':str(obj.company_id),'branch_id':str(obj.branch_id),
+        'entity':obj.entity,'object_id':obj.object_id,'created_at':obj.created_at,'details':obj.details,
+        'resolved_at':obj.resolved_at,'resolution_reason':obj.resolution_reason},json_dumps_params={'ensure_ascii':False})
+    response['Content-Disposition']='attachment; filename="stock-conflict-'+str(obj.pk)+'.json"'
+    return response
+
+
+@require_POST
+@require_priv('ADMIN.replication.read','ADMIN.replication.review')
+def reject_conflict(request,pk):
+    from apps.sync.conflicts import reject_stock_attempts
+    from apps.core.errors import BusinessError
+    obj=_conflict(request,pk);target=reverse('sync-ui:replication')
+    if request.POST.get('confirmed')!='1':return fail(request,'Confirmez le contrôle du stock physique et des pièces associées.',target)
+    try:reject_stock_attempts(obj,request.user,request.POST.get('reason',''))
+    except BusinessError as error:return fail(request,error.message,target)
+    return done(request,target,'Décision enregistrée. Les tentatives rejetées restent conservées pour audit.')
+
+
+urlpatterns += [
+    path('surveillance/replication/conflits/<uuid:pk>/',conflict_json,name='conflict'),
+    path('surveillance/replication/conflits/<uuid:pk>/rejeter/',reject_conflict,name='reject-conflict'),
 ]

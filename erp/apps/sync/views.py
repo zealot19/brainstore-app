@@ -12,6 +12,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
 from apps.sync.apply import apply_change
+from apps.sync.conflicts import STOCK_ENTITIES,StockBatchConflict,batch_conflict,retain_conflicts
 from apps.sync.models import ChangeLog
 from apps.sync.schema import schema_fingerprint
 from apps.sync.security import authenticate_peer, authorize_entry, readable_entry, scoped_snapshot
@@ -37,6 +38,9 @@ def peer_view(fn):
         try:
             with transaction.atomic():
                 return fn(request, *a, **kw)
+        except StockBatchConflict as error:
+            retain_conflicts(error)
+            return JsonResponse({'detail':'Conflit de stock : lot conservé en attente de réconciliation.','failed':error.batch_size},status=409)
         except PermissionDenied:
             return JsonResponse({"detail": "Ce pair ne peut pas accéder à ces données."}, status=403)
         except (ValidationError, ValueError, TypeError):
@@ -86,9 +90,12 @@ def push(request):
         authorize_entry(request.sync_peer, entry, writing=True)
         try:
             with transaction.atomic():
-                if apply_change(entry) == "applied":
+                outcome=apply_change(entry)
+                if outcome=='conflict':raise batch_conflict(entry,changes)
+                if outcome == "applied":
                     _relog(entry)   # fan-out vers les autres agences
                     applied += 1
+        except StockBatchConflict:raise
         except Exception:      # une entrée défaillante ne doit pas bloquer le lot
             failed += 1
             log.exception("sync push apply failed: %s", entry.get("entity"))

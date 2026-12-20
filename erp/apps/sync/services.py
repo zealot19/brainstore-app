@@ -47,8 +47,8 @@ def token(company=None):
 
 def central_site(company=None):
     s = getattr(company, "settings", None) if company is not None else None
-    code = "central"
-    site, _ = Site.objects.get_or_create(code=code, defaults={"name": "Serveur central", "is_central": True})
+    code = "central-"+company.pk.hex if company is not None else "central"
+    site, _ = Site.objects.get_or_create(code=code, defaults={"name": "Serveur central", "is_central": True,"company":company})
     url = master_endpoint(company)
     if url and site.url != url:
         site.url = url
@@ -75,8 +75,17 @@ def pending_count(company=None):
     except SyncUnavailable:return 0
 
 
-def status(company):
+def status(company,user=None):
+    from django.core.exceptions import PermissionDenied
+    if user is not None and (user.company_id!=company.pk or not user.is_active or not user.has_priv('ADMIN.replication.read')):raise PermissionDenied
+    from django.db.models import Q
+    from apps.transport.scope import all_branches
     site = central_site(company)
+    batches=SyncBatch.objects.filter(Q(company=company)|Q(company__isnull=True,user__company=company))
+    conflicts=SyncConflict.objects.filter(company=company)
+    if user is not None and not all_branches(user):
+        branches=user.branches.all()
+        batches=batches.filter(branch__in=branches);conflicts=conflicts.filter(branch__in=branches)
     return {
         "enabled": getattr(settings, "SYNC_ENABLED", False),
         "role": getattr(settings, "NODE_ROLE", "master"),
@@ -85,9 +94,10 @@ def status(company):
         "has_token": bool(token(company)),
         "site": site,
         "pending": pending_count(company),
-        "cursor": SyncCursor.get().pull_cursor,
-        "batches": list(SyncBatch.objects.all()[:20]),
-        "conflicts": SyncConflict.objects.count(),
+        "cursor": SyncCursor.get(company).pull_cursor,
+        "batches": list(batches[:20]),
+        "conflicts": conflicts.filter(resolved_at__isnull=True).count(),
+        "conflict_rows":list(conflicts.order_by("-created_at")[:50]),
         "last_sync": site.last_sync_at,
     }
 
@@ -147,10 +157,9 @@ def _finish(batch, site, ok, err, error=""):
         site.last_error = error
     site.save(update_fields=["last_sync_at", "status", "last_error", "updated_at"])
     if batch.status == SyncBatch.FAILED:
-        from apps.core.models import Company
         from apps.core.services.notifications import notify_admins
-        for c in Company.objects.filter(is_active=True):
-            notify_admins(c, "REPLICATION_ERROR", "Erreur de réplication", error[:500],
+        if batch.company_id:
+            notify_admins(batch.company, "REPLICATION_ERROR", "Erreur de réplication", error[:500],
                           link="/surveillance/replication/")
     return batch
 
@@ -161,7 +170,7 @@ def push(company, user=None):
     site = central_site(company)
     from itertools import islice
     pending = list(islice(outbound_changes(company), BATCH))
-    batch = SyncBatch.objects.create(direction=SyncBatch.SEND, ops_count=len(pending), user=user)
+    batch = SyncBatch.objects.create(company=company,branch_id=getattr(settings,"NODE_AGENCY_ID","") or None,direction=SyncBatch.SEND, ops_count=len(pending), user=user)
     if not pending:
         return _finish(batch, site, 0, 0)
     try:
@@ -179,6 +188,16 @@ def push(company, user=None):
 def apply_batch(changes, batch=None):
     """Applique un lot tiré du master (FK vérifiées au commit) ; un « skipped »
     (ligne locale plus récente) est consigné comme conflit LOCAL_WINS."""
+    from apps.sync.conflicts import STOCK_ENTITIES,batch_conflict,StockBatchConflict,retain_conflicts
+    if any(entry.get('entity') in STOCK_ENTITIES for entry in changes):
+        try:
+            with transaction.atomic():
+                for entry in changes:
+                    if apply_change(entry)=='conflict':raise batch_conflict(entry,changes)
+        except StockBatchConflict as error:
+            retain_conflicts(error);return 0,len(changes)
+        except Exception:return 0,len(changes)
+        return len(changes),0
     ok = err = 0
     for entry in changes:
         try:
@@ -199,8 +218,8 @@ def pull(company, user=None):
     """PULL : tire les changements depuis le curseur et les applique."""
     url, tok = _require_peer(company)
     site = central_site(company)
-    cursor = SyncCursor.get()
-    batch = SyncBatch.objects.create(direction=SyncBatch.RECEIVE, user=user)
+    cursor = SyncCursor.get(company)
+    batch = SyncBatch.objects.create(company=company,branch_id=getattr(settings,"NODE_AGENCY_ID","") or None,direction=SyncBatch.RECEIVE, user=user)
     try:
         resp = request_json(f"{url}/sync/pull/?since={cursor.pull_cursor}&node={node_id()}", tok)
     except Exception as e:
@@ -219,11 +238,16 @@ def bootstrap(company=None):
     url, tok = _require_peer(company)
     resp = request_json(f"{url}/sync/snapshot/", tok, timeout=120)
     changes = resp.get("changes", [])
-    with transaction.atomic():
-        with connection.constraint_checks_disabled():
-            for entry in changes:
-                apply_change(entry)
-    cursor = SyncCursor.get()
+    from apps.sync.conflicts import StockBatchConflict,batch_conflict,retain_conflicts
+    try:
+        with transaction.atomic():
+            with connection.constraint_checks_disabled():
+                for entry in changes:
+                    if apply_change(entry)=='conflict':raise batch_conflict(entry,changes)
+    except StockBatchConflict as error:
+        retain_conflicts(error)
+        raise SyncUnavailable("Instantané bloqué par un conflit de stock ; réconciliez les tentatives avant de reprendre.") from None
+    cursor = SyncCursor.get(company)
     cursor.pull_cursor = resp.get("cursor", 0)
     cursor.save(update_fields=["pull_cursor", "updated_at"])
     return len(changes)

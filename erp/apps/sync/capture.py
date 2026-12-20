@@ -15,7 +15,7 @@ from threading import local
 
 from django.conf import settings
 from django.db.models import ForeignKey, FileField
-from django.db.models.signals import post_save, post_delete, pre_migrate, post_migrate, m2m_changed
+from django.db.models.signals import pre_save, post_save, post_delete, pre_migrate, post_migrate, m2m_changed
 from django.utils import timezone
 
 # Taille max d'un fichier média embarqué dans un changement (logos, avatars…).
@@ -103,14 +103,26 @@ def record_change(instance, op):
     if getattr(settings, 'NODE_ROLE', 'master') == 'agency' and spec and spec.direction == registry.DOWN:
         return None
     version = getattr(instance, "updated_at", None) or timezone.now()
+    payload=snapshot(instance)
+    from apps.sync.conflicts import STOCK_ENTITIES
+    if label in STOCK_ENTITIES and hasattr(instance,'_sync_base_version'):
+        payload['__base_version__']=instance._sync_base_version
     return ChangeLog.objects.create(
         entity=label,
         object_id=instance.pk,
         op=op,
-        payload=snapshot(instance),
+        payload=payload,
         version=version,
         origin_node=_node(),
     )
+
+
+def _before_stock_save(sender,instance,**kwargs):
+    from apps.sync.conflicts import STOCK_ENTITIES
+    if not getattr(settings,'SYNC_ENABLED',False) or _suspended() or sender._meta.label_lower not in STOCK_ENTITIES:return
+    if not any(field.name=='updated_at' for field in sender._meta.concrete_fields):return
+    previous=sender._base_manager.filter(pk=instance.pk).values_list('updated_at',flat=True).first()
+    instance._sync_base_version=previous.isoformat() if previous else None
 
 
 def _on_save(sender, instance, **kwargs):
@@ -185,6 +197,7 @@ def _resume_after_migrate(**kwargs):
 
 
 def connect():
+    pre_save.connect(_before_stock_save,dispatch_uid='sync_stock_predecessor')
     post_save.connect(_on_save, dispatch_uid="sync_capture_save")
     post_delete.connect(_on_delete, dispatch_uid="sync_capture_delete")
     m2m_changed.connect(_on_m2m_changed, dispatch_uid="sync_capture_m2m")

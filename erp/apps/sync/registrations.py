@@ -15,7 +15,7 @@ _DOWN = [
     "documents.DocumentTemplate", "documents.DocumentTemplateVersion",
     "dataio.ImportRoutine", "dataio.ImportRoutineField",
     "messagerie.MailServer", "messagerie.MailAccount",
-    "audit.AuditTrigger",
+    "audit.AuditTrigger", "hr.RuleSchedule",
 ]
 
 _UP = [

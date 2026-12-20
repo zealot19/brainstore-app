@@ -131,6 +131,10 @@ def apply_change(entry) -> str:
         raise ValidationError("Modèle non synchronisable.")
     pk = entry["object_id"]
     op = entry["op"]
+    from apps.sync.conflicts import STOCK_ENTITIES,fingerprint,record_stock_conflict
+    from apps.sync.models import RejectedStockAttempt
+    stock=model._meta.label_lower in STOCK_ENTITIES
+    if stock and RejectedStockAttempt.objects.filter(pk=fingerprint(entry)).exists():return 'ignored'
     manager = getattr(model, "all_objects", None) or model._default_manager
 
     with suspend_capture():
@@ -138,6 +142,8 @@ def apply_change(entry) -> str:
             local = manager.filter(pk=pk).first()
             if local is None:
                 return "ignored"
+            if stock:
+                record_stock_conflict(entry,local);return 'conflict'
             incoming = _incoming_dt(entry)
             local_v = getattr(local, "updated_at", None)
             if incoming and local_v and local_v > incoming:
@@ -173,6 +179,13 @@ def apply_change(entry) -> str:
         if local is not None:
             incoming = _incoming_dt(entry)
             local_v = getattr(local, "updated_at", None)
+            if all(getattr(local,key)==value for key,value in defaults.items()):return 'ignored'
+            if stock:
+                same=all(getattr(local,key)==value for key,value in defaults.items() if key not in {'updated_at','version'})
+                raw_base=payload.get('__base_version__')
+                base=parse_datetime(raw_base) if isinstance(raw_base,str) else None
+                if not same and (model._meta.label_lower=='business.stockmove' or base is None or base!=local_v):
+                    record_stock_conflict(entry,local);return 'conflict'
             if incoming and local_v and local_v > incoming:
                 return "skipped"  # local is newer (out-of-order replay)
             manager.filter(pk=pk).update(**defaults)

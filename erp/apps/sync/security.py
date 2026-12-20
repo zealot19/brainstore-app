@@ -24,7 +24,7 @@ _SHARED = set('''core.companysettings core.currency core.exchangerate iam.module
  trips.scheduleslot ticketing.customer treasury.treasurysettings treasury.denomination treasury.valuetype
  treasury.paymentmethod treasury.refundpolicy hr.hrsettings hr.hrsettingsversion hr.department
  hr.salarycategory hr.workschedule hr.position hr.grade hr.contracttype hr.expensetype hr.scale
- hr.rule hr.ruleversion hr.allowance hr.salarybase hr.deduction hr.leavepermission hr.holiday
+ hr.rule hr.ruleversion hr.ruleschedule hr.allowance hr.salarybase hr.deduction hr.leavepermission hr.holiday
  accounting.fiscalyear accounting.account accounting.journal accounting.entrytemplate accounting.importsource
  business.bizsettings business.bizsettingsversion business.family business.unit business.promotion
  business.article business.pricerange business.packaging business.operationnature'''.split())
@@ -58,7 +58,7 @@ _WRITABLE = set(_BRANCH_PATH) | set('''trips.trip ticketing.ticket courier.bagga
 _WRITABLE -= {label for label,path in _BRANCH_PATH.items() if 'contracts' in path.split('__')}
 _PARENT = {'core.exchangerate':'currency', 'iam.profilemodule':'profile','iam.profilefunction':'profile',
  'iam.profileprivilege':'profile','documents.documenttemplateversion':'template',
- 'dataio.importroutinefield':'routine','transport.routestop':'route','hr.ruleversion':'rule',
+ 'dataio.importroutinefield':'routine','transport.routestop':'route','hr.ruleversion':'rule','hr.ruleschedule':'rule',
  'hr.hrsettingsversion':'settings','business.bizsettingsversion':'settings','business.pricerange':'article'}
 _AUDIT = {'created_by','updated_by','validated_by','closed_by','uploaded_by','checked_by','user'}
 
@@ -186,6 +186,7 @@ def authorize_entry(peer,entry,writing=False):
                 elif hasattr(target,'company_id') and target.company_id!=peer.company_id:raise PermissionDenied
                 elif related._meta.label_lower not in _GLOBAL and not scope_queryset(related,peer).filter(pk=target.pk).exists():raise PermissionDenied
             setattr(obj,name,f.to_python(value) if not f.is_relation else f.target_field.to_python(value))
+        if label=='treasury.operation' and getattr(obj,'source','')=='MOBILE_MONEY':raise PermissionDenied
         if not _candidate_in_scope(obj,peer):raise PermissionDenied
         return True
     except (LookupError,KeyError,ValueError,TypeError,ValidationError,ObjectDoesNotExist,AttributeError) as exc:

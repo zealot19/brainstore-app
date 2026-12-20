@@ -45,7 +45,7 @@ ADMIN = {
                                         ("delete", "Supprimer", False), ("test", "Tester", False)], "Client de messagerie"),
         _f("declencheurs", "Déclencheurs", GEN, "Surveillance"),
         _f("historique", "Historique", [("read", "Consulter", True), ("export", "Exporter", False)], "Surveillance"),
-        _f("replication", "Réplication", [("read", "Consulter", True), ("connect", "Connexion", False),
+        _f("replication", "Réplication", [("read", "Consulter", True), ("connect", "Connexion", False), ("review", "Réconcilier les conflits", False),
                                           ("push", "Exporter", False), ("pull", "Importer", False)], "Surveillance"),
         _f("maintenance", "Maintenance", [("clear_cache", "Vider le cache", False), ("clear_logs", "Vider les logs", False),
                                           ("clear_drafts", "Vider les brouillons", False)], "Tableau de bord"),

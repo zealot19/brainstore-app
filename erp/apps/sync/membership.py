@@ -14,6 +14,8 @@ BLOCKLIST_APPS = {
 
 # Modèles précis exclus, dans des apps par ailleurs synchronisées.
 BLOCKLIST_MODELS = {
+    "treasury.mobilemoneyaccount", "treasury.mobilemoneyintent", # central merchant credentials and payment authority
+    "plateforme.backgroundjob", # worker leases are instance-local
     "audit.auditevent",            # journal d'audit propre à l'instance
     "core.numbersequence",         # compteurs de numérotation par instance
     "core.draft",                  # brouillons de formulaires (poste local)
