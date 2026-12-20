@@ -22,6 +22,7 @@
 | [business.Packaging](Packaging/README.md) | 19 | A stocked/depositable packaging reference distinct from the goods it accompanies. |
 | [business.Partner](Partner/README.md) | 37 | A commerce customer or supplier with credit, tax, payment, bank and delivery terms. |
 | [business.Partner_managers](Partner_managers/README.md) | 3 | Django-generated membership table connecting the two ends of a many-to-many relationship owned by business.Partner. Each row represents one association, not a separate business transaction. |
+| [business.PosCheckout](PosCheckout/README.md) | 9 | Instance-local durable checkout identity linking an unchanged cashier request to its original document/change without replaying sale effects. Excluded from replication and module restore. |
 | [business.PosSession](PosSession/README.md) | 11 | A point-of-sale cash-desk day/shift and its sales/cash/credit totals. |
 | [business.PriceRange](PriceRange/README.md) | 7 | One quantity bracket offering a discount or fixed sales price for an article. |
 | [business.Promotion](Promotion/README.md) | 14 | A dated discount/promotion rule assigned to articles/lines. |

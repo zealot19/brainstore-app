@@ -8,7 +8,7 @@ An accounting exercise with dates, open/closed state and stored closing result/s
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_fiscalyear`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L68).
+- Source: [Declaration](../../../../apps/accounting/models.py#L69).
 - Default ordering: `["-year"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -63,8 +63,8 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/accounting/models.py#L87).
-- [contains()](../../../../apps/accounting/models.py#L90).
+- [__str__()](../../../../apps/accounting/models.py#L88).
+- [contains()](../../../../apps/accounting/models.py#L91).
 
 ## Computed properties (not stored fields)
 

@@ -41,15 +41,15 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 ## Source and located consumers
 
 - [Declaration](../../../../apps/treasury/models.py#L22).
+- ORM reference: [filter()](../../../../apps/business/pos_recovery.py#L19).
 - ORM reference: [filter()](../../../../apps/business/reconciliation.py#L19).
 - ORM reference: [filter()](../../../../apps/business/screens.py#L234).
-- ORM reference: [filter()](../../../../apps/business/views.py#L131).
-- ORM reference: [filter()](../../../../apps/business/views.py#L165).
-- ORM reference: [filter()](../../../../apps/business/views.py#L186).
-- ORM reference: [filter()](../../../../apps/hr/forms.py#L318).
+- ORM reference: [filter()](../../../../apps/business/views.py#L167).
+- ORM reference: [filter()](../../../../apps/business/views.py#L191).
+- ORM reference: [filter()](../../../../apps/hr/forms.py#L324).
 - ORM reference: [filter()](../../../../apps/hr/screens.py#L149).
 - ORM reference: [filter()](../../../../apps/payroll/forms.py#L43).
-- 7 further located references are listed in `usage.json`.
+- 8 further located references are listed in `usage.json`.
 
 Consumer links are a conservative static index of model-qualified calls, not a complete execution trace. An absent link does not establish that a field is unused.
 

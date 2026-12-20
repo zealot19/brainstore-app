@@ -1,5 +1,7 @@
 # Project report
 
+**Cameroon requirements remediation — 20 December 2026:** scoped replica identities, privileged MFA, immutable posted accounting corrections, recovery-readiness controls, provider-confirmed MTN treasury lifecycle, scheduled payroll rules, privacy-scoped exports, stock conflict review, portable inspection bundles and interrupted checkout recovery are implemented on the working branch. See the [current requirements matrix](erp/docs/cameroon-remediation-status-2026-12-20.md) and [operational acceptance runbook](erp/docs/cameroon-acceptance-runbook.md). Production acceptance remains pending real merchant, hardware, network/load, recovery and business-owner trials. The shared LAN demo has not been silently restarted or upgraded.
+
 ## Reference app comparison: configuration and transport
 
 Report saved: 11 December 2026 (Africa/Douala). Reference inspection: 10 December 2026.

@@ -1,5 +1,7 @@
 # Cameroon ERP requirements: implementation assessment
 
+**Historical baseline.** See the [20 December remediation status](cameroon-remediation-status-2026-12-20.md) for current behavior and remaining acceptance gates.
+
 Date: 18 December 2026. Code reviewed: `f22fd00`.
 
 Reference: the workspace document `erp/Cameroon-ERP-Requirements.md`, including NFR-01–20 and acceptance tests T01–T18. This requirements document was present locally as an untracked file during review.

@@ -8,7 +8,7 @@ A historical saved accounting-settings snapshot.
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_accountingsettingsversion`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L58).
+- Source: [Declaration](../../../../apps/accounting/models.py#L59).
 - Default ordering: `["-at"]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 

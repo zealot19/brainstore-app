@@ -8,7 +8,7 @@ Company accounting year, journals, numbering and posting/validation policy.
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_accountingsettings`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L23).
+- Source: [Declaration](../../../../apps/accounting/models.py#L24).
 - Default ordering: `[]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 

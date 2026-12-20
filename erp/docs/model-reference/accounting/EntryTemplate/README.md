@@ -8,7 +8,7 @@ A reusable accounting-entry scheme, its editable/controlled behavior and require
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_entrytemplate`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L171).
+- Source: [Declaration](../../../../apps/accounting/models.py#L172).
 - Default ordering: `["group", "code"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -64,7 +64,7 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/accounting/models.py#L192).
+- [__str__()](../../../../apps/accounting/models.py#L193).
 
 ## Computed properties (not stored fields)
 

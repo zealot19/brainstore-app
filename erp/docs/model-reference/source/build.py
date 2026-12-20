@@ -190,7 +190,7 @@ def main():
     (ROOT/'manifest.json').write_text(json.dumps(dict(models=len(data['models']),fields=len(manifest),entries=manifest),ensure_ascii=False,indent=2)+'\n')
     (ROOT/'relationships.json').write_text(json.dumps(relationships,ensure_ascii=False,indent=2)+'\n')
     readme=['# Application model and field reference','',
-        '**Edition 1.0 · 15 December 2026.** One Markdown file per field, grouped by application and model. The descriptions explain the current code; they are not instructions to edit production rows directly.','',
+        '**Edition 1.1 · 20 December 2026.** One Markdown file per field, grouped by application and model. The descriptions explain the current code; they are not instructions to edit production rows directly.','',
         f'This edition includes **{len(data["models"])} model indexes** and **{len(manifest)} field pages**. Counts include inherited fields on each model, application abstract bases, Django framework models and generated many-to-many intermediate models. They are field occurrences, not a count of unique physical database columns.','',
         '## Find a field','',
         '1. Open the application below, then the model.','2. Choose a field in its field table. Each field page states its role, type, default, choices, validation and relationship details, with source links.','3. Use the model index for cross-field constraints, computed properties and incoming relationships.','4. Read the final intermodule chapter to follow financial, rendering, audit and replication flows.','',

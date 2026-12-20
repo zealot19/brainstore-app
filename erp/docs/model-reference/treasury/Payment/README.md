@@ -8,7 +8,7 @@ A transport collection-register row allocated to its ticket/baggage/parcel, cash
 
 - Type: **concrete model**.
 - Table name metadata: `treasury_payment`.
-- Source: [Declaration](../../../../apps/treasury/models.py#L184).
+- Source: [Declaration](../../../../apps/treasury/models.py#L185).
 - Default ordering: `["-at"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 

@@ -8,7 +8,7 @@ One expected debit/credit/balancing flow in an entry template, with allowed acco
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_entrytemplateline`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L196).
+- Source: [Declaration](../../../../apps/accounting/models.py#L197).
 - Default ordering: `["position"]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -34,7 +34,7 @@ No explicit Meta constraints/unique-together groups are declared here; field-lev
 
 ## Declared model methods
 
-- [prefixes()](../../../../apps/accounting/models.py#L210).
+- [prefixes()](../../../../apps/accounting/models.py#L211).
 
 ## Computed properties (not stored fields)
 
@@ -42,7 +42,7 @@ No explicit Meta constraints/unique-together groups are declared here; field-lev
 
 Calculated/read from the model by the following implementation; it has no independent database column.
 
-[Implementation](../../../../apps/accounting/models.py#L210)
+[Implementation](../../../../apps/accounting/models.py#L211)
 
 ```python
 def prefixes(self):

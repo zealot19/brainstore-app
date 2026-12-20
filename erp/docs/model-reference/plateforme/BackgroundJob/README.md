@@ -10,7 +10,7 @@ A durable at-least-once work item with deduplication, retries and a worker lease
 - Table name metadata: `plateforme_backgroundjob`.
 - Source: [Declaration](../../../../apps/plateforme/models.py#L160).
 - Default ordering: `["-created_at"]`.
-- Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
+- Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
 ## Fields
 

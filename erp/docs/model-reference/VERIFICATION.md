@@ -1,6 +1,6 @@
 # Verification and scope
 
-Edition 1.0 · 15 December 2026. This is a schema/implementation reference, not an export of company records or a new simulation of app transactions.
+Edition 1.1 · 20 December 2026. This is a schema/implementation reference, not an export of company records or a new simulation of app transactions.
 
 ## Coverage definition
 
@@ -20,7 +20,7 @@ Application models from secondary definition files, including `fleet/catalog_mod
 
 The review distinguished commercial advance payment from loan prior repayment, payroll approval from settlement, actual FK links from plain UUID/text source references, shared treasury from ledger imports, integer business revisions from timestamp replication versions, document HTML from payroll formula source, and separate fleet/HR/commerce partner records.
 
-The final chapter was traced against the actual ticket, courier, payroll, commercial, treasury, accounting-import, document, audit, SMS and synchronization services. It also records current implementation boundaries: replication membership is broader than the direction registry, the apply engine compares timestamps, the peer interface is deployment-level, large media paths do not prove file transfer, and producer transactions do not universally create validated ledger entries immediately.
+The final chapter was traced against the actual ticket, courier, payroll, commercial, treasury, accounting-import, document, audit, SMS and synchronization services. It also records current implementation boundaries: replication membership is broader than the direction registry, ordinary rows use timestamp comparison while stock uses predecessor/conflict checks, the peer interface has explicit company/branch/model/direction grants, stock conflicts are quarantined, large media paths do not prove file transfer, and producer transactions do not universally create validated ledger entries immediately.
 
 ## Limits
 

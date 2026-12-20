@@ -11,3 +11,7 @@
 - No real merchant requests, branch WAN outage, hardware power cut, load acceptance or physical printing were performed here.
 
 Run logs are temporary under `/private/tmp/cameroon-task7-*`; final acceptance report records current totals after all regressions and independent review.
+
+Follow-up: the automation also timed out while setting the inspection upload file despite resolving the file input. Treat browser file-transfer automation as unverified; seven portability service/HTTP cases passed. This limitation is recorded separately from successful browser cart/checkout/stock-review actions. New-page EN labels and42 translation regressions were checked after adding translations; full language parity is still a separate acceptance gate.
+
+The updated QA copy is also running on LAN port8785 (HTTP200 login checked from the host), without restarting the older shared8784 demo. The temporary agent-owned admin authenticator was reset through the audited console command so the owner can enroll their own factor. No shared-demo financial records were migrated or changed.

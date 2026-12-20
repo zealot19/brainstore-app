@@ -27,6 +27,7 @@ The configured recurrence for module data backups; the stored format/choices bel
 | Stored value | Display meaning |
 |---|---|
 | NEVER | Jamais |
+| 15MIN | Toutes les 15 minutes |
 | DAILY | Chaque jour |
 | 1W | Après 1 semaine |
 | 2W | Après 2 semaines |

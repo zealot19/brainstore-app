@@ -6,6 +6,7 @@
 |---|---:|---|
 | [iam.FunctionCatalog](FunctionCatalog/README.md) | 9 | A function within a module, used to group screens/actions in permission assignment. |
 | [iam.LoginAttempt](LoginAttempt/README.md) | 6 | An authentication attempt and outcome, used for security tracing. |
+| [iam.MfaDevice](MfaDevice/README.md) | 7 | Privileged user authenticator enrollment and replay/recovery/session-assurance state; not a portable login credential. |
 | [iam.ModuleCatalog](ModuleCatalog/README.md) | 6 | Catalogue of the module codes understood by the application’s access-control system. |
 | [iam.PasswordHistory](PasswordHistory/README.md) | 5 | A historical password hash used to prevent reuse; it is not a recoverable password. |
 | [iam.PasswordResetToken](PasswordResetToken/README.md) | 7 | A hashed, expiring, single-use token record for account activation or password reset. |

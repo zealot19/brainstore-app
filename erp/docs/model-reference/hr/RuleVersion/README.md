@@ -44,7 +44,7 @@ No @property values were found on this model or its inherited application bases.
 
 These links are declared fields on other models. Django reverse accessors are navigation aids, not extra stored fields.
 
-No incoming declared relationship is present in this inventory.
+- [hr.RuleSchedule.version](../RuleSchedule/version.md)
 
 ---
 

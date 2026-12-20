@@ -38,6 +38,9 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 ## Source and located consumers
 
 - [Declaration](../../../../apps/core/models.py#L248).
+- ORM reference: [get_or_create()](../../../../apps/business/pos_recovery.py#L26).
+- ORM reference: [filter()](../../../../apps/business/pos_recovery.py#L51).
+- ORM reference: [filter()](../../../../apps/business/subscriptions.py#L220).
 - ORM reference: [filter()](../../../../apps/plateforme/services/maintenance.py#L41).
 - ORM reference: [filter()](../../../../apps/plateforme/services/maintenance.py#L51).
 

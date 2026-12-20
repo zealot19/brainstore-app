@@ -52,11 +52,31 @@ The shared validated treasury movement journal for expenses, receipts and transf
 
 These are the declared model constraints. Form/service checks may add more; a field marked blank=False is not by itself a database non-empty-string constraint.
 
-No explicit Meta constraints/unique-together groups are declared here; field-level primary-key/unique rules still apply.
+### uniq_momo_operation_reference
+
+```json
+{
+  "type": "UniqueConstraint",
+  "name": "uniq_momo_operation_reference",
+  "fields": [
+    "company",
+    "source_ref"
+  ],
+  "definition": {
+    "name": "uniq_momo_operation_reference",
+    "fields": [
+      "company",
+      "source_ref"
+    ],
+    "condition": "(AND: ('source', 'MOBILE_MONEY'))"
+  }
+}
+```
+
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/treasury/models.py#L180).
+- [__str__()](../../../../apps/treasury/models.py#L181).
 
 ## Computed properties (not stored fields)
 
@@ -73,6 +93,7 @@ These links are declared fields on other models. Django reverse accessors are na
 - [business.Settlement.treasury_operations](../../business/Settlement/treasury_operations.md)
 - [business.Settlement_treasury_operations.operation](../../business/Settlement_treasury_operations/operation.md)
 - [payroll.Payment.treasury_operation](../../payroll/Payment/treasury_operation.md)
+- [treasury.MobileMoneyIntent.operation](../MobileMoneyIntent/operation.md)
 - [treasury.Operation.reversal_of](reversal_of.md)
 
 ---

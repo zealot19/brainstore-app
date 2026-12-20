@@ -33,6 +33,7 @@
 | [hr.PersonExperience](PersonExperience/README.md) | 7 | One past-employment entry in an employee dossier. |
 | [hr.Position](Position/README.md) | 15 | A job position with organizational, schedule and salary-category defaults. |
 | [hr.Rule](Rule/README.md) | 16 | A versioned restricted-language payroll calculation formula and its parameters. |
+| [hr.RuleSchedule](RuleSchedule/README.md) | 14 | Effective-date overlay selecting an immutable scripted payroll rule version for the actual payroll period start, with reasoned future cancellation. |
 | [hr.RuleVersion](RuleVersion/README.md) | 8 | A historical formula revision preserved for calculation traceability. |
 | [hr.SalaryBase](SalaryBase/README.md) | 14 | A named, optionally capped sum of selected earnings used as a deduction/calculation base. |
 | [hr.SalaryBase_allowances](SalaryBase_allowances/README.md) | 3 | Django-generated membership table connecting the two ends of a many-to-many relationship owned by hr.SalaryBase. Each row represents one association, not a separate business transaction. |

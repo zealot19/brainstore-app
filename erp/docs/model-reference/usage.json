@@ -2,7 +2,7 @@
   "accounting.Account.branch": [
     {
       "path": "apps/accounting/services.py",
-      "line": 258,
+      "line": 273,
       "operation": "create"
     }
   ],
@@ -51,7 +51,7 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 504,
+      "line": 510,
       "operation": "filter"
     },
     {
@@ -66,99 +66,99 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 207,
+      "line": 221,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 231,
+      "line": 245,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 235,
+      "line": 249,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 256,
+      "line": 271,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 258,
+      "line": 273,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 266,
+      "line": 281,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 284,
+      "line": 299,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 300,
+      "line": 315,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 333,
+      "line": 348,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 384,
+      "line": 399,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 447,
+      "line": 462,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 745,
+      "line": 819,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 754,
+      "line": 829,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 56,
+      "line": 58,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 135,
+      "line": 140,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 193,
+      "line": 217,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 230,
+      "line": 254,
       "operation": "filter"
     }
   ],
   "accounting.Account.is_leaf": [
     {
       "path": "apps/accounting/services.py",
-      "line": 300,
+      "line": 315,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 230,
+      "line": 254,
       "operation": "filter"
     }
   ],
@@ -170,7 +170,7 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 258,
+      "line": 273,
       "operation": "create"
     }
   ],
@@ -197,7 +197,7 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 504,
+      "line": 510,
       "operation": "filter"
     },
     {
@@ -207,151 +207,183 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 231,
+      "line": 245,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 235,
+      "line": 249,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 256,
+      "line": 271,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 258,
+      "line": 273,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 300,
+      "line": 315,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 384,
+      "line": 399,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 447,
+      "line": 462,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 745,
+      "line": 819,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 754,
+      "line": 829,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 56,
+      "line": 58,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 193,
+      "line": 217,
       "operation": "filter"
     }
   ],
   "accounting.Account.status": [
     {
       "path": "apps/accounting/services.py",
-      "line": 266,
+      "line": 281,
       "operation": "filter"
     }
   ],
   "accounting.AccountingSettings.company": [
     {
       "path": "apps/accounting/services.py",
-      "line": 30,
+      "line": 41,
       "operation": "get_or_create"
     }
   ],
   "accounting.AccountingSettingsVersion.data": [
     {
       "path": "apps/accounting/services.py",
-      "line": 46,
+      "line": 58,
       "operation": "create"
     }
   ],
   "accounting.AccountingSettingsVersion.settings": [
     {
       "path": "apps/accounting/services.py",
-      "line": 46,
+      "line": 58,
       "operation": "create"
     }
   ],
   "accounting.AccountingSettingsVersion.user": [
     {
       "path": "apps/accounting/services.py",
-      "line": 46,
+      "line": 58,
       "operation": "create"
+    }
+  ],
+  "accounting.Entry.batch": [
+    {
+      "path": "apps/accounting/services.py",
+      "line": 763,
+      "operation": "filter"
     }
   ],
   "accounting.Entry.branch": [
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
+      "line": 669,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 752,
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
       "operation": "create"
     }
   ],
   "accounting.Entry.company": [
     {
       "path": "apps/accounting/screens.py",
-      "line": 438,
+      "line": 443,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 577,
+      "line": 584,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 77,
+      "line": 89,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 474,
+      "line": 489,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 548,
+      "line": 491,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 555,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
-      "operation": "create"
-    },
-    {
-      "path": "apps/accounting/services.py",
-      "line": 718,
+      "line": 619,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 752,
+      "line": 661,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 669,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 792,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
       "operation": "create"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 62,
+      "line": 64,
       "operation": "filter"
     },
     {
@@ -360,22 +392,83 @@
       "operation": "filter"
     }
   ],
-  "accounting.Entry.date": [
+  "accounting.Entry.correction_of": [
+    {
+      "path": "apps/accounting/screens.py",
+      "line": 631,
+      "operation": "filter"
+    },
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
+      "line": 661,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 669,
+      "operation": "create"
+    }
+  ],
+  "accounting.Entry.correction_reason": [
+    {
+      "path": "apps/accounting/services.py",
+      "line": 669,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 752,
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
+      "operation": "create"
+    }
+  ],
+  "accounting.Entry.created_by": [
+    {
+      "path": "apps/accounting/services.py",
+      "line": 669,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
+      "operation": "create"
+    }
+  ],
+  "accounting.Entry.date": [
+    {
+      "path": "apps/accounting/services.py",
+      "line": 669,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
       "operation": "create"
     }
   ],
   "accounting.Entry.detail": [
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
+      "line": 669,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 697,
       "operation": "create"
     }
   ],
@@ -387,52 +480,57 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 135,
+      "line": 147,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 176,
+      "line": 188,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 190,
+      "line": 204,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
+      "line": 669,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 718,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/accounting/services.py",
-      "line": 752,
+      "line": 697,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 839,
+      "line": 792,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 841,
+      "line": 826,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 917,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 843,
+      "line": 921,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 923,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 62,
+      "line": 64,
       "operation": "filter"
     }
   ],
@@ -444,102 +542,169 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 135,
+      "line": 147,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
+      "line": 669,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 752,
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
       "operation": "create"
     }
   ],
   "accounting.Entry.label": [
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
+      "line": 669,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 752,
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
       "operation": "create"
     }
   ],
   "accounting.Entry.number": [
     {
       "path": "apps/accounting/services.py",
-      "line": 77,
+      "line": 89,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 548,
+      "line": 555,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
+      "line": 669,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 752,
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
       "operation": "create"
     }
   ],
   "accounting.Entry.reversal_of": [
     {
       "path": "apps/accounting/screens.py",
-      "line": 622,
+      "line": 629,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 623,
+      "line": 630,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 635,
+      "line": 619,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 641,
+      "line": 665,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 691,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 697,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 750,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 826,
+      "operation": "create"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 921,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 923,
+      "operation": "filter"
+    }
+  ],
+  "accounting.Entry.source_ref": [
+    {
+      "path": "apps/accounting/services.py",
+      "line": 669,
       "operation": "create"
     }
   ],
   "accounting.Entry.status": [
     {
       "path": "apps/accounting/services.py",
-      "line": 718,
+      "line": 763,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 839,
+      "line": 792,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 917,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/backups.py",
+      "line": 223,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/backups.py",
+      "line": 224,
       "operation": "filter"
     }
   ],
   "accounting.Entry.system_kind": [
     {
       "path": "apps/accounting/services.py",
-      "line": 752,
+      "line": 826,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 841,
+      "line": 921,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 843,
+      "line": 923,
       "operation": "filter"
     }
   ],
@@ -551,7 +716,7 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 548,
+      "line": 555,
       "operation": "__init__"
     }
   ],
@@ -563,51 +728,66 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 553,
+      "line": 560,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 644,
+      "line": 672,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 755,
+      "line": 700,
+      "operation": "__init__"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 830,
       "operation": "__init__"
     }
   ],
   "accounting.EntryLine.credit": [
     {
       "path": "apps/accounting/services.py",
-      "line": 553,
+      "line": 560,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 644,
+      "line": 672,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 755,
+      "line": 700,
+      "operation": "__init__"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 830,
       "operation": "__init__"
     }
   ],
   "accounting.EntryLine.debit": [
     {
       "path": "apps/accounting/services.py",
-      "line": 553,
+      "line": 560,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 644,
+      "line": 672,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 755,
+      "line": 700,
+      "operation": "__init__"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 830,
       "operation": "__init__"
     }
   ],
@@ -629,61 +809,76 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 311,
+      "line": 326,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 553,
+      "line": 560,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 644,
+      "line": 672,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 755,
+      "line": 700,
+      "operation": "__init__"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 830,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 68,
+      "line": 71,
       "operation": "filter"
     }
   ],
   "accounting.EntryLine.label": [
     {
       "path": "apps/accounting/services.py",
-      "line": 553,
+      "line": 560,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 644,
+      "line": 672,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 755,
+      "line": 700,
+      "operation": "__init__"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 830,
       "operation": "__init__"
     }
   ],
   "accounting.EntryLine.position": [
     {
       "path": "apps/accounting/services.py",
-      "line": 553,
+      "line": 560,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 644,
+      "line": 672,
       "operation": "__init__"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 755,
+      "line": 700,
+      "operation": "__init__"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 830,
       "operation": "__init__"
     }
   ],
@@ -702,17 +897,17 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 492,
+      "line": 498,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 530,
+      "line": 537,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 578,
+      "line": 585,
       "operation": "filter"
     },
     {
@@ -766,12 +961,12 @@
   "accounting.EntryTemplate.status": [
     {
       "path": "apps/accounting/screens.py",
-      "line": 492,
+      "line": 498,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 578,
+      "line": 585,
       "operation": "filter"
     }
   ],
@@ -835,12 +1030,12 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 444,
+      "line": 449,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 455,
+      "line": 460,
       "operation": "filter"
     },
     {
@@ -860,27 +1055,17 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 149,
+      "line": 161,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 150,
+      "line": 162,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 154,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/accounting/services.py",
-      "line": 159,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/accounting/services.py",
-      "line": 167,
+      "line": 166,
       "operation": "filter"
     },
     {
@@ -890,32 +1075,52 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 708,
+      "line": 179,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 738,
+      "line": 183,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 802,
+      "line": 782,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 812,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/services.py",
+      "line": 877,
       "operation": "create"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 828,
+      "line": 903,
       "operation": "get"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 235,
+      "line": 260,
       "operation": "filter"
     },
     {
       "path": "apps/business/documents.py",
       "line": 287,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 165,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 169,
       "operation": "filter"
     }
   ],
@@ -927,23 +1132,33 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 154,
+      "line": 166,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 171,
+      "line": 183,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 708,
+      "line": 782,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 802,
+      "line": 877,
       "operation": "create"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 165,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 169,
+      "operation": "filter"
     }
   ],
   "accounting.FiscalYear.start_date": [
@@ -954,23 +1169,33 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 154,
+      "line": 166,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 171,
+      "line": 183,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 738,
+      "line": 812,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 802,
+      "line": 877,
       "operation": "create"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 165,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 169,
+      "operation": "filter"
     }
   ],
   "accounting.FiscalYear.status": [
@@ -986,26 +1211,31 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 149,
+      "line": 161,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 708,
+      "line": 782,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 165,
       "operation": "filter"
     }
   ],
   "accounting.FiscalYear.tax_regime": [
     {
       "path": "apps/accounting/services.py",
-      "line": 802,
+      "line": 877,
       "operation": "create"
     }
   ],
   "accounting.FiscalYear.year": [
     {
       "path": "apps/accounting/screens.py",
-      "line": 444,
+      "line": 449,
       "operation": "filter"
     },
     {
@@ -1015,12 +1245,12 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 167,
+      "line": 179,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 802,
+      "line": 877,
       "operation": "create"
     }
   ],
@@ -1044,17 +1274,17 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 683,
+      "line": 699,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 110,
+      "line": 122,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 104,
+      "line": 108,
       "operation": "filter"
     }
   ],
@@ -1111,7 +1341,7 @@
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 110,
+      "line": 122,
       "operation": "filter"
     }
   ],
@@ -1196,7 +1426,7 @@
   "accounting.Journal.code": [
     {
       "path": "apps/accounting/screens.py",
-      "line": 521,
+      "line": 528,
       "operation": "filter"
     },
     {
@@ -1206,7 +1436,7 @@
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 191,
+      "line": 215,
       "operation": "filter"
     }
   ],
@@ -1238,17 +1468,12 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 460,
+      "line": 465,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 490,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/accounting/screens.py",
-      "line": 521,
+      "line": 496,
       "operation": "filter"
     },
     {
@@ -1258,12 +1483,17 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 719,
+      "line": 535,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
       "line": 735,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/screens.py",
+      "line": 751,
       "operation": "filter"
     },
     {
@@ -1273,12 +1503,12 @@
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 191,
+      "line": 215,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 234,
+      "line": 259,
       "operation": "filter"
     },
     {
@@ -1305,12 +1535,12 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 490,
+      "line": 496,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 719,
+      "line": 735,
       "operation": "filter"
     },
     {
@@ -1350,31 +1580,31 @@
   "accounting.Journal.status": [
     {
       "path": "apps/accounting/screens.py",
-      "line": 719,
+      "line": 735,
       "operation": "filter"
     }
   ],
   "accounting.JournalSequence.journal": [
     {
       "path": "apps/accounting/services.py",
-      "line": 130,
+      "line": 142,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 136,
+      "line": 148,
       "operation": "get_or_create"
     }
   ],
   "accounting.JournalSequence.year": [
     {
       "path": "apps/accounting/services.py",
-      "line": 130,
+      "line": 142,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 136,
+      "line": 148,
       "operation": "get_or_create"
     }
   ],
@@ -1406,6 +1636,11 @@
     {
       "path": "apps/audit/views.py",
       "line": 18,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 125,
       "operation": "filter"
     },
     {
@@ -1457,6 +1692,11 @@
       "path": "apps/audit/services.py",
       "line": 80,
       "operation": "__init__"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 125,
+      "operation": "filter"
     }
   ],
   "audit.AuditEvent.object_id": [
@@ -1713,7 +1953,7 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 212,
+      "line": 217,
       "operation": "filter"
     }
   ],
@@ -1760,12 +2000,12 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 212,
+      "line": 217,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 259,
+      "line": 264,
       "operation": "filter"
     }
   ],
@@ -1994,12 +2234,12 @@
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 100,
+      "line": 103,
       "operation": "create"
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 122,
+      "line": 125,
       "operation": "create"
     }
   ],
@@ -2018,24 +2258,24 @@
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 100,
+      "line": 103,
       "operation": "create"
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 122,
+      "line": 125,
       "operation": "create"
     }
   ],
   "business.ContractEvent.reason": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 100,
+      "line": 103,
       "operation": "create"
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 122,
+      "line": 125,
       "operation": "create"
     }
   ],
@@ -2047,19 +2287,19 @@
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 100,
+      "line": 103,
       "operation": "create"
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 122,
+      "line": 125,
       "operation": "create"
     }
   ],
   "business.Document.abatement_rate": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
@@ -2073,7 +2313,7 @@
   "business.Document.cash_discount_rate": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
@@ -2170,12 +2410,12 @@
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 68,
+      "line": 71,
       "operation": "filter"
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 112,
+      "line": 115,
       "operation": "filter"
     },
     {
@@ -2185,7 +2425,7 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 198,
+      "line": 203,
       "operation": "filter"
     },
     {
@@ -2197,7 +2437,7 @@
   "business.Document.contract": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 74,
+      "line": 77,
       "operation": "filter"
     }
   ],
@@ -2296,28 +2536,28 @@
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 112,
+      "line": 115,
       "operation": "filter"
     }
   ],
   "business.Document.discount": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
   "business.Document.discount_type": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
   "business.Document.excise_rate": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
@@ -2359,12 +2599,12 @@
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 68,
+      "line": 71,
       "operation": "filter"
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 74,
+      "line": 77,
       "operation": "filter"
     }
   ],
@@ -2456,12 +2696,12 @@
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 68,
+      "line": 71,
       "operation": "filter"
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 112,
+      "line": 115,
       "operation": "filter"
     }
   ],
@@ -2473,7 +2713,7 @@
     },
     {
       "path": "apps/business/subscriptions.py",
-      "line": 112,
+      "line": 115,
       "operation": "filter"
     }
   ],
@@ -2524,14 +2764,14 @@
   "business.Document.precompte_rate": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
   "business.Document.rebate_rate": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
@@ -2552,14 +2792,14 @@
   "business.Document.transport_fee": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
   "business.Document.vat_rate": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 163,
+      "line": 192,
       "operation": "__init__"
     }
   ],
@@ -2695,7 +2935,7 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 410,
+      "line": 415,
       "operation": "filter"
     }
   ],
@@ -2936,7 +3176,7 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 214,
+      "line": 219,
       "operation": "filter"
     }
   ],
@@ -2958,7 +3198,7 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 214,
+      "line": 219,
       "operation": "filter"
     }
   ],
@@ -3056,22 +3296,22 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 155,
+      "line": 156,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 166,
+      "line": 168,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 377,
+      "line": 382,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 406,
+      "line": 411,
       "operation": "filter"
     }
   ],
@@ -3185,17 +3425,17 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 155,
+      "line": 156,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 166,
+      "line": 168,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 406,
+      "line": 411,
       "operation": "filter"
     }
   ],
@@ -3222,19 +3462,94 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 155,
+      "line": 156,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 406,
+      "line": 411,
       "operation": "filter"
+    }
+  ],
+  "business.PosCheckout.company": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 39,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 52,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 164,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 168,
+      "operation": "create"
+    }
+  ],
+  "business.PosCheckout.request_hash": [
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 168,
+      "operation": "create"
+    }
+  ],
+  "business.PosCheckout.request_key": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 39,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 52,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 164,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 168,
+      "operation": "create"
+    }
+  ],
+  "business.PosCheckout.treasury": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 39,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 168,
+      "operation": "create"
+    }
+  ],
+  "business.PosCheckout.user": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 39,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 168,
+      "operation": "create"
     }
   ],
   "business.PosSession.company": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 132,
+      "line": 135,
       "operation": "get_or_create"
     },
     {
@@ -3246,7 +3561,7 @@
   "business.PosSession.date": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 132,
+      "line": 135,
       "operation": "get_or_create"
     },
     {
@@ -3258,14 +3573,14 @@
   "business.PosSession.opened_by": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 132,
+      "line": 135,
       "operation": "get_or_create"
     }
   ],
   "business.PosSession.treasury": [
     {
       "path": "apps/business/subscriptions.py",
-      "line": 132,
+      "line": 135,
       "operation": "get_or_create"
     },
     {
@@ -3694,12 +4009,12 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 272,
+      "line": 277,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 320,
+      "line": 325,
       "operation": "filter"
     }
   ],
@@ -3757,7 +4072,7 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 320,
+      "line": 325,
       "operation": "filter"
     }
   ],
@@ -4082,12 +4397,12 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 226,
+      "line": 231,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 332,
+      "line": 337,
       "operation": "filter"
     }
   ],
@@ -4138,42 +4453,42 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 226,
+      "line": 231,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 248,
+      "line": 253,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 276,
+      "line": 281,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 301,
+      "line": 306,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 319,
+      "line": 324,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 332,
+      "line": 337,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 381,
+      "line": 386,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 412,
+      "line": 417,
       "operation": "filter"
     }
   ],
@@ -4185,6 +4500,11 @@
     }
   ],
   "core.Attachment.company": [
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 120,
+      "operation": "filter"
+    },
     {
       "path": "apps/ui/views.py",
       "line": 110,
@@ -4208,12 +4528,12 @@
   "core.Attachment.object_id": [
     {
       "path": "apps/accounting/screens.py",
-      "line": 436,
+      "line": 440,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 590,
+      "line": 598,
       "operation": "filter"
     },
     {
@@ -4238,7 +4558,7 @@
     },
     {
       "path": "apps/ui/crud.py",
-      "line": 499,
+      "line": 505,
       "operation": "filter"
     },
     {
@@ -4250,12 +4570,12 @@
   "core.Attachment.object_type": [
     {
       "path": "apps/accounting/screens.py",
-      "line": 436,
+      "line": 440,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 590,
+      "line": 598,
       "operation": "filter"
     },
     {
@@ -4280,7 +4600,7 @@
     },
     {
       "path": "apps/ui/crud.py",
-      "line": 499,
+      "line": 505,
       "operation": "filter"
     },
     {
@@ -4333,7 +4653,7 @@
     },
     {
       "path": "apps/iam/services/auth.py",
-      "line": 115,
+      "line": 125,
       "operation": "filter"
     },
     {
@@ -4350,47 +4670,47 @@
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 462,
+      "line": 467,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 511,
+      "line": 517,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 529,
+      "line": 518,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 724,
+      "line": 536,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/screens.py",
-      "line": 734,
+      "line": 740,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/accounting/screens.py",
+      "line": 750,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 767,
+      "line": 842,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 768,
+      "line": 843,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/views.py",
-      "line": 180,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/accounting/views.py",
-      "line": 233,
+      "line": 179,
       "operation": "filter"
     },
     {
@@ -4459,6 +4779,11 @@
       "operation": "filter"
     },
     {
+      "path": "apps/dataio/portability_views.py",
+      "line": 20,
+      "operation": "filter"
+    },
+    {
       "path": "apps/documents/forms.py",
       "line": 38,
       "operation": "filter"
@@ -4495,7 +4820,7 @@
     },
     {
       "path": "apps/iam/services/auth.py",
-      "line": 115,
+      "line": 125,
       "operation": "filter"
     },
     {
@@ -4522,6 +4847,16 @@
       "path": "apps/plateforme/services/institutions.py",
       "line": 48,
       "operation": "create"
+    },
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 33,
+      "operation": "select_related"
+    },
+    {
+      "path": "apps/sync/services.py",
+      "line": 64,
+      "operation": "filter"
     },
     {
       "path": "apps/treasury/screens.py",
@@ -4551,7 +4886,7 @@
   "core.Branch.status": [
     {
       "path": "apps/accounting/services.py",
-      "line": 767,
+      "line": 842,
       "operation": "filter"
     },
     {
@@ -4566,7 +4901,7 @@
     },
     {
       "path": "apps/iam/views.py",
-      "line": 42,
+      "line": 46,
       "operation": "filter"
     }
   ],
@@ -4582,9 +4917,29 @@
       "operation": "filter"
     },
     {
+      "path": "apps/plateforme/management/commands/reconcile_mobile_money.py",
+      "line": 16,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/management/commands/recovery_inventory.py",
+      "line": 14,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/management/commands/recovery_status.py",
+      "line": 12,
+      "operation": "filter"
+    },
+    {
       "path": "apps/plateforme/services/institutions.py",
       "line": 30,
       "operation": "create"
+    },
+    {
+      "path": "apps/sync/management/commands/bootstrap_from_master.py",
+      "line": 9,
+      "operation": "filter"
     }
   ],
   "core.Company.is_active": [
@@ -4601,11 +4956,6 @@
     {
       "path": "apps/sync/management/commands/sync_once.py",
       "line": 11,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/sync/services.py",
-      "line": 137,
       "operation": "filter"
     }
   ],
@@ -4799,6 +5149,21 @@
   ],
   "core.Draft.company": [
     {
+      "path": "apps/business/pos_recovery.py",
+      "line": 26,
+      "operation": "get_or_create"
+    },
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 51,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 220,
+      "operation": "filter"
+    },
+    {
       "path": "apps/plateforme/services/maintenance.py",
       "line": 41,
       "operation": "filter"
@@ -4809,10 +5174,68 @@
       "operation": "filter"
     }
   ],
+  "core.Draft.data": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 26,
+      "operation": "get_or_create"
+    }
+  ],
+  "core.Draft.object_id": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 26,
+      "operation": "get_or_create"
+    },
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 51,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 220,
+      "operation": "filter"
+    }
+  ],
+  "core.Draft.screen": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 26,
+      "operation": "get_or_create"
+    },
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 51,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 220,
+      "operation": "filter"
+    }
+  ],
   "core.Draft.updated_at": [
     {
       "path": "apps/plateforme/services/maintenance.py",
       "line": 41,
+      "operation": "filter"
+    }
+  ],
+  "core.Draft.user": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 26,
+      "operation": "get_or_create"
+    },
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 51,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/business/subscriptions.py",
+      "line": 220,
       "operation": "filter"
     }
   ],
@@ -4936,12 +5359,12 @@
   "core.NumberSequence.company": [
     {
       "path": "apps/accounting/services.py",
-      "line": 85,
+      "line": 97,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 94,
+      "line": 106,
       "operation": "get_or_create"
     },
     {
@@ -4968,12 +5391,12 @@
   "core.NumberSequence.key": [
     {
       "path": "apps/accounting/services.py",
-      "line": 85,
+      "line": 97,
       "operation": "filter"
     },
     {
       "path": "apps/accounting/services.py",
-      "line": 94,
+      "line": 106,
       "operation": "get_or_create"
     },
     {
@@ -5000,7 +5423,7 @@
   "core.NumberSequence.padding": [
     {
       "path": "apps/accounting/services.py",
-      "line": 94,
+      "line": 106,
       "operation": "get_or_create"
     },
     {
@@ -5012,7 +5435,7 @@
   "core.NumberSequence.prefix": [
     {
       "path": "apps/accounting/services.py",
-      "line": 94,
+      "line": 106,
       "operation": "get_or_create"
     },
     {
@@ -5387,21 +5810,21 @@
   "dataio.ExportJob.routine": [
     {
       "path": "apps/dataio/services.py",
-      "line": 322,
+      "line": 336,
       "operation": "create"
     }
   ],
   "dataio.ExportJob.rows": [
     {
       "path": "apps/dataio/services.py",
-      "line": 322,
+      "line": 336,
       "operation": "create"
     }
   ],
   "dataio.ExportJob.user": [
     {
       "path": "apps/dataio/services.py",
-      "line": 322,
+      "line": 336,
       "operation": "create"
     }
   ],
@@ -5441,6 +5864,11 @@
       "path": "apps/dataio/services.py",
       "line": 200,
       "operation": "update_or_create"
+    },
+    {
+      "path": "apps/dataio/services.py",
+      "line": 312,
+      "operation": "filter"
     }
   ],
   "dataio.ImportRoutine.defaults": [
@@ -5491,7 +5919,7 @@
     },
     {
       "path": "apps/dataio/services.py",
-      "line": 344,
+      "line": 359,
       "operation": "create"
     }
   ],
@@ -5503,7 +5931,7 @@
     },
     {
       "path": "apps/dataio/services.py",
-      "line": 344,
+      "line": 359,
       "operation": "create"
     }
   ],
@@ -5520,7 +5948,7 @@
     },
     {
       "path": "apps/dataio/services.py",
-      "line": 344,
+      "line": 359,
       "operation": "create"
     }
   ],
@@ -5537,7 +5965,7 @@
     },
     {
       "path": "apps/dataio/services.py",
-      "line": 344,
+      "line": 359,
       "operation": "create"
     }
   ],
@@ -5549,7 +5977,84 @@
     },
     {
       "path": "apps/dataio/services.py",
-      "line": 344,
+      "line": 359,
+      "operation": "create"
+    }
+  ],
+  "dataio.PortabilityArchive.artifact_path": [
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 245,
+      "operation": "create"
+    }
+  ],
+  "dataio.PortabilityArchive.checksum": [
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 234,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 245,
+      "operation": "create"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 247,
+      "operation": "get"
+    }
+  ],
+  "dataio.PortabilityArchive.company": [
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 234,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 239,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 245,
+      "operation": "create"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 247,
+      "operation": "get"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 256,
+      "operation": "get"
+    },
+    {
+      "path": "apps/dataio/portability_views.py",
+      "line": 54,
+      "operation": "filter"
+    }
+  ],
+  "dataio.PortabilityArchive.created_by": [
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 245,
+      "operation": "create"
+    }
+  ],
+  "dataio.PortabilityArchive.manifest": [
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 245,
+      "operation": "create"
+    }
+  ],
+  "dataio.PortabilityArchive.size_bytes": [
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 245,
       "operation": "create"
     }
   ],
@@ -6117,7 +6622,7 @@
     },
     {
       "path": "apps/hr/forms.py",
-      "line": 352,
+      "line": 358,
       "operation": "filter"
     },
     {
@@ -6129,7 +6634,7 @@
   "hr.Allowance.attribution": [
     {
       "path": "apps/hr/forms.py",
-      "line": 352,
+      "line": 358,
       "operation": "filter"
     },
     {
@@ -6163,7 +6668,7 @@
     },
     {
       "path": "apps/hr/forms.py",
-      "line": 352,
+      "line": 358,
       "operation": "filter"
     },
     {
@@ -6248,7 +6753,7 @@
   "hr.Allowance.rule": [
     {
       "path": "apps/hr/screens.py",
-      "line": 498,
+      "line": 499,
       "operation": "filter"
     },
     {
@@ -6329,12 +6834,12 @@
     },
     {
       "path": "apps/hr/screens.py",
-      "line": 509,
+      "line": 538,
       "operation": "filter"
     },
     {
       "path": "apps/hr/screens.py",
-      "line": 631,
+      "line": 660,
       "operation": "filter"
     },
     {
@@ -6359,7 +6864,7 @@
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 77,
+      "line": 105,
       "operation": "filter"
     },
     {
@@ -6424,7 +6929,7 @@
   "hr.Contract.start_date": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 77,
+      "line": 105,
       "operation": "filter"
     },
     {
@@ -6468,28 +6973,28 @@
   "hr.ContractAllowance.allowance": [
     {
       "path": "apps/hr/screens.py",
-      "line": 664,
+      "line": 693,
       "operation": "update_or_create"
     }
   ],
   "hr.ContractAllowance.amount": [
     {
       "path": "apps/hr/screens.py",
-      "line": 664,
+      "line": 693,
       "operation": "update_or_create"
     }
   ],
   "hr.ContractAllowance.contract": [
     {
       "path": "apps/hr/screens.py",
-      "line": 664,
+      "line": 693,
       "operation": "update_or_create"
     }
   ],
   "hr.ContractType.code": [
     {
       "path": "apps/hr/screens.py",
-      "line": 642,
+      "line": 671,
       "operation": "filter"
     },
     {
@@ -6501,7 +7006,7 @@
   "hr.ContractType.company": [
     {
       "path": "apps/hr/screens.py",
-      "line": 642,
+      "line": 671,
       "operation": "filter"
     },
     {
@@ -6691,7 +7196,7 @@
   "hr.Deduction.rule": [
     {
       "path": "apps/hr/screens.py",
-      "line": 498,
+      "line": 499,
       "operation": "filter"
     },
     {
@@ -6842,7 +7347,7 @@
   "hr.Holiday.company": [
     {
       "path": "apps/hr/screens.py",
-      "line": 1003,
+      "line": 1032,
       "operation": "filter"
     },
     {
@@ -7132,17 +7637,17 @@
     },
     {
       "path": "apps/hr/forms.py",
-      "line": 346,
+      "line": 352,
       "operation": "filter"
     },
     {
       "path": "apps/hr/forms.py",
-      "line": 419,
+      "line": 425,
       "operation": "filter"
     },
     {
       "path": "apps/hr/forms.py",
-      "line": 613,
+      "line": 619,
       "operation": "filter"
     },
     {
@@ -7181,12 +7686,12 @@
   "hr.Person.status": [
     {
       "path": "apps/hr/forms.py",
-      "line": 346,
+      "line": 352,
       "operation": "filter"
     },
     {
       "path": "apps/hr/forms.py",
-      "line": 419,
+      "line": 425,
       "operation": "filter"
     },
     {
@@ -7369,17 +7874,135 @@
       "operation": "get_or_create"
     }
   ],
+  "hr.RuleSchedule.active": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 50,
+      "operation": "create"
+    }
+  ],
+  "hr.RuleSchedule.created_by": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 50,
+      "operation": "create"
+    }
+  ],
+  "hr.RuleSchedule.effective_from": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 39,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 50,
+      "operation": "create"
+    },
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 65,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/payroll/engine.py",
+      "line": 50,
+      "operation": "filter"
+    }
+  ],
+  "hr.RuleSchedule.effective_until": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 50,
+      "operation": "create"
+    }
+  ],
+  "hr.RuleSchedule.reason": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 50,
+      "operation": "create"
+    }
+  ],
+  "hr.RuleSchedule.rule": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 39,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 50,
+      "operation": "create"
+    },
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 65,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/payroll/engine.py",
+      "line": 50,
+      "operation": "filter"
+    }
+  ],
+  "hr.RuleSchedule.status": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 39,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 65,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 72,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/payroll/engine.py",
+      "line": 50,
+      "operation": "filter"
+    }
+  ],
+  "hr.RuleSchedule.supersedes": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 50,
+      "operation": "create"
+    }
+  ],
+  "hr.RuleSchedule.version": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 50,
+      "operation": "create"
+    }
+  ],
   "hr.RuleVersion.created_by": [
     {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 49,
+      "operation": "create"
+    },
+    {
       "path": "apps/hr/screens.py",
-      "line": 494,
+      "line": 495,
       "operation": "create"
     }
   ],
   "hr.RuleVersion.params": [
     {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 49,
+      "operation": "create"
+    },
+    {
       "path": "apps/hr/screens.py",
-      "line": 494,
+      "line": 495,
       "operation": "create"
     },
     {
@@ -7390,8 +8013,18 @@
   ],
   "hr.RuleVersion.rule": [
     {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 48,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 49,
+      "operation": "create"
+    },
+    {
       "path": "apps/hr/screens.py",
-      "line": 494,
+      "line": 495,
       "operation": "create"
     },
     {
@@ -7402,8 +8035,13 @@
   ],
   "hr.RuleVersion.source": [
     {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 49,
+      "operation": "create"
+    },
+    {
       "path": "apps/hr/screens.py",
-      "line": 494,
+      "line": 495,
       "operation": "create"
     },
     {
@@ -7414,8 +8052,13 @@
   ],
   "hr.RuleVersion.version": [
     {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 49,
+      "operation": "create"
+    },
+    {
       "path": "apps/hr/screens.py",
-      "line": 494,
+      "line": 495,
       "operation": "create"
     },
     {
@@ -7554,7 +8197,7 @@
   "hr.Scale.company": [
     {
       "path": "apps/hr/screens.py",
-      "line": 522,
+      "line": 551,
       "operation": "filter"
     },
     {
@@ -7631,7 +8274,7 @@
     },
     {
       "path": "apps/hr/screens.py",
-      "line": 643,
+      "line": 672,
       "operation": "filter"
     },
     {
@@ -7648,7 +8291,7 @@
     },
     {
       "path": "apps/hr/screens.py",
-      "line": 643,
+      "line": 672,
       "operation": "filter"
     },
     {
@@ -7864,6 +8507,103 @@
       "path": "apps/iam/services/auth.py",
       "line": 26,
       "operation": "filter"
+    }
+  ],
+  "iam.MfaDevice.enabled_at": [
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 55,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 68,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa_views.py",
+      "line": 45,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa_views.py",
+      "line": 76,
+      "operation": "get_or_create"
+    }
+  ],
+  "iam.MfaDevice.generation": [
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 68,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 105,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 110,
+      "operation": "filter"
+    }
+  ],
+  "iam.MfaDevice.last_counter": [
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 105,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa_views.py",
+      "line": 76,
+      "operation": "get_or_create"
+    }
+  ],
+  "iam.MfaDevice.recovery_hashes": [
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 110,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa_views.py",
+      "line": 76,
+      "operation": "get_or_create"
+    }
+  ],
+  "iam.MfaDevice.secret_enc": [
+    {
+      "path": "apps/iam/mfa_views.py",
+      "line": 76,
+      "operation": "get_or_create"
+    }
+  ],
+  "iam.MfaDevice.user": [
+    {
+      "path": "apps/iam/management/commands/mfa_reset.py",
+      "line": 30,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 55,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 68,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa_views.py",
+      "line": 45,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa_views.py",
+      "line": 76,
+      "operation": "get_or_create"
     }
   ],
   "iam.ModuleCatalog.code": [
@@ -8351,6 +9091,11 @@
       "operation": "filter"
     },
     {
+      "path": "apps/dataio/portability.py",
+      "line": 141,
+      "operation": "filter"
+    },
+    {
       "path": "apps/documents/forms.py",
       "line": 42,
       "operation": "filter"
@@ -8363,6 +9108,11 @@
     {
       "path": "apps/hr/management/commands/enable_hr.py",
       "line": 23,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 100,
       "operation": "filter"
     },
     {
@@ -8477,6 +9227,11 @@
       "operation": "filter"
     },
     {
+      "path": "apps/iam/management/commands/mfa_reset.py",
+      "line": 25,
+      "operation": "get"
+    },
+    {
       "path": "apps/iam/services/users.py",
       "line": 22,
       "operation": "filter"
@@ -8523,6 +9278,16 @@
       "operation": "filter"
     },
     {
+      "path": "apps/iam/management/commands/mfa_reset.py",
+      "line": 25,
+      "operation": "get"
+    },
+    {
+      "path": "apps/iam/mfa.py",
+      "line": 100,
+      "operation": "filter"
+    },
+    {
       "path": "apps/iam/services/users.py",
       "line": 22,
       "operation": "filter"
@@ -8534,7 +9299,7 @@
     },
     {
       "path": "apps/iam/views.py",
-      "line": 80,
+      "line": 84,
       "operation": "filter"
     },
     {
@@ -8553,6 +9318,11 @@
       "path": "apps/iam/backends.py",
       "line": 14,
       "operation": "filter"
+    },
+    {
+      "path": "apps/iam/management/commands/mfa_reset.py",
+      "line": 25,
+      "operation": "get"
     },
     {
       "path": "apps/iam/services/auth.py",
@@ -8608,7 +9378,7 @@
     },
     {
       "path": "apps/iam/views.py",
-      "line": 80,
+      "line": 84,
       "operation": "filter"
     },
     {
@@ -9346,7 +10116,7 @@
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 209,
+      "line": 238,
       "operation": "filter"
     },
     {
@@ -9372,7 +10142,7 @@
   "payroll.Loan.start_period": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 209,
+      "line": 238,
       "operation": "filter"
     },
     {
@@ -9394,7 +10164,7 @@
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 209,
+      "line": 238,
       "operation": "filter"
     }
   ],
@@ -9406,7 +10176,7 @@
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 209,
+      "line": 238,
       "operation": "filter"
     },
     {
@@ -9509,7 +10279,7 @@
   "payroll.PayItemAssignment.contract": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 139,
+      "line": 168,
       "operation": "filter"
     },
     {
@@ -9569,6 +10339,11 @@
   ],
   "payroll.PayPeriod.company": [
     {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 159,
+      "operation": "filter"
+    },
+    {
       "path": "apps/hr/services.py",
       "line": 42,
       "operation": "filter"
@@ -9610,6 +10385,11 @@
   ],
   "payroll.PayPeriod.period": [
     {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 159,
+      "operation": "filter"
+    },
+    {
       "path": "apps/hr/services.py",
       "line": 42,
       "operation": "filter"
@@ -9633,6 +10413,11 @@
     }
   ],
   "payroll.PayPeriod.status": [
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 159,
+      "operation": "filter"
+    },
     {
       "path": "apps/hr/services.py",
       "line": 42,
@@ -9666,6 +10451,11 @@
     }
   ],
   "payroll.PayRun.period": [
+    {
+      "path": "apps/hr/rule_schedule.py",
+      "line": 67,
+      "operation": "filter"
+    },
     {
       "path": "apps/payroll/services.py",
       "line": 55,
@@ -10141,7 +10931,7 @@
     },
     {
       "path": "apps/hr/screens.py",
-      "line": 675,
+      "line": 704,
       "operation": "filter"
     },
     {
@@ -10311,7 +11101,7 @@
     },
     {
       "path": "apps/hr/screens.py",
-      "line": 582,
+      "line": 611,
       "operation": "filter"
     },
     {
@@ -10399,12 +11189,12 @@
   "payroll.PayslipLine.base": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
@@ -10416,12 +11206,12 @@
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     },
     {
@@ -10443,31 +11233,31 @@
   "payroll.PayslipLine.employee_amount": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
   "payroll.PayslipLine.employer_amount": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
   "payroll.PayslipLine.label": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
@@ -10479,12 +11269,12 @@
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     },
     {
@@ -10511,72 +11301,72 @@
   "payroll.PayslipLine.rate_label": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
   "payroll.PayslipLine.rule_version": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
   "payroll.PayslipLine.section": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
   "payroll.PayslipLine.sort_order": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
   "payroll.PayslipLine.source_id": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     }
   ],
   "payroll.PayslipLine.source_type": [
     {
       "path": "apps/payroll/engine.py",
-      "line": 278,
+      "line": 307,
       "operation": "__init__"
     },
     {
       "path": "apps/payroll/engine.py",
-      "line": 282,
+      "line": 311,
       "operation": "__init__"
     },
     {
@@ -10734,7 +11524,7 @@
   "plateforme.Backup.checksum_sha256": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
@@ -10746,32 +11536,22 @@
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 112,
+      "line": 116,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 115,
+      "line": 119,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 283,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/plateforme/services/backups.py",
-      "line": 305,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/plateforme/services/backups.py",
-      "line": 335,
+      "line": 324,
       "operation": "filter"
     },
     {
@@ -10781,7 +11561,17 @@
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 348,
+      "line": 376,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/backups.py",
+      "line": 387,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/backups.py",
+      "line": 389,
       "operation": "filter"
     },
     {
@@ -10793,149 +11583,174 @@
       "path": "apps/plateforme/services/modules.py",
       "line": 245,
       "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 22,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 27,
+      "operation": "filter"
     }
   ],
   "plateforme.Backup.created_by": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 115,
+      "line": 119,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.encryption_key_id": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.file_name": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.file_path": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.finished_at": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.kind": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 115,
+      "line": 119,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 335,
+      "line": 376,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 348,
+      "line": 389,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 22,
       "operation": "filter"
     }
   ],
   "plateforme.Backup.module_code": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 112,
+      "line": 116,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 115,
+      "line": 119,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 283,
+      "line": 324,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 335,
+      "line": 376,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 348,
+      "line": 389,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/modules.py",
       "line": 245,
       "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 22,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 27,
+      "operation": "filter"
     }
   ],
   "plateforme.Backup.module_version": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 115,
+      "line": 119,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.origin": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 115,
+      "line": 119,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.rows": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.size_bytes": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     }
   ],
   "plateforme.Backup.started_at": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 112,
+      "line": 116,
       "operation": "filter"
     },
     {
@@ -10947,27 +11762,27 @@
   "plateforme.Backup.status": [
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 112,
+      "line": 116,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 159,
+      "line": 163,
       "operation": "create"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 283,
+      "line": 324,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 305,
+      "line": 346,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 335,
+      "line": 376,
       "operation": "filter"
     },
     {
@@ -10978,6 +11793,16 @@
     {
       "path": "apps/plateforme/services/modules.py",
       "line": 245,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 22,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 27,
       "operation": "filter"
     }
   ],
@@ -11003,8 +11828,23 @@
       "operation": "create"
     },
     {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 58,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 69,
+      "operation": "filter"
+    },
+    {
       "path": "apps/core/services/references.py",
       "line": 41,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 237,
       "operation": "filter"
     },
     {
@@ -11034,7 +11874,7 @@
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 103,
+      "line": 107,
       "operation": "filter"
     },
     {
@@ -11069,7 +11909,7 @@
     },
     {
       "path": "apps/ui/registry.py",
-      "line": 431,
+      "line": 436,
       "operation": "filter"
     },
     {
@@ -11115,6 +11955,21 @@
       "operation": "create"
     },
     {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 58,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 69,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 76,
+      "operation": "filter"
+    },
+    {
       "path": "apps/core/services/references.py",
       "line": 41,
       "operation": "filter"
@@ -11122,6 +11977,11 @@
     {
       "path": "apps/dataio/forms.py",
       "line": 22,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/dataio/portability.py",
+      "line": 237,
       "operation": "filter"
     },
     {
@@ -11196,17 +12056,17 @@
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 103,
+      "line": 107,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 309,
+      "line": 350,
       "operation": "filter"
     },
     {
       "path": "apps/plateforme/services/backups.py",
-      "line": 330,
+      "line": 371,
       "operation": "filter"
     },
     {
@@ -11250,6 +12110,16 @@
       "operation": "filter"
     },
     {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 21,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 56,
+      "operation": "filter"
+    },
+    {
       "path": "apps/plateforme/views.py",
       "line": 50,
       "operation": "filter"
@@ -11261,7 +12131,7 @@
     },
     {
       "path": "apps/ui/registry.py",
-      "line": 431,
+      "line": 436,
       "operation": "filter"
     },
     {
@@ -11433,6 +12303,21 @@
     }
   ],
   "plateforme.InstalledModule.status": [
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 58,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 69,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/core/services/recycle_bin.py",
+      "line": 76,
+      "operation": "filter"
+    },
     {
       "path": "apps/plateforme/middleware.py",
       "line": 20,
@@ -11956,173 +12841,182 @@
   "sync.ChangeLog.entity": [
     {
       "path": "apps/sync/capture.py",
-      "line": 103,
+      "line": 110,
       "operation": "create"
     },
     {
       "path": "apps/sync/capture.py",
-      "line": 135,
+      "line": 150,
       "operation": "create"
     },
     {
+      "path": "apps/sync/services.py",
+      "line": 68,
+      "operation": "filter"
+    },
+    {
       "path": "apps/sync/views.py",
-      "line": 54,
+      "line": 65,
       "operation": "create"
     }
   ],
   "sync.ChangeLog.id": [
     {
       "path": "apps/sync/services.py",
-      "line": 159,
+      "line": 184,
       "operation": "filter"
     },
     {
       "path": "apps/sync/views.py",
-      "line": 96,
+      "line": 113,
       "operation": "filter"
     },
     {
       "path": "apps/sync/views.py",
-      "line": 107,
+      "line": 125,
       "operation": "order_by"
     }
   ],
   "sync.ChangeLog.object_id": [
     {
       "path": "apps/sync/capture.py",
-      "line": 103,
+      "line": 110,
       "operation": "create"
     },
     {
       "path": "apps/sync/capture.py",
-      "line": 135,
+      "line": 150,
       "operation": "create"
     },
     {
       "path": "apps/sync/views.py",
-      "line": 54,
+      "line": 65,
       "operation": "create"
     }
   ],
   "sync.ChangeLog.op": [
     {
       "path": "apps/sync/capture.py",
-      "line": 103,
+      "line": 110,
       "operation": "create"
     },
     {
       "path": "apps/sync/capture.py",
-      "line": 135,
+      "line": 150,
       "operation": "create"
     },
     {
       "path": "apps/sync/views.py",
-      "line": 54,
+      "line": 65,
       "operation": "create"
     }
   ],
   "sync.ChangeLog.origin_node": [
     {
       "path": "apps/sync/capture.py",
-      "line": 103,
+      "line": 110,
       "operation": "create"
     },
     {
       "path": "apps/sync/capture.py",
-      "line": 135,
+      "line": 150,
       "operation": "create"
     },
     {
       "path": "apps/sync/services.py",
-      "line": 60,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/sync/services.py",
-      "line": 147,
+      "line": 68,
       "operation": "filter"
     },
     {
       "path": "apps/sync/views.py",
-      "line": 54,
+      "line": 65,
       "operation": "create"
     }
   ],
   "sync.ChangeLog.payload": [
     {
       "path": "apps/sync/capture.py",
-      "line": 103,
+      "line": 110,
       "operation": "create"
     },
     {
       "path": "apps/sync/capture.py",
-      "line": 135,
+      "line": 150,
       "operation": "create"
     },
     {
       "path": "apps/sync/views.py",
-      "line": 54,
+      "line": 65,
       "operation": "create"
     }
   ],
   "sync.ChangeLog.synced_at": [
     {
       "path": "apps/sync/services.py",
-      "line": 60,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/sync/services.py",
-      "line": 147,
+      "line": 68,
       "operation": "filter"
     }
   ],
   "sync.ChangeLog.version": [
     {
       "path": "apps/sync/capture.py",
-      "line": 103,
+      "line": 110,
       "operation": "create"
     },
     {
       "path": "apps/sync/capture.py",
-      "line": 135,
+      "line": 150,
       "operation": "create"
     },
     {
       "path": "apps/sync/views.py",
-      "line": 54,
+      "line": 65,
       "operation": "create"
     }
   ],
   "sync.OnlineBookingJob.agency": [
     {
       "path": "apps/sync/views.py",
-      "line": 129,
+      "line": 149,
       "operation": "filter"
     }
   ],
   "sync.OnlineBookingJob.expires_at": [
     {
       "path": "apps/sync/views.py",
-      "line": 129,
-      "operation": "filter"
-    }
-  ],
-  "sync.OnlineBookingJob.id": [
-    {
-      "path": "apps/sync/views.py",
-      "line": 142,
+      "line": 149,
       "operation": "filter"
     }
   ],
   "sync.OnlineBookingJob.status": [
     {
       "path": "apps/sync/views.py",
-      "line": 129,
+      "line": 149,
       "operation": "filter"
     }
   ],
+  "sync.RejectedStockAttempt.conflict": [
+    {
+      "path": "apps/sync/conflicts.py",
+      "line": 83,
+      "operation": "get_or_create"
+    }
+  ],
+  "sync.RejectedStockAttempt.fingerprint": [
+    {
+      "path": "apps/sync/conflicts.py",
+      "line": 83,
+      "operation": "get_or_create"
+    }
+  ],
   "sync.Site.code": [
+    {
+      "path": "apps/sync/services.py",
+      "line": 51,
+      "operation": "get_or_create"
+    }
+  ],
+  "sync.Site.company": [
     {
       "path": "apps/sync/services.py",
       "line": 51,
@@ -12143,77 +13037,260 @@
       "operation": "get_or_create"
     }
   ],
-  "sync.SyncBatch.direction": [
+  "sync.SyncBatch.branch": [
     {
       "path": "apps/sync/services.py",
-      "line": 148,
+      "line": 173,
       "operation": "create"
     },
     {
       "path": "apps/sync/services.py",
-      "line": 187,
+      "line": 222,
+      "operation": "create"
+    }
+  ],
+  "sync.SyncBatch.company": [
+    {
+      "path": "apps/sync/services.py",
+      "line": 84,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/sync/services.py",
+      "line": 173,
+      "operation": "create"
+    },
+    {
+      "path": "apps/sync/services.py",
+      "line": 222,
+      "operation": "create"
+    }
+  ],
+  "sync.SyncBatch.direction": [
+    {
+      "path": "apps/sync/services.py",
+      "line": 173,
+      "operation": "create"
+    },
+    {
+      "path": "apps/sync/services.py",
+      "line": 222,
       "operation": "create"
     }
   ],
   "sync.SyncBatch.ops_count": [
     {
       "path": "apps/sync/services.py",
-      "line": 148,
+      "line": 173,
       "operation": "create"
     }
   ],
   "sync.SyncBatch.user": [
     {
       "path": "apps/sync/services.py",
-      "line": 148,
+      "line": 84,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/sync/services.py",
+      "line": 173,
       "operation": "create"
     },
     {
       "path": "apps/sync/services.py",
-      "line": 187,
+      "line": 222,
       "operation": "create"
     }
   ],
   "sync.SyncConflict.batch": [
     {
       "path": "apps/sync/services.py",
-      "line": 173,
+      "line": 208,
       "operation": "create"
+    }
+  ],
+  "sync.SyncConflict.branch": [
+    {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
+    }
+  ],
+  "sync.SyncConflict.company": [
+    {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
+    },
+    {
+      "path": "apps/sync/services.py",
+      "line": 85,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/sync/ui_views.py",
+      "line": 71,
+      "operation": "filter"
     }
   ],
   "sync.SyncConflict.details": [
     {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
+    },
+    {
       "path": "apps/sync/services.py",
-      "line": 173,
+      "line": 208,
       "operation": "create"
     }
   ],
   "sync.SyncConflict.entity": [
     {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
+    },
+    {
       "path": "apps/sync/services.py",
-      "line": 173,
+      "line": 208,
       "operation": "create"
+    }
+  ],
+  "sync.SyncConflict.fingerprint": [
+    {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
+    },
+    {
+      "path": "apps/sync/conflicts.py",
+      "line": 55,
+      "operation": "get"
+    },
+    {
+      "path": "apps/sync/conflicts.py",
+      "line": 67,
+      "operation": "get_or_create"
+    }
+  ],
+  "sync.SyncConflict.local_version": [
+    {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
     }
   ],
   "sync.SyncConflict.object_id": [
     {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
+    },
+    {
       "path": "apps/sync/services.py",
-      "line": 173,
+      "line": 208,
       "operation": "create"
     }
   ],
   "sync.SyncConflict.remote_version": [
     {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
+    },
+    {
       "path": "apps/sync/services.py",
-      "line": 173,
+      "line": 208,
       "operation": "create"
     }
   ],
   "sync.SyncConflict.resolution": [
     {
+      "path": "apps/sync/conflicts.py",
+      "line": 40,
+      "operation": "get_or_create"
+    },
+    {
       "path": "apps/sync/services.py",
-      "line": 173,
+      "line": 208,
       "operation": "create"
+    }
+  ],
+  "sync.SyncPeer.branch": [
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 37,
+      "operation": "__init__"
+    },
+    {
+      "path": "apps/sync/security.py",
+      "line": 71,
+      "operation": "select_related"
+    }
+  ],
+  "sync.SyncPeer.company": [
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 37,
+      "operation": "__init__"
+    },
+    {
+      "path": "apps/sync/security.py",
+      "line": 71,
+      "operation": "select_related"
+    }
+  ],
+  "sync.SyncPeer.expires_at": [
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 37,
+      "operation": "__init__"
+    }
+  ],
+  "sync.SyncPeer.node_id": [
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 30,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 35,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 37,
+      "operation": "__init__"
+    }
+  ],
+  "sync.SyncPeer.read_entities": [
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 37,
+      "operation": "__init__"
+    }
+  ],
+  "sync.SyncPeer.revoked_at": [
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 30,
+      "operation": "filter"
+    }
+  ],
+  "sync.SyncPeer.token_digest": [
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 37,
+      "operation": "__init__"
+    }
+  ],
+  "sync.SyncPeer.write_entities": [
+    {
+      "path": "apps/sync/management/commands/sync_peer.py",
+      "line": 37,
+      "operation": "__init__"
     }
   ],
   "ticketing.Customer.code": [
@@ -13100,7 +14177,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 320,
+      "line": 321,
       "operation": "filter"
     }
   ],
@@ -13117,7 +14194,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 320,
+      "line": 321,
       "operation": "filter"
     }
   ],
@@ -13129,7 +14206,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 320,
+      "line": 321,
       "operation": "filter"
     }
   ],
@@ -13532,7 +14609,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 420,
+      "line": 421,
       "operation": "create"
     },
     {
@@ -13569,12 +14646,12 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 417,
+      "line": 418,
       "operation": "filter"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 420,
+      "line": 421,
       "operation": "create"
     },
     {
@@ -13596,7 +14673,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 420,
+      "line": 421,
       "operation": "create"
     }
   ],
@@ -13622,12 +14699,12 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 417,
+      "line": 418,
       "operation": "filter"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 420,
+      "line": 421,
       "operation": "create"
     }
   ],
@@ -13639,12 +14716,12 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 417,
+      "line": 418,
       "operation": "filter"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 420,
+      "line": 421,
       "operation": "create"
     }
   ],
@@ -13666,12 +14743,12 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 417,
+      "line": 418,
       "operation": "filter"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 420,
+      "line": 421,
       "operation": "create"
     },
     {
@@ -13693,7 +14770,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 420,
+      "line": 421,
       "operation": "create"
     }
   ],
@@ -13710,7 +14787,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 420,
+      "line": 421,
       "operation": "create"
     },
     {
@@ -13722,28 +14799,28 @@
   "treasury.Denomination.code": [
     {
       "path": "apps/treasury/services.py",
-      "line": 442,
+      "line": 443,
       "operation": "get_or_create"
     }
   ],
   "treasury.Denomination.company": [
     {
       "path": "apps/treasury/services.py",
-      "line": 442,
+      "line": 443,
       "operation": "get_or_create"
     }
   ],
   "treasury.Denomination.label": [
     {
       "path": "apps/treasury/services.py",
-      "line": 442,
+      "line": 443,
       "operation": "get_or_create"
     }
   ],
   "treasury.Denomination.value": [
     {
       "path": "apps/treasury/services.py",
-      "line": 442,
+      "line": 443,
       "operation": "get_or_create"
     }
   ],
@@ -13830,7 +14907,327 @@
       "operation": "create"
     }
   ],
+  "treasury.MobileMoneyAccount.company": [
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 26,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 120,
+      "operation": "__init__"
+    }
+  ],
+  "treasury.MobileMoneyAccount.created_by": [
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 120,
+      "operation": "__init__"
+    }
+  ],
+  "treasury.MobileMoneyAccount.treasury": [
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 104,
+      "operation": "filter"
+    }
+  ],
+  "treasury.MobileMoneyIntent.account": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 59,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 112,
+      "operation": "select_related"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 129,
+      "operation": "select_related"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 56,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 69,
+      "operation": "filter"
+    }
+  ],
+  "treasury.MobileMoneyIntent.amount": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 59,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    }
+  ],
+  "treasury.MobileMoneyIntent.company": [
+    {
+      "path": "apps/plateforme/management/commands/reconcile_mobile_money.py",
+      "line": 18,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/plateforme/services/recovery.py",
+      "line": 37,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 53,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 59,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 62,
+      "operation": "get"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 112,
+      "operation": "select_related"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 129,
+      "operation": "select_related"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 56,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 69,
+      "operation": "filter"
+    }
+  ],
+  "treasury.MobileMoneyIntent.created_by": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 59,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 129,
+      "operation": "select_related"
+    }
+  ],
+  "treasury.MobileMoneyIntent.currency": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    }
+  ],
+  "treasury.MobileMoneyIntent.kind": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    }
+  ],
+  "treasury.MobileMoneyIntent.lease_token": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 107,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 117,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 140,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 175,
+      "operation": "filter"
+    }
+  ],
+  "treasury.MobileMoneyIntent.lease_until": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 107,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 140,
+      "operation": "filter"
+    }
+  ],
+  "treasury.MobileMoneyIntent.next_check_at": [
+    {
+      "path": "apps/plateforme/management/commands/reconcile_mobile_money.py",
+      "line": 18,
+      "operation": "filter"
+    }
+  ],
+  "treasury.MobileMoneyIntent.payer_enc": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 59,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    }
+  ],
+  "treasury.MobileMoneyIntent.payer_hint": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 59,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    }
+  ],
+  "treasury.MobileMoneyIntent.provider_reference": [
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 134,
+      "operation": "filter"
+    }
+  ],
+  "treasury.MobileMoneyIntent.reason": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    }
+  ],
+  "treasury.MobileMoneyIntent.refund_of": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 75,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 112,
+      "operation": "select_related"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 129,
+      "operation": "select_related"
+    }
+  ],
+  "treasury.MobileMoneyIntent.request_hash": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 59,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    }
+  ],
+  "treasury.MobileMoneyIntent.request_key": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 53,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 59,
+      "operation": "create"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 62,
+      "operation": "get"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 81,
+      "operation": "create"
+    }
+  ],
+  "treasury.MobileMoneyIntent.state": [
+    {
+      "path": "apps/plateforme/management/commands/reconcile_mobile_money.py",
+      "line": 18,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 100,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 165,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 59,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 134,
+      "operation": "filter"
+    }
+  ],
   "treasury.Operation.amount": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
     {
       "path": "apps/treasury/services.py",
       "line": 178,
@@ -13838,7 +15235,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
@@ -13884,6 +15281,11 @@
       "operation": "filter"
     },
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/screens.py",
       "line": 221,
       "operation": "filter"
@@ -13900,7 +15302,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
@@ -13917,7 +15319,14 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
+      "operation": "create"
+    }
+  ],
+  "treasury.Operation.created_by": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
       "operation": "create"
     }
   ],
@@ -13950,25 +15359,35 @@
   ],
   "treasury.Operation.detail": [
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
   "treasury.Operation.group": [
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     },
     {
@@ -13984,13 +15403,18 @@
       "operation": "filter"
     },
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     },
     {
@@ -14001,25 +15425,35 @@
   ],
   "treasury.Operation.label": [
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
   "treasury.Operation.number": [
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
@@ -14033,7 +15467,7 @@
   "treasury.Operation.reversal_of": [
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
@@ -14065,11 +15499,16 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
   "treasury.Operation.source": [
+    {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
     {
       "path": "apps/treasury/services.py",
       "line": 178,
@@ -14082,7 +15521,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     },
     {
@@ -14098,13 +15537,18 @@
   ],
   "treasury.Operation.source_ref": [
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
@@ -14130,6 +15574,11 @@
       "operation": "filter"
     },
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 31,
       "operation": "filter"
@@ -14151,7 +15600,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     },
     {
@@ -14187,13 +15636,18 @@
       "operation": "filter"
     },
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
@@ -14205,7 +15659,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     },
     {
@@ -14242,31 +15696,41 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
   "treasury.Operation.validated_at": [
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
   "treasury.Operation.validated_by": [
     {
+      "path": "apps/treasury/momo.py",
+      "line": 157,
+      "operation": "create"
+    },
+    {
       "path": "apps/treasury/services.py",
       "line": 178,
       "operation": "create"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     }
   ],
@@ -14278,7 +15742,7 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 301,
+      "line": 302,
       "operation": "create"
     },
     {
@@ -14482,71 +15946,71 @@
   "treasury.PaymentMethod.code": [
     {
       "path": "apps/treasury/services.py",
-      "line": 378,
+      "line": 379,
       "operation": "filter"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 446,
+      "line": 447,
       "operation": "get_or_create"
     }
   ],
   "treasury.PaymentMethod.company": [
     {
       "path": "apps/treasury/services.py",
-      "line": 367,
+      "line": 368,
       "operation": "filter"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 378,
+      "line": 379,
       "operation": "filter"
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 446,
+      "line": 447,
       "operation": "get_or_create"
     }
   ],
   "treasury.PaymentMethod.label": [
     {
       "path": "apps/treasury/services.py",
-      "line": 446,
+      "line": 447,
       "operation": "get_or_create"
     }
   ],
   "treasury.PaymentMethod.mode": [
     {
       "path": "apps/treasury/services.py",
-      "line": 446,
+      "line": 447,
       "operation": "get_or_create"
     }
   ],
   "treasury.PaymentMethod.requires_payment": [
     {
       "path": "apps/treasury/services.py",
-      "line": 446,
+      "line": 447,
       "operation": "get_or_create"
     }
   ],
   "treasury.RefundPolicy.active": [
     {
       "path": "apps/treasury/services.py",
-      "line": 393,
+      "line": 394,
       "operation": "filter"
     }
   ],
   "treasury.RefundPolicy.category": [
     {
       "path": "apps/treasury/services.py",
-      "line": 393,
+      "line": 394,
       "operation": "filter"
     }
   ],
   "treasury.RefundPolicy.company": [
     {
       "path": "apps/treasury/services.py",
-      "line": 393,
+      "line": 394,
       "operation": "filter"
     }
   ],
@@ -14567,6 +16031,11 @@
       "operation": "filter"
     },
     {
+      "path": "apps/business/pos_recovery.py",
+      "line": 19,
+      "operation": "filter"
+    },
+    {
       "path": "apps/business/reconciliation.py",
       "line": 19,
       "operation": "filter"
@@ -14578,12 +16047,7 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 131,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/business/views.py",
-      "line": 408,
+      "line": 413,
       "operation": "filter"
     },
     {
@@ -14599,6 +16063,11 @@
     {
       "path": "apps/payroll/services.py",
       "line": 302,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 83,
       "operation": "filter"
     },
     {
@@ -14659,6 +16128,11 @@
       "operation": "filter"
     },
     {
+      "path": "apps/business/pos_recovery.py",
+      "line": 19,
+      "operation": "filter"
+    },
+    {
       "path": "apps/business/reconciliation.py",
       "line": 19,
       "operation": "filter"
@@ -14680,27 +16154,22 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 131,
+      "line": 167,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 165,
+      "line": 191,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 186,
+      "line": 384,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 379,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/business/views.py",
-      "line": 408,
+      "line": 413,
       "operation": "filter"
     },
     {
@@ -14720,7 +16189,7 @@
     },
     {
       "path": "apps/hr/forms.py",
-      "line": 318,
+      "line": 324,
       "operation": "filter"
     },
     {
@@ -14751,6 +16220,11 @@
     {
       "path": "apps/ticketing/views.py",
       "line": 100,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 83,
       "operation": "filter"
     },
     {
@@ -14809,6 +16283,13 @@
       "operation": "filter"
     }
   ],
+  "treasury.Treasury.currency": [
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 83,
+      "operation": "filter"
+    }
+  ],
   "treasury.Treasury.is_main": [
     {
       "path": "apps/treasury/screens.py",
@@ -14817,6 +16298,11 @@
     }
   ],
   "treasury.Treasury.kind": [
+    {
+      "path": "apps/business/pos_recovery.py",
+      "line": 19,
+      "operation": "filter"
+    },
     {
       "path": "apps/business/reconciliation.py",
       "line": 19,
@@ -14829,22 +16315,17 @@
     },
     {
       "path": "apps/business/views.py",
-      "line": 131,
+      "line": 167,
       "operation": "filter"
     },
     {
       "path": "apps/business/views.py",
-      "line": 165,
-      "operation": "filter"
-    },
-    {
-      "path": "apps/business/views.py",
-      "line": 186,
+      "line": 191,
       "operation": "filter"
     },
     {
       "path": "apps/hr/forms.py",
-      "line": 318,
+      "line": 324,
       "operation": "filter"
     },
     {
@@ -14865,6 +16346,11 @@
     {
       "path": "apps/payroll/views.py",
       "line": 313,
+      "operation": "filter"
+    },
+    {
+      "path": "apps/treasury/momo_views.py",
+      "line": 83,
       "operation": "filter"
     },
     {
@@ -14895,8 +16381,8 @@
   ],
   "treasury.Treasury.use_sale": [
     {
-      "path": "apps/business/views.py",
-      "line": 131,
+      "path": "apps/business/pos_recovery.py",
+      "line": 19,
       "operation": "filter"
     }
   ],
@@ -14913,28 +16399,28 @@
     },
     {
       "path": "apps/treasury/services.py",
-      "line": 411,
+      "line": 412,
       "operation": "filter"
     }
   ],
   "treasury.ValueType.code": [
     {
       "path": "apps/treasury/services.py",
-      "line": 444,
+      "line": 445,
       "operation": "get_or_create"
     }
   ],
   "treasury.ValueType.company": [
     {
       "path": "apps/treasury/services.py",
-      "line": 444,
+      "line": 445,
       "operation": "get_or_create"
     }
   ],
   "treasury.ValueType.label": [
     {
       "path": "apps/treasury/services.py",
-      "line": 444,
+      "line": 445,
       "operation": "get_or_create"
     }
   ],

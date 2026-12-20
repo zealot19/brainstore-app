@@ -7,7 +7,7 @@
 | [accounting.Account](Account/README.md) | 18 | A general-ledger account in the number-prefix hierarchy, with opening balance and posting eligibility. |
 | [accounting.AccountingSettings](AccountingSettings/README.md) | 23 | Company accounting year, journals, numbering and posting/validation policy. |
 | [accounting.AccountingSettingsVersion](AccountingSettingsVersion/README.md) | 5 | A historical saved accounting-settings snapshot. |
-| [accounting.Entry](Entry/README.md) | 27 | A balanced accounting entry header, manual/import/system/reversal origin and validation stamps. |
+| [accounting.Entry](Entry/README.md) | 29 | A balanced accounting entry header, manual/import/system/reversal origin and validation stamps. |
 | [accounting.EntryLine](EntryLine/README.md) | 7 | One debit or credit posting to a ledger account inside an entry. |
 | [accounting.EntryTemplate](EntryTemplate/README.md) | 19 | A reusable accounting-entry scheme, its editable/controlled behavior and required evidence. |
 | [accounting.EntryTemplateLine](EntryTemplateLine/README.md) | 9 | One expected debit/credit/balancing flow in an entry template, with allowed account prefixes. |

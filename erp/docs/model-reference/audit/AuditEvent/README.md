@@ -8,7 +8,7 @@ An append-only application audit event with actor, object, request and optional 
 
 - Type: **concrete model**.
 - Table name metadata: `audit_auditevent`.
-- Source: [Declaration](../../../../apps/audit/models.py#L41).
+- Source: [Declaration](../../../../apps/audit/models.py#L44).
 - Default ordering: `["-at", "-id"]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -89,9 +89,9 @@ Additional model indexes:
 
 ## Declared model methods
 
-- [save()](../../../../apps/audit/models.py#L85).
-- [delete()](../../../../apps/audit/models.py#L90).
-- [function_label()](../../../../apps/audit/models.py#L94).
+- [save()](../../../../apps/audit/models.py#L88).
+- [delete()](../../../../apps/audit/models.py#L93).
+- [function_label()](../../../../apps/audit/models.py#L97).
 
 ## Computed properties (not stored fields)
 
@@ -99,7 +99,7 @@ Additional model indexes:
 
 Calculated/read from the model by the following implementation; it has no independent database column.
 
-[Implementation](../../../../apps/audit/models.py#L94)
+[Implementation](../../../../apps/audit/models.py#L97)
 
 ```python
 def function_label(self):

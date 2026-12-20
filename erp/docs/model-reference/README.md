@@ -1,8 +1,8 @@
 # Application model and field reference
 
-**Edition 1.0 · 15 December 2026.** One Markdown file per field, grouped by application and model. The descriptions explain the current code; they are not instructions to edit production rows directly.
+**Edition 1.1 · 20 December 2026.** One Markdown file per field, grouped by application and model. The descriptions explain the current code; they are not instructions to edit production rows directly.
 
-This edition includes **228 model indexes** and **3322 field pages**. Counts include inherited fields on each model, application abstract bases, Django framework models and generated many-to-many intermediate models. They are field occurrences, not a count of unique physical database columns.
+This edition includes **236 model indexes** and **3427 field pages**. Counts include inherited fields on each model, application abstract bases, Django framework models and generated many-to-many intermediate models. They are field occurrences, not a count of unique physical database columns.
 
 ## Find a field
 
@@ -13,28 +13,28 @@ This edition includes **228 model indexes** and **3322 field pages**. Counts inc
 
 | Application | Business area | Models | Field pages |
 |---|---|---:|---:|
-| [accounting](accounting/README.md) | Equilibra / general ledger | 14 | 189 |
+| [accounting](accounting/README.md) | Equilibra / general ledger | 14 | 191 |
 | [audit](audit/README.md) | Shared audit | 2 | 41 |
 | [auth](auth/README.md) | Django framework / permissions | 3 | 10 |
-| [business](business/README.md) | Mercantis / commerce and stock | 31 | 468 |
+| [business](business/README.md) | Mercantis / commerce and stock | 32 | 477 |
 | [contenttypes](contenttypes/README.md) | Django framework / model registry | 1 | 3 |
 | [core](core/README.md) | Pilotis / shared foundation | 11 | 134 |
 | [courier](courier/README.md) | Transvia / baggage and parcels | 4 | 90 |
-| [dataio](dataio/README.md) | Pilotis / import and export | 4 | 47 |
+| [dataio](dataio/README.md) | Pilotis / import and export | 5 | 55 |
 | [documents](documents/README.md) | Shared document rendering | 4 | 66 |
 | [espace](espace/README.md) | Personal workspace | 3 | 50 |
 | [fleet](fleet/README.md) | Transvia / fleet | 21 | 315 |
-| [hr](hr/README.md) | Talencia / human resources | 38 | 608 |
-| [iam](iam/README.md) | Pilotis / identity and access | 15 | 131 |
+| [hr](hr/README.md) | Talencia / human resources | 39 | 622 |
+| [iam](iam/README.md) | Pilotis / identity and access | 16 | 138 |
 | [messagerie](messagerie/README.md) | Pilotis / mail and internal messages | 7 | 81 |
 | [payroll](payroll/README.md) | Talencia / payroll | 10 | 158 |
 | [plateforme](plateforme/README.md) | Pilotis / modules and platform | 8 | 105 |
 | [sessions](sessions/README.md) | Django framework / session storage | 1 | 3 |
 | [sms](sms/README.md) | Transvia / SMS | 6 | 78 |
-| [sync](sync/README.md) | Shared instance synchronization | 7 | 58 |
+| [sync](sync/README.md) | Shared instance synchronization | 9 | 81 |
 | [ticketing](ticketing/README.md) | Transvia / passenger sales | 4 | 79 |
 | [transport](transport/README.md) | Transvia / transport policy and references | 14 | 256 |
-| [treasury](treasury/README.md) | Shared treasury (Transvia, Talencia and Mercantis) | 11 | 208 |
+| [treasury](treasury/README.md) | Shared treasury (Transvia, Talencia and Mercantis) | 13 | 250 |
 | [trips](trips/README.md) | Transvia / journeys | 9 | 144 |
 
 ## How to interpret the reference

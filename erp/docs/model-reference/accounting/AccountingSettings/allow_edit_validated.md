@@ -10,7 +10,7 @@ Allows the save-entry service to invalidate/rewrite/revalidate an ordinary valid
 
 ## Definition
 
-- Display label: **Autoriser la modification d'une écriture validée**.
+- Display label: **Ancienne option de modification (désactivée)**.
 - Django type: `BooleanField`.
 - Model attribute: `allow_edit_validated`; stored value attribute: `allow_edit_validated`.
 - Database column: `allow_edit_validated` in `accounting_accountingsettings`.
@@ -19,7 +19,7 @@ Allows the save-entry service to invalidate/rewrite/revalidate an ordinary valid
 - Database default: No explicit model default.
 - `null=False`: the model does not permit SQL NULL for this scalar/foreign-key column.
 - `blank=False`: ordinary model-form validation expects a value.
-- `editable=True`: eligible for model-form inclusion; the screen/service can still restrict it.
+- `editable=False`: excluded from ordinary editable model forms; internal services can still assign it.
 
 ## Validation and lifecycle
 
@@ -29,12 +29,12 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 
 ## Source and located consumers
 
-- [Declaration](../../../../apps/accounting/models.py#L38).
+- [Declaration](../../../../apps/accounting/models.py#L39).
 
 Consumer links are a conservative static index of model-qualified calls, not a complete execution trace. An absent link does not establish that a field is unused.
 
 ```python
-allow_edit_validated = models.BooleanField("Autoriser la modification d'une écriture validée", default=False)
+allow_edit_validated = models.BooleanField("Ancienne option de modification (désactivée)", default=False, editable=False)
 ```
 
 ---

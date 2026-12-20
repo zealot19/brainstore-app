@@ -31,8 +31,8 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 ## Source and located consumers
 
 - [Declaration](../../../../apps/payroll/models.py#L182).
-- ORM reference: [__init__()](../../../../apps/payroll/engine.py#L278).
-- ORM reference: [__init__()](../../../../apps/payroll/engine.py#L282).
+- ORM reference: [__init__()](../../../../apps/payroll/engine.py#L307).
+- ORM reference: [__init__()](../../../../apps/payroll/engine.py#L311).
 
 Consumer links are a conservative static index of model-qualified calls, not a complete execution trace. An absent link does not establish that a field is unused.
 

@@ -8,7 +8,7 @@ A summary of one push/pull synchronization run and its operation/error counts.
 
 - Type: **concrete model**.
 - Table name metadata: `sync_syncbatch`.
-- Source: [Declaration](../../../../apps/sync/models.py#L104).
+- Source: [Declaration](../../../../apps/sync/models.py#L106).
 - Default ordering: `["-started_at"]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -16,6 +16,8 @@ A summary of one push/pull synchronization run and its operation/error counts.
 
 | Field | Type | Role |
 |---|---|---|
+| [company](company.md) | `ForeignKey` | The tenant company owning this record. Services and access checks must scope operations to this company; the foreign key alone does not enforce every related record’s company. |
+| [branch](branch.md) | `ForeignKey` | The company branch associated with this record, used by the applicable visibility, operation or reporting scope. It does not independently grant the user access. |
 | [id](id.md) | `UUIDField` | The internal primary key identifying this row. Relationships use it, and registered replication uses row identity where applicable; it is distinct from a printed document number or employee code. |
 | [direction](direction.md) | `CharField` | The purchase/sale, inbound/outbound or synchronization direction selecting the owning workflow. Exact stored choices below define the valid directions. |
 | [started_at](started_at.md) | `DateTimeField` | When this processing run or operational journey actually began. |
@@ -35,7 +37,7 @@ No explicit Meta constraints/unique-together groups are declared here; field-lev
 
 ## Declared model methods
 
-- [status_text()](../../../../apps/sync/models.py#L126).
+- [status_text()](../../../../apps/sync/models.py#L130).
 
 ## Computed properties (not stored fields)
 
@@ -43,7 +45,7 @@ No explicit Meta constraints/unique-together groups are declared here; field-lev
 
 Calculated/read from the model by the following implementation; it has no independent database column.
 
-[Implementation](../../../../apps/sync/models.py#L126)
+[Implementation](../../../../apps/sync/models.py#L130)
 
 ```python
 def status_text(self):

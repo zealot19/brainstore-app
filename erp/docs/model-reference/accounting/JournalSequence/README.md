@@ -8,7 +8,7 @@ The last validated voucher number for one journal/year, separate from entry iden
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_journalsequence`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L158).
+- Source: [Declaration](../../../../apps/accounting/models.py#L159).
 - Default ordering: `[]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 

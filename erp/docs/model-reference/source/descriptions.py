@@ -1341,3 +1341,73 @@ define('business.Article',{'period':'The recurrence unit for subscription-capabl
 define('iam.ModuleCatalog',{'code':'The stable permission/module key (for example ADMIN, BOOKING, BUSINESS, HRPAYROLL or ACCOUNTING). Display brands such as Pilotis or Transvia do not replace this key.'})
 define('iam.ProfileModule',{'module_code':'The stable module key enabled for this profile. Function and privilege grants are still required for protected actions.'})
 define('transport.Settings',{'version':'The transport-settings revision counter stored by its configuration workflow; this model does not inherit BaseModel’s automatic save-version increment.'})
+
+# Cameroon remediation controls (20 December 2026).
+PURPOSES['business']['PosCheckout']='Instance-local durable checkout identity linking an unchanged cashier request to its original document/change without replaying sale effects. Excluded from replication and module restore.'
+PURPOSES['dataio']['PortabilityArchive']='Receipt for an encrypted inspection-only portability ZIP. It does not activate or replay the source financial records.'
+PURPOSES['hr']['RuleSchedule']='Effective-date overlay selecting an immutable scripted payroll rule version for the actual payroll period start, with reasoned future cancellation.'
+PURPOSES['iam']['MfaDevice']='Privileged user authenticator enrollment and replay/recovery/session-assurance state; not a portable login credential.'
+PURPOSES['sync']['RejectedStockAttempt']='Preserved fingerprint of a specific stock attempt explicitly rejected after authorized reconciliation, allowing safe retry of the rest of its batch.'
+PURPOSES['sync']['SyncPeer']='Revocable company/branch/node replication credential with explicit model read/write grants and a token digest.'
+PURPOSES['treasury']['MobileMoneyAccount']='Company merchant configuration for provider-confirmed treasury collections/refunds, with encrypted credentials and an explicitly selected provider endpoint.'
+PURPOSES['treasury']['MobileMoneyIntent']='Durable provider reference, request identity, verification state and linked treasury effect for one collection or full refund.'
+define('accounting.Entry',{'correction_reason':'Required explanation retained on the inverse/replacement pair correcting a posted original; it does not authorize editing the original.'})
+define('business.PosCheckout',{
+'request_key':'Stable browser request reference retained across retries; unique within its company.',
+'request_hash':'SHA-256 of the actor, desk, customer, normalized cart and payment/delivery details; changed input cannot reuse the reference.',
+'document':'The original completed sales invoice. A pending row is not committed independently of its sale transaction.',
+'change':'The original cash change returned to the cashier, retained so a retry returns the same result.'})
+define('dataio.PortabilityArchive',{
+'checksum':'SHA-256 of the original ZIP bytes, used to deduplicate inspection uploads within a company; not proof of authorship.',
+'artifact_path':'Private server path of the encrypted inspection archive under the company backup directory; never a public media URL.',
+'size_bytes':'Stored encrypted artifact size counted toward the administrative storage quota.',
+'manifest':'Non-content summary of source identity, modules, counts, date and continuation cursor shown in inspection receipts.'})
+define('hr.RuleSchedule',{
+'version':'Immutable RuleVersion holding the exact source and parameters selected by this effective-date overlay.',
+'supersedes':'Earlier open-ended schedule closed by this successor. Cancelling the latest future successor reopens that predecessor.',
+'effective_from':'First eligible payroll period start date, future-only when scheduling; not the current calculation date.',
+'effective_until':'Last eligible payroll period start date, inclusive; empty means open-ended.',
+'active':'Whether the selected version is enabled during this window; an inactive overlay deliberately disables it.',
+'status':'SCHEDULED participates in selection; CANCELLED retains evidence without selecting the version.',
+'reason':'Required explanation for scheduling the future rule version.',
+'cancellation_reason':'Required explanation retained when an eligible future schedule is cancelled.'})
+define('iam.MfaDevice',{
+'secret_enc':'Encrypted authenticator seed used by the established TOTP verifier; never expose it in exports, logs or model documentation values.',
+'enabled_at':'Time enrollment was completed with a valid authenticator proof.',
+'last_counter':'Highest accepted TOTP time counter, advanced atomically to prevent reuse of the same proof.',
+'recovery_hashes':'One-way digests of unused single-use recovery codes, consumed atomically; plaintext codes are shown only at generation.',
+'generation':'Assurance revision used to invalidate earlier verified sessions after authenticator reset or replacement.'})
+define('sync.SyncConflict',{
+'fingerprint':'Stable digest of the quarantined stock attempt identity/content used to avoid duplicate conflict evidence.',
+'resolved_at':'Time an authorized reviewer recorded the explicit reconciliation decision.',
+'resolution_reason':'Reviewer explanation and supporting reconciliation references retained with the decision.'})
+define('sync.RejectedStockAttempt',{'fingerprint':'Digest identity of the exact rejected stock attempt; its presence skips only that attempt on retry, not unrelated batch records.'})
+define('sync.SyncPeer',{
+'node_id':'Explicit branch-node identity tied to this peer, independent of the bearer token.',
+'token_digest':'One-way digest of the randomly provisioned peer credential; plaintext tokens are not stored here.',
+'read_entities':'Explicit allowlist of model labels this peer may receive, still subject to company/branch/FK/direction checks.',
+'write_entities':'Explicit allowlist of upstream model labels this peer may propose; it does not override master-owned restrictions.',
+'expires_at':'Time after which the server refuses the peer credential.',
+'revoked_at':'Recorded revocation time; a revoked credential cannot authenticate.'})
+define('treasury.MobileMoneyAccount',{
+'enabled':'Explicit switch allowing real provider submissions for this merchant configuration.',
+'base_url':'Approved fixed HTTPS provider endpoint; arbitrary hosts and redirects are refused.',
+'provider':'Provider adapter identity; currently the implemented MTN lifecycle, not an arbitrary payment-mode label.',
+'target':'Provider target environment; live Cameroon XAF must not be confused with sandbox currency behavior.',
+'credentials_enc':'Encrypted per-product merchant credentials; never echo these values in forms or exports.'})
+define('treasury.MobileMoneyIntent',{
+'provider_reference':'Stable UUID supplied to the provider and reused on uncertain or duplicate submission.',
+'request_key':'Company-unique local request reference retained across browser retries.',
+'request_hash':'Digest binding the local reference to the actor/account/amount/payer request; rejects changed-input reuse.',
+'payer_enc':'Encrypted payer telephone number needed for verified provider matching; excluded from portability bundles.',
+'payer_hint':'Last four telephone digits displayed to identify the payer without exposing the full number.',
+'state':'Internal verified lifecycle state; PENDING or REVIEW is not proof of payment.',
+'provider_status':'Last observed provider status, checked with amount/currency/reference/payer identity before creating money effects.',
+'financial_id':'Provider transaction identity, unique when populated within the merchant account.',
+'operation':'Single linked treasury receipt or expense created only after provider confirmation.',
+'refund_of':'Original collection for a full refund; one linked refund intent is allowed, original evidence remains.',
+'submitted_at':'Time the durable intent was submitted or marked for provider processing.',
+'next_check_at':'Next eligible reconciliation poll time; callbacks can request an earlier poll but do not confirm money.',
+'last_error':'Bounded diagnostic code for uncertain submission, unverified status, identity mismatch or local posting failure; no raw provider secret/body.',
+'lease_token':'Fencing UUID identifying the worker that currently owns provider processing.',
+'lease_until':'Expiry of the temporary processing lease, allowing controlled retry after worker interruption.'})

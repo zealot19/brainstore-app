@@ -8,7 +8,7 @@ A configured central or agency replication endpoint and its observed health.
 
 - Type: **concrete model**.
 - Table name metadata: `sync_site`.
-- Source: [Declaration](../../../../apps/sync/models.py#L49).
+- Source: [Declaration](../../../../apps/sync/models.py#L50).
 - Default ordering: `[]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -16,6 +16,7 @@ A configured central or agency replication endpoint and its observed health.
 
 | Field | Type | Role |
 |---|---|---|
+| [company](company.md) | `ForeignKey` | The tenant company owning this record. Services and access checks must scope operations to this company; the foreign key alone does not enforce every related record’s company. |
 | [id](id.md) | `UUIDField` | The internal primary key identifying this row. Relationships use it, and registered replication uses row identity where applicable; it is distinct from a printed document number or employee code. |
 | [code](code.md) | `CharField` | A compact business identifier used to select, match or classify this record. Its uniqueness scope is stated in the model constraints; it is not necessarily globally unique. |
 | [name](name.md) | `CharField` | The human-readable name used to identify the record in lists and selections. |
@@ -36,7 +37,7 @@ No explicit Meta constraints/unique-together groups are declared here; field-lev
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/sync/models.py#L65).
+- [__str__()](../../../../apps/sync/models.py#L67).
 
 ## Computed properties (not stored fields)
 

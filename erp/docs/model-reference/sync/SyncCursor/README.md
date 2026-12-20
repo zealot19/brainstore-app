@@ -17,6 +17,7 @@ An agency node’s watermark for the last master change-log item pulled.
 | Field | Type | Role |
 |---|---|---|
 | [id](id.md) | `BigAutoField` | The internal primary key identifying this row. Relationships use it, and registered replication uses row identity where applicable; it is distinct from a printed document number or employee code. |
+| [company](company.md) | `OneToOneField` | The tenant company owning this record. Services and access checks must scope operations to this company; the foreign key alone does not enforce every related record’s company. |
 | [pull_cursor](pull_cursor.md) | `BigIntegerField` | The last central ChangeLog position acknowledged by this agency’s pull process. |
 | [updated_at](updated_at.md) | `DateTimeField` | The last recorded modification time. auto_now fields are refreshed by normal model saves; bulk/queryset updates may need explicit timestamp handling. |
 
@@ -28,7 +29,7 @@ No explicit Meta constraints/unique-together groups are declared here; field-lev
 
 ## Declared model methods
 
-- [get()](../../../../apps/sync/models.py#L44).
+- [get()](../../../../apps/sync/models.py#L45).
 
 ## Computed properties (not stored fields)
 

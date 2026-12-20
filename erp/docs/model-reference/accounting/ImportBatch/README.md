@@ -8,7 +8,7 @@ A batch built from a producer module and date range, with duplicate fingerprint 
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_importbatch`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L214).
+- Source: [Declaration](../../../../apps/accounting/models.py#L215).
 - Default ordering: `["-created_at"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -87,7 +87,7 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/accounting/models.py#L238).
+- [__str__()](../../../../apps/accounting/models.py#L239).
 
 ## Computed properties (not stored fields)
 

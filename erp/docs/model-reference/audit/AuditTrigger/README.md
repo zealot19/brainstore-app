@@ -8,7 +8,7 @@ A configured rule selecting which module/function actions are traced and how the
 
 - Type: **concrete model**.
 - Table name metadata: `audit_audittrigger`.
-- Source: [Declaration](../../../../apps/audit/models.py#L18).
+- Source: [Declaration](../../../../apps/audit/models.py#L21).
 - Default ordering: `["module_code", "action"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "down", "configured_conflict": "master_wins"}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -63,7 +63,7 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/audit/models.py#L37).
+- [__str__()](../../../../apps/audit/models.py#L40).
 
 ## Computed properties (not stored fields)
 

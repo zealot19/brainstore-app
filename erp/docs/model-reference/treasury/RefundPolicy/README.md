@@ -8,7 +8,7 @@ A baggage/parcel refund rule defining percentage/fixed deduction according to it
 
 - Type: **concrete model**.
 - Table name metadata: `treasury_refundpolicy`.
-- Source: [Declaration](../../../../apps/treasury/models.py#L259).
+- Source: [Declaration](../../../../apps/treasury/models.py#L260).
 - Default ordering: `[]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -57,8 +57,8 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [clean()](../../../../apps/treasury/models.py#L268).
-- [__str__()](../../../../apps/treasury/models.py#L273).
+- [clean()](../../../../apps/treasury/models.py#L269).
+- [__str__()](../../../../apps/treasury/models.py#L274).
 
 ## Computed properties (not stored fields)
 

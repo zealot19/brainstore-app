@@ -8,7 +8,7 @@ An enabled transport tender/mode and whether it requires an actual payment.
 
 - Type: **concrete model**.
 - Table name metadata: `treasury_paymentmethod`.
-- Source: [Declaration](../../../../apps/treasury/models.py#L244).
+- Source: [Declaration](../../../../apps/treasury/models.py#L245).
 - Default ordering: `["label"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -58,7 +58,7 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/treasury/models.py#L255).
+- [__str__()](../../../../apps/treasury/models.py#L256).
 
 ## Computed properties (not stored fields)
 

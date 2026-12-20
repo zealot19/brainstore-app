@@ -41,9 +41,9 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 - Declared on `core.BaseModel`; included here because the concrete model inherits/clones the field.
 - Model behavior: [save()](../../../../apps/core/models_base.py#L62).
 - ORM reference: [filter()](../../../../apps/espace/views.py#L325).
-- ORM reference: [filter()](../../../../apps/hr/forms.py#L346).
-- ORM reference: [filter()](../../../../apps/hr/forms.py#L419).
-- ORM reference: [filter()](../../../../apps/hr/forms.py#L613).
+- ORM reference: [filter()](../../../../apps/hr/forms.py#L352).
+- ORM reference: [filter()](../../../../apps/hr/forms.py#L425).
+- ORM reference: [filter()](../../../../apps/hr/forms.py#L619).
 - ORM reference: [filter()](../../../../apps/hr/services.py#L73).
 - ORM reference: [filter()](../../../../apps/hr/services.py#L603).
 - ORM reference: [filter()](../../../../apps/hr/views.py#L73).

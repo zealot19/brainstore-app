@@ -30,12 +30,13 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 
 ## Source and located consumers
 
-- [Declaration](../../../../apps/accounting/models.py#L245).
-- Model behavior: [__str__()](../../../../apps/accounting/models.py#L275).
-- ORM reference: [filter()](../../../../apps/accounting/services.py#L77).
-- ORM reference: [__init__()](../../../../apps/accounting/services.py#L548).
-- ORM reference: [create()](../../../../apps/accounting/services.py#L641).
-- ORM reference: [create()](../../../../apps/accounting/services.py#L752).
+- [Declaration](../../../../apps/accounting/models.py#L246).
+- Model behavior: [__str__()](../../../../apps/accounting/models.py#L284).
+- ORM reference: [filter()](../../../../apps/accounting/services.py#L89).
+- ORM reference: [__init__()](../../../../apps/accounting/services.py#L555).
+- ORM reference: [create()](../../../../apps/accounting/services.py#L669).
+- ORM reference: [create()](../../../../apps/accounting/services.py#L697).
+- ORM reference: [create()](../../../../apps/accounting/services.py#L826).
 
 Consumer links are a conservative static index of model-qualified calls, not a complete execution trace. An absent link does not establish that a field is unused.
 

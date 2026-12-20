@@ -30,7 +30,7 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 
 ## Source and located consumers
 
-- [Declaration](../../../../apps/audit/models.py#L22).
+- [Declaration](../../../../apps/audit/models.py#L25).
 - ORM reference: [filter()](../../../../apps/audit/screens.py#L59).
 - ORM reference: [filter()](../../../../apps/audit/services.py#L56).
 - ORM reference: [get_or_create()](../../../../apps/plateforme/services/modules.py#L211).

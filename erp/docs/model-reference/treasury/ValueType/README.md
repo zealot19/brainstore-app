@@ -8,7 +8,7 @@ A named non-cash/other-value category offered during counting.
 
 - Type: **concrete model**.
 - Table name metadata: `treasury_valuetype`.
-- Source: [Declaration](../../../../apps/treasury/models.py#L231).
+- Source: [Declaration](../../../../apps/treasury/models.py#L232).
 - Default ordering: `["label"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -56,7 +56,7 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/treasury/models.py#L240).
+- [__str__()](../../../../apps/treasury/models.py#L241).
 
 ## Computed properties (not stored fields)
 

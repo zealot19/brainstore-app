@@ -8,7 +8,7 @@ A branch’s shift length and whether partial parcel withdrawals are allowed.
 
 - Type: **concrete model**.
 - Table name metadata: `treasury_treasurysettings`.
-- Source: [Declaration](../../../../apps/treasury/models.py#L209).
+- Source: [Declaration](../../../../apps/treasury/models.py#L210).
 - Default ordering: `[]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 

@@ -8,7 +8,7 @@ The master’s last heartbeat from an agency node.
 
 - Type: **concrete model**.
 - Table name metadata: `sync_agencypresence`.
-- Source: [Declaration](../../../../apps/sync/models.py#L69).
+- Source: [Declaration](../../../../apps/sync/models.py#L71).
 - Default ordering: `[]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 

@@ -8,7 +8,7 @@ A balanced accounting entry header, manual/import/system/reversal origin and val
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_entry`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L242).
+- Source: [Declaration](../../../../apps/accounting/models.py#L243).
 - Default ordering: `["-date", "-number"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -39,6 +39,8 @@ A balanced accounting entry header, manual/import/system/reversal origin and val
 | [status](status.md) | `CharField` | The record’s lifecycle state. Services use it to decide which actions are allowed; changing its text directly does not perform the side effects of those actions. |
 | [system_kind](system_kind.md) | `CharField` | Marks an accounting entry as a generated opening or closing entry, protected by special edit/closing rules. |
 | [reversal_of](reversal_of.md) | `OneToOneField` | The original entry/movement corrected by this inverse operation. Reversal preserves the original history instead of silently rewriting it. |
+| [correction_of](correction_of.md) | `ForeignKey` | Links this accounting.Entry record to its associated entry (accounting.Entry). This preserves the relationship without copying the target record’s full data; target and deletion behavior are specified below. |
+| [correction_reason](correction_reason.md) | `CharField` | Required explanation retained on the inverse/replacement pair correcting a posted original; it does not authorize editing the original. |
 | [total_debit](total_debit.md) | `BigIntegerField` | The stored sum of debit lines on the accounting entry, recomputed from its children. |
 | [total_credit](total_credit.md) | `BigIntegerField` | The stored sum of credit lines on the accounting entry, recomputed from its children. |
 | [validated_at](validated_at.md) | `DateTimeField` | When this record was approved/validated by its business workflow. |
@@ -65,6 +67,41 @@ These are the declared model constraints. Form/service checks may add more; a fi
       "number"
     ],
     "condition": "(AND: ('is_deleted', False))"
+  }
+}
+```
+
+### uniq_live_entry_correction
+
+```json
+{
+  "type": "UniqueConstraint",
+  "name": "uniq_live_entry_correction",
+  "fields": [
+    "company",
+    "correction_of"
+  ],
+  "definition": {
+    "name": "uniq_live_entry_correction",
+    "fields": [
+      "company",
+      "correction_of"
+    ],
+    "condition": "(AND: ('correction_of__isnull', False), ('is_deleted', False))"
+  }
+}
+```
+
+### entry_correction_or_reversal
+
+```json
+{
+  "type": "CheckConstraint",
+  "name": "entry_correction_or_reversal",
+  "fields": [],
+  "definition": {
+    "name": "entry_correction_or_reversal",
+    "condition": "(OR: ('reversal_of__isnull', True), ('correction_of__isnull', True))"
   }
 }
 ```
@@ -100,10 +137,11 @@ Additional model indexes:
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/accounting/models.py#L275).
-- [gap()](../../../../apps/accounting/models.py#L279).
-- [recompute_totals()](../../../../apps/accounting/models.py#L282).
-- [save()](../../../../apps/accounting/models.py#L286).
+- [__str__()](../../../../apps/accounting/models.py#L284).
+- [gap()](../../../../apps/accounting/models.py#L288).
+- [recompute_totals()](../../../../apps/accounting/models.py#L291).
+- [save()](../../../../apps/accounting/models.py#L295).
+- [delete()](../../../../apps/accounting/models.py#L316).
 
 ## Computed properties (not stored fields)
 
@@ -111,7 +149,7 @@ Additional model indexes:
 
 Calculated/read from the model by the following implementation; it has no independent database column.
 
-[Implementation](../../../../apps/accounting/models.py#L279)
+[Implementation](../../../../apps/accounting/models.py#L288)
 
 ```python
 def gap(self):
@@ -124,6 +162,7 @@ def gap(self):
 These links are declared fields on other models. Django reverse accessors are navigation aids, not extra stored fields.
 
 - [accounting.Entry.reversal_of](reversal_of.md)
+- [accounting.Entry.correction_of](correction_of.md)
 - [accounting.EntryLine.entry](../EntryLine/entry.md)
 
 ---

@@ -8,7 +8,7 @@ A producer-source-code-to-ledger-account mapping used when importing other modul
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_importsource`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L327).
+- Source: [Declaration](../../../../apps/accounting/models.py#L359).
 - Default ordering: `["module", "source_code"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -58,7 +58,7 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/accounting/models.py#L339).
+- [__str__()](../../../../apps/accounting/models.py#L371).
 
 ## Computed properties (not stored fields)
 

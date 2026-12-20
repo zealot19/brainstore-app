@@ -40,15 +40,15 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 - [Declaration](../../../../apps/core/models_base.py#L44).
 - Declared on `core.BaseModel`; included here because the concrete model inherits/clones the field.
 - Model behavior: [save()](../../../../apps/core/models_base.py#L62).
-- ORM reference: [filter()](../../../../apps/accounting/screens.py#L438).
-- ORM reference: [filter()](../../../../apps/accounting/screens.py#L577).
-- ORM reference: [filter()](../../../../apps/accounting/services.py#L77).
-- ORM reference: [filter()](../../../../apps/accounting/services.py#L474).
-- ORM reference: [__init__()](../../../../apps/accounting/services.py#L548).
-- ORM reference: [create()](../../../../apps/accounting/services.py#L641).
-- ORM reference: [filter()](../../../../apps/accounting/services.py#L718).
-- ORM reference: [create()](../../../../apps/accounting/services.py#L752).
-- 2 further located references are listed in `usage.json`.
+- ORM reference: [filter()](../../../../apps/accounting/screens.py#L443).
+- ORM reference: [filter()](../../../../apps/accounting/screens.py#L584).
+- ORM reference: [filter()](../../../../apps/accounting/services.py#L89).
+- ORM reference: [filter()](../../../../apps/accounting/services.py#L489).
+- ORM reference: [filter()](../../../../apps/accounting/services.py#L491).
+- ORM reference: [__init__()](../../../../apps/accounting/services.py#L555).
+- ORM reference: [filter()](../../../../apps/accounting/services.py#L619).
+- ORM reference: [filter()](../../../../apps/accounting/services.py#L661).
+- 6 further located references are listed in `usage.json`.
 
 Consumer links are a conservative static index of model-qualified calls, not a complete execution trace. An absent link does not establish that a field is unused.
 

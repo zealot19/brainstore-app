@@ -8,7 +8,7 @@ A monetary bill/coin denomination used for cash counting.
 
 - Type: **concrete model**.
 - Table name metadata: `treasury_denomination`.
-- Source: [Declaration](../../../../apps/treasury/models.py#L217).
+- Source: [Declaration](../../../../apps/treasury/models.py#L218).
 - Default ordering: `["-value"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -57,7 +57,7 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/treasury/models.py#L227).
+- [__str__()](../../../../apps/treasury/models.py#L228).
 
 ## Computed properties (not stored fields)
 

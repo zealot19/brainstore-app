@@ -34,6 +34,7 @@ The producing workflow category (manual, road fee, refund, cash gap, session tra
 | REVERSAL | Contre-passation |
 | PAYROLL | Paiement Talencia |
 | BUSINESS | Mercantis |
+| MOBILE_MONEY | Mobile Money vérifié |
 
 Choices are model/form-level definitions. They do not themselves execute a state transition or guarantee a database CHECK constraint.
 
@@ -46,9 +47,10 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 ## Source and located consumers
 
 - [Declaration](../../../../apps/treasury/models.py#L167).
+- ORM reference: [create()](../../../../apps/treasury/momo.py#L157).
 - ORM reference: [create()](../../../../apps/treasury/services.py#L178).
 - ORM reference: [filter()](../../../../apps/treasury/services.py#L255).
-- ORM reference: [create()](../../../../apps/treasury/services.py#L301).
+- ORM reference: [create()](../../../../apps/treasury/services.py#L302).
 - ORM reference: [filter()](../../../../apps/trips/services.py#L125).
 - ORM reference: [filter()](../../../../apps/trips/services.py#L298).
 

@@ -8,7 +8,7 @@ An accounting journal with posting mode, permitted account prefixes, voucher num
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_journal`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L129).
+- Source: [Declaration](../../../../apps/accounting/models.py#L130).
 - Default ordering: `["code"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -64,8 +64,8 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/accounting/models.py#L150).
-- [prefixes()](../../../../apps/accounting/models.py#L154).
+- [__str__()](../../../../apps/accounting/models.py#L151).
+- [prefixes()](../../../../apps/accounting/models.py#L155).
 
 ## Computed properties (not stored fields)
 
@@ -73,7 +73,7 @@ These are the declared model constraints. Form/service checks may add more; a fi
 
 Calculated/read from the model by the following implementation; it has no independent database column.
 
-[Implementation](../../../../apps/accounting/models.py#L154)
+[Implementation](../../../../apps/accounting/models.py#L155)
 
 ```python
 def prefixes(self):

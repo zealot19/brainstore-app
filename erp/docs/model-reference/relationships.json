@@ -201,6 +201,16 @@
   },
   {
     "source": "accounting.Entry",
+    "field": "correction_of",
+    "target": "accounting.Entry",
+    "kind": "many_to_one",
+    "related_name": "corrections",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "accounting.Entry",
     "field": "validated_by",
     "target": "iam.User",
     "kind": "many_to_one",
@@ -1330,6 +1340,46 @@
     "through": null
   },
   {
+    "source": "business.PosCheckout",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.PosCheckout",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.PosCheckout",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "business.PosCheckout",
+    "field": "document",
+    "target": "business.Document",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
     "source": "business.PosSession",
     "field": "company",
     "target": "core.Company",
@@ -2396,6 +2446,26 @@
     "kind": "many_to_one",
     "related_name": "fields",
     "on_delete": "CASCADE",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.PortabilityArchive",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "dataio.PortabilityArchive",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
     "target_field": "id",
     "through": null
   },
@@ -4670,6 +4740,56 @@
     "through": null
   },
   {
+    "source": "hr.RuleSchedule",
+    "field": "rule",
+    "target": "hr.Rule",
+    "kind": "many_to_one",
+    "related_name": "schedules",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.RuleSchedule",
+    "field": "version",
+    "target": "hr.RuleVersion",
+    "kind": "one_to_one",
+    "related_name": "schedule",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.RuleSchedule",
+    "field": "supersedes",
+    "target": "hr.RuleSchedule",
+    "kind": "many_to_one",
+    "related_name": "successors",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.RuleSchedule",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "hr.RuleSchedule",
+    "field": "cancelled_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
     "source": "hr.RuleVersion",
     "field": "rule",
     "target": "hr.Rule",
@@ -4986,6 +5106,16 @@
     "kind": "many_to_one",
     "related_name": "+",
     "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "iam.MfaDevice",
+    "field": "user",
+    "target": "iam.User",
+    "kind": "one_to_one",
+    "related_name": "mfa_device",
+    "on_delete": "CASCADE",
     "target_field": "id",
     "through": null
   },
@@ -6160,6 +6290,46 @@
     "through": null
   },
   {
+    "source": "sync.RejectedStockAttempt",
+    "field": "conflict",
+    "target": "sync.SyncConflict",
+    "kind": "many_to_one",
+    "related_name": "rejected_attempts",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.Site",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncBatch",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncBatch",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
     "source": "sync.SyncBatch",
     "field": "user",
     "target": "iam.User",
@@ -6171,11 +6341,71 @@
   },
   {
     "source": "sync.SyncConflict",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncConflict",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncConflict",
+    "field": "resolved_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncConflict",
     "field": "batch",
     "target": "sync.SyncBatch",
     "kind": "many_to_one",
     "related_name": "conflicts",
     "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncCursor",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "one_to_one",
+    "related_name": "sync_cursor",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncPeer",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "sync_peers",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "sync.SyncPeer",
+    "field": "branch",
+    "target": "core.Branch",
+    "kind": "many_to_one",
+    "related_name": "sync_peers",
+    "on_delete": "PROTECT",
     "target_field": "id",
     "through": null
   },
@@ -7006,6 +7236,96 @@
     "kind": "many_to_one",
     "related_name": "explanation_requests",
     "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyAccount",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyAccount",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyAccount",
+    "field": "updated_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "SET_NULL",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyAccount",
+    "field": "treasury",
+    "target": "treasury.Treasury",
+    "kind": "one_to_one",
+    "related_name": "mobile_money_account",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyIntent",
+    "field": "company",
+    "target": "core.Company",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyIntent",
+    "field": "account",
+    "target": "treasury.MobileMoneyAccount",
+    "kind": "many_to_one",
+    "related_name": "intents",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyIntent",
+    "field": "operation",
+    "target": "treasury.Operation",
+    "kind": "one_to_one",
+    "related_name": "mobile_money_intent",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyIntent",
+    "field": "refund_of",
+    "target": "treasury.MobileMoneyIntent",
+    "kind": "one_to_one",
+    "related_name": "refund_intent",
+    "on_delete": "PROTECT",
+    "target_field": "id",
+    "through": null
+  },
+  {
+    "source": "treasury.MobileMoneyIntent",
+    "field": "created_by",
+    "target": "iam.User",
+    "kind": "many_to_one",
+    "related_name": "+",
+    "on_delete": "PROTECT",
     "target_field": "id",
     "through": null
   },

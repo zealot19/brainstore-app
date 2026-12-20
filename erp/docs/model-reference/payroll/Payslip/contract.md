@@ -39,7 +39,7 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 
 - [Declaration](../../../../apps/payroll/models.py#L134).
 - ORM reference: [select_related()](../../../../apps/espace/views.py#L353).
-- ORM reference: [filter()](../../../../apps/hr/screens.py#L675).
+- ORM reference: [filter()](../../../../apps/hr/screens.py#L704).
 - ORM reference: [filter()](../../../../apps/hr/services.py#L161).
 - ORM reference: [filter()](../../../../apps/hr/views.py#L100).
 - ORM reference: [filter()](../../../../apps/payroll/views.py#L210).

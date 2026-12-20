@@ -42,7 +42,7 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 - Model behavior: [save()](../../../../apps/core/models_base.py#L62).
 - ORM reference: [filter()](../../../../apps/courier/services.py#L210).
 - ORM reference: [filter()](../../../../apps/treasury/services.py#L137).
-- ORM reference: [filter()](../../../../apps/treasury/services.py#L411).
+- ORM reference: [filter()](../../../../apps/treasury/services.py#L412).
 
 Consumer links are a conservative static index of model-qualified calls, not a complete execution trace. An absent link does not establish that a field is unused.
 

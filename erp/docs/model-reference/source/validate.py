@@ -55,7 +55,7 @@ def main():
         try:ast.parse(path.read_text())
         except SyntaxError as exc:errors.append(path.name+': '+str(exc))
     overrides=Counter(x['role_source'] for x in manifest['entries'])
-    result=dict(date='2026-12-15',django=live['django'],models=len(live['models']),
+    result=dict(date='2026-12-20',django=live['django'],models=len(live['models']),
         concrete=sum(not m['abstract'] for m in live['models']),abstract=sum(m['abstract'] for m in live['models']),
         generated_membership_models=sum(m['auto_created'] for m in live['models']),
         framework_models=sum(m['framework'] for m in live['models']),fields=len(expected),markdown_files=len(all_md),

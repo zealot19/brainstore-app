@@ -30,8 +30,8 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 
 ## Source and located consumers
 
-- [Declaration](../../../../apps/sync/models.py#L56).
-- Model behavior: [__str__()](../../../../apps/sync/models.py#L65).
+- [Declaration](../../../../apps/sync/models.py#L58).
+- Model behavior: [__str__()](../../../../apps/sync/models.py#L67).
 
 Consumer links are a conservative static index of model-qualified calls, not a complete execution trace. An absent link does not establish that a field is unused.
 

@@ -7,6 +7,8 @@
 | [treasury.CashSession](CashSession/README.md) | 37 | A transport cashier’s planned/open/closed/settled shift, with collection totals and cash-count reconciliation. |
 | [treasury.Denomination](Denomination/README.md) | 13 | A monetary bill/coin denomination used for cash counting. |
 | [treasury.ExplanationRequest](ExplanationRequest/README.md) | 20 | A formal request to explain a cash discrepancy, with due time and response state. |
+| [treasury.MobileMoneyAccount](MobileMoneyAccount/README.md) | 16 | Company merchant configuration for provider-confirmed treasury collections/refunds, with encrypted credentials and an explicitly selected provider endpoint. |
+| [treasury.MobileMoneyIntent](MobileMoneyIntent/README.md) | 26 | Durable provider reference, request identity, verification state and linked treasury effect for one collection or full refund. |
 | [treasury.Operation](Operation/README.md) | 31 | The shared validated treasury movement journal for expenses, receipts and transfers, including producer/reversal links. |
 | [treasury.Payment](Payment/README.md) | 14 | A transport collection-register row allocated to its ticket/baggage/parcel, cashier session and tender. |
 | [treasury.PaymentMethod](PaymentMethod/README.md) | 14 | An enabled transport tender/mode and whether it requires an actual payment. |

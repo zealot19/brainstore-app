@@ -1,6 +1,6 @@
 {
-  "models": 228,
-  "fields": 3322,
+  "models": 236,
+  "fields": 3427,
   "entries": [
     {
       "model": "accounting.Account",
@@ -553,6 +553,22 @@
       "role_source": "named relationship",
       "origin": "accounting.Entry",
       "type": "OneToOneField"
+    },
+    {
+      "model": "accounting.Entry",
+      "field": "correction_of",
+      "path": "accounting/Entry/correction_of.md",
+      "role_source": "typed relationship",
+      "origin": "accounting.Entry",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "accounting.Entry",
+      "field": "correction_reason",
+      "path": "accounting/Entry/correction_reason.md",
+      "role_source": "model-specific",
+      "origin": "accounting.Entry",
+      "type": "CharField"
     },
     {
       "model": "accounting.Entry",
@@ -4379,6 +4395,78 @@
       "type": "ForeignKey"
     },
     {
+      "model": "business.PosCheckout",
+      "field": "id",
+      "path": "business/PosCheckout/id.md",
+      "role_source": "shared identity",
+      "origin": "business.PosCheckout",
+      "type": "UUIDField"
+    },
+    {
+      "model": "business.PosCheckout",
+      "field": "company",
+      "path": "business/PosCheckout/company.md",
+      "role_source": "named relationship",
+      "origin": "business.PosCheckout",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "business.PosCheckout",
+      "field": "user",
+      "path": "business/PosCheckout/user.md",
+      "role_source": "typed relationship",
+      "origin": "business.PosCheckout",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "business.PosCheckout",
+      "field": "treasury",
+      "path": "business/PosCheckout/treasury.md",
+      "role_source": "named relationship",
+      "origin": "business.PosCheckout",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "business.PosCheckout",
+      "field": "request_key",
+      "path": "business/PosCheckout/request_key.md",
+      "role_source": "model-specific",
+      "origin": "business.PosCheckout",
+      "type": "CharField"
+    },
+    {
+      "model": "business.PosCheckout",
+      "field": "request_hash",
+      "path": "business/PosCheckout/request_hash.md",
+      "role_source": "model-specific",
+      "origin": "business.PosCheckout",
+      "type": "CharField"
+    },
+    {
+      "model": "business.PosCheckout",
+      "field": "document",
+      "path": "business/PosCheckout/document.md",
+      "role_source": "model-specific",
+      "origin": "business.PosCheckout",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "business.PosCheckout",
+      "field": "change",
+      "path": "business/PosCheckout/change.md",
+      "role_source": "model-specific",
+      "origin": "business.PosCheckout",
+      "type": "PositiveBigIntegerField"
+    },
+    {
+      "model": "business.PosCheckout",
+      "field": "created_at",
+      "path": "business/PosCheckout/created_at.md",
+      "role_source": "shared business term",
+      "origin": "business.PosCheckout",
+      "type": "DateTimeField"
+    },
+    {
       "model": "business.PosSession",
       "field": "id",
       "path": "business/PosSession/id.md",
@@ -7856,6 +7944,70 @@
       "path": "dataio/ImportRoutineField/updated_at.md",
       "role_source": "shared business term",
       "origin": "dataio.ImportRoutineField",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "dataio.PortabilityArchive",
+      "field": "id",
+      "path": "dataio/PortabilityArchive/id.md",
+      "role_source": "shared identity",
+      "origin": "dataio.PortabilityArchive",
+      "type": "UUIDField"
+    },
+    {
+      "model": "dataio.PortabilityArchive",
+      "field": "company",
+      "path": "dataio/PortabilityArchive/company.md",
+      "role_source": "named relationship",
+      "origin": "dataio.PortabilityArchive",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "dataio.PortabilityArchive",
+      "field": "checksum",
+      "path": "dataio/PortabilityArchive/checksum.md",
+      "role_source": "model-specific",
+      "origin": "dataio.PortabilityArchive",
+      "type": "CharField"
+    },
+    {
+      "model": "dataio.PortabilityArchive",
+      "field": "artifact_path",
+      "path": "dataio/PortabilityArchive/artifact_path.md",
+      "role_source": "model-specific",
+      "origin": "dataio.PortabilityArchive",
+      "type": "CharField"
+    },
+    {
+      "model": "dataio.PortabilityArchive",
+      "field": "size_bytes",
+      "path": "dataio/PortabilityArchive/size_bytes.md",
+      "role_source": "model-specific",
+      "origin": "dataio.PortabilityArchive",
+      "type": "PositiveBigIntegerField"
+    },
+    {
+      "model": "dataio.PortabilityArchive",
+      "field": "manifest",
+      "path": "dataio/PortabilityArchive/manifest.md",
+      "role_source": "model-specific",
+      "origin": "dataio.PortabilityArchive",
+      "type": "JSONField"
+    },
+    {
+      "model": "dataio.PortabilityArchive",
+      "field": "created_by",
+      "path": "dataio/PortabilityArchive/created_by.md",
+      "role_source": "named relationship",
+      "origin": "dataio.PortabilityArchive",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "dataio.PortabilityArchive",
+      "field": "created_at",
+      "path": "dataio/PortabilityArchive/created_at.md",
+      "role_source": "shared business term",
+      "origin": "dataio.PortabilityArchive",
       "type": "DateTimeField"
     },
     {
@@ -15203,6 +15355,118 @@
       "type": "PositiveIntegerField"
     },
     {
+      "model": "hr.RuleSchedule",
+      "field": "id",
+      "path": "hr/RuleSchedule/id.md",
+      "role_source": "shared identity",
+      "origin": "hr.RuleSchedule",
+      "type": "UUIDField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "rule",
+      "path": "hr/RuleSchedule/rule.md",
+      "role_source": "typed relationship",
+      "origin": "hr.RuleSchedule",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "version",
+      "path": "hr/RuleSchedule/version.md",
+      "role_source": "model-specific",
+      "origin": "hr.RuleSchedule",
+      "type": "OneToOneField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "supersedes",
+      "path": "hr/RuleSchedule/supersedes.md",
+      "role_source": "model-specific",
+      "origin": "hr.RuleSchedule",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "effective_from",
+      "path": "hr/RuleSchedule/effective_from.md",
+      "role_source": "model-specific",
+      "origin": "hr.RuleSchedule",
+      "type": "DateField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "effective_until",
+      "path": "hr/RuleSchedule/effective_until.md",
+      "role_source": "model-specific",
+      "origin": "hr.RuleSchedule",
+      "type": "DateField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "active",
+      "path": "hr/RuleSchedule/active.md",
+      "role_source": "model-specific",
+      "origin": "hr.RuleSchedule",
+      "type": "BooleanField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "status",
+      "path": "hr/RuleSchedule/status.md",
+      "role_source": "model-specific",
+      "origin": "hr.RuleSchedule",
+      "type": "CharField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "reason",
+      "path": "hr/RuleSchedule/reason.md",
+      "role_source": "model-specific",
+      "origin": "hr.RuleSchedule",
+      "type": "CharField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "created_by",
+      "path": "hr/RuleSchedule/created_by.md",
+      "role_source": "named relationship",
+      "origin": "hr.RuleSchedule",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "created_at",
+      "path": "hr/RuleSchedule/created_at.md",
+      "role_source": "shared business term",
+      "origin": "hr.RuleSchedule",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "cancelled_at",
+      "path": "hr/RuleSchedule/cancelled_at.md",
+      "role_source": "shared business term",
+      "origin": "hr.RuleSchedule",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "cancelled_by",
+      "path": "hr/RuleSchedule/cancelled_by.md",
+      "role_source": "typed relationship",
+      "origin": "hr.RuleSchedule",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "hr.RuleSchedule",
+      "field": "cancellation_reason",
+      "path": "hr/RuleSchedule/cancellation_reason.md",
+      "role_source": "model-specific",
+      "origin": "hr.RuleSchedule",
+      "type": "CharField"
+    },
+    {
       "model": "hr.RuleVersion",
       "field": "id",
       "path": "hr/RuleVersion/id.md",
@@ -16289,6 +16553,62 @@
       "role_source": "shared business term",
       "origin": "iam.LoginAttempt",
       "type": "CharField"
+    },
+    {
+      "model": "iam.MfaDevice",
+      "field": "id",
+      "path": "iam/MfaDevice/id.md",
+      "role_source": "shared identity",
+      "origin": "iam.MfaDevice",
+      "type": "UUIDField"
+    },
+    {
+      "model": "iam.MfaDevice",
+      "field": "user",
+      "path": "iam/MfaDevice/user.md",
+      "role_source": "typed relationship",
+      "origin": "iam.MfaDevice",
+      "type": "OneToOneField"
+    },
+    {
+      "model": "iam.MfaDevice",
+      "field": "secret_enc",
+      "path": "iam/MfaDevice/secret_enc.md",
+      "role_source": "model-specific",
+      "origin": "iam.MfaDevice",
+      "type": "BinaryField"
+    },
+    {
+      "model": "iam.MfaDevice",
+      "field": "enabled_at",
+      "path": "iam/MfaDevice/enabled_at.md",
+      "role_source": "model-specific",
+      "origin": "iam.MfaDevice",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "iam.MfaDevice",
+      "field": "last_counter",
+      "path": "iam/MfaDevice/last_counter.md",
+      "role_source": "model-specific",
+      "origin": "iam.MfaDevice",
+      "type": "BigIntegerField"
+    },
+    {
+      "model": "iam.MfaDevice",
+      "field": "recovery_hashes",
+      "path": "iam/MfaDevice/recovery_hashes.md",
+      "role_source": "model-specific",
+      "origin": "iam.MfaDevice",
+      "type": "JSONField"
+    },
+    {
+      "model": "iam.MfaDevice",
+      "field": "generation",
+      "path": "iam/MfaDevice/generation.md",
+      "role_source": "model-specific",
+      "origin": "iam.MfaDevice",
+      "type": "UUIDField"
     },
     {
       "model": "iam.ModuleCatalog",
@@ -20819,6 +21139,38 @@
       "type": "DateTimeField"
     },
     {
+      "model": "sync.RejectedStockAttempt",
+      "field": "fingerprint",
+      "path": "sync/RejectedStockAttempt/fingerprint.md",
+      "role_source": "model-specific",
+      "origin": "sync.RejectedStockAttempt",
+      "type": "CharField"
+    },
+    {
+      "model": "sync.RejectedStockAttempt",
+      "field": "conflict",
+      "path": "sync/RejectedStockAttempt/conflict.md",
+      "role_source": "typed relationship",
+      "origin": "sync.RejectedStockAttempt",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "sync.RejectedStockAttempt",
+      "field": "created_at",
+      "path": "sync/RejectedStockAttempt/created_at.md",
+      "role_source": "shared business term",
+      "origin": "sync.RejectedStockAttempt",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "sync.Site",
+      "field": "company",
+      "path": "sync/Site/company.md",
+      "role_source": "named relationship",
+      "origin": "sync.Site",
+      "type": "ForeignKey"
+    },
+    {
       "model": "sync.Site",
       "field": "id",
       "path": "sync/Site/id.md",
@@ -20908,6 +21260,22 @@
     },
     {
       "model": "sync.SyncBatch",
+      "field": "company",
+      "path": "sync/SyncBatch/company.md",
+      "role_source": "named relationship",
+      "origin": "sync.SyncBatch",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "sync.SyncBatch",
+      "field": "branch",
+      "path": "sync/SyncBatch/branch.md",
+      "role_source": "named relationship",
+      "origin": "sync.SyncBatch",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "sync.SyncBatch",
       "field": "id",
       "path": "sync/SyncBatch/id.md",
       "role_source": "shared identity",
@@ -20985,6 +21353,54 @@
       "role_source": "model-specific relationship",
       "origin": "sync.SyncBatch",
       "type": "ForeignKey"
+    },
+    {
+      "model": "sync.SyncConflict",
+      "field": "company",
+      "path": "sync/SyncConflict/company.md",
+      "role_source": "named relationship",
+      "origin": "sync.SyncConflict",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "sync.SyncConflict",
+      "field": "branch",
+      "path": "sync/SyncConflict/branch.md",
+      "role_source": "named relationship",
+      "origin": "sync.SyncConflict",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "sync.SyncConflict",
+      "field": "fingerprint",
+      "path": "sync/SyncConflict/fingerprint.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncConflict",
+      "type": "CharField"
+    },
+    {
+      "model": "sync.SyncConflict",
+      "field": "resolved_at",
+      "path": "sync/SyncConflict/resolved_at.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncConflict",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "sync.SyncConflict",
+      "field": "resolved_by",
+      "path": "sync/SyncConflict/resolved_by.md",
+      "role_source": "typed relationship",
+      "origin": "sync.SyncConflict",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "sync.SyncConflict",
+      "field": "resolution_reason",
+      "path": "sync/SyncConflict/resolution_reason.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncConflict",
+      "type": "CharField"
     },
     {
       "model": "sync.SyncConflict",
@@ -21068,6 +21484,14 @@
     },
     {
       "model": "sync.SyncCursor",
+      "field": "company",
+      "path": "sync/SyncCursor/company.md",
+      "role_source": "named relationship",
+      "origin": "sync.SyncCursor",
+      "type": "OneToOneField"
+    },
+    {
+      "model": "sync.SyncCursor",
       "field": "pull_cursor",
       "path": "sync/SyncCursor/pull_cursor.md",
       "role_source": "shared business term",
@@ -21080,6 +21504,86 @@
       "path": "sync/SyncCursor/updated_at.md",
       "role_source": "shared business term",
       "origin": "sync.SyncCursor",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "id",
+      "path": "sync/SyncPeer/id.md",
+      "role_source": "shared identity",
+      "origin": "sync.SyncPeer",
+      "type": "UUIDField"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "company",
+      "path": "sync/SyncPeer/company.md",
+      "role_source": "named relationship",
+      "origin": "sync.SyncPeer",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "branch",
+      "path": "sync/SyncPeer/branch.md",
+      "role_source": "named relationship",
+      "origin": "sync.SyncPeer",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "node_id",
+      "path": "sync/SyncPeer/node_id.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncPeer",
+      "type": "CharField"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "token_digest",
+      "path": "sync/SyncPeer/token_digest.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncPeer",
+      "type": "CharField"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "read_entities",
+      "path": "sync/SyncPeer/read_entities.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncPeer",
+      "type": "JSONField"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "write_entities",
+      "path": "sync/SyncPeer/write_entities.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncPeer",
+      "type": "JSONField"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "expires_at",
+      "path": "sync/SyncPeer/expires_at.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncPeer",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "revoked_at",
+      "path": "sync/SyncPeer/revoked_at.md",
+      "role_source": "model-specific",
+      "origin": "sync.SyncPeer",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "sync.SyncPeer",
+      "field": "created_at",
+      "path": "sync/SyncPeer/created_at.md",
+      "role_source": "shared business term",
+      "origin": "sync.SyncPeer",
       "type": "DateTimeField"
     },
     {
@@ -24321,6 +24825,342 @@
       "role_source": "shared business term",
       "origin": "treasury.ExplanationRequest",
       "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "id",
+      "path": "treasury/MobileMoneyAccount/id.md",
+      "role_source": "shared identity",
+      "origin": "core.BaseModel",
+      "type": "UUIDField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "company",
+      "path": "treasury/MobileMoneyAccount/company.md",
+      "role_source": "named relationship",
+      "origin": "core.BaseModel",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "created_at",
+      "path": "treasury/MobileMoneyAccount/created_at.md",
+      "role_source": "shared business term",
+      "origin": "core.BaseModel",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "created_by",
+      "path": "treasury/MobileMoneyAccount/created_by.md",
+      "role_source": "named relationship",
+      "origin": "core.BaseModel",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "updated_at",
+      "path": "treasury/MobileMoneyAccount/updated_at.md",
+      "role_source": "shared business term",
+      "origin": "core.BaseModel",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "updated_by",
+      "path": "treasury/MobileMoneyAccount/updated_by.md",
+      "role_source": "named relationship",
+      "origin": "core.BaseModel",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "version",
+      "path": "treasury/MobileMoneyAccount/version.md",
+      "role_source": "shared business term",
+      "origin": "core.BaseModel",
+      "type": "PositiveIntegerField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "is_deleted",
+      "path": "treasury/MobileMoneyAccount/is_deleted.md",
+      "role_source": "shared business term",
+      "origin": "core.BaseModel",
+      "type": "BooleanField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "deleted_at",
+      "path": "treasury/MobileMoneyAccount/deleted_at.md",
+      "role_source": "shared business term",
+      "origin": "core.BaseModel",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "label",
+      "path": "treasury/MobileMoneyAccount/label.md",
+      "role_source": "shared business term",
+      "origin": "treasury.MobileMoneyAccount",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "treasury",
+      "path": "treasury/MobileMoneyAccount/treasury.md",
+      "role_source": "named relationship",
+      "origin": "treasury.MobileMoneyAccount",
+      "type": "OneToOneField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "provider",
+      "path": "treasury/MobileMoneyAccount/provider.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyAccount",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "enabled",
+      "path": "treasury/MobileMoneyAccount/enabled.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyAccount",
+      "type": "BooleanField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "base_url",
+      "path": "treasury/MobileMoneyAccount/base_url.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyAccount",
+      "type": "URLField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "target",
+      "path": "treasury/MobileMoneyAccount/target.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyAccount",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyAccount",
+      "field": "credentials_enc",
+      "path": "treasury/MobileMoneyAccount/credentials_enc.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyAccount",
+      "type": "BinaryField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "id",
+      "path": "treasury/MobileMoneyIntent/id.md",
+      "role_source": "shared identity",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "UUIDField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "company",
+      "path": "treasury/MobileMoneyIntent/company.md",
+      "role_source": "named relationship",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "account",
+      "path": "treasury/MobileMoneyIntent/account.md",
+      "role_source": "named relationship",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "provider_reference",
+      "path": "treasury/MobileMoneyIntent/provider_reference.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "UUIDField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "request_key",
+      "path": "treasury/MobileMoneyIntent/request_key.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "request_hash",
+      "path": "treasury/MobileMoneyIntent/request_hash.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "kind",
+      "path": "treasury/MobileMoneyIntent/kind.md",
+      "role_source": "shared business term",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "amount",
+      "path": "treasury/MobileMoneyIntent/amount.md",
+      "role_source": "shared business term",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "PositiveBigIntegerField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "currency",
+      "path": "treasury/MobileMoneyIntent/currency.md",
+      "role_source": "shared business term",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "payer_enc",
+      "path": "treasury/MobileMoneyIntent/payer_enc.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "BinaryField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "payer_hint",
+      "path": "treasury/MobileMoneyIntent/payer_hint.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "state",
+      "path": "treasury/MobileMoneyIntent/state.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "provider_status",
+      "path": "treasury/MobileMoneyIntent/provider_status.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "financial_id",
+      "path": "treasury/MobileMoneyIntent/financial_id.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "operation",
+      "path": "treasury/MobileMoneyIntent/operation.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "OneToOneField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "refund_of",
+      "path": "treasury/MobileMoneyIntent/refund_of.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "OneToOneField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "reason",
+      "path": "treasury/MobileMoneyIntent/reason.md",
+      "role_source": "shared business term",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "created_by",
+      "path": "treasury/MobileMoneyIntent/created_by.md",
+      "role_source": "named relationship",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "ForeignKey"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "created_at",
+      "path": "treasury/MobileMoneyIntent/created_at.md",
+      "role_source": "shared business term",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "updated_at",
+      "path": "treasury/MobileMoneyIntent/updated_at.md",
+      "role_source": "shared business term",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "submitted_at",
+      "path": "treasury/MobileMoneyIntent/submitted_at.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "checked_at",
+      "path": "treasury/MobileMoneyIntent/checked_at.md",
+      "role_source": "shared business term",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "next_check_at",
+      "path": "treasury/MobileMoneyIntent/next_check_at.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "DateTimeField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "last_error",
+      "path": "treasury/MobileMoneyIntent/last_error.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "CharField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "lease_token",
+      "path": "treasury/MobileMoneyIntent/lease_token.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "UUIDField"
+    },
+    {
+      "model": "treasury.MobileMoneyIntent",
+      "field": "lease_until",
+      "path": "treasury/MobileMoneyIntent/lease_until.md",
+      "role_source": "model-specific",
+      "origin": "treasury.MobileMoneyIntent",
+      "type": "DateTimeField"
     },
     {
       "model": "treasury.Operation",

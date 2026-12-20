@@ -8,7 +8,7 @@ A master-to-agency job relaying an online booking request; its result is separat
 
 - Type: **concrete model**.
 - Table name metadata: `sync_onlinebookingjob`.
-- Source: [Declaration](../../../../apps/sync/models.py#L75).
+- Source: [Declaration](../../../../apps/sync/models.py#L77).
 - Default ordering: `["created_at"]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -38,7 +38,7 @@ No explicit Meta constraints/unique-together groups are declared here; field-lev
 
 ## Declared model methods
 
-- [save()](../../../../apps/sync/models.py#L97).
+- [save()](../../../../apps/sync/models.py#L99).
 
 ## Computed properties (not stored fields)
 

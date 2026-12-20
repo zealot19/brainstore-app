@@ -73,6 +73,7 @@ These links are declared fields on other models. Django reverse accessors are na
 
 - [hr.Allowance.rule](../Allowance/rule.md)
 - [hr.Deduction.rule](../Deduction/rule.md)
+- [hr.RuleSchedule.rule](../RuleSchedule/rule.md)
 - [hr.RuleVersion.rule](../RuleVersion/rule.md)
 
 ---

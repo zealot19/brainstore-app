@@ -8,7 +8,7 @@ A general-ledger account in the number-prefix hierarchy, with opening balance an
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_account`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L94).
+- Source: [Declaration](../../../../apps/accounting/models.py#L95).
 - Default ordering: `["number"]`.
 - Replication membership/direction metadata: `{"eligible": true, "direction": "default exchange", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -77,9 +77,9 @@ Additional model indexes:
 
 ## Declared model methods
 
-- [__str__()](../../../../apps/accounting/models.py#L115).
-- [save()](../../../../apps/accounting/models.py#L118).
-- [level_label()](../../../../apps/accounting/models.py#L123).
+- [__str__()](../../../../apps/accounting/models.py#L116).
+- [save()](../../../../apps/accounting/models.py#L119).
+- [level_label()](../../../../apps/accounting/models.py#L124).
 
 ## Computed properties (not stored fields)
 
@@ -87,7 +87,7 @@ Additional model indexes:
 
 Calculated/read from the model by the following implementation; it has no independent database column.
 
-[Implementation](../../../../apps/accounting/models.py#L123)
+[Implementation](../../../../apps/accounting/models.py#L124)
 
 ```python
 def level_label(self):

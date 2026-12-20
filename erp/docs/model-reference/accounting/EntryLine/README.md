@@ -8,7 +8,7 @@ One debit or credit posting to a ledger account inside an entry.
 
 - Type: **concrete model**.
 - Table name metadata: `accounting_entryline`.
-- Source: [Declaration](../../../../apps/accounting/models.py#L296).
+- Source: [Declaration](../../../../apps/accounting/models.py#L323).
 - Default ordering: `["position"]`.
 - Replication membership/direction metadata: `{"eligible": false, "direction": "not eligible", "configured_conflict": null}`. Eligibility is configuration/schema policy, not proof that a live node is enabled or connected.
 
@@ -59,9 +59,9 @@ Additional model indexes:
 
 ## Declared model methods
 
-- [_guard()](../../../../apps/accounting/models.py#L311): Immutabilité (§8.3) : pas d'écriture sur les lignes d'une écriture validée ou d'un exercice clôturé..
-- [save()](../../../../apps/accounting/models.py#L318).
-- [delete()](../../../../apps/accounting/models.py#L322).
+- [_guard()](../../../../apps/accounting/models.py#L340): Immutabilité (§8.3) : pas d'écriture sur les lignes d'une écriture validée ou d'un exercice clôturé..
+- [save()](../../../../apps/accounting/models.py#L350).
+- [delete()](../../../../apps/accounting/models.py#L354).
 
 ## Computed properties (not stored fields)
 

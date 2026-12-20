@@ -32,13 +32,15 @@ Model `clean()`, forms and service methods can impose additional cross-field, pe
 
 - [Declaration](../../../../apps/plateforme/models.py#L107).
 - Model behavior: [__str__()](../../../../apps/plateforme/models.py#L133).
-- ORM reference: [filter()](../../../../apps/plateforme/services/backups.py#L112).
-- ORM reference: [create()](../../../../apps/plateforme/services/backups.py#L115).
-- ORM reference: [create()](../../../../apps/plateforme/services/backups.py#L159).
-- ORM reference: [filter()](../../../../apps/plateforme/services/backups.py#L283).
-- ORM reference: [filter()](../../../../apps/plateforme/services/backups.py#L335).
-- ORM reference: [filter()](../../../../apps/plateforme/services/backups.py#L348).
+- ORM reference: [filter()](../../../../apps/plateforme/services/backups.py#L116).
+- ORM reference: [create()](../../../../apps/plateforme/services/backups.py#L119).
+- ORM reference: [create()](../../../../apps/plateforme/services/backups.py#L163).
+- ORM reference: [filter()](../../../../apps/plateforme/services/backups.py#L324).
+- ORM reference: [filter()](../../../../apps/plateforme/services/backups.py#L376).
+- ORM reference: [filter()](../../../../apps/plateforme/services/backups.py#L389).
 - ORM reference: [filter()](../../../../apps/plateforme/services/modules.py#L245).
+- ORM reference: [filter()](../../../../apps/plateforme/services/recovery.py#L22).
+- 1 further located references are listed in `usage.json`.
 
 Consumer links are a conservative static index of model-qualified calls, not a complete execution trace. An absent link does not establish that a field is unused.
 

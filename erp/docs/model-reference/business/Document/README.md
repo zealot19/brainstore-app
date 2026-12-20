@@ -169,6 +169,7 @@ These links are declared fields on other models. Django reverse accessors are na
 - [business.Document.source](source.md)
 - [business.Document.contract](contract.md)
 - [business.DocumentLine.document](../DocumentLine/document.md)
+- [business.PosCheckout.document](../PosCheckout/document.md)
 - [business.Settlement.credit_note](../Settlement/credit_note.md)
 - [business.StockMove.document](../StockMove/document.md)
 
