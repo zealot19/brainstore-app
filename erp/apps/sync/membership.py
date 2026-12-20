@@ -32,6 +32,8 @@ BLOCKLIST_MODELS = {
     "plateforme.backup",           # points de restauration du site
     "plateforme.moduleupdatejob",
     "plateforme.maintenancerun",
+    "business.poscheckout", # local checkout recovery identities
+    "dataio.portabilityarchive", # encrypted inspection receipts are instance-local
     "dataio.importjob",
     "dataio.exportjob",
     "messagerie.mailmessage",      # cache IMAP (le serveur fait foi)

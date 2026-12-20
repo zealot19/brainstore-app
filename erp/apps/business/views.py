@@ -128,8 +128,8 @@ def settings_view(request):
 @require_priv("BUSINESS.point_de_vente.sell")
 def pos(request):
     c, u = request.company, request.user
-    desks = [t for t in Treasury.objects.filter(company=c, kind="CASH", active=True, use_sale=True).order_by("code")
-             if u.is_superuser or not t.managers.exists() or t.managers.filter(pk=u.pk).exists()]
+    from apps.business.pos_recovery import desks as authorized_desks,draft_for
+    desks = authorized_desks(c,u)
     desk = next((t for t in desks if str(t.pk) == (request.GET.get("caisse") or request.session.get("biz_desk"))), desks[0] if desks else None)
     if desk is not None:
         request.session["biz_desk"] = str(desk.pk)
@@ -150,9 +150,11 @@ def pos(request):
     sales = M.Document.objects.filter(company=c, pos_session=session).select_related("partner").prefetch_related("lines") \
         .order_by("-created_at") if session else []
     families = M.Family.objects.filter(company=c, articles__in=[x["a"] for x in arts]).distinct()
+    draft=draft_for(c,u,desk).data if desk else {}
     return render(request, "business/pos.html", {
         "desks": desks, "desk": desk, "arts": arts, "families": families, "session": session, "sales": sales,
         "customers": M.Partner.objects.filter(company=c, role="CUSTOMER", status="ACTIVE").order_by("-counter_customer", "name"),
+        "draft": draft, "request_key":draft.get("_request_key",""),
         "counter": cust, "vat": st.vat_rate, "can_credit": u.has_priv("BUSINESS.point_de_vente.credit"),
         "can_close": u.has_priv("BUSINESS.point_de_vente.close_day"), "today": timezone.localdate()})
 
@@ -169,9 +171,12 @@ def pos_sale(request):
         raise PermissionDenied
     received = int("".join(ch for ch in P.get("received", "") if ch.isdigit()) or 0)
     try:
+        key=P.get('_request_key','')
+        if not key:raise BusinessError('PAY_REQUEST_REUSED')
+        if len(P.getlist('ref'))!=len(P.getlist('qty')) or len(P.getlist('ref'))>100:raise BusinessError('POS_EMPTY')
         cart = [(r, D(q)) for r, q in zip(P.getlist("ref"), P.getlist("qty")) if r and D(q) > 0]
         doc, change = SUB.pos_sale(c, request.user, desk, partner, cart, mode, received=received, delivery=P.get("delivery") == "on",
-                                   transport=int("".join(ch for ch in P.get("transport", "") if ch.isdigit()) or 0))
+                                   transport=int("".join(ch for ch in P.get("transport", "") if ch.isdigit()) or 0),request_key=key)
     except BusinessError as e:
         return fail(request, e.message, reverse("business:pos"))
     text = f"Vente {doc.number} · {money(doc.total_ttc)} XAF" + (f" · monnaie {money(change)} XAF" if change else "")

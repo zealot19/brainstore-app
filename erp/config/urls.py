@@ -44,6 +44,7 @@ urlpatterns = [
     path("", home, name="home"),
     path("", include("apps.iam.urls")),
     path("", include("apps.core.urls")),
+    path("", include("apps.dataio.urls")),
     path("", include("apps.documents.urls")),
     path("", include("apps.plateforme.urls")),
     path("", include("apps.audit.urls")),

@@ -1,5 +1,8 @@
 """G-Business — abonnements (§13.12) et point de vente (§13.11)."""
 import calendar
+import hashlib
+import json
+import re
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -134,10 +137,35 @@ def pos_session(company, user, desk, on=None):
 
 
 @transaction.atomic
-def pos_sale(company, user, desk, partner, cart, mode, received=0, delivery=False, transport=0, branch=None):
+def pos_sale(company, user, desk, partner, cart, mode, received=0, delivery=False, transport=0, branch=None, request_key=""):
     """Une validation : facture de vente + sortie de stock « Vente comptoir » + règlement encaissé sur la caisse
     pour la part payée + compteurs de la journée."""
     from apps.business.payments import check_treasury, create_settlement
+    from apps.business.models import PosCheckout
+    from apps.core.models import Company,Draft
+    from apps.transport.scope import all_branches
+    if not user.is_active or user.company_id!=company.pk or not user.has_priv('BUSINESS.point_de_vente.sell'):
+        raise BusinessError('PAY_TREASURY')
+    if (desk is None or desk.company_id!=company.pk or partner is None or partner.company_id!=company.pk
+            or not desk.active or desk.kind!='CASH' or not desk.use_sale
+            or (branch is not None and (branch.company_id!=company.pk or branch.pk!=desk.branch_id))
+            or (not all_branches(user) and not user.branches.filter(pk=desk.branch_id).exists())):
+        raise BusinessError('PAY_TREASURY')
+    if mode not in {'CASH','PARTIAL','CREDIT'} or (mode!='CASH' and not user.has_priv('BUSINESS.point_de_vente.credit')):
+        raise BusinessError('STATUS_INCOMPATIBLE')
+    cart=list(cart)
+    if any(D(q)<=0 for _,q in cart):raise BusinessError('POS_EMPTY')
+    checkout=None
+    if request_key:
+        if not isinstance(request_key,str) or not re.fullmatch(r'[A-Za-z0-9_-]{8,64}',request_key):raise BusinessError('PAY_REQUEST_REUSED')
+        Company.objects.select_for_update(no_key=True).get(pk=company.pk)
+        signature=[str(user.pk),str(desk.pk),str(partner.pk),[(ref,str(D(q).normalize())) for ref,q in cart],mode,int(received or 0),bool(delivery),int(transport or 0)]
+        digest=hashlib.sha256(json.dumps(signature,sort_keys=True).encode()).hexdigest()
+        checkout=PosCheckout.objects.filter(company=company,request_key=request_key).first()
+        if checkout:
+            if checkout.request_hash!=digest or checkout.document_id is None:raise BusinessError('PAY_REQUEST_REUSED')
+            return checkout.document,checkout.change
+        checkout=PosCheckout.objects.create(company=company,user=user,treasury=desk,request_key=request_key,request_hash=digest)
     if not cart:
         raise BusinessError("POS_EMPTY")
     if desk is None:
@@ -146,6 +174,7 @@ def pos_sale(company, user, desk, partner, cart, mode, received=0, delivery=Fals
         raise BusinessError("NOT_A_MANAGER", caisse=desk.code)
     check_treasury(desk, "SALE")
     session = pos_session(company, user, desk)
+    session.refresh_from_db(from_queryset=PosSession.objects.select_for_update())
     if session.closed_at:
         raise BusinessError("POS_DAY_CLOSED", desk=desk.code)
     st = settings_for(company)
@@ -182,9 +211,17 @@ def pos_sale(company, user, desk, partner, cart, mode, received=0, delivery=Fals
     session.credit_total += ttc - paid
     session.save()
     doc.refresh_from_db()
-    biz_emit("point_de_vente", "sell", obj=doc, label=f"Vente comptoir {doc.number} · {money(ttc)} XAF · "
+    event=biz_emit("point_de_vente", "sell", obj=doc, label=f"Vente comptoir {doc.number} · {money(ttc)} XAF · "
              f"{dict(CASH='comptant', PARTIAL='partiel', CREDIT='crédit')[mode]}")
-    return doc, max(0, received - ttc) if mode == "CASH" else 0
+    if event is None:raise BusinessError('EXPORT_AUDIT')
+    change=max(0, received-ttc) if mode=='CASH' else 0
+    if checkout:
+        checkout.document=doc;checkout.change=change;checkout.save(update_fields=['document','change'])
+        draft=Draft.objects.filter(company=company,user=user,screen='business.pos',object_id=desk.pk).first()
+        if draft and draft.data.get('_request_key')==request_key:
+            draft.data['completed']=str(doc.pk);draft.data['number']=doc.number;draft.updated_at=timezone.now()
+            draft.save(update_fields=['data','updated_at'])
+    return doc,change
 
 
 def close_day(company, user, desk):

@@ -124,6 +124,8 @@ ENTRIES = [
     Entry("sec-sauvegardes", "secu", "Sauvegardes", "sec-sauvegardes-list",
           "Les points de restauration de chaque module : données (base) ou fichiers (pièces, documents).",
           "ADMIN.sauvegardes.read"),
+    Entry("sec-portabilite", "secu", "Portabilité", "dataio:portability",
+          "Exporter les données et inspecter une archive sans activer des transactions.", "ADMIN.routines.export_data"),
     Entry("sec-import-export", "secu", "Import / Export", "sec-import-export-list",
           "Les routines de reprise de données : correspondance entre colonnes d'un fichier et champs des tables.",
           "ADMIN.routines.read"),

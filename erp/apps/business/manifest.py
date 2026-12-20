@@ -48,6 +48,6 @@ MANIFEST = {
     "document_types": ["FACTURE", "DEVIS", "BONLIVRAISON", "RECU", "TICKET", "CONTRAT"],
     "audit_actions": {"ventes": ["create", "edit", "status", "lock", "unlock"], "achats": ["create", "edit", "status"],
                       "reglements": ["create", "cancel"], "inventaire": ["entry", "exit", "count", "transform"]},
-    "backup_apps": ["business"], "backup_exclude": [], "files_prefixes": ["business/"], "importable_tables": {},
+    "backup_apps": ["business"], "backup_exclude": ["business.poscheckout"], "files_prefixes": ["business/"], "importable_tables": {},
     "seed_triggers": [],
 }

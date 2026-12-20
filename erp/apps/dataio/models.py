@@ -85,3 +85,19 @@ class ExportJob(models.Model):
     rows = models.PositiveIntegerField(default=0)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
     at = models.DateTimeField(default=timezone.now)
+
+
+class PortabilityArchive(models.Model):
+    """Encrypted inspection artifact; importing never activates operational records."""
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    company=models.ForeignKey('core.Company',on_delete=models.PROTECT,related_name='+')
+    checksum=models.CharField(max_length=64)
+    artifact_path=models.CharField(max_length=500,editable=False)
+    size_bytes=models.PositiveBigIntegerField(default=0)
+    manifest=models.JSONField(default=dict)
+    created_by=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='+')
+    created_at=models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering=['-created_at']
+        constraints=[models.UniqueConstraint(fields=['company','checksum'],name='uniq_portability_archive')]

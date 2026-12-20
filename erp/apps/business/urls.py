@@ -1,9 +1,10 @@
 from django.urls import path
 
-from apps.business import views, visibility
+from apps.business import views, visibility, pos_recovery
 
 app_name = "business"
 urlpatterns = [
+    path("commerce/point-de-vente/brouillon/", pos_recovery.draft_view, name="pos_draft"),
     path("commerce/balance-agee/", visibility.aged, name="aged"),
     path("commerce/rapprochement/", visibility.reconciliation, name="reconciliation"),
     path("commerce/", views.dashboard, name="dashboard"),

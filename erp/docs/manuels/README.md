@@ -46,3 +46,17 @@ python erp/docs/manuels/source/check_pdfs.py --annotate
 ```
 
 Les dépendances de construction ne sont pas nécessaires au serveur ERP. Aucun identifiant ni mot de passe de connexion n'est inclus dans cette livraison. / Build dependencies are separate from the ERP server. This delivery contains no login credentials.
+
+## Procedures added after edition 2.0
+
+The printable guides above predate these controls. Use these current task procedures alongside them until the next PDF edition:
+
+| Task | Français | English |
+|---|---|---|
+| Contrôler une archive de sortie / Inspect an exit bundle | [Portabilité](../portability-fr.md) | [Portability](../portability.md) |
+| Reprendre une vente interrompue / Resume interrupted checkout | [Reprise comptoir](../pos-recovery-fr.md) | [Checkout recovery](../pos-recovery.md) |
+| Programmer une règle de paie / Schedule a payroll rule | [Règles futures](../scheduled-payroll-rules-fr.md) | [Future rules](../scheduled-payroll-rules.md) |
+| Réconcilier un conflit de stock / Reconcile stock conflict | [Réconciliation](../stock-replication-review-fr.md) | [Reconciliation](../stock-replication-review.md) |
+| Corriger une écriture validée / Correct posted accounting | [Procédure actuelle](../accounting-corrections.md) | [Current procedure](../accounting-corrections.md) |
+
+The last linked accounting procedure currently has one source-language edition; the older PDF instructions permitting modification of posted entries are superseded by preservation and linked reversal/replacement.

@@ -753,3 +753,18 @@ class BankStatementLine(models.Model):
             models.CheckConstraint(condition=~(models.Q(operation__isnull=False) & models.Q(payment__isnull=False)),
                                    name='biz_statement_one_movement'),
         ]
+
+
+class PosCheckout(models.Model):
+    """Durable local checkout identity, retained even when the browser loses its reply."""
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    company=models.ForeignKey('core.Company',on_delete=models.PROTECT,related_name='+')
+    user=models.ForeignKey(dj_settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='+')
+    treasury=models.ForeignKey('treasury.Treasury',on_delete=models.PROTECT,related_name='+')
+    request_key=models.CharField(max_length=64)
+    request_hash=models.CharField(max_length=64)
+    document=models.ForeignKey('business.Document',null=True,on_delete=models.PROTECT,related_name='+')
+    change=models.PositiveBigIntegerField(default=0)
+    created_at=models.DateTimeField(default=timezone.now)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['company','request_key'],name='uniq_pos_checkout_key')]

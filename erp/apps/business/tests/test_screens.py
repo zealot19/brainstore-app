@@ -79,7 +79,7 @@ def test_editor_conversion_settlement_and_pos_over_http(biz, admin_client):
     assert r.status_code == 200 and "redirect" in r.json(), r.content[:500]
     assert Settlement.objects.filter(company=c, amount=1000).exists()
     r = admin_client.post(reverse("business:pos_sale"), {"desk": str(biz["desk"].pk), "customer": "", "mode": "CASH",
-                                                         "ref": ["FH-YUT"], "qty": ["1"], "received": "20000"}, **H)
+                                                         "ref": ["FH-YUT"], "qty": ["1"], "received": "20000", "_request_key":"http-pos-checkout-01"}, **H)
     assert r.status_code == 200 and "ticket=" in r.json()["redirect"], r.content[:500]
 
 
