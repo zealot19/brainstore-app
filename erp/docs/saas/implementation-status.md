@@ -216,12 +216,17 @@ Django reports no migration drift. The full physical SQLite journey also passed:
 real schema migrations, isolated copy, unchanged source checksum, interrupted
 activation, reconciliation and repeat without ending a new session. A separate
 ordinary-role PostgreSQL proof confirmed repeatable-read/read-only inspection,
-write refusal, row preservation and restoration of the connection state. The full
-PostgreSQL migration/activation journey is still running at this checkpoint.
+write refusal, row preservation and restoration of the connection state. The full physical journeys both passed against real current schema migrations:
+SQLite (241.957 seconds) and PostgreSQL 18.6 with an ordinary target role
+(408.107 seconds), 2/2 with no skips. Both exercised original-source preservation,
+copy reconciliation, interrupted central acknowledgement and retry without ending
+a new session. The PostgreSQL source-protection proof is also a reproducible
+opt-in test (1/1, 6.378 seconds).
 
 The General Administrator browser journey opened the migrated-company status page,
 verified its actual owner and report evidence, followed its export link and reported
-no console errors. It used a separate copy of a disposable migration fixture;
+no console errors. The migrated owner also signed in and reached the company
+dashboard with preserved accounting audit history. These journeys used a separate copy of a disposable migration fixture;
 production and original demonstration databases were untouched. Separate
 [English](legacy-migration-runbook.md) and [French](fr/migrer-une-entreprise.md)
 procedures explain preparation, role review, final approval and interrupted retries.
