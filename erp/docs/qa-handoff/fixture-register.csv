@@ -1,0 +1,11 @@
+﻿FixtureID,DataPack,CompanyNameUUID,BranchUUID,RecordOrUserAlias,ActualUUID,BusinessDate,OpeningQuantity,OpeningBalanceXAF,ApprovedExpectedResult,SnapshotResetReference,Owner,PreparationStatus
+FIX-001,F0,,,,,,,,,,,UNPREPARED
+FIX-002,F1,,,,,,,,,,,UNPREPARED
+FIX-003,F2,,,,,,,,,,,UNPREPARED
+FIX-004,F3,,,,,,,,,,,UNPREPARED
+FIX-005,F4,,,,,,,,,,,UNPREPARED
+FIX-006,F5,,,,,,,,,,,UNPREPARED
+FIX-007,F6,,,,,,,,,,,UNPREPARED
+FIX-008,F7,,,,,,,,,,,UNPREPARED
+FIX-009,F8,,,,,,,,,,,UNPREPARED
+FIX-010,F9,,,,,,,,,,,UNPREPARED

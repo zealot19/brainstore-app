@@ -1,0 +1,7 @@
+﻿ReconID,RunID,DayPeriod,CompanyBranch,Domain,AccountArticleLotOrEmployee,Opening,ReceiptsOrAdditions,ExpensesOrReductions,TransfersIn,TransfersOut,ApprovedAdjustmentsReversals,ExpectedClosing,ActualClosing,Difference,SourceUUIDs,OracleEvidence,ObservedEvidence,Status,Reviewer,DefectIDs
+RECON-001,,,,Treasury,,,,,,,,,,,,,,NOT_RUN,,
+RECON-002,,,,Stock by article/warehouse/lot,,,,,,,,,,,,,,NOT_RUN,,
+RECON-003,,,,Customer/supplier allocation,,,,,,,,,,,,,,NOT_RUN,,
+RECON-004,,,,Payroll net/employer liabilities,,,,,,,,,,,,,,NOT_RUN,,
+RECON-005,,,,Posted ledger/source import,,,,,,,,,,,,,,NOT_RUN,,
+RECON-006,,,,Documents/files/portability,,,,,,,,,,,,,,NOT_RUN,,

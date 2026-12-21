@@ -1,0 +1,2 @@
+﻿FieldCheckID,CaseID,ScreenOrForm,FieldName,Variant,Role,CompanyBranch,RequiredDefault,BoundaryChoiceConditional,RelationScope,PersistenceAudit,Status,ObservedResult,Evidence,DefectIDs
+FIELD-0001,,,,,,,,,,,NOT_RUN,,,

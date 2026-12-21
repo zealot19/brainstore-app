@@ -1,0 +1,9 @@
+{
+  "file": "BrainStore-QA-Handoff-v1.0.zip",
+  "bytes": 245925,
+  "sha256": "81aa987221c71ac0a97e3d07b5120da4fec8baec141a018a4c69bb340ffab9b8",
+  "files": 33,
+  "archive_integrity": "Every member matches the validated packet",
+  "platform_tests_executed": false,
+  "all_result_rows_initially": "NOT_RUN"
+}

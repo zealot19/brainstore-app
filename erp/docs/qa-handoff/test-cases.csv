@@ -1,0 +1,503 @@
+﻿CaseID,Area,Priority,Role,DataPack,Task,Prerequisites,Steps,ExpectedResults,Functions,Requirements
+ENV-001,Environment and smoke,P0,IT + one normal user per module,F0,Freeze the executable baseline,Environment owner supplies candidate build and URLs.,"1. Record commit, DB/version, migrations, modules/licences, worker/scheduler and timezone.
+2. Confirm isolated company IDs and restore snapshot.
+3. Log into the actual URL from a second LAN PC.",Build is reproducible; correct candidate/DB is identified; network login works; stale or different demo is not mistaken for candidate.,,NFR-19
+ENV-002,Environment and smoke,P0,IT + one normal user per module,F0,Complete one daily task in every module,F1–F6 prepared; individual accounts active.,"1. Sell one ticket as seller.
+2. Complete one POS cash sale as shop.
+3. Submit/approve one employee leave as separate actors.
+4. Post one balanced ledger entry as accountant.
+5. Update one harmless company parameter as IT and review audit.",All five modules work through ordinary permissions; amounts/IDs persist; no500; source effects reconcile independently.,,NFR-01; NFR-05
+ENV-003,Environment and smoke,P1,IT + one normal user per module,F0,"Verify empty, populated and unavailable modules",Separate empty fixture company and one unavailable module state.,"1. Open dashboards and references in empty company.
+2. Open populated Amour QA.
+3. Open disabled/expired module direct URL using a normal account.",Useful empty states; populated totals scoped; unavailable module gives controlled access/licence explanation and no partial financial action.,ADMIN.modules; BUSINESS.tableau_de_bord; HRPAYROLL.tableau_de_bord; ACCOUNTING.tableau_de_bord,
+SEC-001,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,"Login, invalid proof and account state","Active, disabled and locked individual accounts.","1. Login with valid password.
+2. Log out and use incorrect password up to approved lock threshold.
+3. Try disabled/locked users.
+4. Reset failed state using authorised process.",Only active authorized user logs in; throttling/lock follows configured policy; errors do not disclose secrets; audit records attempts.,ADMIN.utilisateurs,NFR-06
+SEC-002,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Password change and reset do not remove MFA,Privileged MFA user and controlled reset mailbox.,"1. Change password and test old/new password.
+2. Request reset, use link once then repeat/expire it.
+3. Login after reset.",Old password/session rules enforced; used/expired link refused; existing MFA still required; no factor removal or plaintext secret disclosure.,ADMIN.utilisateurs,NFR-06
+SEC-003,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Enroll privileged MFA and verify challenge,Privileged test account without factor; private authenticator.,"1. Login with password.
+2. Try protected route before enrollment.
+3. Enroll with valid proof.
+4. Log out/in; submit invalid then valid current proof.",Protected access blocked until proof; setup requires verification; valid challenge works; enrollment/recovery material stays private.,ADMIN.utilisateurs,NFR-06
+SEC-004,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Reject reused/expired MFA proof,Agent-controlled factor and disposable sessions.,"1. Complete one challenge.
+2. Submit the same proof again in another pending challenge.
+3. Let a challenge expire and retry its proof.",Consumed proof or expired challenge cannot grant assurance; lock budget is not reset by repeating password step.,ADMIN.utilisateurs,NFR-06
+SEC-005,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Consume recovery code once and recover a lost factor,Private unused recovery code; approved local operator.,"1. Use recovery code and retry the same code.
+2. Perform audited supervised factor reset after identity verification.
+3. Try old sessions and old factor, then re-enroll.",Code works once; reset ends old sessions and preserves audit; no public/self-service bypass; owner re-enrolls.,ADMIN.utilisateurs,NFR-06
+SEC-006,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Elevated privileges require fresh MFA,Normal session receives a sensitive approved grant.,"1. Log in without privileged grant.
+2. Owner adds payroll/rule-edit/refund privilege.
+3. Retry sensitive direct action without assurance.
+4. Complete required proof and retry.",Role elevation cannot reuse an unassured session; action remains denied until policy satisfied.,ADMIN.profils; ADMIN.utilisateurs,NFR-06
+SEC-007,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,"Session lock, timeout, remote end and shared-terminal switch",Two users and two browsers.,"1. Lock/unlock screen; let configured timeout occur.
+2. End session remotely and use browser Back/direct POST.
+3. Log out cashier A and login cashier B on same terminal.",Old user cannot read cached private pages or submit protected actions; B sees only B scope; drafts/recovery references do not leak.,ADMIN.utilisateurs,NFR-06
+SEC-008,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,"Enforce module, function and action grants separately",Signed grant matrix; NO-RIGHTS and a limited user.,"1. Enable module without function/action.
+2. Enable read only.
+3. Attempt write by direct request.
+4. Revoke action while session is open.",No implicit write from a module/menu; server enforces grants; revoke/disabled user stops further protected actions.,ADMIN.profils,NFR-06
+SEC-009,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Deny foreign tenant across every data channel,"Same-looking Amour/MOG references, attachments and exports.","1. As FOREIGN, try Amour lists/detail/search/autocomplete.
+2. Try known Amour UUID in approved test request.
+3. Try document, export, audit, download and restore scope.","No content, existence detail or financial effect crosses company boundary; controlled403/404/redirect as appropriate.",,NFR-06; NFR-17
+SEC-010,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,"Restrict branch, owner, journal, warehouse and cash desk",Two branch users and an explicitly consolidated viewer.,"1. Try another branch record/action/export.
+2. Try another private contact/draft/slip.
+3. Try unassigned journal, warehouse and treasury.
+4. Compare allowed consolidated viewer.",Restrictions enforced consistently; destination workflows are allowed only under their explicit policy; no ad hoc widening.,BOOKING.portee; HRPAYROLL.portee,NFR-06
+SEC-011,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Protect state-changing requests and safe text rendering,Authorised tester with normal browser tooling on isolated build.,"1. Submit one write without the normal request protection token, then valid token.
+2. Enter harmless text containing angle brackets/quotes/formula-like prefix.
+3. View detail/print/export.",Unprotected write refused; valid write works; text remains inert/readable and does not execute or alter unrelated fields.,,NFR-06
+SEC-012,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Audit sensitive changes and protect credentials,IT and AUDITOR; synthetic operations.,"1. Change roles/settings and perform one sensitive approval/correction.
+2. Inspect actor/time/company/branch/reason and exports.
+3. Search captured evidence for fixture passwords/factor/provider secrets.",Events have attributable scope and reason; restricted auditor cannot rewrite history; credential values are masked/excluded.,ADMIN.historique; ADMIN.declencheurs,NFR-11
+SEC-013,Identity and security,P0,IT / EMPLOYEE-A / NO-RIGHTS,F0,Separate requester and approver where required,Owner-approved maker/checker policy and distinct accounts.,"1. Prepare own refund/payment/correction requiring approval.
+2. Attempt self-approval as requester by UI/direct request.
+3. Have authorized independent approver decide.","Required separation is enforced; any missing approval chain is FAIL/GAP, not silently substituted by broad rights.",,NFR-06; NFR-11
+ADM-001,Pilotis administration,P1,IT / CADMIN / OPERATOR,F0;F7,Persist company identity and branch setup,Company owner-approved fictional legal identity.,"1. Set company name/logo/address/timezone/document identity.
+2. Add active and inactive branches with contact details.
+3. Reopen and print sample from each company.",Correct identity persists and appears only on its company documents; branch scope and inactive choices respected.,ADMIN.parametrage; ADMIN.agences,
+ADM-002,Pilotis administration,P1,IT / CADMIN / OPERATOR,F0;F7,Apply currency and dated exchange rates,Accountant supplies independent expected conversion.,"1. Add currency and two dated rates.
+2. Exercise supported dated conversion/report.
+3. Try zero/negative/missing rate and forbidden historical change.",Approved effective rate/rounding selected; invalid input refused; posted historic amounts not silently recalculated.,ADMIN.devises,NFR-12
+ADM-003,Pilotis administration,P0,IT / CADMIN / OPERATOR,F0;F7,Create users/profiles without blanket privilege,Signed role matrix; unused individual alias.,"1. Create normal account and profile.
+2. Set modules/functions/actions and branch assignments.
+3. Login as user and verify allowed/denied work.
+4. Disable and retry session.",User can do exactly approved work; cannot grant/assume unauthorized platform access; inactive access stops.,ADMIN.utilisateurs; ADMIN.profils,NFR-06
+ADM-004,Pilotis administration,P1,IT / CADMIN / OPERATOR,F0;F7,"Use soft delete, recycle bin and authorised restore",Unreferenced fixture and separately referenced fixture.,"1. Delete allowed record.
+2. Confirm normal list/search hides it.
+3. Inspect recycle bin as permitted and denied users.
+4. Restore and try duplicate-key collision.",Same identity/links recovered when safe; unauthorized restore refused; referenced/financial evidence protected; collision explained.,ADMIN.corbeille,NFR-05
+ADM-005,Pilotis administration,P1,IT / CADMIN / OPERATOR,F0;F7,Import an approved reference file,Valid CSV/XLSX and field mapping for allowed target.,"1. Preview file with valid and invalid rows.
+2. Run all-or-nothing and valid-only modes on independent datasets.
+3. Verify report/defaults/transforms and persisted rows.",Preview is not a write; selected mode matches committed rows; errors identify row/field; no arbitrary table/company overwrite.,ADMIN.routines,NFR-17
+ADM-006,Pilotis administration,P0,IT / CADMIN / OPERATOR,F0;F7,Export only approved branch/owner rows,Private/public contacts and records in two branches/companies.,"1. Export each supported routine as allowed user.
+2. Remove target export privilege and retry direct request.
+3. Export private/public contacts and compare content/CSV safety.",Actor/company/target privilege enforced; assigned branch and public+own contacts only; export is audited and no extra records leak.,ADMIN.routines; ADMIN.contacts,NFR-06; NFR-17
+ADM-007,Pilotis administration,P1,IT / CADMIN / OPERATOR,F0;F7,Observe module licence and dependency enforcement,OPERATOR supplies valid/expired test licences and dependency states.,"1. Open enabled module.
+2. Apply approved invalid/expired/dependency-missing state on rig.
+3. Attempt action and renew valid licence.",Controlled refusal; no partial transaction or unrelated data loss; renewal restores intended access; ordinary staff cannot administer licence.,ADMIN.modules,NFR-15
+ADM-008,Pilotis administration,P0,IT / CADMIN / OPERATOR,F0;F7,Isolate institutions and commercial packages,Explicit platform-operator grant; normal company admin session.,"1. Open institution/package management as operator.
+2. Create fictional institution/offer and limits.
+3. Repeat direct routes as normal IT and CADMIN.",Only explicit operator authority permits platform operations; no unintended cross-tenant discovery or privilege from company ADMIN.,,NFR-06; NFR-19
+ADM-009,Pilotis administration,P1,IT / CADMIN / OPERATOR,F0;F7,"Inspect trigger policy, history filters and export",Auditor with approved read/export; scoped synthetic changes.,"1. Generate successful/refused sensitive events.
+2. Filter by date/user/module/object and export.
+3. Compare links/timezone and deny history mutation.",Traceable events and scoped export; diagnostic/sensitive payload handling follows policy; no claim that UI immutability protects against DB administrators.,ADMIN.declencheurs; ADMIN.historique,NFR-11
+ADM-010,Pilotis administration,P1,IT / CADMIN / OPERATOR,F0;F7,Run maintenance without deleting evidence,Disposable drafts/logs/cache; approved audit/retention policy.,"1. Run permitted cache/log/draft maintenance separately.
+2. Verify counts and then repeat as unauthorized user.
+3. Inspect posted entries/audit/queued work.",Only intended temporary content affected; business evidence/local queues not silently erased; controlled authorization and progress.,ADMIN.maintenance,NFR-15
+ADM-011,Pilotis administration,P1,IT / CADMIN / OPERATOR,F0;F7,Find configuration effects after reload and concurrent edit,Two authorised IT sessions; harmless setting.,"1. Open same setting twice.
+2. Save first; submit second stale edit.
+3. Reopen and inspect version/history, then test a new affected document.",Conflicts/history follow approved behavior; values persist; no invisible overwrite of a sensitive decision.,ADMIN.parametrage,NFR-05
+WS-001,Employee workspace and communications,P1,EMPLOYEE-A / EMPLOYEE-B / IT,F0;F7,"Manage own profile, language and notifications",Individual employee accounts.,"1. Edit own allowed profile fields.
+2. Switch FR/EN, reload/relogin.
+3. Trigger/open notification and its object link.",Own changes persist; profile cannot grant rights; language and scoped link correct; other user unaffected.,,NFR-12
+WS-002,Employee workspace and communications,P1,EMPLOYEE-A / EMPLOYEE-B / IT,F0;F7,Create personal tasks and calendar items,Employee A/B and two business dates.,"1. Create dated task/event/reminder, complete/reschedule it.
+2. Switch day/week/month if exposed and reload.
+3. Try B accessing A private item.",Correct dates/timezone/status; private ownership enforced; no duplicate reminder/event after retry.,,
+WS-003,Employee workspace and communications,P0,EMPLOYEE-A / EMPLOYEE-B / IT,F0;F7,Use private and public contacts,Normal employee and authorized public-contact manager.,"1. Create private contact and attempt public-contact operation.
+2. Manager creates public contact.
+3. Search/export as A and B.",Private contact only owner; public visibility/editing follows grants; exports do not reveal another user private details.,ADMIN.contacts,NFR-06
+WS-004,Employee workspace and communications,P1,EMPLOYEE-A / EMPLOYEE-B / IT,F0;F7,Send/read internal message with attachment,A and HR; synthetic attachment.,"1. A composes to approved recipient.
+2. Recipient opens/replies and views attachment.
+3. A third user tries conversation/download.",Intended delivery/thread/read state; safe attachment access; unrelated employee cannot read content.,,
+WS-005,Employee workspace and communications,P1,EMPLOYEE-A / EMPLOYEE-B / IT,F0;F7,Configure and use controlled external mail,IT test mailbox and sink; provider credentials privately supplied.,"1. Configure/test inbound/outbound account; send to sink.
+2. Synchronise reply/attachment; refresh twice.
+3. Simulate provider outage/invalid configuration.","One intended message, correct identity, no duplicate sync; controlled failure/retry; credentials masked; inbox cache not confused with remote authority.",ADMIN.messagerie,NFR-13
+WS-006,Employee workspace and communications,P1,EMPLOYEE-A / EMPLOYEE-B / IT,F0;F7,"Use SMS templates, lists, credit and delivery history",Approved SMS sink/test numbers and credit fixture.,"1. Render accented/long template; send once to a small test list.
+2. Simulate low credit/provider timeout; retry according to product behavior.
+3. Inspect queue/provider statuses.",Correct recipients/cost/variables; no unauthorized send/top-up; queued/provider accepted/delivered distinguished; retries audited.,BOOKING.sms,NFR-13
+WS-007,Employee workspace and communications,P1,EMPLOYEE-A / EMPLOYEE-B / IT,F0;F7,Use manuals to finish three unassisted jobs,Beginner users and matching FR/EN manuals.,"1. Assign one ordinary job, one correction/exception and one self-service task.
+2. Observe without helping; record stops and exact mismatched labels.","Instructions lead to correct results; omissions/confusing terminology recorded as documentation defects, not hidden by coaching.",,NFR-08; NFR-12
+TRP-001,Transvia fleet and trips,P1,DISPATCH / FLEET / branch manager,F1,"Configure a sellable route, fare and seat plan","Approved F1 route, stations and seat classes.","1. Create linked references and fare.
+2. Schedule trip with seat plan/vehicle/crew.
+3. Open sale screen and verify stations, fare and seat numbers.",Only valid linked configuration is sellable; correct capacity/price; referenced data edits do not damage issued tickets.,BOOKING.plans; BOOKING.stations; BOOKING.trajets; BOOKING.tarifs; BOOKING.categories,
+TRP-002,Transvia fleet and trips,P1,DISPATCH / FLEET / branch manager,F1,Generate planned journeys once,Reusable schedule with date range and assigned resources.,"1. Generate trips for a bounded range.
+2. Repeat same generation.
+3. Attempt overlapping crew/vehicle assignment and invalid dates.",Expected trips only; duplicate generation/overlap handled explicitly; no accidental duplicate departure/capacity.,BOOKING.planification; BOOKING.plages; BOOKING.typesvoyage,
+TRP-003,Transvia fleet and trips,P0,DISPATCH / FLEET / branch manager,F1,Block unsafe departure and record authorized exception,Vehicle with expired/missing required paperwork; force privilege separate.,"1. Run predeparture check and attempt start.
+2. Correct documents and recheck.
+3. In separate fixture attempt override without/with permitted force actor and reason.",Unsafe normal departure blocked; valid check enables start; forbidden override denied; approved exception retains actor/reason/evidence.,BOOKING.controle; BOOKING.documents,NFR-05; NFR-11
+TRP-004,Transvia fleet and trips,P0,DISPATCH / FLEET / branch manager,F1,"Handle delay, start, suspend and arrival transitions",Ready trip with paid/boarded passenger and cargo.,"1. Mark delayed, start, suspend/resume if exposed, arrive.
+2. Repeat transition and attempt reverse/invalid transitions as ordinary dispatcher.",Allowed lifecycle persists once; passenger/cargo state follows defined transitions; invalid repeats do not duplicate charges/stock.,BOOKING.voyages,NFR-05
+TRP-005,Transvia fleet and trips,P0,DISPATCH / FLEET / branch manager,F1,Cancel before/after ticket sales,One empty trip and another with paid tickets.,"1. Cancel empty trip.
+2. Request cancellation of sold trip with reason and required permission.
+3. Check seats, customer refund obligations and ledger/manifest.",No silent disappearance of paid tickets; cancellation obligations and history retained; invalid in-progress cancellation refused.,BOOKING.voyages; BOOKING.billets,NFR-05
+TRP-006,Transvia fleet and trips,P0,DISPATCH / FLEET / branch manager,F1,Transboard passengers and cargo to another vehicle/trip,"Started test trip, available replacement capacity, mixed paid/reserved tickets.","1. Preview transboarding.
+2. Attempt insufficient capacity.
+3. Complete valid transfer and print both manifests.",Same source identities/payment history retained; correct destination seats/cargo; no double ticket charge or capacity overwrite.,BOOKING.voyages,NFR-05
+TRP-007,Transvia fleet and trips,P1,DISPATCH / FLEET / branch manager,F1,"Maintain fleet paperwork, interventions and breakdowns",FLEET permissions and dated documents/intervention types.,"1. Add vehicle attributes/documents, maintenance and breakdown.
+2. Close intervention and view cost/history/due alerts.
+3. Try expired/negative/foreign vehicle references.",Dated evidence/costs persist; due/expired states correct; invalid/foreign actions denied; no unintended trip or treasury side effect.,BOOKING.vehicules; BOOKING.flotte-config; BOOKING.pannes; BOOKING.documents,
+TRP-008,Transvia fleet and trips,P1,DISPATCH / FLEET / branch manager,F1,Compute crew commissions and road expenses,Approved commission/road-fee fixture and source trip amounts.,"1. Configure rule and crew.
+2. Complete qualifying trip and compare independent commission/fee.
+3. Reopen/retry eligible calculation and view treasury source refs.",Approved rule/date/branch used; correct eligible base; one financial obligation/effect; audit retains source.,BOOKING.commissions; BOOKING.fraisroute; BOOKING.personnels,NFR-05
+TRP-009,Transvia fleet and trips,P1,DISPATCH / FLEET / branch manager,F1,"Manifest, trip statement and report cutoff",Tickets/baggage/parcels in multiple statuses/branches.,"1. Print manifest and trip balance before/after departure.
+2. Filter period/branch and export annual activity.
+3. Compare counts/cash to source objects.",Correct inclusion/cutoff/reversal policy; no foreign/private records; print/export has no financial side effects.,BOOKING.voyages; BOOKING.statistique,NFR-12
+TKT-001,Transvia passenger sales,P0,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Sell and reprint one cash ticket,"Open authorized counter, trip seats and5,000 XAF fare.","1. Choose passenger/route/seat; collect exact fare.
+2. Save and reopen ticket.
+3. Reprint and inspect counter/payment/seat.","One ticket and5,000 collection; one seat; reprint uses original reference and adds no charge.",BOOKING.vente; BOOKING.billets,NFR-05
+TKT-002,Transvia passenger sales,P0,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Reserve unpaid and settle later,Reservation expiry/policy set; available seat.,"1. Reserve without payment.
+2. View pending/expiry state.
+3. Pay once through authorized counter; retry prior pay request.",Reservation does not pretend to be cash; conversion/expiry follows policy; one payment on settlement.,BOOKING.vente; BOOKING.billets,NFR-05
+TKT-003,Transvia passenger sales,P1,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Refuse invalid sale values and insufficient permission,Price/free-ticket grants denied to ordinary seller.,"1. Try missing passenger/seat, negative/invalid amount and nonexistent trip.
+2. Attempt custom fare/free ticket without grant, then authorized dedicated fixture.",Clear validation preserves input; no partial ticket/payment/seat hold; overrides require rights and audit.,BOOKING.vente,NFR-06
+TKT-004,Transvia passenger sales,P0,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Compete for the final seat,Two separate normal cashier sessions and one seat.,"1. Both select final seat.
+2. Submit near-simultaneously on intended DB.
+3. Refresh winner/loser, seat holds and cash.",One valid seat assignment; loser sees controlled conflict with no charge; no lost/duplicate ticket or500.,BOOKING.vente,NFR-05; NFR-14
+TKT-005,Transvia passenger sales,P1,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Sell return and complete open-return journey,Explicit return/open-return fare and validity policy.,"1. Issue outward/open-return document.
+2. Select later eligible return trip.
+3. Try reuse, expired window and wrong route/company.",Return entitlement used once under policy; related references/payment reconcile; invalid reuse denied without new charge.,BOOKING.vente; BOOKING.billets,
+TKT-006,Transvia passenger sales,P0,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Move a paid passenger to another journey,Two eligible trips with fare difference and seat availability.,"1. Request change with reason.
+2. Try unavailable/forbidden destination.
+3. Complete allowed change and inspect balances/original history.",Correct fare/refund difference under approved rule; lineage retained; seats released/claimed correctly; no double collection.,BOOKING.billets,NFR-05
+TKT-007,Transvia passenger sales,P1,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,"Board, mark no-show and release seats safely",Paid ticket and expiring/unpaid reservation.,"1. Board paid passenger.
+2. Mark intended no-show/expire reservation.
+3. Attempt board cancelled/foreign ticket and repeat action.",Only eligible ticket boards; released capacity matches policy; no duplicate passenger/cash or unauthorized state transition.,BOOKING.billets; BOOKING.voyages,
+TKT-008,Transvia passenger sales,P0,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Cancel/refund with original evidence and independent approval,Paid/unpaid tickets; refund requester and approver separated by policy.,"1. Cancel unpaid reservation.
+2. Request paid refund with reason.
+3. Attempt requester self-approval.
+4. Approve via permitted actor, retry and reprint.",Only actual approved amount reversed once; source retained; own-refund approval blocked if required; denied/replayed action adds no money.,BOOKING.billets,NFR-05; NFR-11
+TKT-009,Transvia passenger sales,P1,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Apply loyalty points and one reward,Signed loyalty threshold/date policy; identified passenger.,"1. Complete qualifying paid trips; check points.
+2. Grant eligible gift once.
+3. Retry gift and cancel/refund a qualifying trip.",Points/award follow configured eligibility and reversals; no duplicate reward; unauthorized reset/gift denied with history.,BOOKING.fidelite; BOOKING.reglesfidelite,
+TKT-010,Transvia passenger sales,P0,SELLER-DLA / SELLER-BDA / MANAGER-DLA,F1;F3,Handle interrupted/double ticket submission,Controlled connection interruption on test rig.,"1. Submit paid sale, interrupt reply after request.
+2. Search original passenger/reference/counter before retry.
+3. Retry identical operation and double-click in separate fixture.",Determine original result; one seat/ticket/collection or clear refusal; a new reference is not used to hide a duplicate.,BOOKING.vente; BOOKING.billets,NFR-02; NFR-05
+CRG-001,Transvia baggage and parcels,P0,Origin clerk / destination-only receiver,F1;F2;F3,Register/load baggage and print its receipt,Passenger ticket and correct trip with open counter.,"1. Register baggage including configured free/paid allowance.
+2. Collect1,000 charge in paid fixture; print/reprint.
+3. Load and advance trip to arrival.",One bag/source link/charge; status and trip follow correctly; no extra charge on print or arrival.,BOOKING.bagages,
+CRG-002,Transvia baggage and parcels,P0,Origin clerk / destination-only receiver,F1;F2;F3,Withdraw baggage at destination without origin grant,Arrived Douala→Bamenda bag; RECEIVER-BDA has Bamenda only.,"1. Search by baggage/ticket reference.
+2. Verify recipient and withdraw.
+3. Repeat withdrawal and try receiver at wrong destination.",Destination-only authorized receiver can locate/hand over once; no origin role expansion needed; wrong/repeat handover denied. Mandatory historical-gap retest.,BOOKING.bagages,NFR-06
+CRG-003,Transvia baggage and parcels,P1,Origin clerk / destination-only receiver,F1;F2;F3,Refuse invalid baggage lifecycle/cancellation,"Unloaded, loaded, arrived and withdrawn bags.","1. Attempt handover before arrival, cancel in forbidden state and alter foreign bag ID.
+2. Perform permitted cancellation with reason.",Only policy-valid transitions; no orphan ticket or duplicated/refunded amount; source/audit preserved.,BOOKING.bagages,
+CRG-004,Transvia baggage and parcels,P0,Origin clerk / destination-only receiver,F1;F2;F3,Create and dispatch parcel with complete parties,"Two-item parcel; sender/recipient/destination and3,000 arrival charge.","1. Register parcel; print receipt.
+2. Assign/load to correct trip; try wrong branch/trip.
+3. Dispatch and inspect tracking.",Correct quantities/destination/payment due; permitted transition once; foreign/invalid dispatch refused.,BOOKING.colis,
+CRG-005,Transvia baggage and parcels,P0,Origin clerk / destination-only receiver,F1;F2;F3,Receive parcel as destination-only clerk,Shipped parcel and arrived trip.,"1. RECEIVER-BDA receives incoming parcel.
+2. Inspect location/status and attempt wrong-destination receive/repeat.",Correct destination access; received quantity/state updates once; unrelated branch denied.,BOOKING.colis,NFR-06
+CRG-006,Transvia baggage and parcels,P0,Origin clerk / destination-only receiver,F1;F2;F3,Deliver partial quantities and collect arrival charge once,"Partial handovers enabled; parcel quantity 2, due3,000; open destination counter.","1. Deliver1 item and collect due amount.
+2. Deliver final1 to approved recipient.
+3. Repeat first/final request and reconcile counter.","Remaining2→1→0; exactly3,000 collected in total; each recipient handover recorded; over-delivery/replay denied.",BOOKING.colis,NFR-05
+CRG-007,Transvia baggage and parcels,P1,Origin clerk / destination-only receiver,F1;F2;F3,"Enforce partial-handover switch, identity and funds session",Partial mode disabled fixture and closed/expired destination counter.,"1. Try partial quantity with switch off.
+2. Try collection with closed counter.
+3. Try invalid recipient/quantity; correct authorized state then retry.",Clear refusals create no partial charge/handover; successful retry uses same intended source once.,BOOKING.colis,
+CRG-008,Transvia baggage and parcels,P1,Origin clerk / destination-only receiver,F1;F2;F3,Record home delivery and reconcile its fee,Home-delivery configured parcel and authorized delivery employee.,"1. Enter address/contact/fee; assign and complete delivery.
+2. Print supporting document; retry and attempt wrong branch.",Address/fee/recipient retained with authorized scope; delivery and fee recorded once; no repeated arrival collection.,BOOKING.colis,
+CRG-009,Transvia baggage and parcels,P1,Origin clerk / destination-only receiver,F1;F2;F3,Record lost/damaged incident and approved resolution,Dispatched parcel/baggage and incident policy.,"1. Record loss/damage with reason/evidence.
+2. Attempt forbidden ordinary delivery.
+3. Resolve through configured compensation/cancel process.",Incident history retained; obligation/refund handled under approved process once; unsupported promised process logged as GAP.,BOOKING.colis; BOOKING.bagages,
+CRG-010,Transvia baggage and parcels,P1,Origin clerk / destination-only receiver,F1;F2;F3,Trace item journey and destination report,Complete parcel/bag journey with reprints and filtered reports.,"1. Trace registration→load→arrival→handover actors/times.
+2. Reconcile outstanding lists and collectivity totals at cutoff.",No item disappears; outstanding status/counts explain every source; exports and documents respect scope.,BOOKING.colis; BOOKING.bagages; BOOKING.statistique,
+TRY-001,Shared treasury and counter control,P0,FINANCE / cashier / branch manager,F3,Open only an authorized scheduled counter,"Active cash desk, assigned manager/cashier and opening float.","1. Plan shift if used; open counter with count.
+2. Attempt second conflicting open and unauthorized desk/cashier.",One permitted open shift; correct float; double/foreign/unauthorized counter refused.,BOOKING.macaisse; BOOKING.sessions; BOOKING.tresoreries,
+TRY-002,Shared treasury and counter control,P0,FINANCE / cashier / branch manager,F3,"Close, count and independently settle a cash day","Known receipts5,000 and expense2,000 from opening100,000.","1. Enter denominations/count103,000; close.
+2. Manager settles and inspects daily report.
+3. Retry close/settle.","Expected103,000 and zero gap before transfers; one close/settlement; no duplicate money.",BOOKING.macaisse; BOOKING.sessions; BOOKING.tresoreries,NFR-05
+TRY-003,Shared treasury and counter control,P1,FINANCE / cashier / branch manager,F3,Explain shortage/surplus and controlled reopen,"Separate count fixture with deliberate1,000 discrepancy.","1. Close with discrepant count and reason.
+2. Manager creates explanation; employee answers; manager files.
+3. Try unauthorized reopen; permitted reopen under policy.",Gap not silently erased; explanation/actors retained; reopen does not double-count or overwrite prior evidence.,BOOKING.demandes; BOOKING.sessions,
+TRY-004,Shared treasury and counter control,P0,FINANCE / cashier / branch manager,F3,"Record receipt, expense, transfer and reversal",Authorized source/destination desks with independent balances.,"1. Create/validate5,000 receipt,2,000 expense and10,000 transfer in separate labelled fixtures.
+2. Refuse invalid/foreign transfer.
+3. Reverse eligible entry with reason.",Correct directions and one linked reversal; transfer preserves company total; no orphan/one-sided transfer.,BOOKING.operations; BUSINESS.operations_diverses,NFR-05
+TRY-005,Shared treasury and counter control,P0,FINANCE / cashier / branch manager,F3,Refuse unauthorized/underfunded cash release,Low/zero balance desk and non-manager.,"1. Attempt ordinary expense above funds; non-manager release; wrong currency or source desk.
+2. Fund desk by approved transfer and retry original intended payment.",Unsafe ordinary release refused without partial posting; authorized funded payment has one effect and audit.,BOOKING.operations; BUSINESS.reglements; HRPAYROLL.paiements,NFR-05; NFR-06
+TRY-006,Shared treasury and counter control,P0,FINANCE / cashier / branch manager,F3,Compete for available funds on PostgreSQL,Two independent finance sessions; funds sufficient for one of two payments.,"1. Submit competing releases near-simultaneously.
+2. Inspect operations/source states/balance and retries.",Cannot overdraw through race; one release/refusal or serialized valid outcome; no lost update or uncontrolled deadlock/500.,BOOKING.operations,NFR-14
+TRY-007,Shared treasury and counter control,P0,FINANCE / cashier / branch manager,F3,Reconcile shared treasury across modules,"One transport receipt, one shop settlement and one payroll payment.","1. Record exact source IDs and opening balance.
+2. Complete each source once.
+3. Compare the same treasury balance/report in all relevant modules.",Shared underlying balance agrees; sources not re-entered as manual cash just to make reports match; ledger import is separate.,BOOKING.operations; BUSINESS.reglements; HRPAYROLL.paiements,NFR-05
+TRY-008,Shared treasury and counter control,P0,FINANCE / cashier / branch manager,F3,Look up and issue approved transport refund,Paid ticket/bag/parcel eligible under configured refund policy.,"1. Find source reference; preview available amount.
+2. Attempt over-refund/wrong actor, then valid release and duplicate retry.",Refund limited to approved original value and rules; one linked financial effect; source/refund evidence and counter reconciliation preserved.,BOOKING.billets; BOOKING.operations,NFR-05
+BIZ-001,Mercantis purchases and sales,P1,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Manage customer/supplier ownership and credit limits,"Managed/private partners, normal salesperson and privileged credit manager.","1. Create partner and assign manager.
+2. Verify own/all-partner visibility.
+3. Alter credit threshold without/with approved grant.
+4. Print/export statement.",Scope and threshold permissions enforced; no hidden partner balance leak; future sales use approved limit.,BUSINESS.clients; BUSINESS.fournisseurs; BUSINESS.commerciaux,
+BIZ-002,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,"Price by quantity, promotion, minimum and effective date",Approved article prices/ranges/promotion boundary fixture.,"1. Quote quantities below/at/above range edges.
+2. Test promotion before/start/end dates and minimum-price override rights.
+3. Save/reopen invoice.",Independent expected unit/discount/rounding used; unauthorized below-minimum sale refused; old document not silently repriced.,BUSINESS.articles; BUSINESS.promotions; BUSINESS.familles; BUSINESS.unites,NFR-05
+BIZ-003,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Purchase from request/quotation to receipt/invoice,"Supplier, stock article, price and receiving warehouse.","1. Create available purchase chain documents; convert eligible predecessor.
+2. Receive quantities in assigned warehouse.
+3. Create supplier invoice and inspect source links.",Each configured transition has lineage; inventory/obligation changes at correct stage once; impossible/duplicate conversion refused.,BUSINESS.achats,
+BIZ-004,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Handle partial receipt and supplier return,Order quantity 10 with partial receipt4.,"1. Receive4 then remaining6.
+2. Try excess receipt.
+3. Return approved2 and issue linked supplier credit.",Quantities and payable reconcile; no over-receipt; returned stock/cost/credit affect correct source once.,BUSINESS.achats; BUSINESS.inventaire,NFR-05
+BIZ-005,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Sell quote→order→delivery→invoice,"Customer, article stock and approved tax fixture.","1. Create quote, convert to order, deliver and invoice.
+2. Compare reservations/physical movements and balances at each step.
+3. Print linked documents.","Correct lineage, quantities, amounts and tax; no double stock issue when invoicing already delivered items.",BUSINESS.ventes,
+BIZ-006,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Partially deliver and forbid overdelivery,"Order quantity 5, available lots sufficient.","1. Deliver2 then3.
+2. Attempt6 total or already delivered line.
+3. Inspect backorder/reservation/stock history.",Exactly5 issued; outstanding3 then0; invalid overdelivery/replay has no extra stock/cash effect.,BUSINESS.ventes; BUSINESS.inventaire,NFR-05
+BIZ-007,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Enforce customer credit and partner status,Customer near credit limit; inactive partner; approved override actor.,"1. Attempt over-limit sale/order and inactive partner.
+2. Try ordinary salesperson override.
+3. Complete explicitly permitted override with reason.",Approved exposure calculation includes relevant open documents; forbidden paths refused; overrides attributable.,BUSINESS.clients; BUSINESS.ventes,NFR-05
+BIZ-008,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Issue customer credit/return against original,Delivered/paid invoice and eligible return quantities.,"1. Return selected item quantity; create linked credit note.
+2. Allocate/refund under approved policy.
+3. Try excess/duplicate credit and wrong customer.","Original remains; quantities, credit, refund and stock reconcile once; wrong/excess reuse refused.",BUSINESS.ventes; BUSINESS.reglements,NFR-05
+BIZ-009,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Receive/pay/allocate partial and advance settlements,Customer and supplier invoices plus independent expected balances.,"1. Create partial customer receipt; allocate remaining and advance.
+2. Settle supplier invoice.
+3. Cancel/reverse eligible settlement and retry original request.","Allocation cannot exceed permitted amount/source; balances and treasury reconcile; retry is one receipt/payment, cancellation retains history.",BUSINESS.reglements,NFR-05
+BIZ-010,Mercantis purchases and sales,P1,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Apply cheque/transfer/deposit/fee lifecycle,"Approved bank/desk, cheque/reference and fees fixture.","1. Create supported noncash settlement.
+2. Remit/confirm at configured stage; inspect fees/withholding.
+3. Refuse repeated remittance/invalid amount or wrong partner.",Cash recognized at correct lifecycle stage; fees and liabilities separate; source references and one-effect behavior retained.,BUSINESS.reglements; BUSINESS.banques,
+BIZ-011,Mercantis purchases and sales,P1,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Lock business document and manage attachments,"Completed document, allowed lock/unlock actors and sample PDF.","1. Attach/download supporting file.
+2. Lock and attempt edit/delete.
+3. Have authorized actor unlock per policy; inspect versions/audit.",Attachment scoped and intact; locked behavior enforced server-side; approved edits leave attributable history; print adds no transaction.,BUSINESS.achats; BUSINESS.ventes,NFR-11
+BIZ-012,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Generate subscription invoices without duplicates,"Recurring contract, periodic dates, suspension/termination fixture.","1. Generate due period twice.
+2. Suspend then resume/terminate and regenerate boundaries.
+3. Finalize temporary invoice via authorized actor.",One eligible invoice per period; correct prorating/policy; suspended/terminated periods handled; numbering/status/links retained.,BUSINESS.abonnements,NFR-05
+BIZ-013,Mercantis purchases and sales,P0,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Reconcile bank statement with source movements,"Controlled CSV statement containing exact, unmatched and duplicate rows.","1. Preview import; verify preview writes nothing.
+2. Import/compare bank movements; match eligible rows.
+3. Repeat file/import and attempt wrong bank/company.",Duplicate and wrong-scope rows controlled; no money posted twice to make statement match; unmatched lines remain reviewable.,BUSINESS.banques,NFR-13
+BIZ-014,Mercantis purchases and sales,P1,BUYER / SALES / STORE / FINANCE,F4;F3;F7,Review aged balances and all commercial reports,"Invoices of different ages/statuses, credits/advances and two branches.","1. Run aged partner, treasury, article, stock, purchase, sale, settlement and miscellaneous reports.
+2. Select cutoff/branch and compare accountant oracle; export.","Correct date/status/reversal inclusion, totals and scope for every report inventory row; no unauthorised cost/purchase-price visibility.",BUSINESS.statistiques,NFR-12
+STK-001,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Receive and issue stock by lot/warehouse,Known10-unit lot; authorized warehouse.,"1. Receive3, issue2 for approved reason.
+2. Try zero/negative/excess quantity and other warehouse/company.
+3. Inspect history and balance.",Closing11 units before other moves; exact lot/cost/source links; invalid actions make no partial movement.,BUSINESS.inventaire; BUSINESS.magasins,NFR-05
+STK-002,Mercantis inventory and POS,P1,STORE / SHOP / branch manager,F4;F3,"Handle expiry, reservations and negative-stock policy",Two dated lots and reserved stock; policy on/off in separate fixture.,"1. Attempt expired issue and beyond available unreserved quantity.
+2. Use approved expiry withdrawal.
+3. Exercise configured negative-stock boundary without altering unrelated tests.",FIFO/expiry/availability follows approved rules; damaged/expired withdrawal attributed; no hidden reserve/physical stock confusion.,BUSINESS.inventaire,
+STK-003,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Transform inputs into outputs with cost trace,Approved bill of input/output quantities and costs.,"1. Preview/record transformation.
+2. Try insufficient input/invalid output or duplicate request.
+3. Trace both input and output movements.",All paired moves atomic and independently reconcile; costs handled by approved rule; no half transformation.,BUSINESS.inventaire,NFR-05
+STK-004,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Count physical stock and retain adjustment history,"Opening snapshot, deliberate count difference and separate reviewer.","1. Record physical count; review delta and post under policy.
+2. Try stale count, unauthorized post and repeat submission.",Only approved delta applied once; actor/reason retained; conflicting count requires explicit resolution.,BUSINESS.inventaire,NFR-05
+POS-001,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Complete deterministic cash sale,"Dedicated zero-tax fixture:10 units,10,000 unit price and open shop day.","1. Sell2 units; enter25,000 received.
+2. Save, print and reprint ticket; compare stock/cash/day totals.","Total20,000, change5,000, stock8, cash+20,000 and one day-sale increment.",BUSINESS.point_de_vente,NFR-05
+POS-002,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Use partial payment and named-customer credit,"Known customer, credit privilege and separate clean carts.","1. Sell with partial received amount.
+2. Sell on named-customer credit.
+3. Try counter-customer credit and role without credit grant.",Correct paid/unpaid balances; only authorized named-customer credit; no full cash receipt for unpaid amount.,BUSINESS.point_de_vente,NFR-05
+POS-003,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Recover a saved private cart,Same user/desk; saved-status visible.,"1. Add quantities/customer/delivery/received fields.
+2. Wait for saved confirmation, reload or reopen browser.
+3. Compare fields; repeat as another user/desk.",Last confirmed server-saved values return only to owner/desk; unsaved/offline state honestly reported; no payment yet.,BUSINESS.point_de_vente,NFR-02
+POS-004,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Recover result after interrupted checkout reply,Stable request reference; rig can drop reply after submission.,"1. Submit checkout; interrupt response.
+2. Reopen same cashier/desk; inspect status/ticket.
+3. Resubmit unchanged reference.","Original invoice/change returned if completed; exactly one stock issue, settlement, treasury effect and daily increment; completed cart locked.",BUSINESS.point_de_vente,NFR-02; NFR-05
+POS-005,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Refuse changed-reference reuse and stale tab,Same saved reference open in two tabs.,"1. Complete sale in tab A.
+2. In B change quantity/customer/received and submit old reference.
+3. Try delayed autosave; then explicitly start New sale.",Changed/stale reference refused; no second charge; completed result preserved; only explicit new sale gets new reference.,BUSINESS.point_de_vente,NFR-05
+POS-006,Mercantis inventory and POS,P0,STORE / SHOP / branch manager,F4;F3,Close shop day and use valid subsequent desk/date,Known sales/credit/cash totals; closed day.,"1. Close once and retry.
+2. Try another sale in closed session.
+3. Open legitimate new day/desk and reconcile continuity.",Daily totals exact; closed day blocks new sale; no accidental reopen/new invoice; authorized next session works.,BUSINESS.point_de_vente,
+HR-001,Talencia HR,P0,HR / manager / EMPLOYEE-A,F5;F7,Onboard person and employment contract,"Approved synthetic identity, position, salary and dates.","1. Create personnel with supporting files and employment contract.
+2. Verify department/position/category/schedule/pay destination.
+3. Open employee dossier and self-service as that user.",Correct links and allowed visibility; duplicate identity/live contract and reversed dates refused; salary restricted to approved roles.,HRPAYROLL.personnel; HRPAYROLL.personnel_employe,NFR-06
+HR-002,Talencia HR,P1,HR / manager / EMPLOYEE-A,F5;F7,Protect personnel documents and historical identity,"Person with multiple files, dependents, education/experience and expiry dates.","1. Add/edit allowed dossier sections; download evidence.
+2. Try another employee/company download; deactivate person and inspect historic records.",Files/data persist and remain scoped; deactivation does not delete prior payslips/contracts; expired/missing evidence is visible.,HRPAYROLL.personnel,NFR-06
+HR-003,Talencia HR,P0,HR / manager / EMPLOYEE-A,F5;F7,Request/approve/reject leave and entitlement,Opening entitlement and agreed calendar/holiday rules.,"1. Employee requests leave; manager approves separate request and rejects another with reason.
+2. Try overlaps, insufficient balance and unauthorized approval.",Correct working days/balance/status; reasons retained; unauthorized/invalid actions have no payroll/entitlement effect.,HRPAYROLL.conges; HRPAYROLL.permissions; HRPAYROLL.jours_non_ouvrables,
+HR-004,Talencia HR,P1,HR / manager / EMPLOYEE-A,F5;F7,Record absence and suspension/return,Approved paid/unpaid absence and suspension rules.,"1. Create and validate absence.
+2. Suspend and lift employee through authorized actor.
+3. Invalidate eligible event and inspect payroll input/history.",Exact dates/status and payroll treatment follow oracle; invalid overlap/state rejected; earlier records preserved.,HRPAYROLL.absences; HRPAYROLL.suspensions,
+HR-005,Talencia HR,P0,HR / manager / EMPLOYEE-A,F5;F7,Apply promotion and branch transfer by effective date,"Prepared career changes, separate target branch and two payroll periods.","1. Create future promotion and transfer; validate/apply at eligible date.
+2. Cancel/invalidate allowed pending item; attempt forbidden used/historical change.",Correct effective job/salary/branch without rewriting historic payroll; replica transfer uses controlled cutover; invalid state refused.,HRPAYROLL.promotions; HRPAYROLL.transferts,NFR-05; NFR-16
+HR-006,Talencia HR,P1,HR / manager / EMPLOYEE-A,F5;F7,Manage external worker and internship lifecycle,Distinct temporary worker and intern fixtures.,"1. Create/start/finish external worker and internship.
+2. Test invalid dates/unauthorized transition; print permitted attestation.",Correct lifecycle/payment eligibility; documents scoped; intern/external worker not silently treated as ordinary employee.,HRPAYROLL.exterieurs; HRPAYROLL.stagiaires,
+HR-007,Talencia HR,P1,HR / manager / EMPLOYEE-A,F5;F7,"Approve mission, pay expenses and print order",Mission with budget/dates; finance actor and sufficient funds.,"1. HR prepares and approves mission; print order.
+2. Finance pays approved fee; repeat request.
+3. Cancel eligible unpaid mission and test paid cancellation policy.",One correct payment/source; valid states only; document and audit retain approval/reason; no paid evidence deletion.,HRPAYROLL.missions,
+HR-008,Talencia HR,P1,HR / manager / EMPLOYEE-A,F5;F7,Manage training and employment end,Training event and departing employee with obligations.,"1. Start/finish/cancel training.
+2. Stop contract on approved date; try incompatible payroll/leave operations.
+3. Reopen only if explicitly permitted and audit.",Lifecycle and end-date eligibility correct; obligations and prior records remain visible; no payroll for ineligible period by accident.,HRPAYROLL.formations; HRPAYROLL.personnel_employe,
+HR-009,Talencia HR,P0,HR / manager / EMPLOYEE-A,F5;F7,Enforce salary visibility independently of personnel read,Personnel reader without salary grant and HR salary reader.,"1. Open list/dossier/export/document as each actor.
+2. Inspect hidden-value leaks through sorting, totals or downloads.",Only authorized roles see salary; own payslip policy remains separate; no server response leaks a hidden salary.,HRPAYROLL.personnel_employe,NFR-06
+PAY-001,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,"Assign earnings, deductions and period inputs",Accountant-approved expected worksheet for employees A/B and joiner/leaver.,"1. Create period and applicable pay-item assignments.
+2. Include part-month, overtime/absence, taxable/non-taxable and employer components.
+3. Verify inputs before simulation.",Correct period/contract eligibility and units; no silently inherited inputs from another company/period.,HRPAYROLL.elements_de_paie; HRPAYROLL.assiettes; HRPAYROLL.avantages; HRPAYROLL.retenues,
+PAY-002,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Simulate and independently reconcile payroll,Frozen approved inputs and expected calculations.,"1. Simulate both employees and boundary fixtures.
+2. Compare line basis/rate/rounding, gross, deductions, employer liabilities and net.
+3. Rerun unchanged.",Exact independent oracle match; deterministic results without paying anyone; rerun does not multiply slips.,HRPAYROLL.salaires,NFR-05
+PAY-003,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,"Approve, close and preserve historical calculation",Simulated slips; approver separate from preparer.,"1. Approve valid slips; reject invalid fixture.
+2. Close period/slips through authorized actor.
+3. Attempt ordinary edit/delete/recalculation of frozen payroll.",Allowed chain and grant separation enforced; snapshot/source/rules preserved; closed historical values not silently changed.,HRPAYROLL.salaires,NFR-11
+PAY-004,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Generate and release salary payments once,Approved unpaid payroll with correct pay destinations and funds.,"1. Generate payment drafts; preview totals.
+2. Finance validates releases, retries and regenerates batch.
+3. Inspect slips and bank/cash movements.",Approved net/obligations paid once; duplicates prevented; insufficient funds refuse cleanly; employee payment status reflects actual release.,HRPAYROLL.paiements,NFR-05
+PAY-005,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Correct/reverse payroll payment without duplicate release,Paid and draft payment fixtures; approved reversal policy.,"1. Invalidate/cancel eligible payment with reason.
+2. Try unauthorized/duplicate cancellation and regenerate/retry old request.",Original and reversal trail retained; amount/status/cash correct; original idempotency reference cannot cause a second payout.,HRPAYROLL.paiements,NFR-05; NFR-11
+PAY-006,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Approve and recover loan or salary advance,Approved principal and installment plan; separate approver/finance.,"1. Request/approve/disburse loan; try self/unauthorized approval.
+2. Include installment in payroll, retry payroll/payment and settle remaining amount.",Principal/disbursement/installments/remaining reconcile once; prior repayments not confused with new advance; no double deduction.,HRPAYROLL.prets_avances,NFR-05
+PAY-007,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Schedule a future synthetic payroll rule,Rule baseline flat100; authorized rule editor with MFA; future period.,"1. Schedule immutable version flat200 with future effective start/reason.
+2. Simulate periods before/at/after boundary, including non-calendar period start.
+3. Inspect old snapshot.",Before uses100; eligible actual period start uses200; existing baseline/history unchanged; no code deployment needed for supported rule family.,HRPAYROLL.reglementations,NFR-16
+PAY-008,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Reject overlap and cancel future schedules safely,Two successive future schedules and a used/started schedule fixture.,"1. Try invalid dates, blank reason, overlapping window and unauthorized editor.
+2. Add successor to open-ended predecessor.
+3. Cancel latest, then attempt to cancel started/used/earlier-with-successor schedule.",Invalid schedules refused; predecessor closes day before successor; eligible latest cancellation restores predecessor; started/frozen-used version protected.,HRPAYROLL.reglementations,NFR-16
+PAY-009,Talencia payroll and scheduled rules,P1,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Distinguish rule scheduling from unscheduled configuration,Requirements include tax scale/company/country families; another company profile.,"1. Attempt supported future rule without changing old records.
+2. Attempt required future scale/grid/global rate and other-country isolation.
+3. Document any unsupported family.",Supported overlays preserve prior/foreign profiles; missing required family is FAIL/GAP and does not become a full NFR-16/T18 pass.,HRPAYROLL.baremes; HRPAYROLL.categories; HRPAYROLL.parametrage,NFR-16
+PAY-010,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Expose only each employee own payslip,Paid/closed A/B slips; ordinary employee session.,"1. A opens/downloads own slip.
+2. Try B UUID and payroll processing screens/export.
+3. B repeats and HR compares totals.",Own document works; foreign/private slips and administrative processing refused; PDF total matches frozen source.,HRPAYROLL.salaires,NFR-06
+PAY-011,Talencia payroll and scheduled rules,P1,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,"Produce payroll book, declarations and payment documents",Approved simulated/paid values and reporting mappings.,"1. Run all payroll report inventory rows and declaration export for period/branch.
+2. Compare employee count/gross/deductions/employer/net to oracle; print payment/attestation.",Correct included states and mapping; appropriate format/schema checked by payroll owner; no claim of statutory correctness from balance alone.,HRPAYROLL.rapports,NFR-12
+PAY-012,Talencia payroll and scheduled rules,P0,PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT,F5;F3;F6,Handle invalid formula/missing payroll reference and audit failure,"Controlled malformed formula, missing account/contract data and injected audit outage.","1. Attempt rule validation/simulation.
+2. Correct inputs and retry same period.
+3. Interrupt audit for a sensitive schedule write on disposable rig.","Plain error, no partial payroll/payment; correction retry works; required audit-sensitive write rolls back instead of silently accepting.",HRPAYROLL.reglementations; HRPAYROLL.salaires,NFR-05; NFR-11
+ACC-001,Equilibra accounting,P1,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,"Set fiscal year, accounts, journals and entry templates",Accountant-approved chart and journal/branch rights.,"1. Create/open/current year; configure accounts/journals/templates with restrictions.
+2. Try overlapping year/invalid account and unauthorized journal.
+3. Start draft from template.",Valid reference setup; correct template lines; invalid dates/locks/scope refused; no posted journal yet.,ACCOUNTING.exercices; ACCOUNTING.plan_comptable; ACCOUNTING.journaux; ACCOUNTING.modeles,
+ACC-002,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Save draft and validate balanced entry,"10,000 debit/credit in open period and allowed journal.","1. Create draft with attachment; reopen/edit valid draft.
+2. Attempt unbalanced, empty/invalid date or locked account/journal.
+3. Correct and validate.",Only balanced eligible entry posts once with unique number/actor; rejected draft creates no posted money effect.,ACCOUNTING.ecritures,NFR-05
+ACC-003,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Prevent modification/unposting of posted original,Posted entry and legacy invalidation/edit privilege setting fixture.,"1. Try header/line amount/account/date/branch edit, deletion, ordinary unpost and legacy route.
+2. Reopen fiscal year and try again.",Original posted header/lines remain unchanged; legacy grant/setting and reopening do not bypass preservation.,ACCOUNTING.ecritures,NFR-11
+ACC-004,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Correct posted entry with inverse and replacement,"Posted10,000 entry; authorized accountant and required reason.","1. Select correction; enter reason; prepare editable replacement.
+2. Change approved account/amount and validate.
+3. Compare original, inverse, replacement and report totals.",Original preserved; exact linked inverse plus valid replacement post atomically with actor/time/branch/reason; correct net balance.,ACCOUNTING.ecritures,NFR-11
+ACC-005,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Roll back invalid or unauditable correction,Prepared correction plus invalid replacement and controlled audit outage.,"1. Attempt validation of invalid replacement.
+2. Try changing/deleting inverse or clearing reason.
+3. Simulate audit failure then valid retry after repair.",Neither half posts alone; original remains; inverse/reason protected; one complete valid retry after audit restored.,ACCOUNTING.ecritures,NFR-11
+ACC-006,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Preview and import every producer family once,"Completed transport, commerce and payroll source fixtures with approved mappings.","1. Preview each source/period/branch.
+2. Import and validate once.
+3. Repeat same and overlapping source selection.
+4. Trace source UUIDs/hash/date/journal.",No effects from preview; no duplicate posted import; correct accounts/amounts/branch/cutoff; source payments not repeated to fix a ledger issue.,ACCOUNTING.transactions,NFR-05
+ACC-007,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Retest partial payroll import and resolve mapping normally,Payroll/tax treasury source and approved PAIE journal constraints.,"1. Import payroll/payments/tax expense using supplied default mapping.
+2. Inspect rejected/partial report.
+3. Accountant supplies legitimate correction/mapping and revalidates under product procedure.",Mappings satisfy intended accounts/journal or defect recorded; no forced journal relaxation; drafts excluded from posted totals; no second salary/tax cash payment.,ACCOUNTING.transactions,NFR-05
+ACC-008,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Preserve posted batches during correction/delete/reimport,Posted import batch with source lineage and mixed draft fixture.,"1. Attempt edit/delete/invalidate posted batch using current actions.
+2. Prepare permitted linked corrections; retry import.
+3. Compare original entries and evidence.",Posted originals cannot disappear; action meaning is correction rather than destructive rewrite; no duplicated source posting.,ACCOUNTING.transactions,NFR-11
+ACC-009,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,"Reconcile statements, journals, ledger and trial balance",Known posted/reversed/draft entries in two branches and cutoff dates.,"1. Run each account statement, journal, general ledger, trial balance, balance sheet and result.
+2. Compare independent ledger oracle, filters and exports.",Posted debit=credit; exact inclusion/cutoff/reversal treatment; drafts excluded as defined; accountant reviews account classification.,ACCOUNTING.etats_financiers,NFR-05; NFR-12
+ACC-010,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Close/reopen year repeatedly without erasing generated evidence,"Balanced year, next year and approved closing/opening mappings.","1. Close; retain generated closing/opening UUIDs.
+2. Reopen via approved path, then close/reopen again.
+3. Compare original rows and linked balancing reversals.",Each cycle balanced; previous generated evidence retained; no hidden/deleted closings or duplicate final balances.,ACCOUNTING.exercices,NFR-11
+ACC-011,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,"Scope ledger dashboard, imports, editor and reports",Branch-only accountant and explicit all-branches viewer.,"1. Use no branch, own branch and explicit other-branch parameter for all ledger screens/downloads.
+2. Attempt other journal and direct correction/validation.",Consistent assigned-scope defaults and totals; explicit forbidden branch/journal refused; unassigned data absent from imports and exports too.,ACCOUNTING.tableau_de_bord; ACCOUNTING.transactions; ACCOUNTING.ecritures; ACCOUNTING.etats_financiers,NFR-06
+ACC-012,Equilibra accounting,P0,ACCOUNTANT / AUDITOR / FINANCE,F6;F3;F7,Compete across fiscal years on PostgreSQL,Two actual DB connections and approved same/opposite-year edit operations.,"1. Run opposite-year edits/closing operations concurrently under controlled timeout.
+2. Inspect responses, locks, entry numbers and balances.",No deadlock/data loss or duplicate number; conflict resolves with controlled retry; include formerly SQLite-skipped test evidence.,ACCOUNTING.exercices,NFR-14
+DOC-001,Documents and physical printing,P0,IT / document user / AUDITOR,F7,Select properties and freely arrange HTML layout,Document-specific property list and cloned test layout.,"1. Copy one variable; select/copy several; copy all and paste into editor.
+2. Reorder fields, add conditional/line loop, header/footer and CSS layout.
+3. Preview, save and print real fixture.",Valid copyable syntax; chosen content/arrangement reflected in actual output; preview/source totals agree; no forced fixed template.,ADMIN.modeles,NFR-08; NFR-12
+DOC-002,Documents and physical printing,P1,IT / document user / AUDITOR,F7,Resolve branch/user/company template and versions,Distinct company/branch/user templates and authorization.,"1. Print as target users/branches; disable active choice to test fallback.
+2. Change/version and restore allowed prior layout.
+3. Print MOGHAMO equivalent.",Document resolves correct authorized template/fallback; versions retained; other company/user layout unchanged; no foreign property leakage.,ADMIN.modeles,NFR-06
+DOC-003,Documents and physical printing,P1,IT / document user / AUDITOR,F7,Reject invalid template safely and handle long/missing data,Safe malformed markup/property sample and valid previous version.,"1. Enter unsupported/mistyped property/template syntax.
+2. Preview/save according to editor validation; test missing optional and long multipage lines.","Useful error or safe empty representation per contract; valid prior layout recoverable; no raw secret/internal fields, clipping or server traceback.",ADMIN.modeles,
+DOC-004,Documents and physical printing,P0,IT / document user / AUDITOR,F7,Verify every declared and discovered document,Complete document inventory and real source records.,"1. Execute UP-04 for each type and each exposed preview/download/print route.
+2. Check FR/EN, XAF/accents/date, page-break/total and source UUID.",Every type has individual evidence/result; permissions and financial values correct; unconfigured/unrenderable promised type is a defect.,ADMIN.modeles,NFR-12
+DOC-005,Documents and physical printing,P1,IT / document user / AUDITOR,F7,Print real A4 and receipt output per workstation,"Actual approved printers, paper widths and print helper.","1. Configure workstation routing.
+2. Print100 representative receipts per supported model/connection and sample A4 docs.
+3. Scan codes/check margins/cutter/logo; compare two workstations.",Readable correct layout and identity on actual hardware; workstation preferences do not corrupt another workstation; PDF alone is not a pass.,ADMIN.modeles,NFR-10
+DOC-006,Documents and physical printing,P0,IT / document user / AUDITOR,F7,Recover printer disconnect and duplicate print request,Physical printer rig; same print-job identity.,"1. Disconnect during print; reconnect and retry same job.
+2. Try changed payload with same job ID and an unapproved origin in helper test setup.",One accepted job payload/print under retry contract; changed/unapproved request refused; reprint policy explicit; no second sale/payment.,ADMIN.modeles,NFR-05; NFR-10
+MM-001,Provider-confirmed Mobile Money,P0,FINANCE / allowed collector / denied employee,F8;F3,Configure approved merchant and reject unsafe configuration,"Merchant contract, environment/currency and credentials supplied privately.","1. Configure fixed approved provider host/product and treasury.
+2. Reopen form/export; try unsupported host/target/currency, missing product credentials and denied actor.",Secrets masked/excluded; unapproved/invalid configuration refused; sandbox EUR never masquerades as live XAF; real requests off until approved.,BOOKING.mobilemoney; ADMIN.parametrage,NFR-06; NFR-13
+MM-002,Provider-confirmed Mobile Money,P0,FINANCE / allowed collector / denied employee,F8;F3,Confirm successful collection independently,Controlled provider success with exact amount/currency/payer/reference.,"1. Create one intent and submit.
+2. Poll authenticated provider status and inspect treasury before/after confirmation.
+3. Retry submit/check/browser request.",Pending is not paid; verified success creates exactly one receipt with stable provider ID; no second effect on retry.,BOOKING.mobilemoney,NFR-13
+MM-003,Provider-confirmed Mobile Money,P0,FINANCE / allowed collector / denied employee,F8;F3,"Handle decline, uncertain submission and missing callback",Controlled decline/timeout/delayed provider responses.,"1. Submit each scenario; close browser/restart worker in disposable rig.
+2. Reconcile original reference after delayed response.",No premature receipt; same durable reference retained; eventual verified success/decline recorded; unresolved state visible for review.,BOOKING.mobilemoney,NFR-13
+MM-004,Provider-confirmed Mobile Money,P0,FINANCE / allowed collector / denied employee,F8;F3,Do not trust duplicate/unverified callback bodies,Permitted callback test endpoint and controlled provider status.,"1. Deliver duplicate/delayed callback notifications including unverified success-like body.
+2. Inspect effects before/after independent status check.",Callback can prompt checking only; body alone never confirms money; duplicate notifications create no duplicate financial effect.,BOOKING.mobilemoney,NFR-13
+MM-005,Provider-confirmed Mobile Money,P0,FINANCE / allowed collector / denied employee,F8;F3,Reject mismatched verified payment identity,Controlled status response mismatch in amount/currency/payer/reference/financial ID.,"1. Return each mismatched response in separate intent.
+2. Reconcile and inspect receipt/state/diagnostic exposure.",No unverified receipt; bounded review/error state; no raw secret/phone in audit; unrelated intent cannot claim same provider transaction.,BOOKING.mobilemoney,NFR-13
+MM-006,Provider-confirmed Mobile Money,P0,FINANCE / allowed collector / denied employee,F8;F3,Record one full linked refund including spent local funds,"Confirmed collection, refund product and approved reason; separate spent-balance fixture.","1. Request full refund and verify provider outcome.
+2. Retry same refund; try second/partial/unauthorized refund.
+3. Confirm refund after local funds already spent in controlled fixture.",One original-linked expense after verification; original retained; no second refund; actual verified debit recorded even if balance becomes negative and needs reconciliation.,BOOKING.mobilemoney,NFR-13
+MM-007,Provider-confirmed Mobile Money,P0,FINANCE / allowed collector / denied employee,F8;F3,Prevent money from worker races or manual evidence mutation,Two reconciliation workers; confirmed provider operation.,"1. Run simultaneous polls/lease expiry retry.
+2. Attempt ordinary edit/invalidate/delete of provider operation.
+3. Attempt approved scoped peer push relabelling it MANUAL and changing/deleting it.",One financial effect; fencing/uniqueness respected; existing provider evidence cannot be relabelled/rewritten/deleted to bypass protection.,BOOKING.mobilemoney; ADMIN.replication,NFR-05; NFR-13
+MM-008,Provider-confirmed Mobile Money,P0,FINANCE / allowed collector / denied employee,F8;F3,Reconcile provider settlement and avoid duplicate source allocation,Provider settlement statement and confirmed receipt/refund.,"1. Match each provider reference/amount/fee/date to treasury.
+2. Review pending/failed/review items.
+3. Try consuming same funds again via manual invoice/ticket payment and inspect supported allocation boundaries.","Totals explain all differences; no duplicate manual cash to mirror provider receipt; absent automatic document allocation is recorded, not assumed.",BOOKING.mobilemoney,NFR-13
+MM-009,Provider-confirmed Mobile Money,P1,FINANCE / allowed collector / denied employee,F8;F3,Record Orange and live-merchant acceptance honestly,Release integration promises and provider environment list.,"1. Confirm Orange remains safely disabled until approved adapter/contract.
+2. Request end-to-end proof for each promised provider/environment and safe refund.",Disabled safety control may pass; unavailable contract blocks live trial; promised missing adapter is GAP. Neither state is recorded as passed integration acceptance.,BOOKING.mobilemoney,NFR-13
+SYN-001,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Provision explicit company/branch/node peer scope,Clean branch database and approved model/FK graph.,"1. Provision expiring scoped identity and bootstrap.
+2. Compare allowed records with central; inspect another company/branch/configuration.",Only approved company/branch/reference graph present; no shared global-token fallback; schema/node identity recorded without credential values.,ADMIN.replication,NFR-03; NFR-06
+SYN-002,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,"Refuse revoked, expired and mismatched peer","Dedicated replica credentials, expired/revoked fixture and wrong schema.","1. Test connection with each identity state.
+2. Try forged node/branch heartbeat and master-owned upstream write using approved endpoint fixtures.",Invalid identities/schemas/authority fail closed before data changes; no broad fallback or cross-node impersonation.,ADMIN.replication,NFR-06
+SYN-003,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Reject foreign FK/media and oversized batch safely,Operator-controlled protocol fixtures on isolated branch rig.,"1. Submit mixed own/foreign-company or branch-linked entries; forbidden file path and master-owned entity.
+2. Submit beyond configured batch/size bounds.
+3. Inspect database/cursor/files.",Whole unauthorized unit rejected without partial foreign write/file effect; bounded controlled errors; current scoped legitimate queue remains recoverable.,ADMIN.replication,NFR-05; NFR-06
+SYN-004,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Preserve historical scope when record changes branch,Contract originally in A with old salary and foreign-bank reference; then approved B scope cutover.,"1. Pull B from older cursor.
+2. Inspect historical payloads and clean snapshot.
+3. Verify legitimate B dependent records still arrive.","B receives only permitted historical/current payload/FKs, not A-only salary/reference snapshots; scoped dependents are not silently omitted.",ADMIN.replication,NFR-06
+SYN-005,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Reconcile ownership transfer and old replica custody,Paused source workflow and approved old-copy sanitization plan.,"1. Record unsent work; revoke old peer; reconcile/preserve records.
+2. Rebuild/provision clean scope and sanitize old copy under policy.
+3. Verify no destructive transfer tombstone erases evidence.",Transfer procedure demonstrably handles already delivered data; incremental filtering is not misrepresented as disk-data erasure; audit/unsent work retained.,ADMIN.replication,NFR-06; NFR-19
+SYN-006,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Run actual eight-hour local branch shift,"Powered branch-local server/LAN, WAN disconnect and50 sale IDs.","1. Disconnect WAN for 8 elapsed hours.
+2. Distinct cashiers create50 cash sales, print receipts, consult stock freshness and record deliveries; HQ/other branch continue.
+3. Log pending counts and time.",Local tasks complete without central internet; confirmed records retained; freshness/pending status truthful; no assumption a disconnected browser works without local server.,ADMIN.replication,NFR-01
+SYN-007,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Reconnect fifty sales within five minutes without duplicates,Completed SYN-006 source manifest and stable-link timestamp.,"1. Reconnect and interrupt upload/reconnect once more.
+2. Start stable-connectivity timer; wait for queues.
+3. Compare50 IDs, stock, cash and documents independently at HQ.",All50 arrive exactly once within 5 minutes of stable link; no unexplained stale cursor/lost record/duplicate money.,ADMIN.replication,NFR-03
+SYN-008,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Retain conflicting last-unit attempts and hold whole batch,Two independently isolated branch attempts competing for final unit; paired moves.,"1. Submit both attempts and a batch with linked stock movements.
+2. Inspect conflict evidence, original quantities and queue/cursor before review.",Both attempts retained; conflicting batch held atomically; no timestamp winner silently discards an attempt or advances cursor past it.,ADMIN.replication,NFR-05
+SYN-009,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Approve stock reconciliation and reject exact attempt safely,SYN-008 evidence; physical/document reconciliation and scoped reviewer.,"1. Try review/export without grant, wrong branch, blank reason and missing confirmation.
+2. Record approved local-keep/reject decision and retry held batch.","Unauthorized/incomplete decisions refused; actor/reason retained; only explicitly rejected stock attempts skipped, other legitimate queued records replay once.",ADMIN.replication,NFR-05; NFR-11
+SYN-010,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Recover bootstrap/cursor/tombstone and offline deletions,"Fresh branch with controlled failed batch, valid scoped deletion and legacy unknown-ownership sample.","1. Interrupt bootstrap/apply.
+2. Retry and compare cursor/record counts.
+3. Process valid tombstone and inspect unsupported one.","Failure does not acknowledge unapplied work; valid deletion scoped and replay-safe; unknown ownership hidden and queued for controlled reconciliation, never guessed across tenants.",ADMIN.replication,NFR-03
+SYN-011,Replication and disconnected operation,P0,OPERATOR / branch employees / conflict reviewer,F9;F1;F4,Scope monitoring by company/branch and report real freshness,Two company queues/batches/conflicts and disabled capture fixture.,"1. Open status as branch/company users.
+2. Compare pending/last-sync/last-stock time to operator evidence.
+3. Disable capture and induce failed/stuck upload.",No other tenant/branch history; disabled/disconnected/stale conditions visible; status does not falsely imply every source was captured or synced.,ADMIN.replication,NFR-18
+OPS-001,"Backup, restore and platform operations",P0,OPERATOR / IT / authorised restore owner,F9;F6;F7,Schedule fifteen-minute backups and observe actual jobs,"Configured policy, running scheduler/worker and isolated storage.","1. Select15-minute schedule and observe due execution over multiple intervals.
+2. Trigger manual backup; inspect job progress, files, retention/quota and failure notification.",Actual cadence/fresh files demonstrated; no overlapping duplicate jobs; a configured timer alone is not RPO evidence.,ADMIN.sauvegardes,NFR-07
+OPS-002,"Backup, restore and platform operations",P0,OPERATOR / IT / authorised restore owner,F9;F6;F7,Create/download/import controlled module data/file archives,Approved module and scoped data/files/audit/drafts.,"1. Create data and file archives; download with allowed/denied users.
+2. Inspect integrity through standard tool; import same-company supported archive.
+3. Try wrong company/module/type/version and changed bytes.",Correct scope/content; invalid archive refused before changing live records; secrets/session/lease state not replayed into running install.,ADMIN.sauvegardes,NFR-07
+OPS-003,"Backup, restore and platform operations",P0,OPERATOR / IT / authorised restore owner,F9;F6;F7,Preserve posted/provider/audit/draft/outbox evidence in live restore,Older archive and newer posted/accounting/provider/local work on disposable restore rig.,"1. Attempt restore that would rewind/remove posted entries, confirmed merchant evidence or change audit identity.
+2. Test valid restoration of missing evidence and equal original timestamp.",Protected rewrites/removal refused transactionally; newer audit/drafts/local queues retained; equal originals not needlessly rewritten; audit failure rolls back.,ADMIN.sauvegardes,NFR-07; NFR-11
+OPS-004,"Backup, restore and platform operations",P0,OPERATOR / IT / authorised restore owner,F9;F6;F7,Prove native disaster recovery in clean environment,"Encrypted full database/media/key backup, off-host copy and approved recovery rig.","1. Record pre-failure confirmed/unsynced IDs and times.
+2. Restore to clean host; recover keys/media/worker/replica state safely.
+3. Compare all oracles and time service restoration.",Measured usable recovery≤4 hours and central loss≤15 minutes; unsynced branch work separately reconciled; no lost confirmed records or secret/key omission.,ADMIN.sauvegardes,NFR-07; NFR-19
+OPS-005,"Backup, restore and platform operations",P0,OPERATOR / IT / authorised restore owner,F9;F6;F7,Restart after abrupt power loss during a save,Dedicated hardware rig and owner approval; acknowledged and in-flight transactions.,"1. Interrupt terminal, then branch server in separate controlled trials.
+2. Restart offline; inspect confirmed saves and interrupted checkout before retry.",Confirmed saves durable; interrupted status determinable; no partial stock/cash/ledger effect or blind duplicate retry.,,NFR-02
+OPS-006,"Backup, restore and platform operations",P0,OPERATOR / IT / authorised restore owner,F9;F6;F7,"Verify encryption, key custody and lost-device controls",Security owner with deployment evidence and disposable device.,"1. Inspect TLS and encrypted disks/media/backups/offline copies through approved configuration evidence.
+2. Test supervised credential revocation/access expiry and recovery on lost-device fixture.",Required at-rest/in-transit scope covered; key escrow usable separately; revoked future access stops; cached-data erasure limits documented. No cryptographic cracking is part of this test.,,NFR-06
+OPS-007,"Backup, restore and platform operations",P0,OPERATOR / IT / authorised restore owner,F9;F6;F7,Upgrade and roll back without losing transactions,"Approved signed package, native snapshot and rollback rig.","1. Record balances/UUIDs; upgrade through permitted workflow.
+2. Induce controlled failed upgrade and execute rollback; check transactions created around cutover.",Schema/code/data compatible; failure recoverable; no lost/duplicated transactions or weakened permissions; operator-only actions logged.,ADMIN.modules,NFR-15
+OPS-008,"Backup, restore and platform operations",P0,OPERATOR / IT / authorised restore owner,F9;F6;F7,Claim backup jobs once with competing PostgreSQL workers,Independent workers/connections on intended DB.,"1. Queue one durable job; start two claimers.
+2. Interrupt lease owner, retry after expiry and inspect result/attempt history.",One effective completion; stale worker cannot overwrite newer outcome; retry records honest attempt state.,ADMIN.sauvegardes,NFR-14; NFR-18
+OPS-009,"Backup, restore and platform operations",P1,OPERATOR / IT / authorised restore owner,F9;F6;F7,"Alert on failed backups, stuck queues and pending payments",Monitoring operator with thresholds and delivery sink.,"1. Induce each controlled fault and observe dashboard plus actual external alert.
+2. Acknowledge/escalate and resolve.
+3. Verify recovery alert and no secret payload.",Correct responsible person receives timely actionable notification; no false success from merely creating an internal log entry.,ADMIN.sauvegardes; ADMIN.replication; BOOKING.mobilemoney,NFR-18
+OPS-010,"Backup, restore and platform operations",P1,OPERATOR / IT / authorised restore owner,F9;F6;F7,Measure availability and critical support response,"Separate central/branch monitors,30-day history and incident drill owner.","1. Review complete month with exclusions/timing definitions.
+2. Simulate blocked branch and page support during local opening hours; measure acknowledgement.",Central monthly target 99.9% assessed from real evidence; branch outages distinct; critical acknowledgement≤30 minutes or exception explicitly not accepted.,,NFR-15; NFR-18
+OPS-011,"Backup, restore and platform operations",P1,OPERATOR / IT / authorised restore owner,F9;F6;F7,Approve hosting/privacy/retention and full cost,Named legal/security/finance/support owners and deployment map.,"1. Map live data/logs/backups/support access and approvals.
+2. Retrieve approved aged ledger/supporting records through migration.
+3. Review3-year XAF current/projected quotation, training and exit costs.",Named approvals and readable retention evidence supplied; no self-certified legal compliance; all stated equipment/power/connectivity/fees/support/migration/exit costs included.,,NFR-09; NFR-19; NFR-11
+POR-001,Portability and migration,P0,CADMIN / denied employee / migration owner,F7;F6;F9,Export paged scoped evidence with stable identities,Authorised company superuser and explicit export/audit rights; records/files.,"1. Export selected modules/branch with small page.
+2. Follow next_cursor with same scope until empty.
+3. Inspect UUIDs/exact amounts/audit links/file bytes; reject changed-scope cursor.",Complete intended page chain; correct source IDs and exact values; no private/foreign rows or credentials; auditable export.,ADMIN.routines,NFR-17
+POR-002,Portability and migration,P0,CADMIN / denied employee / migration owner,F7;F6;F9,Import identical bundle twice for encrypted inspection,Valid complete same-company ZIP and clean inspection workspace.,"1. Upload same bytes twice through actual browser.
+2. Compare receipt count/hash and download retained copy.
+3. Check operational invoice/payment/ledger counts before/after.",One encrypted inspection receipt/copy; byte/link integrity; zero operational posting. Browser upload/download must actually be exercised by QA even if developer automation was limited.,ADMIN.routines,NFR-17
+POR-003,Portability and migration,P0,CADMIN / denied employee / migration owner,F7;F6;F9,"Reject malformed, foreign and oversized inspection archives","Isolated samples with wrong company, missing file link, checksum mismatch and excess bounds.","1. Attempt each upload with allowed actor.
+2. Remove import/audit grant and retry valid file.
+3. Inspect receipts/storage/operational counts.",Controlled refusal before receipt/operational activation; no file path escape or credential exposure; rights enforced; quota failures explained.,ADMIN.routines,NFR-06; NFR-17
+POR-004,Portability and migration,P0,CADMIN / denied employee / migration owner,F7;F6;F9,Migrate a full month into prepared operational destination twice,Approved adapter/destination; complete month of source transaction/file/audit exports.,"1. Map/validate all source IDs and dependencies.
+2. Import twice into isolated operational destination.
+3. Compare totals, links, attachments/audit and active financial effects.","IDs/amounts/documents/history survive; second import no duplicates; unresolved adapter/capability is FAIL/GAP or dependency BLOCKED, never satisfied by inspection-only upload.",ADMIN.routines,NFR-17
+INT-001,Cross-module integration,P0,Normal preparer/approver/finance/accountant actors,F1–F9,Trace transport revenue through cash and general ledger,"Ticket, baggage and parcel lifecycle including one refund.","1. Finish each source/cash collection/refund.
+2. Import approved source selection into ledger.
+3. Match original IDs/amounts/branch/date and reports.",One financial source effect and correct ledger lineage; no recharging to repair import; all modules and cash agree.,BOOKING.operations; ACCOUNTING.transactions,NFR-05
+INT-002,Cross-module integration,P0,Normal preparer/approver/finance/accountant actors,F1–F9,Trace commercial goods and money through accounting,Purchase/receipt/invoice/payment and sale/delivery/credit/receipt.,"1. Complete both chains as distinct staff.
+2. Import eligible invoice/settlement/stock sources.
+3. Reconcile inventory/cost/partner/cash/ledger.",Correct timing and classification; no double stock/cash from conversion/import; credits/refunds and source IDs reconcile.,BUSINESS.achats; BUSINESS.ventes; ACCOUNTING.transactions,NFR-05
+INT-003,Cross-module integration,P0,Normal preparer/approver/finance/accountant actors,F1–F9,Trace HR change→payroll→payment→ledger→employee slip,"Approved career/leave event, payroll and funds.","1. Apply event; compute/approve/pay with separate people.
+2. Import payroll/payment sources; employee opens own slip; reconcile taxes/liabilities.","Correct effective period/snapshot, one payment and ledger import; private slip matches frozen payroll; default mapping gap exposed.",HRPAYROLL.salaires; HRPAYROLL.paiements; ACCOUNTING.transactions,NFR-05
+INT-004,Cross-module integration,P0,Normal preparer/approver/finance/accountant actors,F1–F9,Reconcile the full seven-day company cycle,All role/date execution rows with independent opening oracles.,"1. Execute all seven daily scenarios in plan.
+2. Each day carry stock/cash/open work forward.
+3. Final manager/accountant review each pending item and report.","Every module/person exercised; no unexplained money, stock, payroll or ledger difference; remaining drafts/incidents/payments/queues explicitly owned.",,NFR-05
+INT-005,Cross-module integration,P0,Normal preparer/approver/finance/accountant actors,F1–F9,Isolate company-wide configuration effects,Amour/MOG profiles and future rule/layout/rate changes.,"1. Apply approved change only in Amour.
+2. Create eligible new records and view old records in both companies; compare receipts/slips/ledger.",Only intended new records/scope affected; old evidence and other company/country configuration unchanged.,,NFR-16; NFR-06
+NFR-001,"Performance, localisation and accessibility",P0,QA engineer /10 representative staff / operations owner,F0–F9,Measure100 searches on real weak-network phone,"Representative phone, realistic data,1 Mbps/300 ms shaped test WAN.","1. Run100 independently timed product searches to usable rendered result.
+2. Capture all durations and transfer bytes, errors and device/browser/build.",At least 95/100 below 3 seconds; traffic recorded; HTTP helper timing alone does not satisfy rendered search requirement.,,NFR-04
+NFR-002,"Performance, localisation and accessibility",P0,QA engineer /10 representative staff / operations owner,F0–F9,Run twice agreed peak users with month-end reports,Production-like PostgreSQL and signed peak P/task mix/dataset.,"1. Execute2×P concurrent realistic users while payroll/ledger/month-end reports run.
+2. Include final seat/funds/duplicate checkout/worker races.
+3. Reconcile all expected source IDs and latency.",No lost/duplicated transactions or unexplained balances; search target maintained; errors/locks and realistic throughput recorded.,,NFR-14
+NFR-003,"Performance, localisation and accessibility",P1,QA engineer /10 representative staff / operations owner,F0–F9,Run essential tasks on actual supported equipment,"Actual entry-level Android, low-end PC, agreed browsers and scanners/printers.","1. Execute sale/return/receive/self-service/approval/report on each supported combination.
+2. Test narrow layout/slow device and scan input.",Essential workflows usable with readable controls; no clipped/unreachable form values or device-specific transaction loss.,,NFR-10
+NFR-004,"Performance, localisation and accessibility",P0,QA engineer /10 representative staff / operations owner,F0–F9,Complete same critical workflows in FR and EN,Fresh language-specific executions and accented/long data.,"1. Repeat sell/refund/parcel/POS/payroll/ledger/document/export/error flows in each language.
+2. Check XAF, decimal/grouping, dates and accented names.",Equivalent meaning/action/results; no incorrect currency/date or untranslated critical error; each output type independently checked.,,NFR-12
+NFR-005,"Performance, localisation and accessibility",P1,QA engineer /10 representative staff / operations owner,F0–F9,"Work with keyboard, zoom and textual payment state","Keyboard-only user,200% zoom and non-colour review.","1. Navigate/login/fill/validate/cancel modal and correct an error without mouse.
+2. Enlarge text; read pending/paid/failed status without relying on colour.","Visible focus and labels, logical order/no trap, operable controls, plain errors and explicit textual status; no hidden essential action.",,NFR-20
+NFR-006,"Performance, localisation and accessibility",P0,QA engineer /10 representative staff / operations owner,F0–F9,Observe10 users after limited training,"10 representative staff,≤2 hours training and both preferred languages.","1. Each independently completes sale and return using approved manuals.
+2. Observe without assistance; time routine sale and record mistakes/stops.",At least 9/10 succeed unaided; routine sale aim<30 seconds reported separately; developer walkthroughs not counted.,,NFR-08
+NFR-007,"Performance, localisation and accessibility",P1,QA engineer /10 representative staff / operations owner,F0–F9,Assess cloud/on-premises/hybrid choice against actual gates,"Selected topology, data-location approval and branch trial evidence.","1. Match each deployment claim to continuity/recovery/cost/security/performance proof.
+2. Demonstrate what happens when WAN, central or local server is unavailable.",Chosen topology meets documented gates or shortfalls remain open; cloud availability not confused with offline local browser availability.,,NFR-19

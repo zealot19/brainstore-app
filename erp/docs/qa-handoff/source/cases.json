@@ -1,0 +1,3766 @@
+[
+  {
+    "id": "ENV-001",
+    "area": "Environment and smoke",
+    "title": "Freeze the executable baseline",
+    "priority": "P0",
+    "role": "IT + one normal user per module",
+    "data_pack": "F0",
+    "prerequisites": "Environment owner supplies candidate build and URLs.",
+    "steps": [
+      "Record commit, DB/version, migrations, modules/licences, worker/scheduler and timezone.",
+      "Confirm isolated company IDs and restore snapshot.",
+      "Log into the actual URL from a second LAN PC."
+    ],
+    "expected": "Build is reproducible; correct candidate/DB is identified; network login works; stale or different demo is not mistaken for candidate.",
+    "functions": [],
+    "requirements": [
+      "NFR-19"
+    ]
+  },
+  {
+    "id": "ENV-002",
+    "area": "Environment and smoke",
+    "title": "Complete one daily task in every module",
+    "priority": "P0",
+    "role": "IT + one normal user per module",
+    "data_pack": "F0",
+    "prerequisites": "F1–F6 prepared; individual accounts active.",
+    "steps": [
+      "Sell one ticket as seller.",
+      "Complete one POS cash sale as shop.",
+      "Submit/approve one employee leave as separate actors.",
+      "Post one balanced ledger entry as accountant.",
+      "Update one harmless company parameter as IT and review audit."
+    ],
+    "expected": "All five modules work through ordinary permissions; amounts/IDs persist; no500; source effects reconcile independently.",
+    "functions": [],
+    "requirements": [
+      "NFR-01",
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "ENV-003",
+    "area": "Environment and smoke",
+    "title": "Verify empty, populated and unavailable modules",
+    "priority": "P1",
+    "role": "IT + one normal user per module",
+    "data_pack": "F0",
+    "prerequisites": "Separate empty fixture company and one unavailable module state.",
+    "steps": [
+      "Open dashboards and references in empty company.",
+      "Open populated Amour QA.",
+      "Open disabled/expired module direct URL using a normal account."
+    ],
+    "expected": "Useful empty states; populated totals scoped; unavailable module gives controlled access/licence explanation and no partial financial action.",
+    "functions": [
+      "ADMIN.modules",
+      "BUSINESS.tableau_de_bord",
+      "HRPAYROLL.tableau_de_bord",
+      "ACCOUNTING.tableau_de_bord"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "SEC-001",
+    "area": "Identity and security",
+    "title": "Login, invalid proof and account state",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Active, disabled and locked individual accounts.",
+    "steps": [
+      "Login with valid password.",
+      "Log out and use incorrect password up to approved lock threshold.",
+      "Try disabled/locked users.",
+      "Reset failed state using authorised process."
+    ],
+    "expected": "Only active authorized user logs in; throttling/lock follows configured policy; errors do not disclose secrets; audit records attempts.",
+    "functions": [
+      "ADMIN.utilisateurs"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-002",
+    "area": "Identity and security",
+    "title": "Password change and reset do not remove MFA",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Privileged MFA user and controlled reset mailbox.",
+    "steps": [
+      "Change password and test old/new password.",
+      "Request reset, use link once then repeat/expire it.",
+      "Login after reset."
+    ],
+    "expected": "Old password/session rules enforced; used/expired link refused; existing MFA still required; no factor removal or plaintext secret disclosure.",
+    "functions": [
+      "ADMIN.utilisateurs"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-003",
+    "area": "Identity and security",
+    "title": "Enroll privileged MFA and verify challenge",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Privileged test account without factor; private authenticator.",
+    "steps": [
+      "Login with password.",
+      "Try protected route before enrollment.",
+      "Enroll with valid proof.",
+      "Log out/in; submit invalid then valid current proof."
+    ],
+    "expected": "Protected access blocked until proof; setup requires verification; valid challenge works; enrollment/recovery material stays private.",
+    "functions": [
+      "ADMIN.utilisateurs"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-004",
+    "area": "Identity and security",
+    "title": "Reject reused/expired MFA proof",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Agent-controlled factor and disposable sessions.",
+    "steps": [
+      "Complete one challenge.",
+      "Submit the same proof again in another pending challenge.",
+      "Let a challenge expire and retry its proof."
+    ],
+    "expected": "Consumed proof or expired challenge cannot grant assurance; lock budget is not reset by repeating password step.",
+    "functions": [
+      "ADMIN.utilisateurs"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-005",
+    "area": "Identity and security",
+    "title": "Consume recovery code once and recover a lost factor",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Private unused recovery code; approved local operator.",
+    "steps": [
+      "Use recovery code and retry the same code.",
+      "Perform audited supervised factor reset after identity verification.",
+      "Try old sessions and old factor, then re-enroll."
+    ],
+    "expected": "Code works once; reset ends old sessions and preserves audit; no public/self-service bypass; owner re-enrolls.",
+    "functions": [
+      "ADMIN.utilisateurs"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-006",
+    "area": "Identity and security",
+    "title": "Elevated privileges require fresh MFA",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Normal session receives a sensitive approved grant.",
+    "steps": [
+      "Log in without privileged grant.",
+      "Owner adds payroll/rule-edit/refund privilege.",
+      "Retry sensitive direct action without assurance.",
+      "Complete required proof and retry."
+    ],
+    "expected": "Role elevation cannot reuse an unassured session; action remains denied until policy satisfied.",
+    "functions": [
+      "ADMIN.profils",
+      "ADMIN.utilisateurs"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-007",
+    "area": "Identity and security",
+    "title": "Session lock, timeout, remote end and shared-terminal switch",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Two users and two browsers.",
+    "steps": [
+      "Lock/unlock screen; let configured timeout occur.",
+      "End session remotely and use browser Back/direct POST.",
+      "Log out cashier A and login cashier B on same terminal."
+    ],
+    "expected": "Old user cannot read cached private pages or submit protected actions; B sees only B scope; drafts/recovery references do not leak.",
+    "functions": [
+      "ADMIN.utilisateurs"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-008",
+    "area": "Identity and security",
+    "title": "Enforce module, function and action grants separately",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Signed grant matrix; NO-RIGHTS and a limited user.",
+    "steps": [
+      "Enable module without function/action.",
+      "Enable read only.",
+      "Attempt write by direct request.",
+      "Revoke action while session is open."
+    ],
+    "expected": "No implicit write from a module/menu; server enforces grants; revoke/disabled user stops further protected actions.",
+    "functions": [
+      "ADMIN.profils"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-009",
+    "area": "Identity and security",
+    "title": "Deny foreign tenant across every data channel",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Same-looking Amour/MOG references, attachments and exports.",
+    "steps": [
+      "As FOREIGN, try Amour lists/detail/search/autocomplete.",
+      "Try known Amour UUID in approved test request.",
+      "Try document, export, audit, download and restore scope."
+    ],
+    "expected": "No content, existence detail or financial effect crosses company boundary; controlled403/404/redirect as appropriate.",
+    "functions": [],
+    "requirements": [
+      "NFR-06",
+      "NFR-17"
+    ]
+  },
+  {
+    "id": "SEC-010",
+    "area": "Identity and security",
+    "title": "Restrict branch, owner, journal, warehouse and cash desk",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Two branch users and an explicitly consolidated viewer.",
+    "steps": [
+      "Try another branch record/action/export.",
+      "Try another private contact/draft/slip.",
+      "Try unassigned journal, warehouse and treasury.",
+      "Compare allowed consolidated viewer."
+    ],
+    "expected": "Restrictions enforced consistently; destination workflows are allowed only under their explicit policy; no ad hoc widening.",
+    "functions": [
+      "BOOKING.portee",
+      "HRPAYROLL.portee"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-011",
+    "area": "Identity and security",
+    "title": "Protect state-changing requests and safe text rendering",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Authorised tester with normal browser tooling on isolated build.",
+    "steps": [
+      "Submit one write without the normal request protection token, then valid token.",
+      "Enter harmless text containing angle brackets/quotes/formula-like prefix.",
+      "View detail/print/export."
+    ],
+    "expected": "Unprotected write refused; valid write works; text remains inert/readable and does not execute or alter unrelated fields.",
+    "functions": [],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SEC-012",
+    "area": "Identity and security",
+    "title": "Audit sensitive changes and protect credentials",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "IT and AUDITOR; synthetic operations.",
+    "steps": [
+      "Change roles/settings and perform one sensitive approval/correction.",
+      "Inspect actor/time/company/branch/reason and exports.",
+      "Search captured evidence for fixture passwords/factor/provider secrets."
+    ],
+    "expected": "Events have attributable scope and reason; restricted auditor cannot rewrite history; credential values are masked/excluded.",
+    "functions": [
+      "ADMIN.historique",
+      "ADMIN.declencheurs"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "SEC-013",
+    "area": "Identity and security",
+    "title": "Separate requester and approver where required",
+    "priority": "P0",
+    "role": "IT / EMPLOYEE-A / NO-RIGHTS",
+    "data_pack": "F0",
+    "prerequisites": "Owner-approved maker/checker policy and distinct accounts.",
+    "steps": [
+      "Prepare own refund/payment/correction requiring approval.",
+      "Attempt self-approval as requester by UI/direct request.",
+      "Have authorized independent approver decide."
+    ],
+    "expected": "Required separation is enforced; any missing approval chain is FAIL/GAP, not silently substituted by broad rights.",
+    "functions": [],
+    "requirements": [
+      "NFR-06",
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "ADM-001",
+    "area": "Pilotis administration",
+    "title": "Persist company identity and branch setup",
+    "priority": "P1",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Company owner-approved fictional legal identity.",
+    "steps": [
+      "Set company name/logo/address/timezone/document identity.",
+      "Add active and inactive branches with contact details.",
+      "Reopen and print sample from each company."
+    ],
+    "expected": "Correct identity persists and appears only on its company documents; branch scope and inactive choices respected.",
+    "functions": [
+      "ADMIN.parametrage",
+      "ADMIN.agences"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "ADM-002",
+    "area": "Pilotis administration",
+    "title": "Apply currency and dated exchange rates",
+    "priority": "P1",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Accountant supplies independent expected conversion.",
+    "steps": [
+      "Add currency and two dated rates.",
+      "Exercise supported dated conversion/report.",
+      "Try zero/negative/missing rate and forbidden historical change."
+    ],
+    "expected": "Approved effective rate/rounding selected; invalid input refused; posted historic amounts not silently recalculated.",
+    "functions": [
+      "ADMIN.devises"
+    ],
+    "requirements": [
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "ADM-003",
+    "area": "Pilotis administration",
+    "title": "Create users/profiles without blanket privilege",
+    "priority": "P0",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Signed role matrix; unused individual alias.",
+    "steps": [
+      "Create normal account and profile.",
+      "Set modules/functions/actions and branch assignments.",
+      "Login as user and verify allowed/denied work.",
+      "Disable and retry session."
+    ],
+    "expected": "User can do exactly approved work; cannot grant/assume unauthorized platform access; inactive access stops.",
+    "functions": [
+      "ADMIN.utilisateurs",
+      "ADMIN.profils"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "ADM-004",
+    "area": "Pilotis administration",
+    "title": "Use soft delete, recycle bin and authorised restore",
+    "priority": "P1",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Unreferenced fixture and separately referenced fixture.",
+    "steps": [
+      "Delete allowed record.",
+      "Confirm normal list/search hides it.",
+      "Inspect recycle bin as permitted and denied users.",
+      "Restore and try duplicate-key collision."
+    ],
+    "expected": "Same identity/links recovered when safe; unauthorized restore refused; referenced/financial evidence protected; collision explained.",
+    "functions": [
+      "ADMIN.corbeille"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "ADM-005",
+    "area": "Pilotis administration",
+    "title": "Import an approved reference file",
+    "priority": "P1",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Valid CSV/XLSX and field mapping for allowed target.",
+    "steps": [
+      "Preview file with valid and invalid rows.",
+      "Run all-or-nothing and valid-only modes on independent datasets.",
+      "Verify report/defaults/transforms and persisted rows."
+    ],
+    "expected": "Preview is not a write; selected mode matches committed rows; errors identify row/field; no arbitrary table/company overwrite.",
+    "functions": [
+      "ADMIN.routines"
+    ],
+    "requirements": [
+      "NFR-17"
+    ]
+  },
+  {
+    "id": "ADM-006",
+    "area": "Pilotis administration",
+    "title": "Export only approved branch/owner rows",
+    "priority": "P0",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Private/public contacts and records in two branches/companies.",
+    "steps": [
+      "Export each supported routine as allowed user.",
+      "Remove target export privilege and retry direct request.",
+      "Export private/public contacts and compare content/CSV safety."
+    ],
+    "expected": "Actor/company/target privilege enforced; assigned branch and public+own contacts only; export is audited and no extra records leak.",
+    "functions": [
+      "ADMIN.routines",
+      "ADMIN.contacts"
+    ],
+    "requirements": [
+      "NFR-06",
+      "NFR-17"
+    ]
+  },
+  {
+    "id": "ADM-007",
+    "area": "Pilotis administration",
+    "title": "Observe module licence and dependency enforcement",
+    "priority": "P1",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "OPERATOR supplies valid/expired test licences and dependency states.",
+    "steps": [
+      "Open enabled module.",
+      "Apply approved invalid/expired/dependency-missing state on rig.",
+      "Attempt action and renew valid licence."
+    ],
+    "expected": "Controlled refusal; no partial transaction or unrelated data loss; renewal restores intended access; ordinary staff cannot administer licence.",
+    "functions": [
+      "ADMIN.modules"
+    ],
+    "requirements": [
+      "NFR-15"
+    ]
+  },
+  {
+    "id": "ADM-008",
+    "area": "Pilotis administration",
+    "title": "Isolate institutions and commercial packages",
+    "priority": "P0",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Explicit platform-operator grant; normal company admin session.",
+    "steps": [
+      "Open institution/package management as operator.",
+      "Create fictional institution/offer and limits.",
+      "Repeat direct routes as normal IT and CADMIN."
+    ],
+    "expected": "Only explicit operator authority permits platform operations; no unintended cross-tenant discovery or privilege from company ADMIN.",
+    "functions": [],
+    "requirements": [
+      "NFR-06",
+      "NFR-19"
+    ]
+  },
+  {
+    "id": "ADM-009",
+    "area": "Pilotis administration",
+    "title": "Inspect trigger policy, history filters and export",
+    "priority": "P1",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Auditor with approved read/export; scoped synthetic changes.",
+    "steps": [
+      "Generate successful/refused sensitive events.",
+      "Filter by date/user/module/object and export.",
+      "Compare links/timezone and deny history mutation."
+    ],
+    "expected": "Traceable events and scoped export; diagnostic/sensitive payload handling follows policy; no claim that UI immutability protects against DB administrators.",
+    "functions": [
+      "ADMIN.declencheurs",
+      "ADMIN.historique"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "ADM-010",
+    "area": "Pilotis administration",
+    "title": "Run maintenance without deleting evidence",
+    "priority": "P1",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Disposable drafts/logs/cache; approved audit/retention policy.",
+    "steps": [
+      "Run permitted cache/log/draft maintenance separately.",
+      "Verify counts and then repeat as unauthorized user.",
+      "Inspect posted entries/audit/queued work."
+    ],
+    "expected": "Only intended temporary content affected; business evidence/local queues not silently erased; controlled authorization and progress.",
+    "functions": [
+      "ADMIN.maintenance"
+    ],
+    "requirements": [
+      "NFR-15"
+    ]
+  },
+  {
+    "id": "ADM-011",
+    "area": "Pilotis administration",
+    "title": "Find configuration effects after reload and concurrent edit",
+    "priority": "P1",
+    "role": "IT / CADMIN / OPERATOR",
+    "data_pack": "F0;F7",
+    "prerequisites": "Two authorised IT sessions; harmless setting.",
+    "steps": [
+      "Open same setting twice.",
+      "Save first; submit second stale edit.",
+      "Reopen and inspect version/history, then test a new affected document."
+    ],
+    "expected": "Conflicts/history follow approved behavior; values persist; no invisible overwrite of a sensitive decision.",
+    "functions": [
+      "ADMIN.parametrage"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "WS-001",
+    "area": "Employee workspace and communications",
+    "title": "Manage own profile, language and notifications",
+    "priority": "P1",
+    "role": "EMPLOYEE-A / EMPLOYEE-B / IT",
+    "data_pack": "F0;F7",
+    "prerequisites": "Individual employee accounts.",
+    "steps": [
+      "Edit own allowed profile fields.",
+      "Switch FR/EN, reload/relogin.",
+      "Trigger/open notification and its object link."
+    ],
+    "expected": "Own changes persist; profile cannot grant rights; language and scoped link correct; other user unaffected.",
+    "functions": [],
+    "requirements": [
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "WS-002",
+    "area": "Employee workspace and communications",
+    "title": "Create personal tasks and calendar items",
+    "priority": "P1",
+    "role": "EMPLOYEE-A / EMPLOYEE-B / IT",
+    "data_pack": "F0;F7",
+    "prerequisites": "Employee A/B and two business dates.",
+    "steps": [
+      "Create dated task/event/reminder, complete/reschedule it.",
+      "Switch day/week/month if exposed and reload.",
+      "Try B accessing A private item."
+    ],
+    "expected": "Correct dates/timezone/status; private ownership enforced; no duplicate reminder/event after retry.",
+    "functions": [],
+    "requirements": []
+  },
+  {
+    "id": "WS-003",
+    "area": "Employee workspace and communications",
+    "title": "Use private and public contacts",
+    "priority": "P0",
+    "role": "EMPLOYEE-A / EMPLOYEE-B / IT",
+    "data_pack": "F0;F7",
+    "prerequisites": "Normal employee and authorized public-contact manager.",
+    "steps": [
+      "Create private contact and attempt public-contact operation.",
+      "Manager creates public contact.",
+      "Search/export as A and B."
+    ],
+    "expected": "Private contact only owner; public visibility/editing follows grants; exports do not reveal another user private details.",
+    "functions": [
+      "ADMIN.contacts"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "WS-004",
+    "area": "Employee workspace and communications",
+    "title": "Send/read internal message with attachment",
+    "priority": "P1",
+    "role": "EMPLOYEE-A / EMPLOYEE-B / IT",
+    "data_pack": "F0;F7",
+    "prerequisites": "A and HR; synthetic attachment.",
+    "steps": [
+      "A composes to approved recipient.",
+      "Recipient opens/replies and views attachment.",
+      "A third user tries conversation/download."
+    ],
+    "expected": "Intended delivery/thread/read state; safe attachment access; unrelated employee cannot read content.",
+    "functions": [],
+    "requirements": []
+  },
+  {
+    "id": "WS-005",
+    "area": "Employee workspace and communications",
+    "title": "Configure and use controlled external mail",
+    "priority": "P1",
+    "role": "EMPLOYEE-A / EMPLOYEE-B / IT",
+    "data_pack": "F0;F7",
+    "prerequisites": "IT test mailbox and sink; provider credentials privately supplied.",
+    "steps": [
+      "Configure/test inbound/outbound account; send to sink.",
+      "Synchronise reply/attachment; refresh twice.",
+      "Simulate provider outage/invalid configuration."
+    ],
+    "expected": "One intended message, correct identity, no duplicate sync; controlled failure/retry; credentials masked; inbox cache not confused with remote authority.",
+    "functions": [
+      "ADMIN.messagerie"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "WS-006",
+    "area": "Employee workspace and communications",
+    "title": "Use SMS templates, lists, credit and delivery history",
+    "priority": "P1",
+    "role": "EMPLOYEE-A / EMPLOYEE-B / IT",
+    "data_pack": "F0;F7",
+    "prerequisites": "Approved SMS sink/test numbers and credit fixture.",
+    "steps": [
+      "Render accented/long template; send once to a small test list.",
+      "Simulate low credit/provider timeout; retry according to product behavior.",
+      "Inspect queue/provider statuses."
+    ],
+    "expected": "Correct recipients/cost/variables; no unauthorized send/top-up; queued/provider accepted/delivered distinguished; retries audited.",
+    "functions": [
+      "BOOKING.sms"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "WS-007",
+    "area": "Employee workspace and communications",
+    "title": "Use manuals to finish three unassisted jobs",
+    "priority": "P1",
+    "role": "EMPLOYEE-A / EMPLOYEE-B / IT",
+    "data_pack": "F0;F7",
+    "prerequisites": "Beginner users and matching FR/EN manuals.",
+    "steps": [
+      "Assign one ordinary job, one correction/exception and one self-service task.",
+      "Observe without helping; record stops and exact mismatched labels."
+    ],
+    "expected": "Instructions lead to correct results; omissions/confusing terminology recorded as documentation defects, not hidden by coaching.",
+    "functions": [],
+    "requirements": [
+      "NFR-08",
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "TRP-001",
+    "area": "Transvia fleet and trips",
+    "title": "Configure a sellable route, fare and seat plan",
+    "priority": "P1",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "Approved F1 route, stations and seat classes.",
+    "steps": [
+      "Create linked references and fare.",
+      "Schedule trip with seat plan/vehicle/crew.",
+      "Open sale screen and verify stations, fare and seat numbers."
+    ],
+    "expected": "Only valid linked configuration is sellable; correct capacity/price; referenced data edits do not damage issued tickets.",
+    "functions": [
+      "BOOKING.plans",
+      "BOOKING.stations",
+      "BOOKING.trajets",
+      "BOOKING.tarifs",
+      "BOOKING.categories"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TRP-002",
+    "area": "Transvia fleet and trips",
+    "title": "Generate planned journeys once",
+    "priority": "P1",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "Reusable schedule with date range and assigned resources.",
+    "steps": [
+      "Generate trips for a bounded range.",
+      "Repeat same generation.",
+      "Attempt overlapping crew/vehicle assignment and invalid dates."
+    ],
+    "expected": "Expected trips only; duplicate generation/overlap handled explicitly; no accidental duplicate departure/capacity.",
+    "functions": [
+      "BOOKING.planification",
+      "BOOKING.plages",
+      "BOOKING.typesvoyage"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TRP-003",
+    "area": "Transvia fleet and trips",
+    "title": "Block unsafe departure and record authorized exception",
+    "priority": "P0",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "Vehicle with expired/missing required paperwork; force privilege separate.",
+    "steps": [
+      "Run predeparture check and attempt start.",
+      "Correct documents and recheck.",
+      "In separate fixture attempt override without/with permitted force actor and reason."
+    ],
+    "expected": "Unsafe normal departure blocked; valid check enables start; forbidden override denied; approved exception retains actor/reason/evidence.",
+    "functions": [
+      "BOOKING.controle",
+      "BOOKING.documents"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "TRP-004",
+    "area": "Transvia fleet and trips",
+    "title": "Handle delay, start, suspend and arrival transitions",
+    "priority": "P0",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "Ready trip with paid/boarded passenger and cargo.",
+    "steps": [
+      "Mark delayed, start, suspend/resume if exposed, arrive.",
+      "Repeat transition and attempt reverse/invalid transitions as ordinary dispatcher."
+    ],
+    "expected": "Allowed lifecycle persists once; passenger/cargo state follows defined transitions; invalid repeats do not duplicate charges/stock.",
+    "functions": [
+      "BOOKING.voyages"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TRP-005",
+    "area": "Transvia fleet and trips",
+    "title": "Cancel before/after ticket sales",
+    "priority": "P0",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "One empty trip and another with paid tickets.",
+    "steps": [
+      "Cancel empty trip.",
+      "Request cancellation of sold trip with reason and required permission.",
+      "Check seats, customer refund obligations and ledger/manifest."
+    ],
+    "expected": "No silent disappearance of paid tickets; cancellation obligations and history retained; invalid in-progress cancellation refused.",
+    "functions": [
+      "BOOKING.voyages",
+      "BOOKING.billets"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TRP-006",
+    "area": "Transvia fleet and trips",
+    "title": "Transboard passengers and cargo to another vehicle/trip",
+    "priority": "P0",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "Started test trip, available replacement capacity, mixed paid/reserved tickets.",
+    "steps": [
+      "Preview transboarding.",
+      "Attempt insufficient capacity.",
+      "Complete valid transfer and print both manifests."
+    ],
+    "expected": "Same source identities/payment history retained; correct destination seats/cargo; no double ticket charge or capacity overwrite.",
+    "functions": [
+      "BOOKING.voyages"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TRP-007",
+    "area": "Transvia fleet and trips",
+    "title": "Maintain fleet paperwork, interventions and breakdowns",
+    "priority": "P1",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "FLEET permissions and dated documents/intervention types.",
+    "steps": [
+      "Add vehicle attributes/documents, maintenance and breakdown.",
+      "Close intervention and view cost/history/due alerts.",
+      "Try expired/negative/foreign vehicle references."
+    ],
+    "expected": "Dated evidence/costs persist; due/expired states correct; invalid/foreign actions denied; no unintended trip or treasury side effect.",
+    "functions": [
+      "BOOKING.vehicules",
+      "BOOKING.flotte-config",
+      "BOOKING.pannes",
+      "BOOKING.documents"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TRP-008",
+    "area": "Transvia fleet and trips",
+    "title": "Compute crew commissions and road expenses",
+    "priority": "P1",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "Approved commission/road-fee fixture and source trip amounts.",
+    "steps": [
+      "Configure rule and crew.",
+      "Complete qualifying trip and compare independent commission/fee.",
+      "Reopen/retry eligible calculation and view treasury source refs."
+    ],
+    "expected": "Approved rule/date/branch used; correct eligible base; one financial obligation/effect; audit retains source.",
+    "functions": [
+      "BOOKING.commissions",
+      "BOOKING.fraisroute",
+      "BOOKING.personnels"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TRP-009",
+    "area": "Transvia fleet and trips",
+    "title": "Manifest, trip statement and report cutoff",
+    "priority": "P1",
+    "role": "DISPATCH / FLEET / branch manager",
+    "data_pack": "F1",
+    "prerequisites": "Tickets/baggage/parcels in multiple statuses/branches.",
+    "steps": [
+      "Print manifest and trip balance before/after departure.",
+      "Filter period/branch and export annual activity.",
+      "Compare counts/cash to source objects."
+    ],
+    "expected": "Correct inclusion/cutoff/reversal policy; no foreign/private records; print/export has no financial side effects.",
+    "functions": [
+      "BOOKING.voyages",
+      "BOOKING.statistique"
+    ],
+    "requirements": [
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "TKT-001",
+    "area": "Transvia passenger sales",
+    "title": "Sell and reprint one cash ticket",
+    "priority": "P0",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Open authorized counter, trip seats and5,000 XAF fare.",
+    "steps": [
+      "Choose passenger/route/seat; collect exact fare.",
+      "Save and reopen ticket.",
+      "Reprint and inspect counter/payment/seat."
+    ],
+    "expected": "One ticket and5,000 collection; one seat; reprint uses original reference and adds no charge.",
+    "functions": [
+      "BOOKING.vente",
+      "BOOKING.billets"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TKT-002",
+    "area": "Transvia passenger sales",
+    "title": "Reserve unpaid and settle later",
+    "priority": "P0",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Reservation expiry/policy set; available seat.",
+    "steps": [
+      "Reserve without payment.",
+      "View pending/expiry state.",
+      "Pay once through authorized counter; retry prior pay request."
+    ],
+    "expected": "Reservation does not pretend to be cash; conversion/expiry follows policy; one payment on settlement.",
+    "functions": [
+      "BOOKING.vente",
+      "BOOKING.billets"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TKT-003",
+    "area": "Transvia passenger sales",
+    "title": "Refuse invalid sale values and insufficient permission",
+    "priority": "P1",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Price/free-ticket grants denied to ordinary seller.",
+    "steps": [
+      "Try missing passenger/seat, negative/invalid amount and nonexistent trip.",
+      "Attempt custom fare/free ticket without grant, then authorized dedicated fixture."
+    ],
+    "expected": "Clear validation preserves input; no partial ticket/payment/seat hold; overrides require rights and audit.",
+    "functions": [
+      "BOOKING.vente"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "TKT-004",
+    "area": "Transvia passenger sales",
+    "title": "Compete for the final seat",
+    "priority": "P0",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Two separate normal cashier sessions and one seat.",
+    "steps": [
+      "Both select final seat.",
+      "Submit near-simultaneously on intended DB.",
+      "Refresh winner/loser, seat holds and cash."
+    ],
+    "expected": "One valid seat assignment; loser sees controlled conflict with no charge; no lost/duplicate ticket or500.",
+    "functions": [
+      "BOOKING.vente"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-14"
+    ]
+  },
+  {
+    "id": "TKT-005",
+    "area": "Transvia passenger sales",
+    "title": "Sell return and complete open-return journey",
+    "priority": "P1",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Explicit return/open-return fare and validity policy.",
+    "steps": [
+      "Issue outward/open-return document.",
+      "Select later eligible return trip.",
+      "Try reuse, expired window and wrong route/company."
+    ],
+    "expected": "Return entitlement used once under policy; related references/payment reconcile; invalid reuse denied without new charge.",
+    "functions": [
+      "BOOKING.vente",
+      "BOOKING.billets"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TKT-006",
+    "area": "Transvia passenger sales",
+    "title": "Move a paid passenger to another journey",
+    "priority": "P0",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Two eligible trips with fare difference and seat availability.",
+    "steps": [
+      "Request change with reason.",
+      "Try unavailable/forbidden destination.",
+      "Complete allowed change and inspect balances/original history."
+    ],
+    "expected": "Correct fare/refund difference under approved rule; lineage retained; seats released/claimed correctly; no double collection.",
+    "functions": [
+      "BOOKING.billets"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TKT-007",
+    "area": "Transvia passenger sales",
+    "title": "Board, mark no-show and release seats safely",
+    "priority": "P1",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Paid ticket and expiring/unpaid reservation.",
+    "steps": [
+      "Board paid passenger.",
+      "Mark intended no-show/expire reservation.",
+      "Attempt board cancelled/foreign ticket and repeat action."
+    ],
+    "expected": "Only eligible ticket boards; released capacity matches policy; no duplicate passenger/cash or unauthorized state transition.",
+    "functions": [
+      "BOOKING.billets",
+      "BOOKING.voyages"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TKT-008",
+    "area": "Transvia passenger sales",
+    "title": "Cancel/refund with original evidence and independent approval",
+    "priority": "P0",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Paid/unpaid tickets; refund requester and approver separated by policy.",
+    "steps": [
+      "Cancel unpaid reservation.",
+      "Request paid refund with reason.",
+      "Attempt requester self-approval.",
+      "Approve via permitted actor, retry and reprint."
+    ],
+    "expected": "Only actual approved amount reversed once; source retained; own-refund approval blocked if required; denied/replayed action adds no money.",
+    "functions": [
+      "BOOKING.billets"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "TKT-009",
+    "area": "Transvia passenger sales",
+    "title": "Apply loyalty points and one reward",
+    "priority": "P1",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Signed loyalty threshold/date policy; identified passenger.",
+    "steps": [
+      "Complete qualifying paid trips; check points.",
+      "Grant eligible gift once.",
+      "Retry gift and cancel/refund a qualifying trip."
+    ],
+    "expected": "Points/award follow configured eligibility and reversals; no duplicate reward; unauthorized reset/gift denied with history.",
+    "functions": [
+      "BOOKING.fidelite",
+      "BOOKING.reglesfidelite"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TKT-010",
+    "area": "Transvia passenger sales",
+    "title": "Handle interrupted/double ticket submission",
+    "priority": "P0",
+    "role": "SELLER-DLA / SELLER-BDA / MANAGER-DLA",
+    "data_pack": "F1;F3",
+    "prerequisites": "Controlled connection interruption on test rig.",
+    "steps": [
+      "Submit paid sale, interrupt reply after request.",
+      "Search original passenger/reference/counter before retry.",
+      "Retry identical operation and double-click in separate fixture."
+    ],
+    "expected": "Determine original result; one seat/ticket/collection or clear refusal; a new reference is not used to hide a duplicate.",
+    "functions": [
+      "BOOKING.vente",
+      "BOOKING.billets"
+    ],
+    "requirements": [
+      "NFR-02",
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "CRG-001",
+    "area": "Transvia baggage and parcels",
+    "title": "Register/load baggage and print its receipt",
+    "priority": "P0",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Passenger ticket and correct trip with open counter.",
+    "steps": [
+      "Register baggage including configured free/paid allowance.",
+      "Collect1,000 charge in paid fixture; print/reprint.",
+      "Load and advance trip to arrival."
+    ],
+    "expected": "One bag/source link/charge; status and trip follow correctly; no extra charge on print or arrival.",
+    "functions": [
+      "BOOKING.bagages"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "CRG-002",
+    "area": "Transvia baggage and parcels",
+    "title": "Withdraw baggage at destination without origin grant",
+    "priority": "P0",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Arrived Douala→Bamenda bag; RECEIVER-BDA has Bamenda only.",
+    "steps": [
+      "Search by baggage/ticket reference.",
+      "Verify recipient and withdraw.",
+      "Repeat withdrawal and try receiver at wrong destination."
+    ],
+    "expected": "Destination-only authorized receiver can locate/hand over once; no origin role expansion needed; wrong/repeat handover denied. Mandatory historical-gap retest.",
+    "functions": [
+      "BOOKING.bagages"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "CRG-003",
+    "area": "Transvia baggage and parcels",
+    "title": "Refuse invalid baggage lifecycle/cancellation",
+    "priority": "P1",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Unloaded, loaded, arrived and withdrawn bags.",
+    "steps": [
+      "Attempt handover before arrival, cancel in forbidden state and alter foreign bag ID.",
+      "Perform permitted cancellation with reason."
+    ],
+    "expected": "Only policy-valid transitions; no orphan ticket or duplicated/refunded amount; source/audit preserved.",
+    "functions": [
+      "BOOKING.bagages"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "CRG-004",
+    "area": "Transvia baggage and parcels",
+    "title": "Create and dispatch parcel with complete parties",
+    "priority": "P0",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Two-item parcel; sender/recipient/destination and3,000 arrival charge.",
+    "steps": [
+      "Register parcel; print receipt.",
+      "Assign/load to correct trip; try wrong branch/trip.",
+      "Dispatch and inspect tracking."
+    ],
+    "expected": "Correct quantities/destination/payment due; permitted transition once; foreign/invalid dispatch refused.",
+    "functions": [
+      "BOOKING.colis"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "CRG-005",
+    "area": "Transvia baggage and parcels",
+    "title": "Receive parcel as destination-only clerk",
+    "priority": "P0",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Shipped parcel and arrived trip.",
+    "steps": [
+      "RECEIVER-BDA receives incoming parcel.",
+      "Inspect location/status and attempt wrong-destination receive/repeat."
+    ],
+    "expected": "Correct destination access; received quantity/state updates once; unrelated branch denied.",
+    "functions": [
+      "BOOKING.colis"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "CRG-006",
+    "area": "Transvia baggage and parcels",
+    "title": "Deliver partial quantities and collect arrival charge once",
+    "priority": "P0",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Partial handovers enabled; parcel quantity 2, due3,000; open destination counter.",
+    "steps": [
+      "Deliver1 item and collect due amount.",
+      "Deliver final1 to approved recipient.",
+      "Repeat first/final request and reconcile counter."
+    ],
+    "expected": "Remaining2→1→0; exactly3,000 collected in total; each recipient handover recorded; over-delivery/replay denied.",
+    "functions": [
+      "BOOKING.colis"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "CRG-007",
+    "area": "Transvia baggage and parcels",
+    "title": "Enforce partial-handover switch, identity and funds session",
+    "priority": "P1",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Partial mode disabled fixture and closed/expired destination counter.",
+    "steps": [
+      "Try partial quantity with switch off.",
+      "Try collection with closed counter.",
+      "Try invalid recipient/quantity; correct authorized state then retry."
+    ],
+    "expected": "Clear refusals create no partial charge/handover; successful retry uses same intended source once.",
+    "functions": [
+      "BOOKING.colis"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "CRG-008",
+    "area": "Transvia baggage and parcels",
+    "title": "Record home delivery and reconcile its fee",
+    "priority": "P1",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Home-delivery configured parcel and authorized delivery employee.",
+    "steps": [
+      "Enter address/contact/fee; assign and complete delivery.",
+      "Print supporting document; retry and attempt wrong branch."
+    ],
+    "expected": "Address/fee/recipient retained with authorized scope; delivery and fee recorded once; no repeated arrival collection.",
+    "functions": [
+      "BOOKING.colis"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "CRG-009",
+    "area": "Transvia baggage and parcels",
+    "title": "Record lost/damaged incident and approved resolution",
+    "priority": "P1",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Dispatched parcel/baggage and incident policy.",
+    "steps": [
+      "Record loss/damage with reason/evidence.",
+      "Attempt forbidden ordinary delivery.",
+      "Resolve through configured compensation/cancel process."
+    ],
+    "expected": "Incident history retained; obligation/refund handled under approved process once; unsupported promised process logged as GAP.",
+    "functions": [
+      "BOOKING.colis",
+      "BOOKING.bagages"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "CRG-010",
+    "area": "Transvia baggage and parcels",
+    "title": "Trace item journey and destination report",
+    "priority": "P1",
+    "role": "Origin clerk / destination-only receiver",
+    "data_pack": "F1;F2;F3",
+    "prerequisites": "Complete parcel/bag journey with reprints and filtered reports.",
+    "steps": [
+      "Trace registration→load→arrival→handover actors/times.",
+      "Reconcile outstanding lists and collectivity totals at cutoff."
+    ],
+    "expected": "No item disappears; outstanding status/counts explain every source; exports and documents respect scope.",
+    "functions": [
+      "BOOKING.colis",
+      "BOOKING.bagages",
+      "BOOKING.statistique"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TRY-001",
+    "area": "Shared treasury and counter control",
+    "title": "Open only an authorized scheduled counter",
+    "priority": "P0",
+    "role": "FINANCE / cashier / branch manager",
+    "data_pack": "F3",
+    "prerequisites": "Active cash desk, assigned manager/cashier and opening float.",
+    "steps": [
+      "Plan shift if used; open counter with count.",
+      "Attempt second conflicting open and unauthorized desk/cashier."
+    ],
+    "expected": "One permitted open shift; correct float; double/foreign/unauthorized counter refused.",
+    "functions": [
+      "BOOKING.macaisse",
+      "BOOKING.sessions",
+      "BOOKING.tresoreries"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TRY-002",
+    "area": "Shared treasury and counter control",
+    "title": "Close, count and independently settle a cash day",
+    "priority": "P0",
+    "role": "FINANCE / cashier / branch manager",
+    "data_pack": "F3",
+    "prerequisites": "Known receipts5,000 and expense2,000 from opening100,000.",
+    "steps": [
+      "Enter denominations/count103,000; close.",
+      "Manager settles and inspects daily report.",
+      "Retry close/settle."
+    ],
+    "expected": "Expected103,000 and zero gap before transfers; one close/settlement; no duplicate money.",
+    "functions": [
+      "BOOKING.macaisse",
+      "BOOKING.sessions",
+      "BOOKING.tresoreries"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TRY-003",
+    "area": "Shared treasury and counter control",
+    "title": "Explain shortage/surplus and controlled reopen",
+    "priority": "P1",
+    "role": "FINANCE / cashier / branch manager",
+    "data_pack": "F3",
+    "prerequisites": "Separate count fixture with deliberate1,000 discrepancy.",
+    "steps": [
+      "Close with discrepant count and reason.",
+      "Manager creates explanation; employee answers; manager files.",
+      "Try unauthorized reopen; permitted reopen under policy."
+    ],
+    "expected": "Gap not silently erased; explanation/actors retained; reopen does not double-count or overwrite prior evidence.",
+    "functions": [
+      "BOOKING.demandes",
+      "BOOKING.sessions"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "TRY-004",
+    "area": "Shared treasury and counter control",
+    "title": "Record receipt, expense, transfer and reversal",
+    "priority": "P0",
+    "role": "FINANCE / cashier / branch manager",
+    "data_pack": "F3",
+    "prerequisites": "Authorized source/destination desks with independent balances.",
+    "steps": [
+      "Create/validate5,000 receipt,2,000 expense and10,000 transfer in separate labelled fixtures.",
+      "Refuse invalid/foreign transfer.",
+      "Reverse eligible entry with reason."
+    ],
+    "expected": "Correct directions and one linked reversal; transfer preserves company total; no orphan/one-sided transfer.",
+    "functions": [
+      "BOOKING.operations",
+      "BUSINESS.operations_diverses"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TRY-005",
+    "area": "Shared treasury and counter control",
+    "title": "Refuse unauthorized/underfunded cash release",
+    "priority": "P0",
+    "role": "FINANCE / cashier / branch manager",
+    "data_pack": "F3",
+    "prerequisites": "Low/zero balance desk and non-manager.",
+    "steps": [
+      "Attempt ordinary expense above funds; non-manager release; wrong currency or source desk.",
+      "Fund desk by approved transfer and retry original intended payment."
+    ],
+    "expected": "Unsafe ordinary release refused without partial posting; authorized funded payment has one effect and audit.",
+    "functions": [
+      "BOOKING.operations",
+      "BUSINESS.reglements",
+      "HRPAYROLL.paiements"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "TRY-006",
+    "area": "Shared treasury and counter control",
+    "title": "Compete for available funds on PostgreSQL",
+    "priority": "P0",
+    "role": "FINANCE / cashier / branch manager",
+    "data_pack": "F3",
+    "prerequisites": "Two independent finance sessions; funds sufficient for one of two payments.",
+    "steps": [
+      "Submit competing releases near-simultaneously.",
+      "Inspect operations/source states/balance and retries."
+    ],
+    "expected": "Cannot overdraw through race; one release/refusal or serialized valid outcome; no lost update or uncontrolled deadlock/500.",
+    "functions": [
+      "BOOKING.operations"
+    ],
+    "requirements": [
+      "NFR-14"
+    ]
+  },
+  {
+    "id": "TRY-007",
+    "area": "Shared treasury and counter control",
+    "title": "Reconcile shared treasury across modules",
+    "priority": "P0",
+    "role": "FINANCE / cashier / branch manager",
+    "data_pack": "F3",
+    "prerequisites": "One transport receipt, one shop settlement and one payroll payment.",
+    "steps": [
+      "Record exact source IDs and opening balance.",
+      "Complete each source once.",
+      "Compare the same treasury balance/report in all relevant modules."
+    ],
+    "expected": "Shared underlying balance agrees; sources not re-entered as manual cash just to make reports match; ledger import is separate.",
+    "functions": [
+      "BOOKING.operations",
+      "BUSINESS.reglements",
+      "HRPAYROLL.paiements"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "TRY-008",
+    "area": "Shared treasury and counter control",
+    "title": "Look up and issue approved transport refund",
+    "priority": "P0",
+    "role": "FINANCE / cashier / branch manager",
+    "data_pack": "F3",
+    "prerequisites": "Paid ticket/bag/parcel eligible under configured refund policy.",
+    "steps": [
+      "Find source reference; preview available amount.",
+      "Attempt over-refund/wrong actor, then valid release and duplicate retry."
+    ],
+    "expected": "Refund limited to approved original value and rules; one linked financial effect; source/refund evidence and counter reconciliation preserved.",
+    "functions": [
+      "BOOKING.billets",
+      "BOOKING.operations"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "BIZ-001",
+    "area": "Mercantis purchases and sales",
+    "title": "Manage customer/supplier ownership and credit limits",
+    "priority": "P1",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Managed/private partners, normal salesperson and privileged credit manager.",
+    "steps": [
+      "Create partner and assign manager.",
+      "Verify own/all-partner visibility.",
+      "Alter credit threshold without/with approved grant.",
+      "Print/export statement."
+    ],
+    "expected": "Scope and threshold permissions enforced; no hidden partner balance leak; future sales use approved limit.",
+    "functions": [
+      "BUSINESS.clients",
+      "BUSINESS.fournisseurs",
+      "BUSINESS.commerciaux"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "BIZ-002",
+    "area": "Mercantis purchases and sales",
+    "title": "Price by quantity, promotion, minimum and effective date",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Approved article prices/ranges/promotion boundary fixture.",
+    "steps": [
+      "Quote quantities below/at/above range edges.",
+      "Test promotion before/start/end dates and minimum-price override rights.",
+      "Save/reopen invoice."
+    ],
+    "expected": "Independent expected unit/discount/rounding used; unauthorized below-minimum sale refused; old document not silently repriced.",
+    "functions": [
+      "BUSINESS.articles",
+      "BUSINESS.promotions",
+      "BUSINESS.familles",
+      "BUSINESS.unites"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "BIZ-003",
+    "area": "Mercantis purchases and sales",
+    "title": "Purchase from request/quotation to receipt/invoice",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Supplier, stock article, price and receiving warehouse.",
+    "steps": [
+      "Create available purchase chain documents; convert eligible predecessor.",
+      "Receive quantities in assigned warehouse.",
+      "Create supplier invoice and inspect source links."
+    ],
+    "expected": "Each configured transition has lineage; inventory/obligation changes at correct stage once; impossible/duplicate conversion refused.",
+    "functions": [
+      "BUSINESS.achats"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "BIZ-004",
+    "area": "Mercantis purchases and sales",
+    "title": "Handle partial receipt and supplier return",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Order quantity 10 with partial receipt4.",
+    "steps": [
+      "Receive4 then remaining6.",
+      "Try excess receipt.",
+      "Return approved2 and issue linked supplier credit."
+    ],
+    "expected": "Quantities and payable reconcile; no over-receipt; returned stock/cost/credit affect correct source once.",
+    "functions": [
+      "BUSINESS.achats",
+      "BUSINESS.inventaire"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "BIZ-005",
+    "area": "Mercantis purchases and sales",
+    "title": "Sell quote→order→delivery→invoice",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Customer, article stock and approved tax fixture.",
+    "steps": [
+      "Create quote, convert to order, deliver and invoice.",
+      "Compare reservations/physical movements and balances at each step.",
+      "Print linked documents."
+    ],
+    "expected": "Correct lineage, quantities, amounts and tax; no double stock issue when invoicing already delivered items.",
+    "functions": [
+      "BUSINESS.ventes"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "BIZ-006",
+    "area": "Mercantis purchases and sales",
+    "title": "Partially deliver and forbid overdelivery",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Order quantity 5, available lots sufficient.",
+    "steps": [
+      "Deliver2 then3.",
+      "Attempt6 total or already delivered line.",
+      "Inspect backorder/reservation/stock history."
+    ],
+    "expected": "Exactly5 issued; outstanding3 then0; invalid overdelivery/replay has no extra stock/cash effect.",
+    "functions": [
+      "BUSINESS.ventes",
+      "BUSINESS.inventaire"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "BIZ-007",
+    "area": "Mercantis purchases and sales",
+    "title": "Enforce customer credit and partner status",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Customer near credit limit; inactive partner; approved override actor.",
+    "steps": [
+      "Attempt over-limit sale/order and inactive partner.",
+      "Try ordinary salesperson override.",
+      "Complete explicitly permitted override with reason."
+    ],
+    "expected": "Approved exposure calculation includes relevant open documents; forbidden paths refused; overrides attributable.",
+    "functions": [
+      "BUSINESS.clients",
+      "BUSINESS.ventes"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "BIZ-008",
+    "area": "Mercantis purchases and sales",
+    "title": "Issue customer credit/return against original",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Delivered/paid invoice and eligible return quantities.",
+    "steps": [
+      "Return selected item quantity; create linked credit note.",
+      "Allocate/refund under approved policy.",
+      "Try excess/duplicate credit and wrong customer."
+    ],
+    "expected": "Original remains; quantities, credit, refund and stock reconcile once; wrong/excess reuse refused.",
+    "functions": [
+      "BUSINESS.ventes",
+      "BUSINESS.reglements"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "BIZ-009",
+    "area": "Mercantis purchases and sales",
+    "title": "Receive/pay/allocate partial and advance settlements",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Customer and supplier invoices plus independent expected balances.",
+    "steps": [
+      "Create partial customer receipt; allocate remaining and advance.",
+      "Settle supplier invoice.",
+      "Cancel/reverse eligible settlement and retry original request."
+    ],
+    "expected": "Allocation cannot exceed permitted amount/source; balances and treasury reconcile; retry is one receipt/payment, cancellation retains history.",
+    "functions": [
+      "BUSINESS.reglements"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "BIZ-010",
+    "area": "Mercantis purchases and sales",
+    "title": "Apply cheque/transfer/deposit/fee lifecycle",
+    "priority": "P1",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Approved bank/desk, cheque/reference and fees fixture.",
+    "steps": [
+      "Create supported noncash settlement.",
+      "Remit/confirm at configured stage; inspect fees/withholding.",
+      "Refuse repeated remittance/invalid amount or wrong partner."
+    ],
+    "expected": "Cash recognized at correct lifecycle stage; fees and liabilities separate; source references and one-effect behavior retained.",
+    "functions": [
+      "BUSINESS.reglements",
+      "BUSINESS.banques"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "BIZ-011",
+    "area": "Mercantis purchases and sales",
+    "title": "Lock business document and manage attachments",
+    "priority": "P1",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Completed document, allowed lock/unlock actors and sample PDF.",
+    "steps": [
+      "Attach/download supporting file.",
+      "Lock and attempt edit/delete.",
+      "Have authorized actor unlock per policy; inspect versions/audit."
+    ],
+    "expected": "Attachment scoped and intact; locked behavior enforced server-side; approved edits leave attributable history; print adds no transaction.",
+    "functions": [
+      "BUSINESS.achats",
+      "BUSINESS.ventes"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "BIZ-012",
+    "area": "Mercantis purchases and sales",
+    "title": "Generate subscription invoices without duplicates",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Recurring contract, periodic dates, suspension/termination fixture.",
+    "steps": [
+      "Generate due period twice.",
+      "Suspend then resume/terminate and regenerate boundaries.",
+      "Finalize temporary invoice via authorized actor."
+    ],
+    "expected": "One eligible invoice per period; correct prorating/policy; suspended/terminated periods handled; numbering/status/links retained.",
+    "functions": [
+      "BUSINESS.abonnements"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "BIZ-013",
+    "area": "Mercantis purchases and sales",
+    "title": "Reconcile bank statement with source movements",
+    "priority": "P0",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Controlled CSV statement containing exact, unmatched and duplicate rows.",
+    "steps": [
+      "Preview import; verify preview writes nothing.",
+      "Import/compare bank movements; match eligible rows.",
+      "Repeat file/import and attempt wrong bank/company."
+    ],
+    "expected": "Duplicate and wrong-scope rows controlled; no money posted twice to make statement match; unmatched lines remain reviewable.",
+    "functions": [
+      "BUSINESS.banques"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "BIZ-014",
+    "area": "Mercantis purchases and sales",
+    "title": "Review aged balances and all commercial reports",
+    "priority": "P1",
+    "role": "BUYER / SALES / STORE / FINANCE",
+    "data_pack": "F4;F3;F7",
+    "prerequisites": "Invoices of different ages/statuses, credits/advances and two branches.",
+    "steps": [
+      "Run aged partner, treasury, article, stock, purchase, sale, settlement and miscellaneous reports.",
+      "Select cutoff/branch and compare accountant oracle; export."
+    ],
+    "expected": "Correct date/status/reversal inclusion, totals and scope for every report inventory row; no unauthorised cost/purchase-price visibility.",
+    "functions": [
+      "BUSINESS.statistiques"
+    ],
+    "requirements": [
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "STK-001",
+    "area": "Mercantis inventory and POS",
+    "title": "Receive and issue stock by lot/warehouse",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Known10-unit lot; authorized warehouse.",
+    "steps": [
+      "Receive3, issue2 for approved reason.",
+      "Try zero/negative/excess quantity and other warehouse/company.",
+      "Inspect history and balance."
+    ],
+    "expected": "Closing11 units before other moves; exact lot/cost/source links; invalid actions make no partial movement.",
+    "functions": [
+      "BUSINESS.inventaire",
+      "BUSINESS.magasins"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "STK-002",
+    "area": "Mercantis inventory and POS",
+    "title": "Handle expiry, reservations and negative-stock policy",
+    "priority": "P1",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Two dated lots and reserved stock; policy on/off in separate fixture.",
+    "steps": [
+      "Attempt expired issue and beyond available unreserved quantity.",
+      "Use approved expiry withdrawal.",
+      "Exercise configured negative-stock boundary without altering unrelated tests."
+    ],
+    "expected": "FIFO/expiry/availability follows approved rules; damaged/expired withdrawal attributed; no hidden reserve/physical stock confusion.",
+    "functions": [
+      "BUSINESS.inventaire"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "STK-003",
+    "area": "Mercantis inventory and POS",
+    "title": "Transform inputs into outputs with cost trace",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Approved bill of input/output quantities and costs.",
+    "steps": [
+      "Preview/record transformation.",
+      "Try insufficient input/invalid output or duplicate request.",
+      "Trace both input and output movements."
+    ],
+    "expected": "All paired moves atomic and independently reconcile; costs handled by approved rule; no half transformation.",
+    "functions": [
+      "BUSINESS.inventaire"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "STK-004",
+    "area": "Mercantis inventory and POS",
+    "title": "Count physical stock and retain adjustment history",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Opening snapshot, deliberate count difference and separate reviewer.",
+    "steps": [
+      "Record physical count; review delta and post under policy.",
+      "Try stale count, unauthorized post and repeat submission."
+    ],
+    "expected": "Only approved delta applied once; actor/reason retained; conflicting count requires explicit resolution.",
+    "functions": [
+      "BUSINESS.inventaire"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "POS-001",
+    "area": "Mercantis inventory and POS",
+    "title": "Complete deterministic cash sale",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Dedicated zero-tax fixture:10 units,10,000 unit price and open shop day.",
+    "steps": [
+      "Sell2 units; enter25,000 received.",
+      "Save, print and reprint ticket; compare stock/cash/day totals."
+    ],
+    "expected": "Total20,000, change5,000, stock8, cash+20,000 and one day-sale increment.",
+    "functions": [
+      "BUSINESS.point_de_vente"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "POS-002",
+    "area": "Mercantis inventory and POS",
+    "title": "Use partial payment and named-customer credit",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Known customer, credit privilege and separate clean carts.",
+    "steps": [
+      "Sell with partial received amount.",
+      "Sell on named-customer credit.",
+      "Try counter-customer credit and role without credit grant."
+    ],
+    "expected": "Correct paid/unpaid balances; only authorized named-customer credit; no full cash receipt for unpaid amount.",
+    "functions": [
+      "BUSINESS.point_de_vente"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "POS-003",
+    "area": "Mercantis inventory and POS",
+    "title": "Recover a saved private cart",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Same user/desk; saved-status visible.",
+    "steps": [
+      "Add quantities/customer/delivery/received fields.",
+      "Wait for saved confirmation, reload or reopen browser.",
+      "Compare fields; repeat as another user/desk."
+    ],
+    "expected": "Last confirmed server-saved values return only to owner/desk; unsaved/offline state honestly reported; no payment yet.",
+    "functions": [
+      "BUSINESS.point_de_vente"
+    ],
+    "requirements": [
+      "NFR-02"
+    ]
+  },
+  {
+    "id": "POS-004",
+    "area": "Mercantis inventory and POS",
+    "title": "Recover result after interrupted checkout reply",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Stable request reference; rig can drop reply after submission.",
+    "steps": [
+      "Submit checkout; interrupt response.",
+      "Reopen same cashier/desk; inspect status/ticket.",
+      "Resubmit unchanged reference."
+    ],
+    "expected": "Original invoice/change returned if completed; exactly one stock issue, settlement, treasury effect and daily increment; completed cart locked.",
+    "functions": [
+      "BUSINESS.point_de_vente"
+    ],
+    "requirements": [
+      "NFR-02",
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "POS-005",
+    "area": "Mercantis inventory and POS",
+    "title": "Refuse changed-reference reuse and stale tab",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Same saved reference open in two tabs.",
+    "steps": [
+      "Complete sale in tab A.",
+      "In B change quantity/customer/received and submit old reference.",
+      "Try delayed autosave; then explicitly start New sale."
+    ],
+    "expected": "Changed/stale reference refused; no second charge; completed result preserved; only explicit new sale gets new reference.",
+    "functions": [
+      "BUSINESS.point_de_vente"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "POS-006",
+    "area": "Mercantis inventory and POS",
+    "title": "Close shop day and use valid subsequent desk/date",
+    "priority": "P0",
+    "role": "STORE / SHOP / branch manager",
+    "data_pack": "F4;F3",
+    "prerequisites": "Known sales/credit/cash totals; closed day.",
+    "steps": [
+      "Close once and retry.",
+      "Try another sale in closed session.",
+      "Open legitimate new day/desk and reconcile continuity."
+    ],
+    "expected": "Daily totals exact; closed day blocks new sale; no accidental reopen/new invoice; authorized next session works.",
+    "functions": [
+      "BUSINESS.point_de_vente"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "HR-001",
+    "area": "Talencia HR",
+    "title": "Onboard person and employment contract",
+    "priority": "P0",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Approved synthetic identity, position, salary and dates.",
+    "steps": [
+      "Create personnel with supporting files and employment contract.",
+      "Verify department/position/category/schedule/pay destination.",
+      "Open employee dossier and self-service as that user."
+    ],
+    "expected": "Correct links and allowed visibility; duplicate identity/live contract and reversed dates refused; salary restricted to approved roles.",
+    "functions": [
+      "HRPAYROLL.personnel",
+      "HRPAYROLL.personnel_employe"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "HR-002",
+    "area": "Talencia HR",
+    "title": "Protect personnel documents and historical identity",
+    "priority": "P1",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Person with multiple files, dependents, education/experience and expiry dates.",
+    "steps": [
+      "Add/edit allowed dossier sections; download evidence.",
+      "Try another employee/company download; deactivate person and inspect historic records."
+    ],
+    "expected": "Files/data persist and remain scoped; deactivation does not delete prior payslips/contracts; expired/missing evidence is visible.",
+    "functions": [
+      "HRPAYROLL.personnel"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "HR-003",
+    "area": "Talencia HR",
+    "title": "Request/approve/reject leave and entitlement",
+    "priority": "P0",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Opening entitlement and agreed calendar/holiday rules.",
+    "steps": [
+      "Employee requests leave; manager approves separate request and rejects another with reason.",
+      "Try overlaps, insufficient balance and unauthorized approval."
+    ],
+    "expected": "Correct working days/balance/status; reasons retained; unauthorized/invalid actions have no payroll/entitlement effect.",
+    "functions": [
+      "HRPAYROLL.conges",
+      "HRPAYROLL.permissions",
+      "HRPAYROLL.jours_non_ouvrables"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "HR-004",
+    "area": "Talencia HR",
+    "title": "Record absence and suspension/return",
+    "priority": "P1",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Approved paid/unpaid absence and suspension rules.",
+    "steps": [
+      "Create and validate absence.",
+      "Suspend and lift employee through authorized actor.",
+      "Invalidate eligible event and inspect payroll input/history."
+    ],
+    "expected": "Exact dates/status and payroll treatment follow oracle; invalid overlap/state rejected; earlier records preserved.",
+    "functions": [
+      "HRPAYROLL.absences",
+      "HRPAYROLL.suspensions"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "HR-005",
+    "area": "Talencia HR",
+    "title": "Apply promotion and branch transfer by effective date",
+    "priority": "P0",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Prepared career changes, separate target branch and two payroll periods.",
+    "steps": [
+      "Create future promotion and transfer; validate/apply at eligible date.",
+      "Cancel/invalidate allowed pending item; attempt forbidden used/historical change."
+    ],
+    "expected": "Correct effective job/salary/branch without rewriting historic payroll; replica transfer uses controlled cutover; invalid state refused.",
+    "functions": [
+      "HRPAYROLL.promotions",
+      "HRPAYROLL.transferts"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-16"
+    ]
+  },
+  {
+    "id": "HR-006",
+    "area": "Talencia HR",
+    "title": "Manage external worker and internship lifecycle",
+    "priority": "P1",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Distinct temporary worker and intern fixtures.",
+    "steps": [
+      "Create/start/finish external worker and internship.",
+      "Test invalid dates/unauthorized transition; print permitted attestation."
+    ],
+    "expected": "Correct lifecycle/payment eligibility; documents scoped; intern/external worker not silently treated as ordinary employee.",
+    "functions": [
+      "HRPAYROLL.exterieurs",
+      "HRPAYROLL.stagiaires"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "HR-007",
+    "area": "Talencia HR",
+    "title": "Approve mission, pay expenses and print order",
+    "priority": "P1",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Mission with budget/dates; finance actor and sufficient funds.",
+    "steps": [
+      "HR prepares and approves mission; print order.",
+      "Finance pays approved fee; repeat request.",
+      "Cancel eligible unpaid mission and test paid cancellation policy."
+    ],
+    "expected": "One correct payment/source; valid states only; document and audit retain approval/reason; no paid evidence deletion.",
+    "functions": [
+      "HRPAYROLL.missions"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "HR-008",
+    "area": "Talencia HR",
+    "title": "Manage training and employment end",
+    "priority": "P1",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Training event and departing employee with obligations.",
+    "steps": [
+      "Start/finish/cancel training.",
+      "Stop contract on approved date; try incompatible payroll/leave operations.",
+      "Reopen only if explicitly permitted and audit."
+    ],
+    "expected": "Lifecycle and end-date eligibility correct; obligations and prior records remain visible; no payroll for ineligible period by accident.",
+    "functions": [
+      "HRPAYROLL.formations",
+      "HRPAYROLL.personnel_employe"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "HR-009",
+    "area": "Talencia HR",
+    "title": "Enforce salary visibility independently of personnel read",
+    "priority": "P0",
+    "role": "HR / manager / EMPLOYEE-A",
+    "data_pack": "F5;F7",
+    "prerequisites": "Personnel reader without salary grant and HR salary reader.",
+    "steps": [
+      "Open list/dossier/export/document as each actor.",
+      "Inspect hidden-value leaks through sorting, totals or downloads."
+    ],
+    "expected": "Only authorized roles see salary; own payslip policy remains separate; no server response leaks a hidden salary.",
+    "functions": [
+      "HRPAYROLL.personnel_employe"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "PAY-001",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Assign earnings, deductions and period inputs",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Accountant-approved expected worksheet for employees A/B and joiner/leaver.",
+    "steps": [
+      "Create period and applicable pay-item assignments.",
+      "Include part-month, overtime/absence, taxable/non-taxable and employer components.",
+      "Verify inputs before simulation."
+    ],
+    "expected": "Correct period/contract eligibility and units; no silently inherited inputs from another company/period.",
+    "functions": [
+      "HRPAYROLL.elements_de_paie",
+      "HRPAYROLL.assiettes",
+      "HRPAYROLL.avantages",
+      "HRPAYROLL.retenues"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "PAY-002",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Simulate and independently reconcile payroll",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Frozen approved inputs and expected calculations.",
+    "steps": [
+      "Simulate both employees and boundary fixtures.",
+      "Compare line basis/rate/rounding, gross, deductions, employer liabilities and net.",
+      "Rerun unchanged."
+    ],
+    "expected": "Exact independent oracle match; deterministic results without paying anyone; rerun does not multiply slips.",
+    "functions": [
+      "HRPAYROLL.salaires"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "PAY-003",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Approve, close and preserve historical calculation",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Simulated slips; approver separate from preparer.",
+    "steps": [
+      "Approve valid slips; reject invalid fixture.",
+      "Close period/slips through authorized actor.",
+      "Attempt ordinary edit/delete/recalculation of frozen payroll."
+    ],
+    "expected": "Allowed chain and grant separation enforced; snapshot/source/rules preserved; closed historical values not silently changed.",
+    "functions": [
+      "HRPAYROLL.salaires"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "PAY-004",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Generate and release salary payments once",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Approved unpaid payroll with correct pay destinations and funds.",
+    "steps": [
+      "Generate payment drafts; preview totals.",
+      "Finance validates releases, retries and regenerates batch.",
+      "Inspect slips and bank/cash movements."
+    ],
+    "expected": "Approved net/obligations paid once; duplicates prevented; insufficient funds refuse cleanly; employee payment status reflects actual release.",
+    "functions": [
+      "HRPAYROLL.paiements"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "PAY-005",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Correct/reverse payroll payment without duplicate release",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Paid and draft payment fixtures; approved reversal policy.",
+    "steps": [
+      "Invalidate/cancel eligible payment with reason.",
+      "Try unauthorized/duplicate cancellation and regenerate/retry old request."
+    ],
+    "expected": "Original and reversal trail retained; amount/status/cash correct; original idempotency reference cannot cause a second payout.",
+    "functions": [
+      "HRPAYROLL.paiements"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "PAY-006",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Approve and recover loan or salary advance",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Approved principal and installment plan; separate approver/finance.",
+    "steps": [
+      "Request/approve/disburse loan; try self/unauthorized approval.",
+      "Include installment in payroll, retry payroll/payment and settle remaining amount."
+    ],
+    "expected": "Principal/disbursement/installments/remaining reconcile once; prior repayments not confused with new advance; no double deduction.",
+    "functions": [
+      "HRPAYROLL.prets_avances"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "PAY-007",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Schedule a future synthetic payroll rule",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Rule baseline flat100; authorized rule editor with MFA; future period.",
+    "steps": [
+      "Schedule immutable version flat200 with future effective start/reason.",
+      "Simulate periods before/at/after boundary, including non-calendar period start.",
+      "Inspect old snapshot."
+    ],
+    "expected": "Before uses100; eligible actual period start uses200; existing baseline/history unchanged; no code deployment needed for supported rule family.",
+    "functions": [
+      "HRPAYROLL.reglementations"
+    ],
+    "requirements": [
+      "NFR-16"
+    ]
+  },
+  {
+    "id": "PAY-008",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Reject overlap and cancel future schedules safely",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Two successive future schedules and a used/started schedule fixture.",
+    "steps": [
+      "Try invalid dates, blank reason, overlapping window and unauthorized editor.",
+      "Add successor to open-ended predecessor.",
+      "Cancel latest, then attempt to cancel started/used/earlier-with-successor schedule."
+    ],
+    "expected": "Invalid schedules refused; predecessor closes day before successor; eligible latest cancellation restores predecessor; started/frozen-used version protected.",
+    "functions": [
+      "HRPAYROLL.reglementations"
+    ],
+    "requirements": [
+      "NFR-16"
+    ]
+  },
+  {
+    "id": "PAY-009",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Distinguish rule scheduling from unscheduled configuration",
+    "priority": "P1",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Requirements include tax scale/company/country families; another company profile.",
+    "steps": [
+      "Attempt supported future rule without changing old records.",
+      "Attempt required future scale/grid/global rate and other-country isolation.",
+      "Document any unsupported family."
+    ],
+    "expected": "Supported overlays preserve prior/foreign profiles; missing required family is FAIL/GAP and does not become a full NFR-16/T18 pass.",
+    "functions": [
+      "HRPAYROLL.baremes",
+      "HRPAYROLL.categories",
+      "HRPAYROLL.parametrage"
+    ],
+    "requirements": [
+      "NFR-16"
+    ]
+  },
+  {
+    "id": "PAY-010",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Expose only each employee own payslip",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Paid/closed A/B slips; ordinary employee session.",
+    "steps": [
+      "A opens/downloads own slip.",
+      "Try B UUID and payroll processing screens/export.",
+      "B repeats and HR compares totals."
+    ],
+    "expected": "Own document works; foreign/private slips and administrative processing refused; PDF total matches frozen source.",
+    "functions": [
+      "HRPAYROLL.salaires"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "PAY-011",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Produce payroll book, declarations and payment documents",
+    "priority": "P1",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Approved simulated/paid values and reporting mappings.",
+    "steps": [
+      "Run all payroll report inventory rows and declaration export for period/branch.",
+      "Compare employee count/gross/deductions/employer/net to oracle; print payment/attestation."
+    ],
+    "expected": "Correct included states and mapping; appropriate format/schema checked by payroll owner; no claim of statutory correctness from balance alone.",
+    "functions": [
+      "HRPAYROLL.rapports"
+    ],
+    "requirements": [
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "PAY-012",
+    "area": "Talencia payroll and scheduled rules",
+    "title": "Handle invalid formula/missing payroll reference and audit failure",
+    "priority": "P0",
+    "role": "PAY-PREP / PAY-APPROVE / FINANCE / ACCOUNTANT",
+    "data_pack": "F5;F3;F6",
+    "prerequisites": "Controlled malformed formula, missing account/contract data and injected audit outage.",
+    "steps": [
+      "Attempt rule validation/simulation.",
+      "Correct inputs and retry same period.",
+      "Interrupt audit for a sensitive schedule write on disposable rig."
+    ],
+    "expected": "Plain error, no partial payroll/payment; correction retry works; required audit-sensitive write rolls back instead of silently accepting.",
+    "functions": [
+      "HRPAYROLL.reglementations",
+      "HRPAYROLL.salaires"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "ACC-001",
+    "area": "Equilibra accounting",
+    "title": "Set fiscal year, accounts, journals and entry templates",
+    "priority": "P1",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Accountant-approved chart and journal/branch rights.",
+    "steps": [
+      "Create/open/current year; configure accounts/journals/templates with restrictions.",
+      "Try overlapping year/invalid account and unauthorized journal.",
+      "Start draft from template."
+    ],
+    "expected": "Valid reference setup; correct template lines; invalid dates/locks/scope refused; no posted journal yet.",
+    "functions": [
+      "ACCOUNTING.exercices",
+      "ACCOUNTING.plan_comptable",
+      "ACCOUNTING.journaux",
+      "ACCOUNTING.modeles"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "ACC-002",
+    "area": "Equilibra accounting",
+    "title": "Save draft and validate balanced entry",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "10,000 debit/credit in open period and allowed journal.",
+    "steps": [
+      "Create draft with attachment; reopen/edit valid draft.",
+      "Attempt unbalanced, empty/invalid date or locked account/journal.",
+      "Correct and validate."
+    ],
+    "expected": "Only balanced eligible entry posts once with unique number/actor; rejected draft creates no posted money effect.",
+    "functions": [
+      "ACCOUNTING.ecritures"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "ACC-003",
+    "area": "Equilibra accounting",
+    "title": "Prevent modification/unposting of posted original",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Posted entry and legacy invalidation/edit privilege setting fixture.",
+    "steps": [
+      "Try header/line amount/account/date/branch edit, deletion, ordinary unpost and legacy route.",
+      "Reopen fiscal year and try again."
+    ],
+    "expected": "Original posted header/lines remain unchanged; legacy grant/setting and reopening do not bypass preservation.",
+    "functions": [
+      "ACCOUNTING.ecritures"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "ACC-004",
+    "area": "Equilibra accounting",
+    "title": "Correct posted entry with inverse and replacement",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Posted10,000 entry; authorized accountant and required reason.",
+    "steps": [
+      "Select correction; enter reason; prepare editable replacement.",
+      "Change approved account/amount and validate.",
+      "Compare original, inverse, replacement and report totals."
+    ],
+    "expected": "Original preserved; exact linked inverse plus valid replacement post atomically with actor/time/branch/reason; correct net balance.",
+    "functions": [
+      "ACCOUNTING.ecritures"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "ACC-005",
+    "area": "Equilibra accounting",
+    "title": "Roll back invalid or unauditable correction",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Prepared correction plus invalid replacement and controlled audit outage.",
+    "steps": [
+      "Attempt validation of invalid replacement.",
+      "Try changing/deleting inverse or clearing reason.",
+      "Simulate audit failure then valid retry after repair."
+    ],
+    "expected": "Neither half posts alone; original remains; inverse/reason protected; one complete valid retry after audit restored.",
+    "functions": [
+      "ACCOUNTING.ecritures"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "ACC-006",
+    "area": "Equilibra accounting",
+    "title": "Preview and import every producer family once",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Completed transport, commerce and payroll source fixtures with approved mappings.",
+    "steps": [
+      "Preview each source/period/branch.",
+      "Import and validate once.",
+      "Repeat same and overlapping source selection.",
+      "Trace source UUIDs/hash/date/journal."
+    ],
+    "expected": "No effects from preview; no duplicate posted import; correct accounts/amounts/branch/cutoff; source payments not repeated to fix a ledger issue.",
+    "functions": [
+      "ACCOUNTING.transactions"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "ACC-007",
+    "area": "Equilibra accounting",
+    "title": "Retest partial payroll import and resolve mapping normally",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Payroll/tax treasury source and approved PAIE journal constraints.",
+    "steps": [
+      "Import payroll/payments/tax expense using supplied default mapping.",
+      "Inspect rejected/partial report.",
+      "Accountant supplies legitimate correction/mapping and revalidates under product procedure."
+    ],
+    "expected": "Mappings satisfy intended accounts/journal or defect recorded; no forced journal relaxation; drafts excluded from posted totals; no second salary/tax cash payment.",
+    "functions": [
+      "ACCOUNTING.transactions"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "ACC-008",
+    "area": "Equilibra accounting",
+    "title": "Preserve posted batches during correction/delete/reimport",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Posted import batch with source lineage and mixed draft fixture.",
+    "steps": [
+      "Attempt edit/delete/invalidate posted batch using current actions.",
+      "Prepare permitted linked corrections; retry import.",
+      "Compare original entries and evidence."
+    ],
+    "expected": "Posted originals cannot disappear; action meaning is correction rather than destructive rewrite; no duplicated source posting.",
+    "functions": [
+      "ACCOUNTING.transactions"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "ACC-009",
+    "area": "Equilibra accounting",
+    "title": "Reconcile statements, journals, ledger and trial balance",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Known posted/reversed/draft entries in two branches and cutoff dates.",
+    "steps": [
+      "Run each account statement, journal, general ledger, trial balance, balance sheet and result.",
+      "Compare independent ledger oracle, filters and exports."
+    ],
+    "expected": "Posted debit=credit; exact inclusion/cutoff/reversal treatment; drafts excluded as defined; accountant reviews account classification.",
+    "functions": [
+      "ACCOUNTING.etats_financiers"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "ACC-010",
+    "area": "Equilibra accounting",
+    "title": "Close/reopen year repeatedly without erasing generated evidence",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Balanced year, next year and approved closing/opening mappings.",
+    "steps": [
+      "Close; retain generated closing/opening UUIDs.",
+      "Reopen via approved path, then close/reopen again.",
+      "Compare original rows and linked balancing reversals."
+    ],
+    "expected": "Each cycle balanced; previous generated evidence retained; no hidden/deleted closings or duplicate final balances.",
+    "functions": [
+      "ACCOUNTING.exercices"
+    ],
+    "requirements": [
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "ACC-011",
+    "area": "Equilibra accounting",
+    "title": "Scope ledger dashboard, imports, editor and reports",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Branch-only accountant and explicit all-branches viewer.",
+    "steps": [
+      "Use no branch, own branch and explicit other-branch parameter for all ledger screens/downloads.",
+      "Attempt other journal and direct correction/validation."
+    ],
+    "expected": "Consistent assigned-scope defaults and totals; explicit forbidden branch/journal refused; unassigned data absent from imports and exports too.",
+    "functions": [
+      "ACCOUNTING.tableau_de_bord",
+      "ACCOUNTING.transactions",
+      "ACCOUNTING.ecritures",
+      "ACCOUNTING.etats_financiers"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "ACC-012",
+    "area": "Equilibra accounting",
+    "title": "Compete across fiscal years on PostgreSQL",
+    "priority": "P0",
+    "role": "ACCOUNTANT / AUDITOR / FINANCE",
+    "data_pack": "F6;F3;F7",
+    "prerequisites": "Two actual DB connections and approved same/opposite-year edit operations.",
+    "steps": [
+      "Run opposite-year edits/closing operations concurrently under controlled timeout.",
+      "Inspect responses, locks, entry numbers and balances."
+    ],
+    "expected": "No deadlock/data loss or duplicate number; conflict resolves with controlled retry; include formerly SQLite-skipped test evidence.",
+    "functions": [
+      "ACCOUNTING.exercices"
+    ],
+    "requirements": [
+      "NFR-14"
+    ]
+  },
+  {
+    "id": "DOC-001",
+    "area": "Documents and physical printing",
+    "title": "Select properties and freely arrange HTML layout",
+    "priority": "P0",
+    "role": "IT / document user / AUDITOR",
+    "data_pack": "F7",
+    "prerequisites": "Document-specific property list and cloned test layout.",
+    "steps": [
+      "Copy one variable; select/copy several; copy all and paste into editor.",
+      "Reorder fields, add conditional/line loop, header/footer and CSS layout.",
+      "Preview, save and print real fixture."
+    ],
+    "expected": "Valid copyable syntax; chosen content/arrangement reflected in actual output; preview/source totals agree; no forced fixed template.",
+    "functions": [
+      "ADMIN.modeles"
+    ],
+    "requirements": [
+      "NFR-08",
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "DOC-002",
+    "area": "Documents and physical printing",
+    "title": "Resolve branch/user/company template and versions",
+    "priority": "P1",
+    "role": "IT / document user / AUDITOR",
+    "data_pack": "F7",
+    "prerequisites": "Distinct company/branch/user templates and authorization.",
+    "steps": [
+      "Print as target users/branches; disable active choice to test fallback.",
+      "Change/version and restore allowed prior layout.",
+      "Print MOGHAMO equivalent."
+    ],
+    "expected": "Document resolves correct authorized template/fallback; versions retained; other company/user layout unchanged; no foreign property leakage.",
+    "functions": [
+      "ADMIN.modeles"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "DOC-003",
+    "area": "Documents and physical printing",
+    "title": "Reject invalid template safely and handle long/missing data",
+    "priority": "P1",
+    "role": "IT / document user / AUDITOR",
+    "data_pack": "F7",
+    "prerequisites": "Safe malformed markup/property sample and valid previous version.",
+    "steps": [
+      "Enter unsupported/mistyped property/template syntax.",
+      "Preview/save according to editor validation; test missing optional and long multipage lines."
+    ],
+    "expected": "Useful error or safe empty representation per contract; valid prior layout recoverable; no raw secret/internal fields, clipping or server traceback.",
+    "functions": [
+      "ADMIN.modeles"
+    ],
+    "requirements": []
+  },
+  {
+    "id": "DOC-004",
+    "area": "Documents and physical printing",
+    "title": "Verify every declared and discovered document",
+    "priority": "P0",
+    "role": "IT / document user / AUDITOR",
+    "data_pack": "F7",
+    "prerequisites": "Complete document inventory and real source records.",
+    "steps": [
+      "Execute UP-04 for each type and each exposed preview/download/print route.",
+      "Check FR/EN, XAF/accents/date, page-break/total and source UUID."
+    ],
+    "expected": "Every type has individual evidence/result; permissions and financial values correct; unconfigured/unrenderable promised type is a defect.",
+    "functions": [
+      "ADMIN.modeles"
+    ],
+    "requirements": [
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "DOC-005",
+    "area": "Documents and physical printing",
+    "title": "Print real A4 and receipt output per workstation",
+    "priority": "P1",
+    "role": "IT / document user / AUDITOR",
+    "data_pack": "F7",
+    "prerequisites": "Actual approved printers, paper widths and print helper.",
+    "steps": [
+      "Configure workstation routing.",
+      "Print100 representative receipts per supported model/connection and sample A4 docs.",
+      "Scan codes/check margins/cutter/logo; compare two workstations."
+    ],
+    "expected": "Readable correct layout and identity on actual hardware; workstation preferences do not corrupt another workstation; PDF alone is not a pass.",
+    "functions": [
+      "ADMIN.modeles"
+    ],
+    "requirements": [
+      "NFR-10"
+    ]
+  },
+  {
+    "id": "DOC-006",
+    "area": "Documents and physical printing",
+    "title": "Recover printer disconnect and duplicate print request",
+    "priority": "P0",
+    "role": "IT / document user / AUDITOR",
+    "data_pack": "F7",
+    "prerequisites": "Physical printer rig; same print-job identity.",
+    "steps": [
+      "Disconnect during print; reconnect and retry same job.",
+      "Try changed payload with same job ID and an unapproved origin in helper test setup."
+    ],
+    "expected": "One accepted job payload/print under retry contract; changed/unapproved request refused; reprint policy explicit; no second sale/payment.",
+    "functions": [
+      "ADMIN.modeles"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-10"
+    ]
+  },
+  {
+    "id": "MM-001",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Configure approved merchant and reject unsafe configuration",
+    "priority": "P0",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Merchant contract, environment/currency and credentials supplied privately.",
+    "steps": [
+      "Configure fixed approved provider host/product and treasury.",
+      "Reopen form/export; try unsupported host/target/currency, missing product credentials and denied actor."
+    ],
+    "expected": "Secrets masked/excluded; unapproved/invalid configuration refused; sandbox EUR never masquerades as live XAF; real requests off until approved.",
+    "functions": [
+      "BOOKING.mobilemoney",
+      "ADMIN.parametrage"
+    ],
+    "requirements": [
+      "NFR-06",
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "MM-002",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Confirm successful collection independently",
+    "priority": "P0",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Controlled provider success with exact amount/currency/payer/reference.",
+    "steps": [
+      "Create one intent and submit.",
+      "Poll authenticated provider status and inspect treasury before/after confirmation.",
+      "Retry submit/check/browser request."
+    ],
+    "expected": "Pending is not paid; verified success creates exactly one receipt with stable provider ID; no second effect on retry.",
+    "functions": [
+      "BOOKING.mobilemoney"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "MM-003",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Handle decline, uncertain submission and missing callback",
+    "priority": "P0",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Controlled decline/timeout/delayed provider responses.",
+    "steps": [
+      "Submit each scenario; close browser/restart worker in disposable rig.",
+      "Reconcile original reference after delayed response."
+    ],
+    "expected": "No premature receipt; same durable reference retained; eventual verified success/decline recorded; unresolved state visible for review.",
+    "functions": [
+      "BOOKING.mobilemoney"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "MM-004",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Do not trust duplicate/unverified callback bodies",
+    "priority": "P0",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Permitted callback test endpoint and controlled provider status.",
+    "steps": [
+      "Deliver duplicate/delayed callback notifications including unverified success-like body.",
+      "Inspect effects before/after independent status check."
+    ],
+    "expected": "Callback can prompt checking only; body alone never confirms money; duplicate notifications create no duplicate financial effect.",
+    "functions": [
+      "BOOKING.mobilemoney"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "MM-005",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Reject mismatched verified payment identity",
+    "priority": "P0",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Controlled status response mismatch in amount/currency/payer/reference/financial ID.",
+    "steps": [
+      "Return each mismatched response in separate intent.",
+      "Reconcile and inspect receipt/state/diagnostic exposure."
+    ],
+    "expected": "No unverified receipt; bounded review/error state; no raw secret/phone in audit; unrelated intent cannot claim same provider transaction.",
+    "functions": [
+      "BOOKING.mobilemoney"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "MM-006",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Record one full linked refund including spent local funds",
+    "priority": "P0",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Confirmed collection, refund product and approved reason; separate spent-balance fixture.",
+    "steps": [
+      "Request full refund and verify provider outcome.",
+      "Retry same refund; try second/partial/unauthorized refund.",
+      "Confirm refund after local funds already spent in controlled fixture."
+    ],
+    "expected": "One original-linked expense after verification; original retained; no second refund; actual verified debit recorded even if balance becomes negative and needs reconciliation.",
+    "functions": [
+      "BOOKING.mobilemoney"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "MM-007",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Prevent money from worker races or manual evidence mutation",
+    "priority": "P0",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Two reconciliation workers; confirmed provider operation.",
+    "steps": [
+      "Run simultaneous polls/lease expiry retry.",
+      "Attempt ordinary edit/invalidate/delete of provider operation.",
+      "Attempt approved scoped peer push relabelling it MANUAL and changing/deleting it."
+    ],
+    "expected": "One financial effect; fencing/uniqueness respected; existing provider evidence cannot be relabelled/rewritten/deleted to bypass protection.",
+    "functions": [
+      "BOOKING.mobilemoney",
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "MM-008",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Reconcile provider settlement and avoid duplicate source allocation",
+    "priority": "P0",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Provider settlement statement and confirmed receipt/refund.",
+    "steps": [
+      "Match each provider reference/amount/fee/date to treasury.",
+      "Review pending/failed/review items.",
+      "Try consuming same funds again via manual invoice/ticket payment and inspect supported allocation boundaries."
+    ],
+    "expected": "Totals explain all differences; no duplicate manual cash to mirror provider receipt; absent automatic document allocation is recorded, not assumed.",
+    "functions": [
+      "BOOKING.mobilemoney"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "MM-009",
+    "area": "Provider-confirmed Mobile Money",
+    "title": "Record Orange and live-merchant acceptance honestly",
+    "priority": "P1",
+    "role": "FINANCE / allowed collector / denied employee",
+    "data_pack": "F8;F3",
+    "prerequisites": "Release integration promises and provider environment list.",
+    "steps": [
+      "Confirm Orange remains safely disabled until approved adapter/contract.",
+      "Request end-to-end proof for each promised provider/environment and safe refund."
+    ],
+    "expected": "Disabled safety control may pass; unavailable contract blocks live trial; promised missing adapter is GAP. Neither state is recorded as passed integration acceptance.",
+    "functions": [
+      "BOOKING.mobilemoney"
+    ],
+    "requirements": [
+      "NFR-13"
+    ]
+  },
+  {
+    "id": "SYN-001",
+    "area": "Replication and disconnected operation",
+    "title": "Provision explicit company/branch/node peer scope",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Clean branch database and approved model/FK graph.",
+    "steps": [
+      "Provision expiring scoped identity and bootstrap.",
+      "Compare allowed records with central; inspect another company/branch/configuration."
+    ],
+    "expected": "Only approved company/branch/reference graph present; no shared global-token fallback; schema/node identity recorded without credential values.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-03",
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SYN-002",
+    "area": "Replication and disconnected operation",
+    "title": "Refuse revoked, expired and mismatched peer",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Dedicated replica credentials, expired/revoked fixture and wrong schema.",
+    "steps": [
+      "Test connection with each identity state.",
+      "Try forged node/branch heartbeat and master-owned upstream write using approved endpoint fixtures."
+    ],
+    "expected": "Invalid identities/schemas/authority fail closed before data changes; no broad fallback or cross-node impersonation.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SYN-003",
+    "area": "Replication and disconnected operation",
+    "title": "Reject foreign FK/media and oversized batch safely",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Operator-controlled protocol fixtures on isolated branch rig.",
+    "steps": [
+      "Submit mixed own/foreign-company or branch-linked entries; forbidden file path and master-owned entity.",
+      "Submit beyond configured batch/size bounds.",
+      "Inspect database/cursor/files."
+    ],
+    "expected": "Whole unauthorized unit rejected without partial foreign write/file effect; bounded controlled errors; current scoped legitimate queue remains recoverable.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SYN-004",
+    "area": "Replication and disconnected operation",
+    "title": "Preserve historical scope when record changes branch",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Contract originally in A with old salary and foreign-bank reference; then approved B scope cutover.",
+    "steps": [
+      "Pull B from older cursor.",
+      "Inspect historical payloads and clean snapshot.",
+      "Verify legitimate B dependent records still arrive."
+    ],
+    "expected": "B receives only permitted historical/current payload/FKs, not A-only salary/reference snapshots; scoped dependents are not silently omitted.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "SYN-005",
+    "area": "Replication and disconnected operation",
+    "title": "Reconcile ownership transfer and old replica custody",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Paused source workflow and approved old-copy sanitization plan.",
+    "steps": [
+      "Record unsent work; revoke old peer; reconcile/preserve records.",
+      "Rebuild/provision clean scope and sanitize old copy under policy.",
+      "Verify no destructive transfer tombstone erases evidence."
+    ],
+    "expected": "Transfer procedure demonstrably handles already delivered data; incremental filtering is not misrepresented as disk-data erasure; audit/unsent work retained.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-06",
+      "NFR-19"
+    ]
+  },
+  {
+    "id": "SYN-006",
+    "area": "Replication and disconnected operation",
+    "title": "Run actual eight-hour local branch shift",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Powered branch-local server/LAN, WAN disconnect and50 sale IDs.",
+    "steps": [
+      "Disconnect WAN for 8 elapsed hours.",
+      "Distinct cashiers create50 cash sales, print receipts, consult stock freshness and record deliveries; HQ/other branch continue.",
+      "Log pending counts and time."
+    ],
+    "expected": "Local tasks complete without central internet; confirmed records retained; freshness/pending status truthful; no assumption a disconnected browser works without local server.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-01"
+    ]
+  },
+  {
+    "id": "SYN-007",
+    "area": "Replication and disconnected operation",
+    "title": "Reconnect fifty sales within five minutes without duplicates",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Completed SYN-006 source manifest and stable-link timestamp.",
+    "steps": [
+      "Reconnect and interrupt upload/reconnect once more.",
+      "Start stable-connectivity timer; wait for queues.",
+      "Compare50 IDs, stock, cash and documents independently at HQ."
+    ],
+    "expected": "All50 arrive exactly once within 5 minutes of stable link; no unexplained stale cursor/lost record/duplicate money.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-03"
+    ]
+  },
+  {
+    "id": "SYN-008",
+    "area": "Replication and disconnected operation",
+    "title": "Retain conflicting last-unit attempts and hold whole batch",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Two independently isolated branch attempts competing for final unit; paired moves.",
+    "steps": [
+      "Submit both attempts and a batch with linked stock movements.",
+      "Inspect conflict evidence, original quantities and queue/cursor before review."
+    ],
+    "expected": "Both attempts retained; conflicting batch held atomically; no timestamp winner silently discards an attempt or advances cursor past it.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "SYN-009",
+    "area": "Replication and disconnected operation",
+    "title": "Approve stock reconciliation and reject exact attempt safely",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "SYN-008 evidence; physical/document reconciliation and scoped reviewer.",
+    "steps": [
+      "Try review/export without grant, wrong branch, blank reason and missing confirmation.",
+      "Record approved local-keep/reject decision and retry held batch."
+    ],
+    "expected": "Unauthorized/incomplete decisions refused; actor/reason retained; only explicitly rejected stock attempts skipped, other legitimate queued records replay once.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-05",
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "SYN-010",
+    "area": "Replication and disconnected operation",
+    "title": "Recover bootstrap/cursor/tombstone and offline deletions",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Fresh branch with controlled failed batch, valid scoped deletion and legacy unknown-ownership sample.",
+    "steps": [
+      "Interrupt bootstrap/apply.",
+      "Retry and compare cursor/record counts.",
+      "Process valid tombstone and inspect unsupported one."
+    ],
+    "expected": "Failure does not acknowledge unapplied work; valid deletion scoped and replay-safe; unknown ownership hidden and queued for controlled reconciliation, never guessed across tenants.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-03"
+    ]
+  },
+  {
+    "id": "SYN-011",
+    "area": "Replication and disconnected operation",
+    "title": "Scope monitoring by company/branch and report real freshness",
+    "priority": "P0",
+    "role": "OPERATOR / branch employees / conflict reviewer",
+    "data_pack": "F9;F1;F4",
+    "prerequisites": "Two company queues/batches/conflicts and disabled capture fixture.",
+    "steps": [
+      "Open status as branch/company users.",
+      "Compare pending/last-sync/last-stock time to operator evidence.",
+      "Disable capture and induce failed/stuck upload."
+    ],
+    "expected": "No other tenant/branch history; disabled/disconnected/stale conditions visible; status does not falsely imply every source was captured or synced.",
+    "functions": [
+      "ADMIN.replication"
+    ],
+    "requirements": [
+      "NFR-18"
+    ]
+  },
+  {
+    "id": "OPS-001",
+    "area": "Backup, restore and platform operations",
+    "title": "Schedule fifteen-minute backups and observe actual jobs",
+    "priority": "P0",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Configured policy, running scheduler/worker and isolated storage.",
+    "steps": [
+      "Select15-minute schedule and observe due execution over multiple intervals.",
+      "Trigger manual backup; inspect job progress, files, retention/quota and failure notification."
+    ],
+    "expected": "Actual cadence/fresh files demonstrated; no overlapping duplicate jobs; a configured timer alone is not RPO evidence.",
+    "functions": [
+      "ADMIN.sauvegardes"
+    ],
+    "requirements": [
+      "NFR-07"
+    ]
+  },
+  {
+    "id": "OPS-002",
+    "area": "Backup, restore and platform operations",
+    "title": "Create/download/import controlled module data/file archives",
+    "priority": "P0",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Approved module and scoped data/files/audit/drafts.",
+    "steps": [
+      "Create data and file archives; download with allowed/denied users.",
+      "Inspect integrity through standard tool; import same-company supported archive.",
+      "Try wrong company/module/type/version and changed bytes."
+    ],
+    "expected": "Correct scope/content; invalid archive refused before changing live records; secrets/session/lease state not replayed into running install.",
+    "functions": [
+      "ADMIN.sauvegardes"
+    ],
+    "requirements": [
+      "NFR-07"
+    ]
+  },
+  {
+    "id": "OPS-003",
+    "area": "Backup, restore and platform operations",
+    "title": "Preserve posted/provider/audit/draft/outbox evidence in live restore",
+    "priority": "P0",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Older archive and newer posted/accounting/provider/local work on disposable restore rig.",
+    "steps": [
+      "Attempt restore that would rewind/remove posted entries, confirmed merchant evidence or change audit identity.",
+      "Test valid restoration of missing evidence and equal original timestamp."
+    ],
+    "expected": "Protected rewrites/removal refused transactionally; newer audit/drafts/local queues retained; equal originals not needlessly rewritten; audit failure rolls back.",
+    "functions": [
+      "ADMIN.sauvegardes"
+    ],
+    "requirements": [
+      "NFR-07",
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "OPS-004",
+    "area": "Backup, restore and platform operations",
+    "title": "Prove native disaster recovery in clean environment",
+    "priority": "P0",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Encrypted full database/media/key backup, off-host copy and approved recovery rig.",
+    "steps": [
+      "Record pre-failure confirmed/unsynced IDs and times.",
+      "Restore to clean host; recover keys/media/worker/replica state safely.",
+      "Compare all oracles and time service restoration."
+    ],
+    "expected": "Measured usable recovery≤4 hours and central loss≤15 minutes; unsynced branch work separately reconciled; no lost confirmed records or secret/key omission.",
+    "functions": [
+      "ADMIN.sauvegardes"
+    ],
+    "requirements": [
+      "NFR-07",
+      "NFR-19"
+    ]
+  },
+  {
+    "id": "OPS-005",
+    "area": "Backup, restore and platform operations",
+    "title": "Restart after abrupt power loss during a save",
+    "priority": "P0",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Dedicated hardware rig and owner approval; acknowledged and in-flight transactions.",
+    "steps": [
+      "Interrupt terminal, then branch server in separate controlled trials.",
+      "Restart offline; inspect confirmed saves and interrupted checkout before retry."
+    ],
+    "expected": "Confirmed saves durable; interrupted status determinable; no partial stock/cash/ledger effect or blind duplicate retry.",
+    "functions": [],
+    "requirements": [
+      "NFR-02"
+    ]
+  },
+  {
+    "id": "OPS-006",
+    "area": "Backup, restore and platform operations",
+    "title": "Verify encryption, key custody and lost-device controls",
+    "priority": "P0",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Security owner with deployment evidence and disposable device.",
+    "steps": [
+      "Inspect TLS and encrypted disks/media/backups/offline copies through approved configuration evidence.",
+      "Test supervised credential revocation/access expiry and recovery on lost-device fixture."
+    ],
+    "expected": "Required at-rest/in-transit scope covered; key escrow usable separately; revoked future access stops; cached-data erasure limits documented. No cryptographic cracking is part of this test.",
+    "functions": [],
+    "requirements": [
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "OPS-007",
+    "area": "Backup, restore and platform operations",
+    "title": "Upgrade and roll back without losing transactions",
+    "priority": "P0",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Approved signed package, native snapshot and rollback rig.",
+    "steps": [
+      "Record balances/UUIDs; upgrade through permitted workflow.",
+      "Induce controlled failed upgrade and execute rollback; check transactions created around cutover."
+    ],
+    "expected": "Schema/code/data compatible; failure recoverable; no lost/duplicated transactions or weakened permissions; operator-only actions logged.",
+    "functions": [
+      "ADMIN.modules"
+    ],
+    "requirements": [
+      "NFR-15"
+    ]
+  },
+  {
+    "id": "OPS-008",
+    "area": "Backup, restore and platform operations",
+    "title": "Claim backup jobs once with competing PostgreSQL workers",
+    "priority": "P0",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Independent workers/connections on intended DB.",
+    "steps": [
+      "Queue one durable job; start two claimers.",
+      "Interrupt lease owner, retry after expiry and inspect result/attempt history."
+    ],
+    "expected": "One effective completion; stale worker cannot overwrite newer outcome; retry records honest attempt state.",
+    "functions": [
+      "ADMIN.sauvegardes"
+    ],
+    "requirements": [
+      "NFR-14",
+      "NFR-18"
+    ]
+  },
+  {
+    "id": "OPS-009",
+    "area": "Backup, restore and platform operations",
+    "title": "Alert on failed backups, stuck queues and pending payments",
+    "priority": "P1",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Monitoring operator with thresholds and delivery sink.",
+    "steps": [
+      "Induce each controlled fault and observe dashboard plus actual external alert.",
+      "Acknowledge/escalate and resolve.",
+      "Verify recovery alert and no secret payload."
+    ],
+    "expected": "Correct responsible person receives timely actionable notification; no false success from merely creating an internal log entry.",
+    "functions": [
+      "ADMIN.sauvegardes",
+      "ADMIN.replication",
+      "BOOKING.mobilemoney"
+    ],
+    "requirements": [
+      "NFR-18"
+    ]
+  },
+  {
+    "id": "OPS-010",
+    "area": "Backup, restore and platform operations",
+    "title": "Measure availability and critical support response",
+    "priority": "P1",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Separate central/branch monitors,30-day history and incident drill owner.",
+    "steps": [
+      "Review complete month with exclusions/timing definitions.",
+      "Simulate blocked branch and page support during local opening hours; measure acknowledgement."
+    ],
+    "expected": "Central monthly target 99.9% assessed from real evidence; branch outages distinct; critical acknowledgement≤30 minutes or exception explicitly not accepted.",
+    "functions": [],
+    "requirements": [
+      "NFR-15",
+      "NFR-18"
+    ]
+  },
+  {
+    "id": "OPS-011",
+    "area": "Backup, restore and platform operations",
+    "title": "Approve hosting/privacy/retention and full cost",
+    "priority": "P1",
+    "role": "OPERATOR / IT / authorised restore owner",
+    "data_pack": "F9;F6;F7",
+    "prerequisites": "Named legal/security/finance/support owners and deployment map.",
+    "steps": [
+      "Map live data/logs/backups/support access and approvals.",
+      "Retrieve approved aged ledger/supporting records through migration.",
+      "Review3-year XAF current/projected quotation, training and exit costs."
+    ],
+    "expected": "Named approvals and readable retention evidence supplied; no self-certified legal compliance; all stated equipment/power/connectivity/fees/support/migration/exit costs included.",
+    "functions": [],
+    "requirements": [
+      "NFR-09",
+      "NFR-19",
+      "NFR-11"
+    ]
+  },
+  {
+    "id": "POR-001",
+    "area": "Portability and migration",
+    "title": "Export paged scoped evidence with stable identities",
+    "priority": "P0",
+    "role": "CADMIN / denied employee / migration owner",
+    "data_pack": "F7;F6;F9",
+    "prerequisites": "Authorised company superuser and explicit export/audit rights; records/files.",
+    "steps": [
+      "Export selected modules/branch with small page.",
+      "Follow next_cursor with same scope until empty.",
+      "Inspect UUIDs/exact amounts/audit links/file bytes; reject changed-scope cursor."
+    ],
+    "expected": "Complete intended page chain; correct source IDs and exact values; no private/foreign rows or credentials; auditable export.",
+    "functions": [
+      "ADMIN.routines"
+    ],
+    "requirements": [
+      "NFR-17"
+    ]
+  },
+  {
+    "id": "POR-002",
+    "area": "Portability and migration",
+    "title": "Import identical bundle twice for encrypted inspection",
+    "priority": "P0",
+    "role": "CADMIN / denied employee / migration owner",
+    "data_pack": "F7;F6;F9",
+    "prerequisites": "Valid complete same-company ZIP and clean inspection workspace.",
+    "steps": [
+      "Upload same bytes twice through actual browser.",
+      "Compare receipt count/hash and download retained copy.",
+      "Check operational invoice/payment/ledger counts before/after."
+    ],
+    "expected": "One encrypted inspection receipt/copy; byte/link integrity; zero operational posting. Browser upload/download must actually be exercised by QA even if developer automation was limited.",
+    "functions": [
+      "ADMIN.routines"
+    ],
+    "requirements": [
+      "NFR-17"
+    ]
+  },
+  {
+    "id": "POR-003",
+    "area": "Portability and migration",
+    "title": "Reject malformed, foreign and oversized inspection archives",
+    "priority": "P0",
+    "role": "CADMIN / denied employee / migration owner",
+    "data_pack": "F7;F6;F9",
+    "prerequisites": "Isolated samples with wrong company, missing file link, checksum mismatch and excess bounds.",
+    "steps": [
+      "Attempt each upload with allowed actor.",
+      "Remove import/audit grant and retry valid file.",
+      "Inspect receipts/storage/operational counts."
+    ],
+    "expected": "Controlled refusal before receipt/operational activation; no file path escape or credential exposure; rights enforced; quota failures explained.",
+    "functions": [
+      "ADMIN.routines"
+    ],
+    "requirements": [
+      "NFR-06",
+      "NFR-17"
+    ]
+  },
+  {
+    "id": "POR-004",
+    "area": "Portability and migration",
+    "title": "Migrate a full month into prepared operational destination twice",
+    "priority": "P0",
+    "role": "CADMIN / denied employee / migration owner",
+    "data_pack": "F7;F6;F9",
+    "prerequisites": "Approved adapter/destination; complete month of source transaction/file/audit exports.",
+    "steps": [
+      "Map/validate all source IDs and dependencies.",
+      "Import twice into isolated operational destination.",
+      "Compare totals, links, attachments/audit and active financial effects."
+    ],
+    "expected": "IDs/amounts/documents/history survive; second import no duplicates; unresolved adapter/capability is FAIL/GAP or dependency BLOCKED, never satisfied by inspection-only upload.",
+    "functions": [
+      "ADMIN.routines"
+    ],
+    "requirements": [
+      "NFR-17"
+    ]
+  },
+  {
+    "id": "INT-001",
+    "area": "Cross-module integration",
+    "title": "Trace transport revenue through cash and general ledger",
+    "priority": "P0",
+    "role": "Normal preparer/approver/finance/accountant actors",
+    "data_pack": "F1–F9",
+    "prerequisites": "Ticket, baggage and parcel lifecycle including one refund.",
+    "steps": [
+      "Finish each source/cash collection/refund.",
+      "Import approved source selection into ledger.",
+      "Match original IDs/amounts/branch/date and reports."
+    ],
+    "expected": "One financial source effect and correct ledger lineage; no recharging to repair import; all modules and cash agree.",
+    "functions": [
+      "BOOKING.operations",
+      "ACCOUNTING.transactions"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "INT-002",
+    "area": "Cross-module integration",
+    "title": "Trace commercial goods and money through accounting",
+    "priority": "P0",
+    "role": "Normal preparer/approver/finance/accountant actors",
+    "data_pack": "F1–F9",
+    "prerequisites": "Purchase/receipt/invoice/payment and sale/delivery/credit/receipt.",
+    "steps": [
+      "Complete both chains as distinct staff.",
+      "Import eligible invoice/settlement/stock sources.",
+      "Reconcile inventory/cost/partner/cash/ledger."
+    ],
+    "expected": "Correct timing and classification; no double stock/cash from conversion/import; credits/refunds and source IDs reconcile.",
+    "functions": [
+      "BUSINESS.achats",
+      "BUSINESS.ventes",
+      "ACCOUNTING.transactions"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "INT-003",
+    "area": "Cross-module integration",
+    "title": "Trace HR change→payroll→payment→ledger→employee slip",
+    "priority": "P0",
+    "role": "Normal preparer/approver/finance/accountant actors",
+    "data_pack": "F1–F9",
+    "prerequisites": "Approved career/leave event, payroll and funds.",
+    "steps": [
+      "Apply event; compute/approve/pay with separate people.",
+      "Import payroll/payment sources; employee opens own slip; reconcile taxes/liabilities."
+    ],
+    "expected": "Correct effective period/snapshot, one payment and ledger import; private slip matches frozen payroll; default mapping gap exposed.",
+    "functions": [
+      "HRPAYROLL.salaires",
+      "HRPAYROLL.paiements",
+      "ACCOUNTING.transactions"
+    ],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "INT-004",
+    "area": "Cross-module integration",
+    "title": "Reconcile the full seven-day company cycle",
+    "priority": "P0",
+    "role": "Normal preparer/approver/finance/accountant actors",
+    "data_pack": "F1–F9",
+    "prerequisites": "All role/date execution rows with independent opening oracles.",
+    "steps": [
+      "Execute all seven daily scenarios in plan.",
+      "Each day carry stock/cash/open work forward.",
+      "Final manager/accountant review each pending item and report."
+    ],
+    "expected": "Every module/person exercised; no unexplained money, stock, payroll or ledger difference; remaining drafts/incidents/payments/queues explicitly owned.",
+    "functions": [],
+    "requirements": [
+      "NFR-05"
+    ]
+  },
+  {
+    "id": "INT-005",
+    "area": "Cross-module integration",
+    "title": "Isolate company-wide configuration effects",
+    "priority": "P0",
+    "role": "Normal preparer/approver/finance/accountant actors",
+    "data_pack": "F1–F9",
+    "prerequisites": "Amour/MOG profiles and future rule/layout/rate changes.",
+    "steps": [
+      "Apply approved change only in Amour.",
+      "Create eligible new records and view old records in both companies; compare receipts/slips/ledger."
+    ],
+    "expected": "Only intended new records/scope affected; old evidence and other company/country configuration unchanged.",
+    "functions": [],
+    "requirements": [
+      "NFR-16",
+      "NFR-06"
+    ]
+  },
+  {
+    "id": "NFR-001",
+    "area": "Performance, localisation and accessibility",
+    "title": "Measure100 searches on real weak-network phone",
+    "priority": "P0",
+    "role": "QA engineer /10 representative staff / operations owner",
+    "data_pack": "F0–F9",
+    "prerequisites": "Representative phone, realistic data,1 Mbps/300 ms shaped test WAN.",
+    "steps": [
+      "Run100 independently timed product searches to usable rendered result.",
+      "Capture all durations and transfer bytes, errors and device/browser/build."
+    ],
+    "expected": "At least 95/100 below 3 seconds; traffic recorded; HTTP helper timing alone does not satisfy rendered search requirement.",
+    "functions": [],
+    "requirements": [
+      "NFR-04"
+    ]
+  },
+  {
+    "id": "NFR-002",
+    "area": "Performance, localisation and accessibility",
+    "title": "Run twice agreed peak users with month-end reports",
+    "priority": "P0",
+    "role": "QA engineer /10 representative staff / operations owner",
+    "data_pack": "F0–F9",
+    "prerequisites": "Production-like PostgreSQL and signed peak P/task mix/dataset.",
+    "steps": [
+      "Execute2×P concurrent realistic users while payroll/ledger/month-end reports run.",
+      "Include final seat/funds/duplicate checkout/worker races.",
+      "Reconcile all expected source IDs and latency."
+    ],
+    "expected": "No lost/duplicated transactions or unexplained balances; search target maintained; errors/locks and realistic throughput recorded.",
+    "functions": [],
+    "requirements": [
+      "NFR-14"
+    ]
+  },
+  {
+    "id": "NFR-003",
+    "area": "Performance, localisation and accessibility",
+    "title": "Run essential tasks on actual supported equipment",
+    "priority": "P1",
+    "role": "QA engineer /10 representative staff / operations owner",
+    "data_pack": "F0–F9",
+    "prerequisites": "Actual entry-level Android, low-end PC, agreed browsers and scanners/printers.",
+    "steps": [
+      "Execute sale/return/receive/self-service/approval/report on each supported combination.",
+      "Test narrow layout/slow device and scan input."
+    ],
+    "expected": "Essential workflows usable with readable controls; no clipped/unreachable form values or device-specific transaction loss.",
+    "functions": [],
+    "requirements": [
+      "NFR-10"
+    ]
+  },
+  {
+    "id": "NFR-004",
+    "area": "Performance, localisation and accessibility",
+    "title": "Complete same critical workflows in FR and EN",
+    "priority": "P0",
+    "role": "QA engineer /10 representative staff / operations owner",
+    "data_pack": "F0–F9",
+    "prerequisites": "Fresh language-specific executions and accented/long data.",
+    "steps": [
+      "Repeat sell/refund/parcel/POS/payroll/ledger/document/export/error flows in each language.",
+      "Check XAF, decimal/grouping, dates and accented names."
+    ],
+    "expected": "Equivalent meaning/action/results; no incorrect currency/date or untranslated critical error; each output type independently checked.",
+    "functions": [],
+    "requirements": [
+      "NFR-12"
+    ]
+  },
+  {
+    "id": "NFR-005",
+    "area": "Performance, localisation and accessibility",
+    "title": "Work with keyboard, zoom and textual payment state",
+    "priority": "P1",
+    "role": "QA engineer /10 representative staff / operations owner",
+    "data_pack": "F0–F9",
+    "prerequisites": "Keyboard-only user,200% zoom and non-colour review.",
+    "steps": [
+      "Navigate/login/fill/validate/cancel modal and correct an error without mouse.",
+      "Enlarge text; read pending/paid/failed status without relying on colour."
+    ],
+    "expected": "Visible focus and labels, logical order/no trap, operable controls, plain errors and explicit textual status; no hidden essential action.",
+    "functions": [],
+    "requirements": [
+      "NFR-20"
+    ]
+  },
+  {
+    "id": "NFR-006",
+    "area": "Performance, localisation and accessibility",
+    "title": "Observe10 users after limited training",
+    "priority": "P0",
+    "role": "QA engineer /10 representative staff / operations owner",
+    "data_pack": "F0–F9",
+    "prerequisites": "10 representative staff,≤2 hours training and both preferred languages.",
+    "steps": [
+      "Each independently completes sale and return using approved manuals.",
+      "Observe without assistance; time routine sale and record mistakes/stops."
+    ],
+    "expected": "At least 9/10 succeed unaided; routine sale aim<30 seconds reported separately; developer walkthroughs not counted.",
+    "functions": [],
+    "requirements": [
+      "NFR-08"
+    ]
+  },
+  {
+    "id": "NFR-007",
+    "area": "Performance, localisation and accessibility",
+    "title": "Assess cloud/on-premises/hybrid choice against actual gates",
+    "priority": "P1",
+    "role": "QA engineer /10 representative staff / operations owner",
+    "data_pack": "F0–F9",
+    "prerequisites": "Selected topology, data-location approval and branch trial evidence.",
+    "steps": [
+      "Match each deployment claim to continuity/recovery/cost/security/performance proof.",
+      "Demonstrate what happens when WAN, central or local server is unavailable."
+    ],
+    "expected": "Chosen topology meets documented gates or shortfalls remain open; cloud availability not confused with offline local browser availability.",
+    "functions": [],
+    "requirements": [
+      "NFR-19"
+    ]
+  }
+]
