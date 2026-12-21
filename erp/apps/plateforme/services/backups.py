@@ -51,10 +51,19 @@ def artifact_path(backup):
     return path
 
 
+# Module rollback is operational recovery, never authority recovery. Old
+# archives are filtered too; excluding only newly created backups is insufficient.
+LOCAL_AUTHORITY_MODELS = frozenset({
+    "core.companyownership", "core.owneractivationreceipt", "core.ownershiptransferreceipt", "core.supportaccess",
+    "iam.usersession", "iam.mfadevice", "iam.passwordhistory", "iam.passwordresettoken", "iam.loginattempt",
+    "plateforme.platformoperatorgrant",
+})
+
+
 # ─── Périmètre des données d'un module ──────────────────────────────────────
 def module_models(code):
     m = manifests.get(code) or {}
-    excl = set(m.get("backup_exclude", []))
+    excl = set(m.get("backup_exclude", [])) | LOCAL_AUTHORITY_MODELS
     out = []
     for label in m.get("backup_apps", []):
         try:
@@ -188,7 +197,8 @@ def import_backup(company, uploaded, user=None):
 
 
 def _restore_data(company, code, payload):
-    objs = list(serializers.deserialize("json", payload, ignorenonexistent=True))
+    objs = [d for d in serializers.deserialize("json", payload, ignorenonexistent=True)
+            if d.object._meta.label_lower not in LOCAL_AUTHORITY_MODELS]
     allowed = set(module_models(code))
     lookup = {(d.object.__class__, d.object.pk): d.object for d in objs}
 
@@ -225,13 +235,20 @@ def _restore_data(company, code, payload):
             raise BusinessError("BACKUP_CORRUPT", detail="identifiant appartenant à une autre société")
     # Deserializers save raw and bypass model.save(): preflight evidence explicitly.
     # Existing work is append-only across module rollback; no credential/session rollback.
-    retain_existing={"audit.auditevent","core.draft","treasury.mobilemoneyintent","treasury.mobilemoneyaccount"}
+    retain_existing={"audit.auditevent","core.draft","treasury.mobilemoneyintent","treasury.mobilemoneyaccount", "iam.user"}
     unchanged=set()
     def same_fields(left,right):
         # Match the archive representation (Django emits millisecond datetimes).
         return serializers.serialize("json",[left])==serializers.serialize("json",[right])
     for d in objs:
         obj=d.object;label=obj._meta.label_lower
+        if label == "iam.user":
+            # An absent historical account is recovered locked. Existing users
+            # keep current passwords, flags, profiles and account state.
+            obj.set_unusable_password()
+            obj.is_superuser = False
+            obj.status = obj.INACTIVE
+            obj.must_change_password = True
         existing=obj.__class__._base_manager.filter(pk=obj.pk).first()
         posted=label=="accounting.entry" and existing and existing.status=="VALIDATED"
         if label=="treasury.operation" and existing and existing.source=="MOBILE_MONEY" and existing.status=="VALIDATED":posted=True
@@ -291,6 +308,13 @@ def _restore_files(payload):
 
 def restore(backup: Backup, confirm_name, user=None):
     company = backup.company
+    if getattr(settings, "SAAS_ENABLED", False) and backup.module_code == "ADMIN":
+        from apps.core.models import CompanyOwnership
+        scope = current_scope()
+        if (scope is None or scope.mode != "tenant" or getattr(getattr(user, "_state", None), "db", None) != scope.database
+                or not getattr(user, "is_active", False)
+                or not CompanyOwnership.objects.filter(company=company, owner_id=getattr(user, "pk", None)).exists()):
+            raise PermissionDenied("Only the designated Company Administrator can restore Administration")
     mod = _module(company, backup.module_code)
     if backup.status != Backup.DONE:
         raise BusinessError("BACKUP_NOT_DONE")

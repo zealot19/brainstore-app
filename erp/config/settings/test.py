@@ -13,6 +13,7 @@ _TMP = Path(tempfile.mkdtemp(prefix="brainstore-test-"))
 MEDIA_ROOT = _TMP / "media"
 BACKUP_ROOT = _TMP / "backups"
 LOG_ROOT = _TMP / "logs"
+TENANT_KEY_ROOT = _TMP / "company-keys"
 PUBLISHER_PUBLIC_KEY_FILE = str(_TMP / "publisher" / "public.pem")
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 ALLOWED_HOSTS = ["*"]
