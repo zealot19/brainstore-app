@@ -5,6 +5,8 @@ Affichés tels quels à l'utilisateur ; traduisibles via gettext.
 from django.utils.translation import gettext_lazy as _
 
 MESSAGES = {
+    "COMPANY_OWNER_TRANSFER": _("Utilisez le transfert d'administration avant de remplacer, rétrograder ou désactiver l'administrateur de l'entreprise."),
+    "COMPANY_OWNER_AUDIT": _("Audit indisponible : aucun transfert d'administration effectué."),
     "BUNDLE_FORMAT": _("Archive portable invalide ou incomplète : vérifiez son manifeste et ses fichiers."),
     "BUNDLE_LIMIT": _("Archive trop volumineuse : réduisez la page ou le périmètre de l’export."),
     "BUNDLE_FILE": _("Une pièce jointe référencée est indisponible : contrôlez les fichiers avant de migrer."),

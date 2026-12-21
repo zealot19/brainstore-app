@@ -103,3 +103,34 @@ configuration and licence activation using the existing Administration tasks.
 If the invitation is expired or replaced, request a new invitation. If the
 account was already activated, use the normal sign-in/password recovery flow.
 Do not share your password or MFA recovery codes with the General Administrator.
+
+
+## Transfer your Company Administrator role
+
+Goal: hand responsibility to a colleague while keeping exactly one designated
+Company Administrator. Ordinary account forms cannot create a second holder or
+demote the current holder.
+
+Before you start: the recipient must have an active account in your company and
+have set their own password. Sign in as the current Company Administrator and
+complete MFA.
+
+1. Open **Mon compte** and choose **Transférer l'administration**.
+2. Choose **Nouvel administrateur**.
+3. Enter **Votre mot de passe actuel**.
+4. Enter **Motif du transfert**. Check the selected recipient carefully.
+5. Choose **Transférer l'administration**.
+6. Ask the new holder to sign in and satisfy the MFA requirements.
+
+Result: one recipient becomes the Company Administrator. Both users' existing
+sessions close. Your former administrator account stays active, loses its
+administrator flag and assigned profiles, and requires deliberate role
+assignment before it can resume ordinary work. The handover and reason remain
+in the company audit/history. A later directory acknowledgement cannot restore
+an earlier owner.
+
+If the password is wrong, correct the field. If the recipient is inactive or has
+not activated their account, complete that step first. If audit recording fails,
+no ownership change is committed. A temporary control-directory outage leaves
+a local receipt for reconciliation; it does not undo an already committed local
+handover or reopen the former administrator's sessions.

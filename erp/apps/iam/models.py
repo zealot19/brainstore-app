@@ -214,6 +214,11 @@ class User(AbstractBaseUser, BaseModel):
         return self.is_active and self.company.is_active and PlatformOperatorGrant.objects.filter(
             user_id=self.pk, credential_fingerprint=PlatformOperatorGrant.fingerprint(self)).exists()
 
+    def save(self, *args, **kwargs):
+        from apps.tenancy.ownership import guard_user_save
+        guard_user_save(self)
+        return super().save(*args, **kwargs)
+
     # Django auth
     @property
     def is_active(self):

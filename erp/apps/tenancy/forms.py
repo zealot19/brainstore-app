@@ -56,3 +56,22 @@ class OwnerActivationForm(forms.Form):
         if data.get("password") != data.get("confirm"):
             self.add_error("confirm", "Les mots de passe doivent être identiques")
         return data
+
+
+class OwnerTransferForm(forms.Form):
+    replacement = forms.ModelChoiceField(label="Nouvel administrateur", queryset=None)
+    current_password = forms.CharField(label="Votre mot de passe actuel", widget=forms.PasswordInput(attrs={"class": "in", "autocomplete": "current-password"}))
+    reason = forms.CharField(label="Motif du transfert", max_length=500, widget=forms.Textarea(attrs={"class": "in", "rows": 2}))
+
+    def __init__(self, *args, actor, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.actor = actor
+        from apps.iam.models import User
+        self.fields["replacement"].queryset = User.objects.filter(company_id=actor.company_id, status=User.ACTIVE).exclude(pk=actor.pk).exclude(password__startswith="!")
+        self.fields["replacement"].widget.attrs["class"] = "in"
+
+    def clean_current_password(self):
+        value = self.cleaned_data["current_password"]
+        if not self.actor.check_password(value):
+            raise forms.ValidationError("Mot de passe incorrect.")
+        return value

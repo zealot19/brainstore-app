@@ -51,6 +51,13 @@ class UserForm(UiForm):
             self.fields["is_superuser"].disabled = True
             self.fields["is_superuser"].help_text = "Réservé aux super administrateurs."
 
+        from apps.tenancy.context import current_scope
+        scope = current_scope()
+        if scope is not None and scope.mode == "tenant":
+            self.fields["is_superuser"].label = "Administrateur de l'entreprise"
+            self.fields["is_superuser"].disabled = True
+            self.fields["is_superuser"].help_text = "Utilisez le transfert d'administration pour changer le titulaire."
+
     def clean_username(self):
         return (self.cleaned_data["username"] or "").strip().lower()
 

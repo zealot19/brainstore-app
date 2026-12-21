@@ -32,3 +32,28 @@ def owner_activate(request):
     response["Cache-Control"] = "no-store"
     response["Referrer-Policy"] = "same-origin"
     return response
+
+
+from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
+
+
+@login_required
+@sensitive_post_parameters("current_password")
+def owner_transfer(request):
+    from .forms import OwnerTransferForm
+    from .ownership import require_company_owner, transfer_ownership
+    actor = require_company_owner(request.user)
+    form = OwnerTransferForm(request.POST if request.method == "POST" else None, actor=actor)
+    if request.method == "POST" and form.is_valid():
+        try:
+            transfer_ownership(actor, form.cleaned_data["replacement"], reason=form.cleaned_data["reason"])
+        except (BusinessError, ValidationError) as error:
+            form.add_error(None, getattr(error, "message", None) or "; ".join(error.messages))
+        else:
+            logout(request)
+            messages.success(request, "Administration transférée. Le nouveau titulaire peut se connecter.")
+            return redirect("iam:login")
+    response = render(request, "tenancy/owner_transfer.html", {"form": form})
+    response["Cache-Control"] = "no-store"
+    return response

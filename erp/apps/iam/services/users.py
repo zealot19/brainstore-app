@@ -14,6 +14,9 @@ def _protect_operator_identity(user, actor=None):
     from apps.core.context import get_user
     from apps.plateforme.models import PlatformOperatorGrant
     actor = actor or get_user()
+    from apps.tenancy.ownership import protect_user_identity
+    if protect_user_identity(user, actor):
+        return
     if PlatformOperatorGrant.objects.filter(user_id=user.pk).exists() and not getattr(actor, "is_platform_operator", False):
         raise PermissionDenied("Seul un opérateur de plateforme peut modifier ce compte habilité.")
 

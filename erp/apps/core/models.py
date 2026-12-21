@@ -275,3 +275,15 @@ class OwnerActivationReceipt(models.Model):
     owner_id = models.UUIDField()
     accepted_at = models.DateTimeField(default=timezone.now, editable=False)
     central_acknowledged_at = models.DateTimeField(null=True, blank=True)
+
+
+class OwnershipTransferReceipt(models.Model):
+    """Local handover history and recoverable directory acknowledgement."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey(Company, on_delete=models.PROTECT, related_name="ownership_transfers")
+    tenant_id = models.UUIDField()
+    previous_owner_id = models.UUIDField()
+    owner_id = models.UUIDField()
+    reason = models.CharField(max_length=500)
+    accepted_at = models.DateTimeField(default=timezone.now, editable=False)
+    central_acknowledged_at = models.DateTimeField(null=True, blank=True)
