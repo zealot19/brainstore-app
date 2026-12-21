@@ -3,7 +3,8 @@
 import time
 
 from django.conf import settings
-from django.db import connection, transaction
+from apps.tenancy import db as transaction
+from apps.tenancy.db import connection
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 

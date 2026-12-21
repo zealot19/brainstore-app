@@ -1,5 +1,5 @@
 """Comptes utilisateurs : règles de gestion (§12.4) et transitions d'état (§11.1)."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.core.exceptions import PermissionDenied
 
 from apps.audit.services import emit

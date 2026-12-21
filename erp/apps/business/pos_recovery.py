@@ -1,7 +1,7 @@
 """User-owned branch-server drafts and durable checkout lookup."""
 import re
 import uuid
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone

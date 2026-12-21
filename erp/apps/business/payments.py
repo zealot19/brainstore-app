@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Sum
 from django.utils import timezone
 

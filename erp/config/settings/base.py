@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.humanize",
     # Plateforme Administration
+    "apps.tenancy",
     "apps.core",
     "apps.iam",
     "apps.plateforme",
@@ -65,6 +66,9 @@ INSTALLED_APPS = [
     "apps.business",
     "apps.ui",
 ]
+
+SAAS_ENABLED = env_bool("SAAS_ENABLED", False)
+DATABASE_ROUTERS = ["apps.tenancy.router.TenantRouter"]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

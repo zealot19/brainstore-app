@@ -3,7 +3,7 @@
 Chaque modèle liste, par module, les fonctions et privilèges accordés (« * » = tous les privilèges
 de la fonction). Seuls les modules installés et les codes présents au catalogue sont retenus :
 un modèle s'adapte donc aux modules activés. La portée (agences) reste à affecter sur l'utilisateur."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 
 from apps.iam.models import FunctionCatalog, ModuleCatalog, Profile
 from apps.iam.services.privileges import profile_tree, save_profile_tree, tree_codes

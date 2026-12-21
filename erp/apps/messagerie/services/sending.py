@@ -1,6 +1,6 @@
 """Envoi : e-mails (SMTP du compte choisi) et messages internes (sans SMTP)."""
 from django.core.mail import EmailMessage, get_connection
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.core.errors import BusinessError

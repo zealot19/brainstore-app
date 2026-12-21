@@ -4,7 +4,7 @@ import calendar
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Q, Sum
 from django.utils import timezone
 

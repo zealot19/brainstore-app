@@ -1,7 +1,7 @@
 """Bagages (§13.3, §14.10) et colis (§13.4, §14.11)."""
 from decimal import Decimal
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.core.errors import BusinessError

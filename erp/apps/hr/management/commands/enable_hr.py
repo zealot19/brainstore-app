@@ -2,7 +2,7 @@
 catalogue des droits, module installé, droits du profil ADMINISTRATEUR, données
 de référence système. Idempotent."""
 from django.core.management.base import BaseCommand
-from django.db import transaction
+from apps.tenancy import db as transaction
 
 from apps.core import context
 from apps.core.models import Company

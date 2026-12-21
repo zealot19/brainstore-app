@@ -6,7 +6,7 @@ codebase, so a fresh/upgraded agency matches the master exactly.
 """
 import hashlib
 
-from django.db import connection
+from apps.tenancy.db import connection
 from django.db.migrations.recorder import MigrationRecorder
 
 _HEADER = "X-Schema-Version"

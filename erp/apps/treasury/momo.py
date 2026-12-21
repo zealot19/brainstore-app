@@ -7,7 +7,8 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.core.exceptions import PermissionDenied
-from django.db import IntegrityError,transaction
+from django.db import IntegrityError
+from apps.tenancy import db as transaction
 from django.db.models import Q
 from django.utils import timezone
 

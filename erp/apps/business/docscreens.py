@@ -7,7 +7,7 @@ from datetime import date
 from decimal import Decimal
 
 from django.contrib.auth.decorators import login_required
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Count, OuterRef, Q, Subquery, Value, IntegerField
 from django.db.models.functions import Coalesce
 from django.http import Http404, JsonResponse

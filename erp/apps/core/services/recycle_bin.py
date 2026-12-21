@@ -3,7 +3,8 @@ from copy import copy
 from dataclasses import dataclass
 from django.apps import apps
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError
+from apps.tenancy import db as transaction
 from django.db.models import Q
 from django.http import Http404
 from apps.core import context

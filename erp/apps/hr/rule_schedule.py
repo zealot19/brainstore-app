@@ -1,7 +1,7 @@
 """Company-scoped future rule changes with retained version/effective-date evidence."""
 from datetime import date,timedelta
 from django.core.exceptions import PermissionDenied
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import F,Max,Q
 from django.utils import timezone
 from apps.audit.services import emit

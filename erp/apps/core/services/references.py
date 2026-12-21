@@ -1,5 +1,5 @@
 """Devises et agences : règles de gestion (annexe B)."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.core.errors import BusinessError

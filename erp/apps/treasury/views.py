@@ -1,5 +1,5 @@
 """G-Booking › Trésorerie › Ma caisse : ouverture et fermeture de session avec billetage (§13.5)."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.shortcuts import render
 from django.urls import reverse
 

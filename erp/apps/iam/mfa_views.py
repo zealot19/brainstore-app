@@ -2,7 +2,7 @@ import io
 import time
 from urllib.parse import quote,urlencode
 from django.contrib.auth.decorators import login_required
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.shortcuts import render,redirect
 from django.urls import reverse
 from django.utils import timezone

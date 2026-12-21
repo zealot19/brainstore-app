@@ -27,7 +27,7 @@ def recovery_status(company,now=None):
         failed=Backup.objects.filter(company=company,module_code=module.code,status=Backup.FAILED).order_by('-started_at').first()
         if failed and (last is None or failed.started_at>last.started_at):missing('backup_failed',module.code+': latest attempt failed.')
     if not modules:missing('backup_freshness','No installed modules with recovery evidence.')
-    from django.db import connection
+    from apps.tenancy.db import connection
     if getattr(settings,'NODE_ROLE','master')=='master' and connection.vendor!='postgresql':
         missing('central_postgresql','Central deployment uses no PostgreSQL PITR evidence; module archives are insufficient.')
     if not getattr(settings,'RECOVERY_PITR_EVIDENCE','') or not Path(getattr(settings,'RECOVERY_PITR_EVIDENCE','')).is_file():

@@ -3,7 +3,7 @@ prix des colis et bagages, plans de bus."""
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Q, F
 from django.utils import timezone
 

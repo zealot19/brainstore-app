@@ -1,5 +1,5 @@
 """Paramétrage de la société (une fiche par société, versionnée)."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.forms.models import model_to_dict
 
 from apps.core.errors import BusinessError

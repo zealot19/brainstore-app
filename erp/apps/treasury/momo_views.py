@@ -5,7 +5,7 @@ from django import forms
 from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.http import HttpResponse
 from django.shortcuts import render,get_object_or_404,redirect
 from django.urls import reverse

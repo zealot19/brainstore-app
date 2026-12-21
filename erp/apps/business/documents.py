@@ -6,7 +6,7 @@ livraisons, les retours et les factures directes ; le statut des factures décou
 from datetime import timedelta
 from decimal import Decimal
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Q, Sum
 from django.utils import timezone
 

@@ -12,7 +12,7 @@ Retenues, Barèmes et Réglementations de la société.
 from datetime import date
 from decimal import Decimal
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.hr import scales

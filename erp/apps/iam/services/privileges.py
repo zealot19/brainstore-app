@@ -5,7 +5,7 @@ ACTIFS, des privilèges dont la fonction ET le module sont aussi accordés.
 Un module en lecture seule (licence expirée) n'accorde que les privilèges de lecture.
 """
 from django.core.cache import cache
-from django.db import transaction
+from apps.tenancy import db as transaction
 
 from apps.core.errors import BusinessError
 from apps.iam.models import (FunctionCatalog, ModuleCatalog, PrivilegeCatalog, Profile, ProfileFunction,

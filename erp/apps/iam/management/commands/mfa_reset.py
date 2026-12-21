@@ -1,7 +1,7 @@
 """Emergency recovery requires local server access, an administrator and a reason."""
 from django.core.exceptions import PermissionDenied
 from django.core.management.base import BaseCommand,CommandError
-from django.db import transaction
+from apps.tenancy import db as transaction
 from apps.iam.models import User,MfaDevice
 from apps.iam.services.sessions import end_user_sessions
 from apps.iam.services.users import _protect_operator_identity

@@ -1,5 +1,5 @@
 """Profils (rôles) : statut, suppression, copie des droits."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 
 from apps.audit.services import emit
 from apps.core.errors import BusinessError

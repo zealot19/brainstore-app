@@ -3,7 +3,7 @@ import calendar
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Count, Q, Sum
 from django.utils import timezone
 

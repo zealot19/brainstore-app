@@ -9,7 +9,7 @@ import logging
 import re
 
 from django.conf import settings
-from django.db import connection
+from apps.tenancy.db import connection
 
 from apps.core import context
 

@@ -116,7 +116,7 @@ def deliver(request):
 @require_priv('BOOKING.colis.deliver')
 def home_delivery(request):
     if request.method == 'POST' and request.POST.get('op') == 'schedule':
-        from django.db import transaction
+        from apps.tenancy import db as transaction
         with transaction.atomic():
             p = get_object_or_404(arrival_scope(Parcel.objects.select_for_update().filter(company=request.company,
                 status=Parcel.RECEIVED), request), number=request.POST.get('number', '').strip())

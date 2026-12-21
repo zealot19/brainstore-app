@@ -16,7 +16,8 @@ from zipfile import BadZipFile
 
 from django.apps import apps as django_apps
 from django.core.files.base import ContentFile
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError
+from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.audit.services import emit

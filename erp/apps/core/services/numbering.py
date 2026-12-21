@@ -1,5 +1,5 @@
 """Numérotation : core.next_number(key) — matricules, numéros de documents."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 
 from apps.core.models import NumberSequence
 

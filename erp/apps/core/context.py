@@ -1,57 +1,56 @@
-"""Contexte de la requête courante (thread-local).
-
-Permet aux couches modèle/service de connaître l'utilisateur, la société, l'agence
-et l'identifiant de corrélation sans les passer partout (created_by, audit…).
-"""
+"""Identité de requête isolée par tâche et par thread pour les services/audits."""
 import contextlib
+from contextvars import ContextVar
 import uuid
-from threading import local
 
-_state = local()
+_request = ContextVar("brainstore_request", default=None)
+_request_id = ContextVar("brainstore_request_id", default=None)
+_user = ContextVar("brainstore_actor", default=None)
+_company = ContextVar("brainstore_company", default=None)
 
 
 def set_request(request):
-    _state.request = request
-    _state.request_id = uuid.uuid4()
+    _request.set(request)
+    _request_id.set(uuid.uuid4())
 
 
 def clear():
-    for k in ("request", "request_id", "user", "company"):
-        if hasattr(_state, k):
-            delattr(_state, k)
+    for variable in (_request, _request_id, _user, _company):
+        variable.set(None)
 
 
 def get_request():
-    return getattr(_state, "request", None)
+    return _request.get()
 
 
 def get_request_id():
-    return getattr(_state, "request_id", None)
+    return _request_id.get()
 
 
 def get_user():
-    u = getattr(_state, "user", None)
-    if u is not None:
-        return u
-    req = get_request()
-    user = getattr(req, "user", None) if req is not None else None
+    user = _user.get()
+    if user is not None:
+        return user
+    request = get_request()
+    user = getattr(request, "user", None) if request is not None else None
     return user if getattr(user, "is_authenticated", False) else None
 
 
 def get_company():
-    c = getattr(_state, "company", None)
-    if c is not None:
-        return c
-    req = get_request()
-    return getattr(req, "company", None) if req is not None else None
+    company = _company.get()
+    if company is not None:
+        return company
+    request = get_request()
+    return getattr(request, "company", None) if request is not None else None
 
 
 @contextlib.contextmanager
 def acting_as(user=None, company=None):
-    """Exécute un bloc au nom d'un utilisateur/société (commandes, tâches de fond)."""
-    prev_u, prev_c = getattr(_state, "user", None), getattr(_state, "company", None)
-    _state.user, _state.company = user, company
+    """Identité temporaire restaurée même après exception ou contexte imbriqué."""
+    user_token = _user.set(user)
+    company_token = _company.set(company)
     try:
         yield
     finally:
-        _state.user, _state.company = prev_u, prev_c
+        _company.reset(company_token)
+        _user.reset(user_token)

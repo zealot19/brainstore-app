@@ -5,7 +5,7 @@ from datetime import timedelta
 from django.apps import apps
 from django.core.exceptions import ValidationError, PermissionDenied
 from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.utils import timezone
 from apps.core.models import Branch
 from apps.sync.models import SyncPeer

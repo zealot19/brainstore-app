@@ -11,7 +11,7 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Q
 from django.utils import timezone
 from jinja2 import TemplateSyntaxError, Undefined

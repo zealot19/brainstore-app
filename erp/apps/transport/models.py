@@ -353,7 +353,7 @@ class VoyageType(BaseModel):
         return self.label
 
     def save(self, *args, **kwargs):
-        from django.db import transaction
+        from apps.tenancy import db as transaction
         from apps.core.models import Company
         with transaction.atomic():
             if self.company_id and self.is_default:

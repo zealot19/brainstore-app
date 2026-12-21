@@ -1,6 +1,6 @@
 """Deployment-only opt-in; never available through tenant user editors or synchronization."""
 from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from apps.tenancy import db as transaction
 
 from apps.audit.services import emit
 from apps.iam.models import User

@@ -5,7 +5,7 @@ from copy import deepcopy
 
 from django.apps import apps
 from django.core.exceptions import PermissionDenied
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 

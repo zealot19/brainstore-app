@@ -6,7 +6,7 @@ dernier), puis dépôt le plus ancien. Un mouvement ne se modifie jamais : on le
 from datetime import date
 from decimal import Decimal
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import F, Q, Sum
 from django.utils import timezone
 

@@ -16,7 +16,8 @@ from pathlib import Path
 from django.apps import apps as django_apps
 from django.conf import settings
 from django.core import serializers
-from django.db import connection, transaction
+from apps.tenancy import db as transaction
+from apps.tenancy.db import connection
 from django.db.models import FileField, ForeignKey
 from django.utils import timezone
 

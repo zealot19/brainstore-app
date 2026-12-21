@@ -6,7 +6,7 @@ import secrets
 import struct
 import time
 from django.conf import settings
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.utils import timezone
 from apps.core.crypto import decrypt
 from apps.iam.models import MfaDevice

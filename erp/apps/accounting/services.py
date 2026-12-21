@@ -6,7 +6,7 @@ BusinessError (message de l'annexe B) et trace chaque écriture dans l'historiqu
 import re
 from datetime import date, timedelta
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Count, Q, Sum
 from django.utils import timezone
 

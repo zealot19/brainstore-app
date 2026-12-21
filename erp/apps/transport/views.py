@@ -1,6 +1,6 @@
 """Transvia › Configuration › Paramétrage."""
 from django.contrib import messages
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.shortcuts import redirect, render
 
 from apps.core.errors import BusinessError

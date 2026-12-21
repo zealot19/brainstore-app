@@ -334,7 +334,7 @@ class VoyageTypeScreen(SimpleCodeScreen):
     columns = SimpleCodeScreen.columns + [Col("is_default", "Par défaut", "bool"), Col("active", "Actif", "bool")]
 
     def perform_save(self, request, form, is_new):
-        from django.db import transaction
+        from apps.tenancy import db as transaction
         with transaction.atomic():
             # Lock company to serialize simultaneous changes to the default.
             from apps.core.models import Company

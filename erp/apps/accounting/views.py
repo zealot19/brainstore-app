@@ -5,7 +5,7 @@ from datetime import date
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Count, F as DF, Q, Sum
 from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render

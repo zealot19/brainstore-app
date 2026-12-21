@@ -6,7 +6,8 @@ backup may execute twice. There are deliberately no mail/SMS/import handlers.
 import uuid
 from datetime import timedelta
 
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError
+from apps.tenancy import db as transaction
 from django.db.models import F
 from django.utils import timezone
 

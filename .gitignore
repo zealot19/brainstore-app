@@ -1,3 +1,7 @@
 .DS_Store
 .claude/
 .playwright-mcp/
+
+# Local implementation notes and shared virtual environment
+.superpowers/
+erp/.venv

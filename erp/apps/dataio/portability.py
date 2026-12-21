@@ -13,7 +13,8 @@ from django.conf import settings
 from django.core import serializers
 from django.core.exceptions import PermissionDenied
 from django.core.serializers.json import DjangoJSONEncoder
-from django.db import transaction,IntegrityError
+from django.db import IntegrityError
+from apps.tenancy import db as transaction
 from django.db.models import FileField,BinaryField,Sum,Q
 from django.utils import timezone
 

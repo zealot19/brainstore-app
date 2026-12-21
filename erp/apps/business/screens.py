@@ -4,7 +4,7 @@ from datetime import date
 from decimal import Decimal
 
 from django.contrib.auth.decorators import login_required
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Count, F, Q, Sum
 from django.shortcuts import render
 from django.urls import path, reverse

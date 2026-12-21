@@ -3,7 +3,8 @@ embarquement, annulation (pénalité), remboursement, changement de voyage,
 retour ouvert, fidélité, verrous de siège."""
 from datetime import timedelta
 
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError
+from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.core.errors import BusinessError

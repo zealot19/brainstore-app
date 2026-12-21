@@ -12,7 +12,8 @@ from pathlib import Path
 from django.apps import apps as django_apps
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError
+from apps.tenancy import db as transaction
 from django.db.models import DateField, DateTimeField, ForeignKey
 from django.utils.dateparse import parse_datetime
 

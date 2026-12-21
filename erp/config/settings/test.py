@@ -3,7 +3,11 @@ from .base import *  # noqa: F401,F403
 import tempfile
 from pathlib import Path
 
-DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+DATABASES = {
+    alias: {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}
+    for alias in ("default", "tenant_a", "tenant_b")
+}
+SAAS_ENABLED = False
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 _TMP = Path(tempfile.mkdtemp(prefix="brainstore-test-"))
 MEDIA_ROOT = _TMP / "media"

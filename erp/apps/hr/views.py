@@ -3,7 +3,7 @@ from datetime import date
 
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Count, Q, Sum
 from django.forms.models import model_to_dict
 from django.shortcuts import get_object_or_404, redirect, render

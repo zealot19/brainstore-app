@@ -10,7 +10,7 @@ import secrets
 import string
 
 from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.core import context

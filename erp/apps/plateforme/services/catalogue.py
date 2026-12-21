@@ -1,7 +1,7 @@
 """Synchronisation idempotente du catalogue (modules → fonctions → privilèges)
 depuis un manifeste. Les fonctions/privilèges retirés passent is_active=False
 (les droits sont conservés pour l'audit mais ignorés à l'évaluation)."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 from apps.core.module_names import module_label
 
 from apps.iam.models import FunctionCatalog, ModuleCatalog, PrivilegeCatalog, catalog_uuid

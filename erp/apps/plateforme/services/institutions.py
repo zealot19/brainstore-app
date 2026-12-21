@@ -1,6 +1,6 @@
 """Local institution provisioning without commercial entitlement activation."""
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import transaction
+from apps.tenancy import db as transaction
 
 from apps.audit.services import emit
 from apps.core import context

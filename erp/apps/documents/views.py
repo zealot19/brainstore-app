@@ -89,7 +89,7 @@ def document(request, code, pk):
 @require_priv('ADMIN.modeles.read')
 def html_layouts(request):
     from django.core.exceptions import PermissionDenied
-    from django.db import transaction
+    from apps.tenancy import db as transaction
     from apps.documents.layouts import LAYOUTS,template_for,starter_html
     from apps.documents.models import DocumentTemplate
     from apps.documents.services import save_template

@@ -1,7 +1,7 @@
 """Trésorerie (§14.12, §14.13) : sessions de caisse, journal des opérations,
 registre des encaissements. Les soldes sont CALCULÉS depuis les écritures
 (paiements en espèces des sessions + opérations validées) : aucune dérive possible."""
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Q, Sum
 from django.utils import timezone
 

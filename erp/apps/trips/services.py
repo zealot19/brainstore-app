@@ -2,7 +2,7 @@
 bilan, transbordement, retardataires, contrôle avant départ."""
 from datetime import datetime, timedelta
 
-from django.db import transaction
+from apps.tenancy import db as transaction
 from django.db.models import Q
 from django.utils import timezone
 
