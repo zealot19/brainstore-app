@@ -2,9 +2,10 @@
 from contextlib import contextmanager
 
 from django.conf import settings
-from django.http import HttpResponseNotFound, HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
 from django.urls import get_script_prefix, set_script_prefix
 
+from .capture import company_operation, CaptureBusy
 from .context import TenantContextError, TenantScope, tenant_scope
 from .cookies import prepare_request, prepare_response
 from .databases import register_database
@@ -14,7 +15,7 @@ from .models import Tenant
 @contextmanager
 def request_scope(scope, prefix):
     previous = get_script_prefix()
-    with tenant_scope(scope):
+    with tenant_scope(scope), company_operation():
         set_script_prefix(prefix)
         try:
             yield
@@ -27,6 +28,15 @@ class TenantMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
+        try:
+            return self._scoped_request(request)
+        except CaptureBusy:
+            response = HttpResponse("Entreprise en cours de sauvegarde. Réessayez dans quelques instants.", status=503)
+            response["Retry-After"] = "5"
+            response["Cache-Control"] = "no-store"
+            return response
+
+    def _scoped_request(self, request):
         if not getattr(settings, "SAAS_ENABLED", False):
             return self.get_response(request)
         segment, separator, remainder = request.path_info.lstrip("/").partition("/")

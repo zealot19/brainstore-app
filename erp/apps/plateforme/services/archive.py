@@ -26,9 +26,20 @@ def _legacy_key():
     return k[:32]
 
 
-def _key(manifest=None):
+def _key(manifest=None, recovery=None):
     from apps.tenancy.keys import uses_company_keys, company_keyring
     from apps.tenancy.context import current_scope
+    if recovery is not None:
+        try:
+            if (manifest.get("format") != "bsk/2" or recovery["format"] != "brainstore-company-keys/1"
+                    or recovery["tenant_id"] != manifest.get("tenant_id")):
+                raise ValueError
+            key = base64.urlsafe_b64decode(recovery["keys"][manifest["company_key_version"]]["backup"])
+            if len(key) != 32:
+                raise ValueError
+            return key
+        except (ValueError, KeyError, TypeError):
+            raise BusinessError("BACKUP_CORRUPT", detail="fichier de récupération incompatible") from None
     if manifest is not None and manifest.get("format") == "bsk/1":
         return _legacy_key()
     if manifest is not None and manifest.get("format") != "bsk/2":
@@ -72,7 +83,7 @@ def pack(manifest: dict, payload: bytes) -> bytes:
     return buf.getvalue()
 
 
-def unpack(data: bytes):
+def unpack(data: bytes, *, recovery=None):
     """Vérifie signature et somme de contrôle ; renvoie (manifest, payload clair)."""
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -80,7 +91,7 @@ def unpack(data: bytes):
         manifest = json.loads(mbytes)
     except Exception:
         raise BusinessError("BACKUP_CORRUPT", detail="ce n'est pas une archive .bsk")
-    key = _key(manifest)
+    key = _key(manifest, recovery=recovery)
     if not hmac.compare_digest(sig, hmac.new(key, mbytes + enc, hashlib.sha256).hexdigest()):
         raise BusinessError("BACKUP_CORRUPT", detail="signature invalide (autre instance ou fichier altéré)")
     if hashlib.sha256(enc).hexdigest() != manifest.get("checksum_sha256"):

@@ -9,6 +9,7 @@ from django.utils import timezone, translation
 
 from apps.core import context
 from apps.core.models import CompanySettings
+from .capture import company_operation
 from .context import TenantScope, tenant_scope
 from .databases import register_database
 from .models import Tenant
@@ -36,7 +37,7 @@ def for_each_tenant(handler, *, slug=None, continue_on_error=False):
             try:
                 with tenant_scope(TenantScope.control()):
                     alias = register_database(tenant)
-                with tenant_scope(TenantScope(tenant.pk, tenant.slug, alias, cache_epoch=tenant.cache_epoch)):
+                with tenant_scope(TenantScope(tenant.pk, tenant.slug, alias, cache_epoch=tenant.cache_epoch)), company_operation():
                     preferences = CompanySettings.objects.filter(company_id=tenant.company_id).first()
                     try:
                         zone = zoneinfo.ZoneInfo(getattr(preferences, "timezone", "") or settings.TIME_ZONE)

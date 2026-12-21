@@ -4,6 +4,7 @@
 <link rel="icon" href="{% static 'ui/brand.png' %}">
 <script>try{var t=localStorage.getItem("hrp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}">
+{% block head %}{% endblock %}
 </head>
 <body data-company-prefix="{{ request.company_prefix|default:'' }}" data-ctx="{{ ui_module_ctx }}" data-lock="{{ lock_seconds|default:0 }}" data-csrf="{{ csrf_token }}"{% if request.user.is_authenticated %} data-user='{"n":"{{ request.user.title_label|escapejs }} {{ request.user.last_name|escapejs }}","i":"{{ request.user.initials|escapejs }}"}'{% endif %}{% block body_attrs %}{% endblock %}{% if messages %} data-messages='[{% for m in messages %}{"t":"{{ m.message|escapejs }}","i":"{{ m.extra_tags|default:'check' }}","l":"{{ m.level_tag }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'{% endif %}>
 {% block body %}
@@ -34,7 +35,7 @@
       <button data-href="{% url 'espace:profile' %}">{% ic "user" %}<span>Mon profil</span></button>
       {% if user_branches|length > 1 %}<hr><div class="pop-h">Agence de travail</div>
       {% for b in user_branches %}<button data-post="{% url 'iam:switch_branch' %}" data-field-branch="{{ b.code }}" {% if work_branch and b.pk == work_branch.pk %}disabled{% endif %}>{% ic "grid" %}<span>{{ b.name }}</span></button>{% endfor %}{% endif %}
-      {% if request.tenant_scope.mode == 'tenant' and request.user.is_superuser %}<hr><button data-href="{% url 'company-owner-transfer' %}">{% ic "user" %}<span>Transférer l'administration</span></button>{% endif %}
+      {% if request.tenant_scope.mode == 'tenant' and request.user.is_superuser %}<hr><button data-href="{% url 'company-exports' %}">{% ic "download" %}<span>Exporter l’entreprise</span></button><button data-href="{% url 'company-owner-transfer' %}">{% ic "user" %}<span>Transférer l'administration</span></button>{% endif %}
       <hr><button data-lock-now>{% ic "lock" %}<span>Verrouiller l'écran</span></button>
       <button data-post="{% url 'iam:logout' %}">{% ic "logout" %}<span>Se déconnecter</span></button>
     </template>

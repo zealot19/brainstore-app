@@ -159,9 +159,45 @@ been applied to the existing demonstration database.
 
 See [company files and worker operations](company-files-and-workers.md).
 
+## Complete company export checkpoint
+
+Current owners and the General Administrator can queue idempotent native company
+exports and download their encrypted packages and separate recovery files after
+password confirmation. Expiring worker leases fence interrupted captures. Support,
+employees, former owners and mismatched request identifiers are denied. Company
+audit identifies a global operator without impersonating its local owner.
+
+Capture uses company-specific operation gates, native SQLite backup or a shared
+PostgreSQL snapshot with `pg_dump`, referenced media and a checksummed table/file
+inventory. Offline agency completeness is explicitly qualified. Historical backup
+artifact files and technical logs are excluded; current business/audit history
+and all referenced uploaded files are included. The documented default size
+limit is 512 MiB and packages are staged in memory.
+
+The verifier accepts a new isolated destination only. Native PostgreSQL recovery
+creates a random restricted database/role. It reconciles every table and file,
+checks company identity and refuses platform tables. It never registers or
+launches the verified copy; live activation remains a separate authorized step.
+
+Actual PostgreSQL 18.6 native dump/restore and all-table/file reconciliation
+passed (224.045 seconds). Nine export/capture checks passed, including preserved
+posted accounting evidence and idle-sync gate release. A broader immutable
+snapshot selection passed 414 checks with one skipped (415 collected); this
+predates two browser-discovered presentation fixes. After those fixes 38 fresh
+export/capture/storage/support/worker checks and 18 JavaScript checks passed.
+The owner browser journey completed MFA, queued export, automatic status refresh,
+and downloaded an actual package; that downloaded file passed isolated CLI
+verification. Recovery-button HTTP response and continued button availability
+were checked; the browser's separately saved recovery file was not independently
+located. Private fixture recovery material was used for the downloaded-package
+verification. Original demonstration and preview databases were unchanged.
+
+See [export and verification](export-and-verify.md), its separate
+[French manual](fr/exporter-et-verifier.md), and [company recovery keys](company-recovery-keys.md).
+
 ## Remaining delivery
 
-Export/migration tooling; agency pairing
+Existing-company migration tooling; agency pairing
 and initial bootstrap; automatic synchronization and offline authority; runtime
 services; actual Windows installer build and acceptance; end-user/QA procedures.
 

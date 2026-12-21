@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect
 from django.urls import include, path, reverse
 from apps.tenancy.views import owner_activate, owner_transfer
-from apps.tenancy import support_views
+from apps.tenancy import support_views, export_views
 from apps.tenancy.media import private_file
 
 from apps.audit.screens import SCREENS as AUDIT
@@ -47,6 +47,9 @@ urlpatterns = [
     path("", home, name="home"),
     path("activer/", owner_activate, name="company-activate"),
     path("fichiers/<path:name>", private_file, name="company-file"),
+    path("moi/exports/", export_views.company_exports, name="company-exports"),
+    path("moi/exports/<uuid:pk>/", export_views.export_detail, name="company-export-detail"),
+    path("moi/exports/<uuid:pk>/telecharger/", export_views.export_download, name="company-export-download"),
     path("assistance/entrer/", support_views.support_enter, name="support-enter"),
     path("assistance/terminer/", support_views.support_end, name="support-end"),
     path("moi/administration/transferer/", owner_transfer, name="company-owner-transfer"),

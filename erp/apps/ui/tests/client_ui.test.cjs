@@ -194,3 +194,13 @@ test('single-field conditional markers retain pipe-separated alternatives',()=>{
   field.value='CUSTOM';f.listeners.change();assert.equal(star.hidden,false);
   field.value='AUTO';f.listeners.change();assert.equal(star.hidden,true);
 });
+
+
+test('native file download forms remain available for the next private file', async()=>{
+  const r=runtime(), {f,event}=form(r);
+  f.method='post';
+  f.matches=selector=>selector.includes('[data-download-form]');
+  await r.submit(event);
+  assert.ok(!f._busy, 'A download does not navigate the page or dispatch pageshow');
+  assert.equal(f.getAttribute('aria-busy'),null);
+});

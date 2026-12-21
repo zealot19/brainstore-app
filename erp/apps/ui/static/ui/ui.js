@@ -223,7 +223,7 @@
   const nativePending = new Map();
   document.addEventListener("submit", e => {
     const f = e.target;
-    if (e.defaultPrevented || f.matches("form[data-ajax],[data-soft-form]") || (f.method || "get").toLowerCase() !== "post") return;
+    if (e.defaultPrevented || f.matches("form[data-ajax],[data-soft-form],[data-download-form]") || (f.method || "get").toLowerCase() !== "post") return;
     if (f._busy) { e.preventDefault(); return; }
     f._busy = true;
     const states = [...f.elements].filter(el => el.type === "submit").map(b => [b, b.disabled]);

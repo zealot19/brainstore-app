@@ -87,3 +87,21 @@ class SupportSession(models.Model):
     used_at = models.DateTimeField(null=True, blank=True)
     revoked_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+
+class ExportJob(models.Model):
+    """Durable native company capture; scalar actor identity spans databases."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey(Tenant, on_delete=models.PROTECT, related_name="exports")
+    request_key = models.UUIDField(unique=True)
+    actor_id = models.UUIDField()
+    actor_kind = models.CharField(max_length=12)
+    status = models.CharField(max_length=12, default="QUEUED")
+    lease_token = models.UUIDField(null=True, blank=True)
+    lease_expires_at = models.DateTimeField(null=True, blank=True)
+    file_path = models.TextField(blank=True)
+    checksum_sha256 = models.CharField(max_length=64, blank=True)
+    manifest = models.JSONField(default=dict, blank=True)
+    last_error = models.CharField(max_length=160, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    finished_at = models.DateTimeField(null=True, blank=True)
