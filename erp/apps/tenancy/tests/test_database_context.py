@@ -113,3 +113,10 @@ def test_control_scope_rejects_operational_core_records(name):
     with override_settings(SAAS_ENABLED=True), scope(Scope.control()):
         with pytest.raises(error):
             TenantRouter().db_for_write(getattr(models, name))
+
+
+def test_explicit_scope_keeps_orm_and_transactions_aligned_even_without_saas_http():
+    Scope, scope, _, database, _ = api()
+    from apps.tenancy.router import TenantRouter
+    with override_settings(SAAS_ENABLED=False), scope(Scope(A, "amour-mezam", "tenant_a")):
+        assert TenantRouter().db_for_write(Company) == database() == "tenant_a"

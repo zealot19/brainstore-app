@@ -135,7 +135,7 @@ def not_found(request, exception=None):
 def set_language(request):
     """Sélecteur de la barre du haut : change la langue de l'interface, enregistrée dans le profil."""
     from django.shortcuts import redirect
-    from django.utils.http import url_has_allowed_host_and_scheme
+    from apps.tenancy.urls import safe_next, scoped_url
     from apps.ui import i18n
     if request.method != "POST":
         raise Http404
@@ -149,8 +149,8 @@ def set_language(request):
     else:
         request.session["ui_lang_login"] = lang
     nxt = request.POST.get("next") or request.META.get("HTTP_REFERER") or "/"
-    if not url_has_allowed_host_and_scheme(nxt, {request.get_host()}):
-        nxt = "/"
+    if not safe_next(request, nxt):
+        nxt = scoped_url("/")
     return redirect(nxt)
 
 

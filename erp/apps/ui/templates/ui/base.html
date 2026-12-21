@@ -5,11 +5,11 @@
 <script>try{var t=localStorage.getItem("hrp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="{% static 'ui/app.css' %}?v={% asset_v 'ui/app.css' %}">
 </head>
-<body data-ctx="{{ ui_module_ctx }}" data-lock="{{ lock_seconds|default:0 }}" data-csrf="{{ csrf_token }}"{% if request.user.is_authenticated %} data-user='{"n":"{{ request.user.title_label|escapejs }} {{ request.user.last_name|escapejs }}","i":"{{ request.user.initials|escapejs }}"}'{% endif %}{% block body_attrs %}{% endblock %}{% if messages %} data-messages='[{% for m in messages %}{"t":"{{ m.message|escapejs }}","i":"{{ m.extra_tags|default:'check' }}","l":"{{ m.level_tag }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'{% endif %}>
+<body data-company-prefix="{{ request.company_prefix|default:'' }}" data-ctx="{{ ui_module_ctx }}" data-lock="{{ lock_seconds|default:0 }}" data-csrf="{{ csrf_token }}"{% if request.user.is_authenticated %} data-user='{"n":"{{ request.user.title_label|escapejs }} {{ request.user.last_name|escapejs }}","i":"{{ request.user.initials|escapejs }}"}'{% endif %}{% block body_attrs %}{% endblock %}{% if messages %} data-messages='[{% for m in messages %}{"t":"{{ m.message|escapejs }}","i":"{{ m.extra_tags|default:'check' }}","l":"{{ m.level_tag }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'{% endif %}>
 {% block body %}
 <div class="app" id="app">
   <aside class="side" id="side" aria-label="Navigation">
-    <div class="side-top"><a class="brand" href="/" aria-label="Brainstore, accueil" style="text-decoration:none"><img src="{% static 'ui/brand.png' %}" alt="" class="brand-img" width="34" height="34"><span class="brand-t"><b>Brainstore</b><small>Post Modern ERP</small></span></a></div>
+    <div class="side-top"><a class="brand" href="{% url 'home' %}" aria-label="Brainstore, accueil" style="text-decoration:none"><img src="{% static 'ui/brand.png' %}" alt="" class="brand-img" width="34" height="34"><span class="brand-t"><b>Brainstore</b><small>Post Modern ERP</small></span></a></div>
     <button class="side-mod" data-menu="m-modules" aria-label="Changer de module"><span>Module</span><b>{{ shell_module_label }}</b></button>
     <template id="m-modules"><div class="pop-h">Modules</div>{% for m in shell_modules %}<button data-href="{{ m.url }}" {% if m.on %}disabled{% endif %}>{% ic "box" %}<span>{{ m.label }}</span></button>{% endfor %}</template>
     <button class="side-search" id="b-pal" title="Rechercher (⌘K)">{% ic "search" %}<span>Rechercher</span><kbd class="kbd">⌘K</kbd></button>

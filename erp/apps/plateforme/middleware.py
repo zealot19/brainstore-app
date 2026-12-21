@@ -14,10 +14,10 @@ class ModuleMaintenanceMiddleware:
 
     def __call__(self, request):
         company = getattr(request, "company", None)
-        if company is not None and not request.path.startswith("/securite/sauvegardes/"):
+        if company is not None and not request.path_info.startswith("/securite/sauvegardes/"):
             from apps.plateforme.models import InstalledModule
             for code, prefixes in MODULE_PREFIXES.items():
-                if request.path.startswith(prefixes) and InstalledModule.objects.filter(
+                if request.path_info.startswith(prefixes) and InstalledModule.objects.filter(
                         company=company, code=code, status=InstalledModule.MAINTENANCE).exists():
                     if request.headers.get("X-Requested-With") == "fetch":
                         return JsonResponse({"code": "MODULE_MAINTENANCE", "message": msg("MODULE_MAINTENANCE")},

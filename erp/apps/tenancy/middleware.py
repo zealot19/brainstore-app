@@ -1,0 +1,96 @@
+"""Select the company before Django sessions/authentication touch a database."""
+from contextlib import contextmanager
+
+from django.conf import settings
+from django.http import HttpResponseNotFound, HttpResponseRedirect
+from django.urls import get_script_prefix, set_script_prefix
+
+from .context import TenantContextError, TenantScope, tenant_scope
+from .cookies import prepare_request, prepare_response
+from .databases import register_database
+from .models import Tenant
+
+
+@contextmanager
+def request_scope(scope, prefix):
+    previous = get_script_prefix()
+    with tenant_scope(scope):
+        set_script_prefix(prefix)
+        try:
+            yield
+        finally:
+            set_script_prefix(previous)
+
+
+class TenantMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if not getattr(settings, "SAAS_ENABLED", False):
+            return self.get_response(request)
+        segment, separator, remainder = request.path_info.lstrip("/").partition("/")
+        if not segment:
+            return HttpResponseRedirect("/platform/")
+        if segment == "platform":
+            scope = TenantScope.control()
+            request.urlconf = "apps.tenancy.control_urls"
+        else:
+            tenant = Tenant.objects.filter(slug=segment, status=Tenant.Status.READY).first()
+            if tenant is None:
+                return HttpResponseNotFound("Company unavailable")
+            try:
+                alias = register_database(tenant)
+                scope = TenantScope(tenant.pk, tenant.slug, alias)
+            except TenantContextError:
+                return HttpResponseNotFound("Company unavailable")
+            request.tenant = tenant
+        prefix = f"/{segment}/"
+        if not separator:
+            return HttpResponseRedirect(prefix)
+        request.tenant_scope = scope
+        request.company_prefix = prefix
+        request.path_info = "/" + remainder
+        request.META["SCRIPT_NAME"] = prefix.rstrip("/")
+        request.META["PATH_INFO"] = request.path_info
+        prepare_request(request, scope)
+        with request_scope(scope, prefix):
+            response = self.get_response(request)
+            prepare_response(response, scope, prefix)
+            if getattr(response, "streaming", False):
+                content = response.streaming_content
+                if response.is_async:
+                    async def async_content():
+                        iterator = aiter(content)
+                        try:
+                            while True:
+                                # Restore immediately after each yielded chunk, including
+                                # interrupted streams and consumer exceptions.
+                                with request_scope(scope, prefix):
+                                    try:
+                                        chunk = await anext(iterator)
+                                    except StopAsyncIteration:
+                                        break
+                                yield chunk
+                        finally:
+                            if hasattr(iterator, "aclose"):
+                                with request_scope(scope, prefix):
+                                    await iterator.aclose()
+                    response.streaming_content = async_content()
+                else:
+                    def scoped_content():
+                        iterator = iter(content)
+                        try:
+                            while True:
+                                with request_scope(scope, prefix):
+                                    try:
+                                        chunk = next(iterator)
+                                    except StopIteration:
+                                        break
+                                yield chunk
+                        finally:
+                            if hasattr(iterator, "close"):
+                                with request_scope(scope, prefix):
+                                    iterator.close()
+                    response.streaming_content = scoped_content()
+            return response

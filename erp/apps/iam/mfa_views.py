@@ -6,7 +6,7 @@ from apps.tenancy import db as transaction
 from django.shortcuts import render,redirect
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.http import url_has_allowed_host_and_scheme
+from apps.tenancy.urls import safe_next
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 from apps.core.crypto import encrypt,decrypt
@@ -30,7 +30,7 @@ def _failure(request):
 
 def _destination(request):
     target=request.session.pop('mfa_next','')
-    if target and url_has_allowed_host_and_scheme(target,{request.get_host()}):return target
+    if target and safe_next(request,target):return target
     from apps.iam.services import passwords
     if passwords.is_expired(request.user):return reverse('iam:password_change')
     from apps.iam.views import _home

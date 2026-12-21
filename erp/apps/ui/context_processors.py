@@ -23,18 +23,22 @@ def _current(request):
 def current_module(request, cur=None):
     if cur is not None:
         return cur.module
-    if request.path.startswith("/transport/"):
+    if request.path_info.startswith("/transport/"):
         return "BOOKING"
-    if request.path.startswith(("/rh/", "/paie/")):
+    if request.path_info.startswith(("/rh/", "/paie/")):
         return "HRPAYROLL"
-    if request.path.startswith("/comptabilite/"):
+    if request.path_info.startswith("/comptabilite/"):
         return "ACCOUNTING"
-    if request.path.startswith("/commerce/"):
+    if request.path_info.startswith("/commerce/"):
         return "BUSINESS"
     return "ADMIN"
 
 
 def shell(request):
+    from apps.tenancy.context import current_scope
+    scope = current_scope()
+    if scope and scope.mode == "control":
+        return {}
     user = getattr(request, "user", None)
     if user is None or not user.is_authenticated:
         return {}

@@ -72,6 +72,7 @@ DATABASE_ROUTERS = ["apps.tenancy.router.TenantRouter"]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.tenancy.middleware.TenantMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -168,7 +169,7 @@ LOG_ROOT = Path(env("LOG_ROOT", str(BASE_DIR / "var" / "logs")))
 DATA_UPLOAD_MAX_MEMORY_SIZE = 50 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 
-CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "brainstore"}}
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "brainstore", "KEY_FUNCTION": "apps.tenancy.cache.tenant_cache_key"}}
 
 # E-mails automatiques (activation, réinitialisation) : le compte système de la
 # messagerie est utilisé s'il existe ; sinon ce backend Django.

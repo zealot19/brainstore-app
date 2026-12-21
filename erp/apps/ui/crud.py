@@ -40,6 +40,8 @@ def is_fetch(request):
 
 def done(request, url, toast=None, icon="check"):
     """Fin d'action : message (affiché par l'îlot après rechargement) + redirection."""
+    from apps.tenancy.urls import scoped_url
+    url = scoped_url(url)
     if toast:
         messages.success(request, toast, extra_tags=icon)
     if is_fetch(request):
@@ -51,7 +53,8 @@ def fail(request, text, url=None, status=400):
     if is_fetch(request):
         return JsonResponse({"error": str(text)}, status=status)
     messages.error(request, str(text), extra_tags="x")
-    return redirect(url or request.META.get("HTTP_REFERER") or "/")
+    from apps.tenancy.urls import scoped_url
+    return redirect(scoped_url(url or request.META.get("HTTP_REFERER") or "/"))
 
 
 @dataclass

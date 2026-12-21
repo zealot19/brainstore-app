@@ -113,10 +113,11 @@ def test_delayed_commit_restores_origin_even_when_another_company_is_active():
     from apps.tenancy import db
     seen = []
     # Simulate a caller-managed outer transaction, committing after A's work.
-    with django_transaction.atomic(using="tenant_a"):
-        with tenant_scope(A):
-            db.on_commit(lambda: seen.append(current_scope()))
-        with tenant_scope(B):
+    with tenant_scope(B):
+        with django_transaction.atomic(using="tenant_a"):
+            with tenant_scope(A):
+                db.on_commit(lambda: seen.append(current_scope()))
             assert seen == []
+        assert current_scope() == B
     assert seen == [A]
     assert current_scope() is None

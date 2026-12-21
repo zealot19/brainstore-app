@@ -9,10 +9,11 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const body = document.body;
+  const companyURL = path => (body.dataset.companyPrefix || "").replace(/\/$/, "") + path;
   const CSRF = () => body.dataset.csrf || (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || "";
   const P = { check: "M5 12l5 5 9-11", x: "M6 6l12 12M18 6L6 18", trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", refresh: "M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4", lock: "M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4", unlock: "M6 11h12v10H6zM8 11V7a4 4 0 0 1 7.5-2", arrow: "M5 12h14M13 6l6 6-6 6", key: "M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7zM16 10h.01", mail: "M4 6h16v12H4zM4 7l8 6 8-6", down: "M12 4v12M6 10l6 6 6-6M4 20h16", up: "M12 20V8M6 14l6-6 6 6M4 4h16", bolt: "M13 2L4 14h7l-1 8 9-12h-7l1-8z", sun: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4", moon: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", dleft: "M18 6l-6 6 6 6M11 6l-6 6 6 6", dright: "M6 6l6 6-6 6M13 6l6 6-6 6", chev: "M9 6l6 6-6 6", code: "M8 6l-6 6 6 6M16 6l6 6-6 6", send: "M22 2L11 13M22 2l-7 20-4-9-9-4z", edit: "M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4", undo: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3", copy: "M9 9h11v11H9zM5 15H4V4h11v1", sliders: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6", hdd: "M3 12h18l-2-7H5zM3 12v6h18v-6M7 15h.01", clip: "M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7" };
   const ic = (n, st = "") => `<svg ${st ? `style="${st}"` : ""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n] || P.check}"/></svg>`;
-  const E = window.BS = {};
+  const E = window.BS = { companyURL };
 
   /* ---------------- langues : textes produits par le navigateur ----------------
      Le serveur traduit les pages ; ce traducteur couvre ce que JavaScript écrit ensuite (toasts, dialogues,
@@ -457,7 +458,7 @@
   async function palette() {
     if ($(".pal")) return;
     const m = openModal(`<div class="pal" role="dialog" aria-modal="true" aria-label="Recherche"><input id="pi" placeholder="Rechercher un écran, un utilisateur, un profil…" aria-label="Rechercher"><div class="pal-l" id="pl"></div></div>`);
-    if (!palData) { try { palData = await (await fetch("/ui/palette/", { headers: { "X-Requested-With": "fetch" } })).json(); } catch (e) { palData = { items: [] }; } }
+    if (!palData) { try { palData = await (await fetch(companyURL("/ui/palette/"), { headers: { "X-Requested-With": "fetch" } })).json(); } catch (e) { palData = { items: [] }; } }
     const actions = [{ g: T("Actions"), t: T("Verrouiller l'écran"), k: "Verrouiller l'écran", run: () => lockScreen() }, { g: T("Actions"), t: T("Changer de thème"), k: "Changer de thème", run: () => theme.toggle() }];
     const all = palData.items.map(x => ({ ...x, run: () => x.sheet ? (location.href = x.url + (x.url.includes("?") ? "&" : "?") + "open=" + encodeURIComponent(x.sheet)) : (location.href = x.url) })).concat(actions);
     let i = 0, list = [];
@@ -497,13 +498,13 @@
       lockLeft--; const b = $("#b-lock span"); if (b) b.textContent = fmt(Math.max(0, lockLeft));
       if (lockLeft <= 0) lockScreen();
       // battement d'activité : garde la session serveur éveillée tant que l'utilisateur travaille
-      if (active && Date.now() - lastBeat > 240000) { lastBeat = Date.now(); active = false; fetch("/moi/session/etat/?actif=1", { headers: { "X-Requested-With": "fetch" } }).then(r => { if (r.status === 423) showLock(); }); }
+      if (active && Date.now() - lastBeat > 240000) { lastBeat = Date.now(); active = false; fetch(companyURL("/moi/session/etat/?actif=1"), { headers: { "X-Requested-With": "fetch" } }).then(r => { if (r.status === 423) showLock(); }); }
     }, 1000);
   }
   ["mousemove", "keydown", "click", "scroll"].forEach(ev => document.addEventListener(ev, () => { if (!$(".lock-screen")) { lockLeft = LOCK; active = true; } }, { passive: true }));
   async function lockScreen() {
     if ($(".lock-screen")) return;
-    try { await fetch("/moi/session/verrouiller/", { method: "POST", headers: { "X-CSRFToken": CSRF(), "X-Requested-With": "fetch" } }); } catch (e) { }
+    try { await fetch(companyURL("/moi/session/verrouiller/"), { method: "POST", headers: { "X-CSRFToken": CSRF(), "X-Requested-With": "fetch" } }); } catch (e) { }
     showLock();
   }
   function showLock() {
@@ -514,11 +515,11 @@
     d.innerHTML = `<div class="lock-in"><div class="lock-time" id="lk-t"></div><div class="lock-date">${esc(date.charAt(0).toUpperCase() + date.slice(1))}</div><span class="avatar">${esc(u.i)}</span><b>${esc(u.n)}</b><form id="lk-f"><input class="in" type="password" id="lk-p" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="current-password"><button class="icon-btn" aria-label="Déverrouiller">${ic("arrow")}</button></form><span class="tiny" id="lk-m">Session verrouillée. Saisissez votre mot de passe pour reprendre.</span><a class="btn btn-l btn-sm" href="#" id="lk-out">Changer d'utilisateur</a></div>`;
     body.appendChild(d); const t = () => { const x = $("#lk-t"); if (x) x.textContent = new Date().toTimeString().slice(0, 5); }; t(); const ti = setInterval(t, 1000);
     $("#lk-p").focus();
-    $("#lk-out").onclick = e => { e.preventDefault(); E.post("/deconnexion/", {}); };
+    $("#lk-out").onclick = e => { e.preventDefault(); E.post(companyURL("/deconnexion/"), {}); };
     $("#lk-f").onsubmit = async e => {
       e.preventDefault(); const p = $("#lk-p"); if (!p.value) { p.classList.add("err"); return; }
       const fd = new FormData(); fd.append("password", p.value);
-      const r = await fetch("/moi/session/deverrouiller/", { method: "POST", body: fd, headers: { "X-CSRFToken": CSRF(), "X-Requested-With": "fetch" } });
+      const r = await fetch(companyURL("/moi/session/deverrouiller/"), { method: "POST", body: fd, headers: { "X-CSRFToken": CSRF(), "X-Requested-With": "fetch" } });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { clearInterval(ti); d.classList.add("out"); setTimeout(() => d.remove(), 500); lockLeft = LOCK; lockTick(); E.toast("Session déverrouillée", "unlock"); if (body.dataset.lockedPage) location.reload(); }
       else if (j.redirect) location.href = j.redirect;

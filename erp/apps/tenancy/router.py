@@ -13,7 +13,7 @@ class TenantRouter:
     def _route(self, model, **hints):
         if model._meta.app_label == "tenancy":
             return "default"
-        if not getattr(settings, "SAAS_ENABLED", False):
+        if not getattr(settings, "SAAS_ENABLED", False) and current_scope() is None:
             return None
         alias = database_alias()
         scope = current_scope()
@@ -32,7 +32,7 @@ class TenantRouter:
     db_for_write = _route
 
     def allow_relation(self, obj1, obj2, **hints):
-        if not getattr(settings, "SAAS_ENABLED", False):
+        if not getattr(settings, "SAAS_ENABLED", False) and current_scope() is None:
             return None
         first, second = obj1._state.db, obj2._state.db
         if first is not None and second is not None:
@@ -42,7 +42,7 @@ class TenantRouter:
     def allow_migrate(self, db, app_label, model_name=None, **hints):
         if app_label == "tenancy":
             return db == "default"
-        if not getattr(settings, "SAAS_ENABLED", False):
+        if not getattr(settings, "SAAS_ENABLED", False) and current_scope() is None:
             return None
         if db == "default":
             return app_label in CONTROL_APPS

@@ -5,6 +5,7 @@
 - mot de passe expiré ou à changer -> page de changement imposée
 """
 from datetime import timedelta
+from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.contrib.auth import logout
@@ -32,7 +33,7 @@ class SessionSecurityMiddleware:
 
     def __call__(self, request):
         user = getattr(request, "user", None)
-        path = request.path
+        path = request.path_info
         if user is None or not user.is_authenticated or path.startswith(_OPEN_PREFIXES):
             return self.get_response(request)
 
@@ -44,7 +45,7 @@ class SessionSecurityMiddleware:
             if _is_ajax(request):
                 return JsonResponse({"code": "SESSION_ENDED", "message": reason, "redirect": reverse("iam:login")}, status=401)
             messages.info(request, f"Votre session a été fermée : {reason.lower()}.")
-            return redirect(f"{reverse('iam:login')}?next={path}")
+            return redirect(f"{reverse('iam:login')}?" + urlencode({"next": request.get_full_path()}))
         request.app_session = s
 
         now = timezone.now()

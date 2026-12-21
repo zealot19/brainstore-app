@@ -410,3 +410,9 @@ def smart(v):
     if isinstance(v, (float, Decimal)):
         return f"{v:.1f}".replace(".", ",")
     return v
+
+
+@register.filter(name="company_url")
+def company_url(value):
+    from apps.tenancy.urls import scoped_url
+    return scoped_url(value)

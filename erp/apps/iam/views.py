@@ -5,7 +5,7 @@ from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.http import url_has_allowed_host_and_scheme
+from apps.tenancy.urls import safe_next
 from django.views.decorators.http import require_POST
 
 from apps.core.errors import BusinessError, msg
@@ -16,6 +16,10 @@ from apps.ui.crud import done, fail
 
 
 def _home(user):
+    from apps.tenancy.context import current_scope
+    scope = current_scope()
+    if scope and scope.mode == "control":
+        return reverse("platform-home")
     from apps.ui.registry import home_for
     return home_for(user).url
 
@@ -35,11 +39,11 @@ def login_view(request):
         else:
             from apps.iam.mfa import requires_mfa
             if requires_mfa(user):
-                if nxt and url_has_allowed_host_and_scheme(nxt, {request.get_host()}):request.session['mfa_next']=nxt
+                if nxt and safe_next(request, nxt):request.session['mfa_next']=nxt
                 return redirect('iam:mfa')
             if passwords.is_expired(user):
                 return redirect("iam:password_change")
-            if nxt and url_has_allowed_host_and_scheme(nxt, {request.get_host()}):
+            if nxt and safe_next(request, nxt):
                 return redirect(nxt)
             return redirect(_home(user))
     ctx["next"] = nxt
