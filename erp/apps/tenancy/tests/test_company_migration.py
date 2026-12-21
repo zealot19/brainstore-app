@@ -127,3 +127,84 @@ def test_inventory_console_produces_a_private_report_without_overwriting(legacy_
     with pytest.raises(FileExistsError):
         call_command("saas_inventory", source_alias="default", company=str(company.pk), output=str(report_file), stdout=output)
     assert report_file.read_bytes() == original
+
+
+def test_foreign_company_work_does_not_invalidate_selected_company_fingerprint(legacy_companies):
+    from apps.tenancy.migration import inventory_company
+    company = legacy_companies[0][0]
+    before = inventory_company("default", company.pk)
+    foreign = legacy_companies[1][2]
+    foreign.data = {"amount_xaf": 75000}
+    foreign.save()
+    after = inventory_company("default", company.pk)
+    assert after["source_fingerprint"] == before["source_fingerprint"]
+
+
+def test_unassigned_legacy_sync_cursor_blocks_copy_instead_of_being_dropped(legacy_companies):
+    from apps.tenancy.migration import inventory_company
+    from apps.sync.models import SyncCursor
+    SyncCursor.objects.create(company=None, pull_cursor=150)
+    report=inventory_company("default",legacy_companies[0][0].pk)
+    assert any(item["code"] == "UNATTRIBUTED_RECORD" and item["model"] == "sync.synccursor" for item in report["blockers"])
+
+
+def test_managed_physical_company_source_uses_native_export_instead(legacy_companies):
+    from apps.tenancy.migration import inventory_company
+    from apps.core.models import CompanyOwnership
+    from django.core.exceptions import ValidationError
+    company,owner,_=legacy_companies[0]
+    CompanyOwnership.objects.create(company=company,owner=owner,activated_at=timezone.now())
+    with pytest.raises(ValidationError,match="native|managed|SaaS"):
+        inventory_company("default",company.pk)
+
+
+def test_another_company_import_is_not_selected_from_its_operator_identity(legacy_companies):
+    from apps.tenancy.migration import inventory_company
+    from apps.dataio.models import ImportRoutine,ImportJob
+    company,operator,_=legacy_companies[0]
+    other=legacy_companies[1][0]
+    routine=ImportRoutine.objects.create(company=other,module_code="ADMIN",label="Foreign import",main_table="core_branch")
+    ImportJob.objects.create(routine=routine,user=operator,file="imports/foreign.csv",file_name="foreign.csv")
+    report=inventory_company("default",company.pk)
+    assert report["counts"].get("dataio.importjob",0)==0
+    assert not report["blockers"]
+
+
+def test_inactive_legacy_super_administrators_are_included_in_owner_review(legacy_companies):
+    from apps.tenancy.migration import inventory_company
+    company,owner,_=legacy_companies[0]
+    other=User(company=company,username="inactive.super",work_email="inactive.super@example.test",last_name="Other",is_superuser=True,status=User.INACTIVE)
+    other.set_password("Legacy-Inactive@2026");other.save()
+    report=inventory_company("default",company.pk)
+    assert report["owner"]["review_required"]
+    assert str(other.pk) in report["owner"]["privileged_account_ids"]
+
+
+def test_explicit_owner_and_profile_decisions_change_only_the_isolated_copy_plan(legacy_companies):
+    from apps.tenancy.migration import _snapshot,_select,_inventory_report,_apply_owner_review
+    company,owner,_=legacy_companies[0]
+    other=User(company=company,username="other.super",work_email="other.super@example.test",last_name="Other",is_superuser=True)
+    other.set_password("Legacy-Other@2026");other.save()
+    profile=Profile.objects.get(company=company)
+    snapshot=_snapshot("default");selected,blockers=_select(snapshot,company.pk)
+    report=_inventory_report(snapshot,selected,blockers,"default",company.pk)
+    decision={"company_id":str(company.pk),"source_fingerprint":report["source_fingerprint"],"owner_id":str(owner.pk),
+              "accounts":{str(other.pk):{"status":"ACTIVE","profiles":[str(profile.pk)]}}}
+    adjusted,reviewed=_apply_owner_review(snapshot,selected,report,decision)
+    assert not reviewed["owner"]["review_required"] and not reviewed["blockers"]
+    assert adjusted["iam.user"][str(owner.pk)]["is_superuser"]
+    assert not adjusted["iam.user"][str(other.pk)]["is_superuser"]
+    memberships=adjusted["iam.user_profiles"].values()
+    assert any(str(row["user_id"]).replace("-","")==other.pk.hex and str(row["profile_id"]).replace("-","")==profile.pk.hex for row in memberships)
+    owner.refresh_from_db();other.refresh_from_db()
+    assert owner.is_superuser and other.is_superuser
+
+
+def test_generic_audit_reference_to_another_company_requires_review(legacy_companies):
+    from apps.tenancy.migration import inventory_company
+    from apps.audit.services import emit
+    company,owner,_=legacy_companies[0]
+    foreign=legacy_companies[1][0]
+    emit("ADMIN","institutions","create",company=company,user=owner,obj=foreign,label="Legacy platform company creation")
+    report=inventory_company("default",company.pk)
+    assert any(item["code"]=="CROSS_COMPANY_REFERENCE" and item["field"]=="object_id" for item in report["blockers"])

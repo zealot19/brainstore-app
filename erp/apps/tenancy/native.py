@@ -1,6 +1,6 @@
 """Native snapshots and deterministic inventories; no ORM-filtered database dump."""
 import base64
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 import hashlib
 import json
@@ -22,7 +22,7 @@ from django.db.models import FileField
 def canonical(value):
     if isinstance(value, (bytes, bytearray, memoryview)):
         return {"binary": base64.b64encode(bytes(value)).decode()}
-    if isinstance(value, (date, datetime, Decimal, uuid.UUID)):
+    if isinstance(value, (date, datetime, time, timedelta, Decimal, uuid.UUID)):
         return {"type": type(value).__name__, "value": str(value)}
     if isinstance(value, (list, tuple)):
         return [canonical(item) for item in value]

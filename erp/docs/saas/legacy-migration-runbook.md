@@ -1,7 +1,6 @@
 # Inspect and prepare an existing company for SaaS
 
-Version: 21 December 2026. Inventory checkpoint; isolated copy and activation
-steps are being implemented. Do not interpret an inventory as approval to cut over.
+Version: 21 December 2026. Inventory and isolated-copy checkpoint; explicit activation is being implemented. Do not interpret an inventory as approval to cut over.
 
 ## Produce a read-only inventory
 
@@ -50,12 +49,90 @@ native company export and recovery instead.
   assuming the company has no unsent work.
 - `CONFLICTING_OUTBOX_OWNER`: the declared company conflicts with the existing
   object/audit ownership. Investigate the source; the contradictory row is refused.
+- `UNATTRIBUTED_RECORD`: a nullable-company record, such as an old synchronization
+  cursor, has no safe company attribution. Review it before copying.
+- `UNKNOWN_COLUMN`: an older source field has no verified target mapping. Preserve
+  the source and add a reviewed transformation before proceeding.
 - `UNKNOWN_TABLE`: a nonempty source table has no installed model mapping. Add and
   verify its migration mapping before claiming the company copy is complete.
 
 Result: unresolved ownership cannot silently activate a company. The inventory
 always sets `activation_allowed` to false. It does not change roles, stop source
 services, allocate a public URL or claim to complete a migration.
+
+## Prepare and verify an unpublished company copy
+
+Goal: reconcile a complete company copy before approving any live change.
+
+Before you start: resolve inventory blockers, provide the original uploaded-media
+root and keep legitimate field-recovery material available for encrypted columns.
+Run this command with dedicated SaaS settings and private tenant data directories.
+It allocates a fresh database and does not publish a company directory entry.
+
+1. Choose a new private report directory that does not already exist.
+2. Run, adapting paths:
+
+   ```text
+   python manage.py saas_migrate_company --source-config /private/legacy-source.json --company COMPANY-UUID --destination /private/review/amour-dry-run --source-media-root /legacy/media --legacy-field-key-file /private/vault/legacy-field-key.txt
+   ```
+
+3. Omit the field-key option only when no selected encrypted columns need it.
+   The file contains the legitimately configured Fernet field key, not a new
+   target platform secret. Keep it private (`0600` on Unix). It is never copied
+   into the company report or shared as a platform-wide recovery export.
+4. Inspect `migration-report.json` and its `verification` table counts/digests,
+   file hashes, source checksums and owner/role review results.
+5. Confirm `VERIFIED_AWAITING_APPROVAL`. `activation_allowed` remains false.
+6. Preserve the report, allocated database and private key/connection directories.
+   Run the same command against the same destination only for an unchanged source
+   and identical review decisions. It verifies the existing copy before reuse.
+
+Result: UUIDs, integer child IDs, foreign keys, memberships, existing timestamps,
+posted accounting evidence, provider references, drafts and scoped outbox state
+are reconciled. Legitimate encrypted columns are converted only in the target to
+its own recovery key. Referenced uploaded bytes are copied into its private root.
+Older source columns can be absent when the new field has a verified default;
+unknown source columns require a mapping instead of silent loss. Source data is
+read-only. Failure leaves an unpublished target/report for diagnosis and never
+replaces a live destination.
+
+`source_quiesced` is an operator attestation, not a tool that stops old services.
+Use `--source-quiesced` only for a final copy after stopping the company's old
+writes. A changed source invalidates that final-copy attestation. An earlier
+active-source dry run still requires a final quiesced copy and explicit activation.
+
+## Select the owner and review former super administrators
+
+Goal: arrive at one designated administrator without changing old source accounts.
+
+1. Copy the exact company UUID and fingerprint from the current inventory.
+2. Create a private owner-review JSON with this shape:
+
+   ```json
+   {
+     "format": "brainstore-owner-review/1",
+     "company_id": "COMPANY-UUID",
+     "source_fingerprint": "EXACT-INVENTORY-FINGERPRINT",
+     "owner_id": "ACTIVE-LOCAL-USER-UUID",
+     "accounts": {
+       "OTHER-LEGACY-SUPER-USER-UUID": {
+         "status": "INACTIVE",
+         "profiles": []
+       }
+     }
+   }
+   ```
+
+3. Include every other legacy super administrator, including inactive accounts.
+   Choose explicit statuses and profiles that exist in the same company. You can
+   leave an account inactive without profiles until its new owner assigns a role.
+4. Pass `--owner-review-file /private/owner-review.json` when preparing a new copy.
+5. Compare `copy_counts` and `reviewed_accounts` with the original source counts.
+
+Result: the copy plan contains one selected administrator and only the reviewed
+former-administrator profile assignments. Original flags, passwords and memberships
+remain unchanged in the source. A stale fingerprint, foreign profile or incomplete
+review is refused. Ordinary employee memberships are preserved.
 
 ## Preserve the cutover boundary
 
