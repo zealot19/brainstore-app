@@ -4,6 +4,7 @@ from apps.ui import views as ui_views
 from . import control_views, support_views, export_views
 
 urlpatterns = [
+    path("migrations/<uuid:pk>/", control_views.migration_detail, name="platform-migration-detail"),
     path("companies/<uuid:pk>/exports/", export_views.company_exports, name="platform-company-exports"),
     path("exports/<uuid:pk>/", export_views.export_detail, name="platform-export-detail"),
     path("exports/<uuid:pk>/telecharger/", export_views.export_download, name="platform-export-download"),

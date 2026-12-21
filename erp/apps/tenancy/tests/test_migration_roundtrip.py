@@ -111,6 +111,7 @@ def test_legacy_physical_company_dry_run_preserves_source_and_all_evidence(tmp_p
         BACKUP_ROOT = {str(tmp_path/'target-backups')!r}
         SECRET_KEY = "different-target-platform-secret"
         PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+        REQUIRE_PRIVILEGED_MFA = False
     """))
     verify = r"""
         import django,json,hashlib,sqlite3
@@ -137,12 +138,12 @@ def test_legacy_physical_company_dry_run_preserves_source_and_all_evidence(tmp_p
         import io
         output=io.StringIO()
         call_command("saas_migrate_company",source_config=str(config),company=expected["company_id"],
-                     destination=str(destination),source_media_root=str(root/"legacy-media"),legacy_field_key_file=str(key_file),stdout=output)
+                     destination=str(destination),source_media_root=str(root/"legacy-media"),legacy_field_key_file=str(key_file),source_quiesced=True,stdout=output)
         report=json.loads((destination/"migration-report.json").read_text())
         assert report["state"]=="VERIFIED_AWAITING_APPROVAL",report
         assert not report["activation_allowed"]
         assert hashlib.sha256(source.read_bytes()).hexdigest()==before
-        assert migrate_company(alias,expected["company_id"],destination,source_media_root=root/"legacy-media",legacy_field_key=key)["reused"]
+        assert migrate_company(alias,expected["company_id"],destination,source_media_root=root/"legacy-media",legacy_field_key=key,source_quiesced=True)["reused"]
         target=report["target"]
         scope=TenantScope(__import__("uuid").UUID(target["tenant_id"]),target["slug"],target["database_alias"])
         with tenant_scope(scope):
@@ -175,8 +176,42 @@ def test_legacy_physical_company_dry_run_preserves_source_and_all_evidence(tmp_p
             with sqlite3.connect(control) as c:
                 if c.execute("SELECT count(*) FROM sqlite_master WHERE name='tenancy_tenant'").fetchone()[0]:
                     assert c.execute("SELECT count(*) FROM tenancy_tenant").fetchone()[0]==0
+        # An actual cutover is tested only in this disposable control database.
+        from apps.tenancy.bootstrap import initialize_platform
+        from apps.tenancy.adoption import activate_migration
+        from apps.tenancy.models import Tenant,MigrationActivation
+        from apps.core.models import CompanyOwnership
+        from apps.iam.models import UserSession
+        from apps.audit.models import AuditEvent
+        from django.db import DatabaseError
+        from unittest.mock import patch
+        general=initialize_platform("general", "general@example.test", "Test-Only-General@2026")
+        options=dict(source_alias=alias,slug="amour-mezam",confirmation="AMOUR",reason="Approved disposable migration test",
+            password="Test-Only-General@2026",source_media_root=root/"legacy-media",legacy_field_key=key,source_quiesced=True)
+        with tenant_scope(TenantScope.control()):
+            with patch("apps.tenancy.adoption.finalize_activation",side_effect=DatabaseError("simulated lost central acknowledgement")):
+                try:activate_migration(destination/"migration-report.json",general,**options)
+                except DatabaseError:pass
+                else:raise AssertionError("Expected interrupted acknowledgement")
+            job=MigrationActivation.objects.get()
+            assert job.status=="FAILED" and Tenant.objects.get().status=="PROVISIONING"
+            with tenant_scope(scope):
+                assert CompanyOwnership.objects.get().owner_id==owner.pk
+                receipt=AuditEvent.objects.get(function="migration_activate")
+                receipt_id=receipt.pk
+            completed=activate_migration(destination/"migration-report.json",general,**options)
+            assert completed.status=="READY" and Tenant.objects.get().status=="READY"
+            with tenant_scope(scope):
+                assert AuditEvent.objects.filter(function="migration_activate").count()==1
+                assert AuditEvent.objects.get(function="migration_activate").pk==receipt_id
+                session=UserSession.objects.create(user_id=owner.pk,session_key_hash="post-cutover")
+            assert activate_migration(destination/"migration-report.json",general,**options).pk==completed.pk
+            with tenant_scope(scope):
+                session.refresh_from_db();assert session.ended_at is None
+                assert Company.objects.count()==1 and Company.objects.get().code=="AMOUR"
+        assert hashlib.sha256(source.read_bytes()).hexdigest()==before
         print("PASS: isolated migration preserved source checksum, UUIDs, M2M, posted/provider/outbox/draft state and uploaded bytes")
     """
     environment["DJANGO_SETTINGS_MODULE"]="migration_target_settings"
-    checked=subprocess.run([sys.executable,"-c",textwrap.dedent(verify)],cwd=ERP,env=environment,capture_output=True,text=True,timeout=900)
+    checked=subprocess.run([sys.executable,"-c",textwrap.dedent(verify)],cwd=ERP,env=environment,capture_output=True,text=True,timeout=1800)
     assert checked.returncode==0, checked.stdout[-2000:]+checked.stderr[-4000:]

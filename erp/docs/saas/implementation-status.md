@@ -195,9 +195,40 @@ verification. Original demonstration and preview databases were unchanged.
 See [export and verification](export-and-verify.md), its separate
 [French manual](fr/exporter-et-verifier.md), and [company recovery keys](company-recovery-keys.md).
 
+## Existing-company adoption checkpoint
+
+Read-only inventory, unpublished physical copies and explicit General Administrator
+activation are implemented. Copy reports reconcile owned rows, UUIDs, memberships,
+posted/provider/outbox/draft evidence and referenced files. Ambiguous ownership,
+foreign references, unknown tables/columns and unattributed changes block adoption.
+Reviewed former administrators receive explicit local statuses and profiles.
+Source configuration and history are preserved; source data is not migrated in place.
+
+Activation requires a final source-quiesced copy, fresh General Administrator
+password/MFA, typed company code and approved address/reason. A fenced local receipt
+allows retry after a lost central acknowledgement. Only then does the central
+company directory become ready. Completed retries preserve new sessions and current
+ownership. A compact General Administrator migration page displays current owner,
+status, reason and report fingerprints. Existing commercial licence checks remain.
+
+45 migration/activation/ownership/export checks passed after the final expiry fix;
+Django reports no migration drift. The full physical SQLite journey also passed:
+real schema migrations, isolated copy, unchanged source checksum, interrupted
+activation, reconciliation and repeat without ending a new session. A separate
+ordinary-role PostgreSQL proof confirmed repeatable-read/read-only inspection,
+write refusal, row preservation and restoration of the connection state. The full
+PostgreSQL migration/activation journey is still running at this checkpoint.
+
+The General Administrator browser journey opened the migrated-company status page,
+verified its actual owner and report evidence, followed its export link and reported
+no console errors. It used a separate copy of a disposable migration fixture;
+production and original demonstration databases were untouched. Separate
+[English](legacy-migration-runbook.md) and [French](fr/migrer-une-entreprise.md)
+procedures explain preparation, role review, final approval and interrupted retries.
+
 ## Remaining delivery
 
-Existing-company migration tooling; agency pairing
+Agency pairing
 and initial bootstrap; automatic synchronization and offline authority; runtime
 services; actual Windows installer build and acceptance; end-user/QA procedures.
 

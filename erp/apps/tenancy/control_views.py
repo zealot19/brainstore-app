@@ -101,3 +101,22 @@ def company_invite(request, pk):
     response["Cache-Control"] = "no-store"
     response["Referrer-Policy"] = "same-origin"
     return response
+
+
+@general_only
+def migration_detail(request,pk):
+    from .models import MigrationActivation
+    job=get_object_or_404(MigrationActivation.objects.select_related("tenant"),pk=pk)
+    current_owner=None
+    if job.status=="READY" and job.tenant.status==Tenant.Status.READY:
+        from django.db import DatabaseError
+        from django.core.exceptions import ObjectDoesNotExist
+        from .context import TenantContextError
+        from .ownership import owner_summary
+        try:
+            current_owner=owner_summary(job.tenant)
+        except (DatabaseError,TenantContextError,ObjectDoesNotExist):
+            pass
+    response=render(request,"tenancy/migration_detail.html",{"job":job,"current_owner":current_owner})
+    response["Cache-Control"]="private, no-store"
+    return response

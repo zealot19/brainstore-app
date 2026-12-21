@@ -1,6 +1,6 @@
 # Inspect and prepare an existing company for SaaS
 
-Version: 21 December 2026. Inventory and isolated-copy checkpoint; explicit activation is being implemented. Do not interpret an inventory as approval to cut over.
+Version: 21 December 2026. Inventory, isolated copy and explicit activation. Do not interpret an inventory as approval to cut over.
 
 ## Produce a read-only inventory
 
@@ -142,3 +142,58 @@ window. Freeze old application and worker writes for the final snapshot. Retain
 the source and rollback path. Do not run old and new writable instances for the
 same agency while calling that synchronization. Pairing and agency authority
 must be reviewed before activating the new company URL.
+
+
+## Approve the final company cutover
+
+Goal: publish the verified company at `/amour-mezam/` during an approved maintenance window.
+
+Before you start: use the initialized General Administrator account, its current
+password and MFA proof. Complete financial, file and role reconciliation first.
+Keep the source backup, source database, private connection manifests and company
+recovery keys. The command does not stop source application services for you.
+
+1. Stop old application and worker writes for the selected company. Keep its old
+   agency connections stopped. Confirm all required offline work has arrived.
+2. Produce a **new final copy** with `saas_migrate_company`, adding
+   `--source-quiesced`. Repeat the owner-review option when required. An earlier
+   writable-source dry run cannot be approved as a final copy.
+3. Check the final private `migration-report.json`. Confirm no blockers, a reviewed
+   owner, matching files and financial totals, and `source_quiesced: true`.
+4. Run the separate approval command, adapting paths and the exact company code:
+
+   ```text
+   python manage.py saas_activate_migration --source-config /private/legacy-source.json --report /private/review/amour-final/migration-report.json --general-username general.admin --slug amour-mezam --confirm-company-code AMOUR --reason "Approved company maintenance cutover" --source-media-root /legacy/media --legacy-field-key-file /private/vault/legacy-field-key.txt --source-quiesced
+   ```
+
+5. Enter the General Administrator password and current MFA code at the secure
+   prompts. Automation may supply private `--password-file` and `--mfa-code-file`
+   files. Never put credential values in command-line arguments. Supply the same
+   `--owner-review-file` used for the final copy when applicable.
+6. Confirm `READY` and preserve `activation-receipt.json`. In the platform's
+   **Entreprises** page, click **Migration** to inspect status and report hashes.
+7. Ask the designated owner to sign in at `/amour-mezam/connexion/` using their
+   preserved company credentials and enroll a new MFA device when prompted.
+8. Test employee roles and a read-only sample of business history before allowing
+   new business writes. Keep the old application stopped. Pair agencies using the
+   managed pairing flow when that delivery is available; old peers are revoked.
+
+Result: local ownership, session invalidation and the activation receipt commit
+in the company database before its central directory becomes ready. Existing
+company configuration and paid-module licence verification remain in force. Old
+MFA/reset/support authorities are not imported; open legacy sessions end. An
+inactive legacy company remains suspended, rather than silently becoming active.
+
+If something goes wrong: do not enable two writable copies. Resolve the reported
+source, target, role or file discrepancy and prepare a fresh copy if necessary.
+For an interruption after the local commit, rerun approval with the **same report,
+company code, address and review decisions**. The lease and local receipt permit
+reconciliation without repeating committed cleanup. A completed retry does not
+terminate new sessions or restore an earlier owner. Expired/replaced leases cannot
+publish the company. Retain failed unpublished copies for investigation; the tool
+does not delete or overwrite them automatically.
+
+Activation is an explicit operator-approved maintenance procedure. It cannot prove
+that an external old service has stopped; the source-freeze attestation is the
+operator's responsibility. Restoring an old backup after new transactions have
+started requires business reconciliation, not an automatic database switch.

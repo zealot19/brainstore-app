@@ -51,14 +51,22 @@ def quote(name):
     return '"'+name.replace('"', '""')+'"'
 
 
-def inventory(connection, vendor):
+def inventory(connection, vendor, *, exclude_rows=None):
     result = {}
     for table in tables(connection, vendor):
         cursor = connection.cursor()
         try:
             cursor.execute("SELECT * FROM "+quote(table))
             columns = [item[0] for item in cursor.description]
-            rows = sorted(json_bytes(canonical(row)) for row in cursor.fetchall())
+            raw_rows = cursor.fetchall()
+            if exclude_rows and table in exclude_rows:
+                column, identifiers = exclude_rows[table]
+                position = columns.index(column)
+                def identity(value):
+                    try:return str(uuid.UUID(str(value)))
+                    except (ValueError,TypeError,AttributeError):return str(value)
+                raw_rows = [row for row in raw_rows if identity(row[position]) not in identifiers]
+            rows = sorted(json_bytes(canonical(row)) for row in raw_rows)
             digest = hashlib.sha256()
             for row in rows:
                 digest.update(len(row).to_bytes(8, "big")); digest.update(row)

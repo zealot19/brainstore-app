@@ -105,3 +105,21 @@ class ExportJob(models.Model):
     last_error = models.CharField(max_length=160, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
     finished_at = models.DateTimeField(null=True, blank=True)
+
+
+class MigrationActivation(models.Model):
+    """Explicit, fenced adoption of one verified unpublished company copy."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.OneToOneField(Tenant, on_delete=models.PROTECT, related_name="migration_activation")
+    report_sha256 = models.CharField(max_length=64, unique=True)
+    source_fingerprint = models.CharField(max_length=64)
+    actor_id = models.UUIDField()
+    owner_id = models.UUIDField()
+    reason = models.CharField(max_length=500)
+    status = models.CharField(max_length=20, default="PREPARING")
+    lease_token = models.UUIDField(null=True, blank=True)
+    lease_expires_at = models.DateTimeField(null=True, blank=True)
+    local_receipt_id = models.UUIDField(null=True, blank=True)
+    last_error = models.CharField(max_length=160, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    completed_at = models.DateTimeField(null=True, blank=True)

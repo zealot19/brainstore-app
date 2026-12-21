@@ -208,3 +208,29 @@ def test_generic_audit_reference_to_another_company_requires_review(legacy_compa
     emit("ADMIN","institutions","create",company=company,user=owner,obj=foreign,label="Legacy platform company creation")
     report=inventory_company("default",company.pk)
     assert any(item["code"]=="CROSS_COMPANY_REFERENCE" and item["field"]=="object_id" for item in report["blockers"])
+
+
+def test_reviewed_legacy_administrators_are_copied_with_exact_local_memberships(legacy_companies):
+    from apps.tenancy.migration import _snapshot,_select,_inventory_report,_apply_owner_review,_copy_rows,_verify_copy
+    from apps.tenancy.context import TenantScope,tenant_scope
+    company,owner,_=legacy_companies[0]
+    second=User(company=company,username="former.admin",work_email="former@example.test",last_name="Former",is_superuser=True,status=User.INACTIVE)
+    second.set_password("Other-Legacy-Password@2026");second.save()
+    profile=Profile.objects.get(company=company)
+    second.profiles.add(profile)
+    before=database_inventory(connections["default"],"sqlite")
+    snapshot=_snapshot("default");snapshot["source_alias"]="default"
+    selected,blockers=_select(snapshot,company.pk)
+    report=_inventory_report(snapshot,selected,blockers,"default",company.pk)
+    decision={"company_id":str(company.pk),"source_fingerprint":report["source_fingerprint"],"owner_id":str(owner.pk),
+        "accounts":{str(second.pk):{"status":User.ACTIVE,"profiles":[str(profile.pk)]}}}
+    selected,reviewed=_apply_owner_review(snapshot,selected,report,decision)
+    with tenant_scope(TenantScope(uuid.uuid4(),"reviewed-copy","tenant_a")):
+        _copy_rows(snapshot,selected,"tenant_a",None)
+        _verify_copy(snapshot,selected,"tenant_a",None)
+        assert User.objects.filter(is_superuser=True).count()==1
+        former=User.objects.get(pk=second.pk)
+        assert not former.is_superuser and former.status==User.ACTIVE
+        assert list(former.profiles.values_list("pk",flat=True))==[profile.pk]
+        assert User.objects.get(pk=owner.pk).profiles.count()==1
+    assert database_inventory(connections["default"],"sqlite")==before

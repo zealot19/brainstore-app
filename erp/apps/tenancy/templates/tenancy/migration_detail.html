@@ -1,0 +1,18 @@
+{% extends "tenancy/base.html" %}
+{% block title %}Migration de {{ job.tenant.name }}{% endblock %}
+{% block content %}
+<header class="ph"><div><h1 class="h1">Migration de {{ job.tenant.name }}</h1><p class="sub">Copie vérifiée et activation explicitement approuvée.</p></div><a class="btn btn-s" href="{% url 'platform-home' %}">Entreprises</a></header>
+<section class="group"><div class="list">
+<div class="row"><b>État de l’activation</b><span>{{ job.status }}</span></div>
+<div class="row"><b>État de l’entreprise</b><span>{{ job.tenant.get_status_display }}</span></div>
+<div class="row"><b>Adresse de l’entreprise</b><span>/{{ job.tenant.slug }}/</span></div>
+<div class="row"><b>Motif approuvé</b><span>{{ job.reason }}</span></div>
+<div class="row"><b>Administrateur actuel</b><span>{{ current_owner.username|default:"Indisponible avant activation ou pendant une interruption" }}</span></div>
+<div class="row"><b>Empreinte du rapport SHA-256</b><code style="overflow-wrap:anywhere">{{ job.report_sha256 }}</code></div>
+<div class="row"><b>Empreinte de la source</b><code style="overflow-wrap:anywhere">{{ job.source_fingerprint }}</code></div>
+<div class="row"><b>Activation approuvée le</b><span>{{ job.completed_at|default:"En attente" }}</span></div>
+{% if job.last_error %}<div class="row"><b>Dernière interruption</b><span>{{ job.last_error }}</span></div>{% endif %}
+</div></section>
+<p>En cas d’interruption, relancez la commande d’activation avec le même rapport et les mêmes décisions. Conservez l’ancienne application en maintenance ; le service ne l’arrête pas automatiquement.</p>
+{% if job.tenant.status == 'READY' %}<a class="btn btn-p" href="/{{ job.tenant.slug }}/connexion/">Connexion de l’entreprise</a><a class="btn btn-s" href="{% url 'platform-company-exports' job.tenant.pk %}">Exporter l’entreprise</a>{% endif %}
+{% endblock %}
