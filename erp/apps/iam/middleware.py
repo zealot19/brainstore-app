@@ -16,9 +16,9 @@ from django.utils import timezone
 
 from apps.core.errors import msg
 
-_OPEN_PREFIXES = ("/static/", "/media/", "/api/v1/sync/", "/connexion", "/mot-de-passe/oublie",
+_OPEN_PREFIXES = ("/assistance/entrer/", "/static/", "/media/", "/api/v1/sync/", "/connexion", "/mot-de-passe/oublie",
                   "/mot-de-passe/lien/")
-_LOCK_ALLOWED = ("/moi/session/deverrouiller/", "/deconnexion/", "/moi/session/etat/")
+_LOCK_ALLOWED = ("/assistance/terminer/", "/moi/session/deverrouiller/", "/deconnexion/", "/moi/session/etat/")
 _PWD_ALLOWED = ("/mot-de-passe/changer/", "/deconnexion/", "/moi/session/")
 _SEEN_EVERY = 30  # secondes
 

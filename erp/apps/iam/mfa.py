@@ -64,6 +64,11 @@ def requires_mfa(user):
 
 
 def assured(request):
+    # The support middleware has just revalidated the originating General
+    # Administrator's MFA generation, authority and scoped expiring grant.
+    from apps.tenancy.support import support_for
+    if support_for(request.user):
+        return True
     generation=request.session.get('mfa_generation')
     return bool(generation and MfaDevice.objects.filter(user=request.user,enabled_at__isnull=False,generation=generation).exists())
 

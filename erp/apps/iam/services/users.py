@@ -43,6 +43,10 @@ def check_user_licence(company, exclude=None):
     limit = _max_users(company)
     if limit:
         qs = User.objects.filter(company=company, status__in=[User.ACTIVE, User.LOCKED])
+        from apps.tenancy.context import current_scope
+        scope = current_scope()
+        if scope is not None and scope.mode == "tenant":
+            qs = qs.filter(support_access__isnull=True)
         if exclude is not None:
             qs = qs.exclude(pk=exclude.pk)
         if qs.count() >= limit:

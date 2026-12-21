@@ -40,7 +40,11 @@ def all_codes():
 def compute_effective(user) -> set:
     statuses = _module_status(user.company_id)
     live = {c for c, s in statuses.items() if s != "UNINSTALLED"}
-    if user.is_superuser:
+    from apps.tenancy.support import support_for
+    if support_for(user):
+        codes = {f"{m}.{f}.{p}" for m, f, p in PrivilegeCatalog.objects.filter(is_read=True,
+            is_active=True, function__is_active=True).values_list("function__module_code", "function__code", "code")}
+    elif user.is_superuser:
         codes = all_codes()
     else:
         profiles = list(user.profiles.filter(status=Profile.ACTIVE).values_list("pk", flat=True))
@@ -77,6 +81,9 @@ def compute_effective(user) -> set:
 def effective(user) -> set:
     if not getattr(user, "is_authenticated", False):
         return set()
+    from apps.tenancy.support import support_for
+    if support_for(user):
+        return compute_effective(user)
     key = f"iam:priv:{user.company_id}:{_gen(user.company_id)}:{user.pk}"
     codes = cache.get(key)
     if codes is None:
@@ -134,6 +141,8 @@ def save_profile_tree(profile, tree, user):
 
     Refuse un privilège dont la fonction n'est pas cochée ou une fonction dont le
     module ne l'est pas (GRANT_HIERARCHY). Renvoie le diff {added, removed}."""
+    from apps.tenancy.support import deny_identity_changes
+    deny_identity_changes()
     if profile.name == "ADMINISTRATEUR" and not user.is_superuser:
         raise BusinessError("SUPERUSER_ONLY")
     modules = set(tree.get("modules") or [])

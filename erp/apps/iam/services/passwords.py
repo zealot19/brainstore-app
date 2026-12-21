@@ -28,6 +28,8 @@ def validate_policy(user, password, field="password"):
 
 def set_password(user, password, must_change=False):
     """Change le mot de passe (politique déjà validée) et tient l'historique (5)."""
+    from apps.tenancy.support import deny_identity_changes
+    deny_identity_changes(user)
     user.set_password(password)
     user.password_changed_at = timezone.now()
     user.must_change_password = must_change
@@ -51,6 +53,8 @@ def _hash(token):
 
 
 def make_token(user, purpose=PasswordResetToken.RESET):
+    from apps.tenancy.support import deny_identity_changes
+    deny_identity_changes(user)
     raw = secrets.token_urlsafe(32)
     PasswordResetToken.objects.create(user=user, token_hash=_hash(raw), purpose=purpose,
                                       expires_at=timezone.now() + timedelta(hours=TOKEN_HOURS))

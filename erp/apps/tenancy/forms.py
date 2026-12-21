@@ -75,3 +75,14 @@ class OwnerTransferForm(forms.Form):
         if not self.actor.check_password(value):
             raise forms.ValidationError("Mot de passe incorrect.")
         return value
+
+
+class SupportIssueForm(forms.Form):
+    reason = forms.CharField(label="Motif de l'assistance", max_length=500,
+                             widget=forms.Textarea(attrs={"rows": 2, "class": "in"}))
+    expires_minutes = forms.IntegerField(label="Durée (minutes)", min_value=1, max_value=60, initial=30,
+                                        widget=forms.NumberInput(attrs={"class": "in"}))
+
+
+class SupportEntryForm(forms.Form):
+    support_token = forms.CharField(widget=forms.HiddenInput(attrs={"id": "id_support_token"}), max_length=100)

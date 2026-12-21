@@ -71,3 +71,18 @@ class OwnerInvitation(models.Model):
     used_at = models.DateTimeField(null=True, blank=True)
     revoked_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+
+class SupportSession(models.Model):
+    """Central one-use permission for a named, expiring company support visit."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey(Tenant, on_delete=models.PROTECT, related_name="support_sessions")
+    actor_id = models.UUIDField()
+    actor_username = models.CharField(max_length=30)
+    reason = models.CharField(max_length=500)
+    token_hash = models.CharField(max_length=64, unique=True)
+    mfa_generation = models.CharField(max_length=36, blank=True)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)

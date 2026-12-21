@@ -56,7 +56,17 @@ def company_new(request):
 def company_job(request, pk):
     job = get_object_or_404(ProvisioningJob.objects.select_related("tenant"), pk=pk)
     latest = OwnerInvitation.objects.filter(tenant=job.tenant).order_by("-created_at").first()
-    return render(request, "tenancy/company_job.html", {"job": job, "invitation": latest})
+    current_owner = None
+    if job.status == "READY":
+        from django.db import DatabaseError
+        from django.core.exceptions import ObjectDoesNotExist
+        from .context import TenantContextError
+        from .ownership import owner_summary
+        try:
+            current_owner = owner_summary(job.tenant)
+        except (DatabaseError, TenantContextError, ObjectDoesNotExist):
+            pass
+    return render(request, "tenancy/company_job.html", {"job": job, "invitation": latest, "current_owner": current_owner})
 
 
 @general_only

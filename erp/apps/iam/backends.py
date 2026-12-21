@@ -8,7 +8,15 @@ class UsernameOrEmailBackend(ModelBackend):
     """Connexion par identifiant ou e-mail professionnel (insensible à la casse)."""
 
     def user_can_authenticate(self, user):
-        return super().user_can_authenticate(user) and user.company.is_active
+        allowed = super().user_can_authenticate(user) and user.company.is_active
+        if allowed:
+            from apps.tenancy.context import current_scope
+            scope = current_scope()
+            if scope is not None and scope.mode == "tenant":
+                from apps.core.models import SupportAccess
+                if SupportAccess.objects.filter(user_id=user.pk).exists():
+                    return False
+        return allowed
 
     def authenticate(self, request, username=None, password=None, **kwargs):
         user = User.objects.filter(Q(username__iexact=username) | Q(work_email__iexact=username)).first()

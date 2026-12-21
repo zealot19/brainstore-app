@@ -178,3 +178,21 @@ def test_delayed_old_transfer_ack_cannot_restore_a_previous_owner(owned_company)
     acknowledge_transfer(old_receipt)
     assert CompanyOwnership.objects.get().owner_id == third.pk
     assert Tenant.objects.get(pk=owned_company[1].pk).owner_id == third.pk
+
+
+def test_platform_company_page_shows_the_current_owner_after_transfer(owned_company):
+    import uuid
+    from django.test import Client
+    from apps.tenancy.models import ProvisioningJob
+    from apps.tenancy.ownership import transfer_ownership
+    general, tenant, scope, owner = owned_company
+    job = ProvisioningJob.objects.create(tenant=tenant, request_key=uuid.uuid4(), actor_id=general.pk,
+        payload={"admin_username": "admin", "admin_email": owner.work_email, "admin_last_name": owner.last_name},
+        status="READY", phase="READY")
+    replacement = colleague(owner, "new.manager")
+    transfer_ownership(owner, replacement, reason="Show current administrator")
+    client = Client()
+    assert client.post("/platform/connexion/", {"username": "general", "password": PASSWORD}).status_code == 302
+    response = client.get(f"/platform/companies/jobs/{job.pk}/")
+    assert response.status_code == 200
+    assert b"new.manager@example.test" in response.content

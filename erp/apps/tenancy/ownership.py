@@ -30,6 +30,12 @@ def guard_user_save(user):
     scope = current_scope()
     if scope is None or scope.mode != "tenant":
         return
+    from apps.core.models import SupportAccess
+    if SupportAccess.objects.filter(user_id=user.pk).exists():
+        previous = User.objects.get(pk=user.pk)
+        if any(getattr(previous, field) != getattr(user, field) for field in
+               ("company_id", "password", "is_superuser", "username", "work_email", "status", "is_deleted")):
+            raise PermissionDenied("Temporary support identities cannot be repurposed")
     owner = CompanyOwnership.objects.filter(company_id=user.company_id).first()
     if owner is None:  # The unready provisioning seed creates its owner first.
         return
@@ -41,8 +47,13 @@ def guard_user_save(user):
 
 
 def protect_user_identity(user, actor):
+    from .support import deny_identity_changes
+    deny_identity_changes()
     scope = current_scope()
     if scope is not None and scope.mode == "tenant":
+        from apps.core.models import SupportAccess
+        if SupportAccess.objects.filter(user_id=user.pk).exists():
+            raise PermissionDenied("Temporary support identities cannot be edited")
         if CompanyOwnership.objects.filter(company_id=user.company_id, owner_id=user.pk).exists():
             require_company_owner(actor)
         return True
@@ -111,3 +122,13 @@ def acknowledge_transfer(receipt):
                 raise ValidationError("Company directory identity mismatch")
         OwnershipTransferReceipt.objects.filter(company_id=receipt.company_id,
             central_acknowledged_at__isnull=True).update(central_acknowledged_at=timezone.now())
+
+
+def owner_summary(tenant):
+    """Return plain directory details, never a foreign-database model object."""
+    from .databases import register_database
+    register_database(tenant)
+    with tenant_scope(TenantScope(tenant.pk, tenant.slug, tenant.database_alias)):
+        row = CompanyOwnership.objects.select_related("owner").get(company_id=tenant.company_id)
+        return {"username": row.owner.username, "email": row.owner.work_email,
+                "name": row.owner.full_name, "activated": row.activated_at is not None and row.owner.is_active}

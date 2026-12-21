@@ -287,3 +287,19 @@ class OwnershipTransferReceipt(models.Model):
     reason = models.CharField(max_length=500)
     accepted_at = models.DateTimeField(default=timezone.now, editable=False)
     central_acknowledged_at = models.DateTimeField(null=True, blank=True)
+
+
+class SupportAccess(models.Model):
+    """Local technical identity for one support visit; never a company owner."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    central_session_id = models.UUIDField(unique=True)
+    tenant_id = models.UUIDField()
+    company = models.ForeignKey(Company, on_delete=models.PROTECT, related_name="support_visits")
+    user = models.OneToOneField(dj_settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="support_access")
+    actor_id = models.UUIDField()
+    actor_username = models.CharField(max_length=30)
+    reason = models.CharField(max_length=500)
+    expires_at = models.DateTimeField()
+    app_session_id = models.UUIDField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)

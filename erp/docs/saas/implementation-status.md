@@ -99,9 +99,39 @@ remains pending.
 See [company onboarding](company-onboarding.md) for task-based operator and
 administrator instructions.
 
+## Company ownership and support checkpoint
+
+Company-scoped IAM forms and services protect the designated administrator.
+Creating a second super administrator, directly demoting the owner and allowing
+ordinary account editors to change the owner's credentials are refused. An
+explicit password-confirmed transfer atomically changes the owner, removes the
+former holder's profiles, closes both users' sessions and records a local audit
+and recoverable directory receipt. Delayed acknowledgements publish the current
+owner and cannot restore an earlier holder. The platform page displays that
+current local owner rather than the initial provisioning recipient.
+
+General Administrator support uses a separate technical identity with no usable
+password and no owner flag. Entry is explicit, one-use and time limited (30
+minutes by default, at most 60). Every request rechecks company/session identity,
+expiry, revocation, General Administrator authority and source MFA generation.
+Support is read-only, visibly labelled and respects module licence status.
+Account/password/profile changes are denied. Every support request records its
+real operator in both company and platform audit; failed auditing withholds data.
+
+277 tenancy/IAM/UI/institution checks passed before the final owner-display
+correction; 59 fresh ownership/support/provisioning/handover/MFA checks passed
+after that correction. The support HTTP journey also passed with real forward
+migrations, including CSRF enforcement, source/local audit, refused writes and
+revocation. These are automated HTTP checks; the live browser preview still
+needs its isolated schema update before demonstrating the new support screens.
+The complete provisioning snapshot compatibility suite remains in progress.
+
+See [support procedures](support-access.md) and the separate
+[French assistance manual](fr/assistance.md).
+
 ## Remaining delivery
 
-Company administration/support access; private files; export/migration tooling; agency pairing
+Private files; export/migration tooling; agency pairing
 and initial bootstrap; automatic synchronization and offline authority; runtime
 services; actual Windows installer build and acceptance; end-user/QA procedures.
 

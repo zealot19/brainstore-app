@@ -51,6 +51,7 @@
       <button class="icon-btn" id="b-theme" title="Thème" aria-label="Changer de thème">{% ic "moon" %}</button>
     </div></header>
     <main class="main" id="main" data-ctx="{% block i18n_ctx %}{% endblock %}"><div class="page">
+      {% if request.support_access %}<div class="banner" role="status"><span><b>Assistance temporaire · Lecture seule · {{ request.support_access.actor_username }}</b> · {{ request.support_access.reason }} · Fin : {{ request.support_access.expires_at }}</span><form method="post" action="{% url 'support-end' %}">{% csrf_token %}<button class="btn btn-s">Terminer l'assistance</button></form></div>{% endif %}
       {% if agency_node %}<div class="banner">{% ic "info" %}<span>Instance agence : la configuration est en lecture seule et se modifie sur le serveur central.</span></div>{% endif %}
       {% block content %}{% endblock %}
     </div></main>

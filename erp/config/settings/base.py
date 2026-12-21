@@ -81,6 +81,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Contexte de requête (utilisateur courant, société, fuseau, id de corrélation)
     "apps.core.middleware.RequestContextMiddleware",
+    "apps.tenancy.support_middleware.SupportMiddleware",
     # Sessions applicatives : suivi, fin de session, verrouillage d'écran, mot de passe expiré
     "apps.iam.middleware.SessionSecurityMiddleware",
     # Langues : interface selon l'utilisateur, documents imprimés selon la société
@@ -135,7 +136,7 @@ else:
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "iam.User"
-AUTHENTICATION_BACKENDS = ["apps.iam.backends.UsernameOrEmailBackend"]
+AUTHENTICATION_BACKENDS = ["apps.iam.backends.UsernameOrEmailBackend", "apps.tenancy.support_backend.SupportBackend"]
 LOGIN_URL = "iam:login"
 LOGIN_REDIRECT_URL = "plateforme:dashboard"
 

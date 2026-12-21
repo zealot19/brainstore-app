@@ -68,6 +68,11 @@ def emit(module, action, function, obj=None, label="", status="SUCCESS", params=
     company = company or getattr(obj, "company", None) or context.get_company() or getattr(user, "company", None)
     if company is None:
         return None
+    from apps.tenancy.support import current_support, audit_identity
+    support = current_support()
+    if support is not None:
+        force = True
+        user = support.user
     trigger = matching_trigger(company, module, action, function)
     if not (module == "ADMIN" or security or trigger or force):
         return None
@@ -77,6 +82,8 @@ def emit(module, action, function, obj=None, label="", status="SUCCESS", params=
     p = _request_params(request)
     if params:
         p.update(params)
+    if support is not None:
+        p["support"] = audit_identity(support)
     ev = AuditEvent(
         company=company, site_name=_site_name(company), user=user if getattr(user, "pk", None) else None,
         username=getattr(user, "username", "") or "système", module_code=module, action=action,
