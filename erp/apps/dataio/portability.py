@@ -10,6 +10,7 @@ from pathlib import Path,PurePosixPath
 
 from django.apps import apps
 from django.conf import settings
+from apps.tenancy.storage import media_root, backup_root
 from django.core import serializers
 from django.core.exceptions import PermissionDenied
 from django.core.serializers.json import DjangoJSONEncoder
@@ -141,7 +142,7 @@ def export_bundle(company,user,modules,branch=None,limit=5000,cursor=None):
     identities=[{'id':str(actor.pk),'username':actor.username,'display_name':actor.full_name}
                 for actor in User.objects.filter(company=company,pk__in=actor_ids)]
     members['identities.json']=_json(identities)
-    links=[];root=Path(settings.MEDIA_ROOT).resolve()
+    links=[];root=media_root().resolve()
     for obj in objects+audit_objects:
         for field in obj._meta.concrete_fields:
             if not isinstance(field,FileField):continue
@@ -239,7 +240,7 @@ def stage_bundle(company,user,data):
     encrypted=archive.pack({'payload_type':'portability/1','company_id':str(company.pk)},data)
     used=PortabilityArchive.objects.filter(company=company).aggregate(n=Sum('size_bytes'))['n'] or 0
     if mod and mod.quota_max_mb and used+mod.storage_used_bytes+len(encrypted)>mod.quota_max_mb*1048576:raise BusinessError('QUOTA_EXCEEDED')
-    folder=Path(settings.BACKUP_ROOT)/str(company.pk)/'portability';folder.mkdir(parents=True,exist_ok=True)
+    folder=backup_root()/str(company.pk)/'portability';folder.mkdir(parents=True,exist_ok=True)
     path=folder/(checksum+'.bsk');path.write_bytes(encrypted);path.chmod(0o600)
     summary={key:parsed['manifest'].get(key) for key in ['format','modules','branch_id','created_at','record_count','audit_count','file_count','next_cursor','export_id']}
     try:
@@ -255,7 +256,7 @@ def stage_bundle(company,user,data):
 def read_bundle(receipt,user):
     authorize(receipt.company,user)
     current=PortabilityArchive.objects.get(pk=receipt.pk,company=user.company)
-    root=(Path(settings.BACKUP_ROOT)/str(current.company_id)/'portability').resolve()
+    root=(backup_root()/str(current.company_id)/'portability').resolve()
     path=Path(current.artifact_path).resolve()
     if not path.is_relative_to(root):raise PermissionDenied
     try:metadata,data=archive.unpack(path.read_bytes())

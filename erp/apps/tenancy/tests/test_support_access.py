@@ -189,3 +189,19 @@ def test_support_is_read_only_and_cannot_create_credentials(owned_company):
         with pytest.raises(PermissionDenied):
             passwords.make_token(owner)
     assert not effective(access.user)
+
+
+def test_company_support_can_read_all_its_branches_without_write_privileges(owned_company):
+    from types import SimpleNamespace
+    from apps.core.models import Branch
+    from apps.tenancy.support import claim_support_session, support_scope
+    from apps.transport.scope import scope
+    from apps.iam.services.privileges import effective
+    owner = owned_company[3]
+    first = Branch.objects.create(company=owner.company, code="HQ", name="Head office", city="Douala")
+    second = Branch.objects.create(company=owner.company, code="AGENCY", name="Agency", city="Bamenda")
+    access = claim_support_session(issue_support(owned_company))
+    with support_scope(access):
+        rows = scope(Branch.objects.filter(company=owner.company), SimpleNamespace(user=access.user), field="pk")
+        assert set(rows.values_list("pk", flat=True)) == {first.pk, second.pk}
+        assert not any(code.endswith(".create") or code.endswith(".edit") for code in effective(access.user))

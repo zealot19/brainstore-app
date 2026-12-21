@@ -3,6 +3,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
+from apps.tenancy.storage import media_root
 from django.utils import timezone
 
 from apps.plateforme.models import Backup, InstalledModule
@@ -17,11 +18,20 @@ def recovery_status(company,now=None):
     for code,setting in [('offsite_copy','RECOVERY_OFFSITE_EVIDENCE'),('restore_drill','RECOVERY_RESTORE_DRILL_EVIDENCE')]:
         evidence=getattr(settings,setting,'')
         if not evidence or not Path(evidence).is_file():missing(code,'No readable operator evidence file: '+setting)
+    def available(backup):
+        if backup is None or not backup.file_path:
+            return False
+        from django.core.exceptions import PermissionDenied
+        from .backups import artifact_path
+        try:
+            return artifact_path(backup).is_file()
+        except (PermissionDenied, OSError):
+            return False
     modules=[]
     for module in InstalledModule.objects.filter(company=company).exclude(status=InstalledModule.UNINSTALLED):
         last=Backup.objects.filter(company=company,module_code=module.code,kind=Backup.DATA,status=Backup.DONE).order_by('-started_at').first()
         fresh=bool(last and last.started_at<=now and now-last.started_at<=timedelta(minutes=15)
-                   and last.file_path and Path(last.file_path).is_file())
+                   and available(last))
         modules.append({'module':module.code,'last_success':last.started_at.isoformat() if last else None,'fresh':fresh})
         if not fresh:missing('backup_freshness',module.code+': no available data snapshot within 15 minutes.')
         failed=Backup.objects.filter(company=company,module_code=module.code,status=Backup.FAILED).order_by('-started_at').first()
@@ -54,7 +64,7 @@ def recovery_inventory(company):
     from django.db.models import FileField
     from apps.plateforme.services.backups import module_models,scoped_queryset
     models={model for m in InstalledModule.objects.filter(company=company) for model in module_models(m.code)}
-    entities={};files={};root=Path(settings.MEDIA_ROOT).resolve()
+    entities={};files={};root=media_root().resolve()
     for model in sorted(models,key=lambda m:m._meta.label_lower):
         rows=[]
         for obj in scoped_queryset(model,company).order_by('pk').iterator():

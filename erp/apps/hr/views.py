@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied
 from apps.tenancy import db as transaction
 from django.db.models import Count, Q, Sum
 from django.forms.models import model_to_dict
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -168,7 +169,15 @@ def _dossier_post(request, p):
 def document(request, pk):
     from django.http import FileResponse
     d = get_object_or_404(M.PersonDocument, pk=pk, person__company=request.company)
-    return FileResponse(d.file.open("rb"), as_attachment=True, filename=d.file_name)
+    from apps.hr.screens import PersonScreen
+    PersonScreen().get_object(request, d.person_id)
+    try:
+        stream = d.file.open("rb")
+    except OSError:
+        raise Http404 from None
+    response = FileResponse(stream, as_attachment=True, filename=d.file_name)
+    response["Cache-Control"] = "private, no-store"
+    return response
 
 
 # ─── Tableau de bord ────────────────────────────────────────────────────────

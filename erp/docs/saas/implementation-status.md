@@ -124,14 +124,44 @@ after that correction. The support HTTP journey also passed with real forward
 migrations, including CSRF enforcement, source/local audit, refused writes and
 revocation. These are automated HTTP checks; the live browser preview still
 needs its isolated schema update before demonstrating the new support screens.
-The complete provisioning snapshot compatibility suite remains in progress.
+The immutable provisioning checkpoint suite completed with 801 passed and five
+skipped (806 collected). Its separate PostgreSQL provisioning check also passed.
+That full run predates the ownership/support and private-file changes.
 
 See [support procedures](support-access.md) and the separate
 [French assistance manual](fr/assistance.md).
 
+## Private files and company workers
+
+Uploads, backups and logs now resolve under immutable company directories.
+Private file URLs require authentication, a known database owner and the parent
+record's module, branch or mailbox permissions. Unknown files and deleted HR
+parents are hidden. Development media serving is disabled for SaaS. Backup
+metadata cannot point outside its selected company directory. Print logos and
+watermarks are included in Administration file backups.
+
+Streaming bodies, response closure and commit callbacks retain their originating
+company, actor, support authority, timezone and language; they restore their
+caller's context afterward. Workers clear request/support authority and enter
+ready company scopes explicitly. Backup schedules and queued jobs, HR, mail,
+booking and synchronization commands select companies before operational work.
+Interactive maintenance requires a selected company; explicit control operations
+require an initialized platform. Legacy module seed commands cannot bypass the
+verified SaaS licence flow. Cache clearing changes only the selected company's
+persistent cache generation.
+
+Focused file, stream, transaction, backup, worker, cache and command checks pass.
+The broader regression run completed with 397 passed and one skipped
+(398 collected). The forward migration and persistent cache-generation write
+passed on a copy of the private preview control database. A support regression also proved and corrected empty
+branch visibility while retaining read-only permissions. These changes have not
+been applied to the existing demonstration database.
+
+See [company files and worker operations](company-files-and-workers.md).
+
 ## Remaining delivery
 
-Private files; export/migration tooling; agency pairing
+Export/migration tooling; agency pairing
 and initial bootstrap; automatic synchronization and offline authority; runtime
 services; actual Windows installer build and acceptance; end-user/QA procedures.
 

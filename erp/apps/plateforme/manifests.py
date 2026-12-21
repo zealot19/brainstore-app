@@ -62,7 +62,7 @@ ADMIN = {
     "backup_exclude": ["dataio.portabilityarchive", "plateforme.backgroundjob", "plateforme.backup", "plateforme.moduleupdatejob", "iam.usersession", "iam.mfadevice",
                        "iam.loginattempt", "iam.passwordresettoken", "core.notification",
                        "messagerie.mailmessage", "messagerie.mailattachment"],
-    "files_prefixes": ["attachments", "company", "avatars", "audit"],
+    "files_prefixes": ["attachments", "company", "avatars", "audit", "documents/print", "imports"],
     "importable_tables": {
         "core_branch": ["code", "name", "country_code", "city", "phone", "email", "address"],
         "core_currency": ["code", "name", "symbol"],

@@ -1,6 +1,7 @@
 """Emergency recovery requires local server access, an administrator and a reason."""
 from django.core.exceptions import PermissionDenied
 from django.core.management.base import BaseCommand,CommandError
+from apps.tenancy.commands import TenantCommand
 from apps.tenancy import db as transaction
 from apps.iam.models import User,MfaDevice
 from apps.iam.services.sessions import end_user_sessions
@@ -8,7 +9,9 @@ from apps.iam.services.users import _protect_operator_identity
 from apps.audit.services import emit
 
 
-class Command(BaseCommand):
+class Command(TenantCommand):
+    allow_control = True
+
     help='Reset a lost authenticator after independent identity verification; closes all sessions.'
 
     def add_arguments(self,parser):

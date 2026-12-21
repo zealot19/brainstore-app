@@ -1,10 +1,11 @@
 from django.core.management.base import BaseCommand
+from apps.tenancy.commands import TenantCommand
 
 from apps.core.models import Company
 from apps.sync import services
 
 
-class Command(BaseCommand):
+class Command(TenantCommand):
     help = "Agence : pousse les changements locaux vers le master puis tire les siens (un cycle)."
 
     def handle(self, *args, **opts):

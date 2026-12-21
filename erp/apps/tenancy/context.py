@@ -1,7 +1,7 @@
 """Explicit database selection shared by requests, services and workers."""
 from contextlib import contextmanager
 from contextvars import ContextVar
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 from uuid import UUID
 
@@ -18,8 +18,11 @@ class TenantScope:
     slug: str
     database: str
     mode: str = "tenant"
+    cache_epoch: int = 0
 
     def __post_init__(self):
+        if isinstance(self.cache_epoch, bool) or not isinstance(self.cache_epoch, int) or self.cache_epoch < 0:
+            raise TenantContextError("Invalid company cache epoch")
         if self.mode == "control":
             if (self.tenant_id, self.slug, self.database) != (None, "", "default"):
                 raise TenantContextError("Invalid control database scope")
@@ -63,3 +66,12 @@ def database_alias():
     if getattr(settings, "SAAS_ENABLED", False):
         raise TenantContextError("Select a company or control scope before database access")
     return "default"
+
+
+def set_cache_epoch(epoch):
+    scope = current_scope()
+    if scope is None or scope.mode != "tenant":
+        raise TenantContextError("Select a company before cache maintenance")
+    updated = replace(scope, cache_epoch=epoch)
+    _scope.set(updated)
+    return updated

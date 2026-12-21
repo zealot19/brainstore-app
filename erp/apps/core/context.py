@@ -58,3 +58,19 @@ def acting_as(user=None, company=None):
     finally:
         _company.reset(company_token)
         _user.reset(user_token)
+
+
+@contextlib.contextmanager
+def request_context(request):
+    """A request overrides inherited service actors, then restores all tokens."""
+    request_token = _request.set(request)
+    id_token = _request_id.set(uuid.uuid4())
+    user_token = _user.set(_UNSET)
+    company_token = _company.set(_UNSET)
+    try:
+        yield
+    finally:
+        _company.reset(company_token)
+        _user.reset(user_token)
+        _request_id.reset(id_token)
+        _request.reset(request_token)

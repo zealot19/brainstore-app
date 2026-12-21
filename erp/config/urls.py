@@ -5,6 +5,7 @@ from django.shortcuts import redirect
 from django.urls import include, path, reverse
 from apps.tenancy.views import owner_activate, owner_transfer
 from apps.tenancy import support_views
+from apps.tenancy.media import private_file
 
 from apps.audit.screens import SCREENS as AUDIT
 from apps.core.screens import SCREENS as CORE
@@ -45,6 +46,7 @@ def home(request):
 urlpatterns = [
     path("", home, name="home"),
     path("activer/", owner_activate, name="company-activate"),
+    path("fichiers/<path:name>", private_file, name="company-file"),
     path("assistance/entrer/", support_views.support_enter, name="support-enter"),
     path("assistance/terminer/", support_views.support_end, name="support-end"),
     path("moi/administration/transferer/", owner_transfer, name="company-owner-transfer"),
@@ -76,6 +78,6 @@ for s in SCREENS:
 handler403 = "apps.ui.views.denied"
 handler404 = "apps.ui.views.not_found"
 
-if settings.DEBUG:
+if settings.DEBUG and not getattr(settings, "SAAS_ENABLED", False):
     from django.conf.urls.static import static
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

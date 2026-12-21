@@ -4,6 +4,7 @@ Application services import this module as ``transaction``. Django internals and
 historical migrations continue to use Django's own connection management.
 """
 from contextlib import ContextDecorator
+from contextvars import copy_context
 from functools import wraps
 
 from django.conf import settings
@@ -15,7 +16,7 @@ from .context import TenantContextError, current_scope, database_alias, tenant_s
 def _alias(using=None):
     selected = database_alias()
     if using is not None:
-        if getattr(settings, "SAAS_ENABLED", False) and using != selected:
+        if current_scope() is not None and using != selected:
             raise TenantContextError("Transaction database differs from the active scope")
         return using
     return selected
@@ -49,13 +50,10 @@ def atomic(using=None, savepoint=True, durable=False):
 
 def on_commit(func, using=None, robust=False):
     alias = _alias(using)
-    origin = current_scope()
+    origin = copy_context()
     @wraps(func)
     def callback():
-        if origin is None:
-            return func()
-        with tenant_scope(origin):
-            return func()
+        return origin.run(func)
     return django_transaction.on_commit(callback, using=alias, robust=robust)
 
 

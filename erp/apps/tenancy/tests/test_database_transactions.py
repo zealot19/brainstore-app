@@ -121,3 +121,28 @@ def test_delayed_commit_restores_origin_even_when_another_company_is_active():
         assert current_scope() == B
     assert seen == [A]
     assert current_scope() is None
+
+
+def test_on_commit_preserves_actor_and_company_when_another_scope_is_active():
+    from types import SimpleNamespace
+    from apps.core import context
+    from apps.tenancy import db
+    first = SimpleNamespace(username="origin")
+    second = SimpleNamespace(username="consumer")
+    first_company, second_company = object(), object()
+    seen = []
+    with tenant_scope(A), context.acting_as(first, first_company):
+        block = db.atomic()
+        block.__enter__()
+        db.on_commit(lambda: seen.append((current_scope(), context.get_user(), context.get_company())))
+    with tenant_scope(B), context.acting_as(second, second_company):
+        block.__exit__(None, None, None)
+        assert context.get_user() is second and current_scope() == B
+    assert seen == [(A, first, first_company)]
+
+
+def test_explicit_scope_rejects_wrong_transaction_alias_without_saas_http_flag():
+    from apps.tenancy import db
+    with override_settings(SAAS_ENABLED=False), tenant_scope(A), pytest.raises(TenantContextError):
+        with db.atomic(using="default"):
+            pass

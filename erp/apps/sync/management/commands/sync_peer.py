@@ -5,6 +5,7 @@ from datetime import timedelta
 from django.apps import apps
 from django.core.exceptions import ValidationError, PermissionDenied
 from django.core.management.base import BaseCommand, CommandError
+from apps.tenancy.commands import TenantCommand
 from apps.tenancy import db as transaction
 from django.utils import timezone
 from apps.core.models import Branch
@@ -13,7 +14,7 @@ from apps.sync import registry
 from apps.sync.security import scope_queryset, _WRITABLE
 
 
-class Command(BaseCommand):
+class Command(TenantCommand):
     help='Provision/revoke a company and branch scoped replica; prints a new credential once.'
 
     def add_arguments(self,parser):

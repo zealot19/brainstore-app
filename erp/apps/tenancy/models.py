@@ -18,6 +18,7 @@ class Tenant(models.Model):
     database_alias = models.CharField(max_length=80, unique=True)
     company_code = models.CharField(max_length=20, unique=True, null=True, blank=True)
     requested_modules = models.JSONField(default=list, blank=True)
+    cache_epoch = models.PositiveBigIntegerField(default=0)
     company_id = models.UUIDField(unique=True)
     owner_id = models.UUIDField(null=True, blank=True)
     country_code = models.CharField(max_length=2, default="CM")

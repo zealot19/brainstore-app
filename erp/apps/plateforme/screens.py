@@ -119,11 +119,14 @@ class BackupScreen(CrudScreen):
     def download_view(self, request, pk):
         self.need(request, ".download")
         b = self.get_object(request, pk)
-        if b.status != Backup.DONE or not b.file_path or not Path(b.file_path).exists():
+        if b.status != Backup.DONE or not b.file_path:
+            return fail(request, msg("BACKUP_NOT_DONE"), self.url("list"))
+        path = backups.artifact_path(b)
+        if not path.is_file():
             return fail(request, msg("BACKUP_NOT_DONE"), self.url("list"))
         from apps.audit.services import emit
         emit("ADMIN", "sauvegardes", "download", obj=b, label=f"Sauvegarde téléchargée · {b.file_name}")
-        return FileResponse(open(b.file_path, "rb"), as_attachment=True, filename=b.file_name)
+        return FileResponse(path.open("rb"), as_attachment=True, filename=b.file_name)
 
     def restore_view(self, request, pk):
         if request.method != "POST":

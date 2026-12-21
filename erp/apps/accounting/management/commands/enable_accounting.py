@@ -2,13 +2,16 @@
 catalogue des droits, module installé, droits du profil ADMINISTRATEUR, plan comptable
 SYSCOHADA, journaux, modèles et exercice en cours. Idempotent."""
 from django.core.management.base import BaseCommand
+from apps.tenancy.commands import TenantCommand
 from apps.tenancy import db as transaction
 
 from apps.core import context
 from apps.core.models import Company
 
 
-class Command(BaseCommand):
+class Command(TenantCommand):
+    allow_saas = False
+
     help = "Active le module Equilibra sur la base existante."
 
     def handle(self, *a, **o):

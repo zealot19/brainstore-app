@@ -42,10 +42,16 @@ class LanguageMiddleware:
     def __call__(self, request):
         ui = ui_language(request)
         request.ui_lang = ui
-        translation.activate(ui)
+        with translation.override(ui):
+            return self._respond(request, ui)
+
+    def _respond(self, request, ui):
         response = self.get_response(request)
         adopt_login_choice(request)  # connexion réussie pendant cette requête
-        if getattr(response, "streaming", False) or response.status_code in (204, 304):
+        if getattr(response, "streaming", False):
+            from apps.tenancy.streams import bind_stream_response
+            return bind_stream_response(response)
+        if response.status_code in (204, 304):
             return response
         ctype = response.get("Content-Type", "")
         doc = doc_language(request) if ("text/html" in ctype or "text/csv" in ctype) else ui

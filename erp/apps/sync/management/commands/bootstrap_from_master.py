@@ -1,8 +1,9 @@
 from django.core.management.base import BaseCommand,CommandError
+from apps.tenancy.commands import TenantCommand
 from apps.core.models import Company
 from apps.sync import services
 
-class Command(BaseCommand):
+class Command(TenantCommand):
     help="Bootstrap one explicitly selected company's scoped branch snapshot."
     def add_arguments(self,parser):parser.add_argument('--company',required=True)
     def handle(self,*args,**options):

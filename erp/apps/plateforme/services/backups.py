@@ -15,7 +15,10 @@ from pathlib import Path
 
 from django.apps import apps as django_apps
 from django.conf import settings
+from apps.tenancy.storage import media_root, backup_root
 from django.core import serializers
+from django.core.exceptions import PermissionDenied
+from apps.tenancy.context import current_scope, database_alias
 from apps.tenancy import db as transaction
 from apps.tenancy.db import connection
 from django.db.models import FileField, ForeignKey
@@ -30,9 +33,22 @@ from apps.plateforme.services.names import matches_module_name
 
 
 def backup_dir(company):
-    p = Path(settings.BACKUP_ROOT) / str(company.pk)
+    p = backup_root() / str(company.pk)
     p.mkdir(parents=True, exist_ok=True)
     return p
+
+
+def artifact_path(backup):
+    """Database path metadata cannot authorize access outside this company."""
+    database_alias()
+    path = Path(backup.file_path).resolve()
+    scope = current_scope()
+    if scope is not None:
+        root = (backup_root()/str(backup.company_id)).resolve()
+        if (getattr(backup._state, "db", None) not in (None, scope.database)
+                or not path.is_relative_to(root)):
+            raise PermissionDenied("Backup artifact is outside this company's directory")
+    return path
 
 
 # ─── Périmètre des données d'un module ──────────────────────────────────────
@@ -84,7 +100,7 @@ def _dump_data(code, company):
 
 def _dump_files(code, company):
     prefixes = (manifests.get(code) or {}).get("files_prefixes", [])
-    root = Path(settings.MEDIA_ROOT)
+    root = media_root()
     buf, n = io.BytesIO(), 0
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         names = set()
@@ -258,7 +274,7 @@ def _restore_data(company, code, payload):
 
 
 def _restore_files(payload):
-    root = Path(settings.MEDIA_ROOT).resolve()
+    root = media_root().resolve()
     n = 0
     with zipfile.ZipFile(io.BytesIO(payload)) as z:
         for info in z.infolist():
@@ -282,7 +298,7 @@ def restore(backup: Backup, confirm_name, user=None):
         raise BusinessError("CONFIRM_NAME")
     if backup.module_version and backup.module_version != mod.semver:
         raise BusinessError("VERSION_MISMATCH", a=backup.module_version, b=mod.semver)
-    data = Path(backup.file_path).read_bytes()
+    data = artifact_path(backup).read_bytes()
     _man, payload = archive.unpack(data)
     if (_man.get("company") != company.code
             or _man.get("company_id", str(company.pk)) != str(company.pk)
@@ -333,8 +349,10 @@ def delete_backup(b: Backup):
     ok, _ = deletable(b)
     if not ok:
         raise BusinessError("BACKUP_LAST")
-    if b.file_path and os.path.exists(b.file_path):
-        os.remove(b.file_path)
+    if b.file_path:
+        path = artifact_path(b)
+        if path.exists():
+            path.unlink()
     emit("ADMIN", "sauvegardes", "delete", obj=b, label=f"Sauvegarde supprimée · {b}", company=b.company)
     b.delete()
     recompute_storage(b.company)
@@ -347,7 +365,7 @@ def recompute_storage(company):
     for code, size in Backup.objects.filter(company=company, status=Backup.DONE).values_list("module_code") \
             .annotate(s=Sum("size_bytes")).values_list("module_code", "s"):
         total[code] = size or 0
-    media = dir_size(Path(settings.MEDIA_ROOT))
+    media = dir_size(media_root())
     for m in InstalledModule.objects.filter(company=company):
         used = total.get(m.code, 0) + (media if m.code == "ADMIN" else 0)
         if used != m.storage_used_bytes:
@@ -397,8 +415,10 @@ def retention_purge(company):
             keep |= set(months.values())
             for b in qs[30:]:
                 if b.pk not in keep and deletable(b)[0]:
-                    if b.file_path and os.path.exists(b.file_path):
-                        os.remove(b.file_path)
+                    if b.file_path:
+                        path = artifact_path(b)
+                        if path.exists():
+                            path.unlink()
                     b.delete()
                     removed += 1
     return removed

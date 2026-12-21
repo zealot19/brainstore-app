@@ -1,9 +1,10 @@
 import json
 from django.core.management.base import BaseCommand,CommandError
+from apps.tenancy.commands import TenantCommand
 from apps.core.models import Company
 from apps.plateforme.services.recovery import recovery_status
 
-class Command(BaseCommand):
+class Command(TenantCommand):
     help='Report recovery gaps without exposing credentials. Exit nonzero with --strict if gaps exist.'
     def add_arguments(self,parser):
         parser.add_argument('--company',required=True,help='Company code')

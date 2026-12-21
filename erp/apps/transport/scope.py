@@ -3,7 +3,9 @@ sauf super administrateur ou privilège « Toutes les agences »."""
 
 
 def all_branches(user):
-    return user.is_superuser or user.has_priv("BOOKING.portee.all_branches")
+    # Support authority exists only inside a freshly validated, audited visit.
+    from apps.tenancy.support import support_for
+    return bool(support_for(user)) or user.is_superuser or user.has_priv("BOOKING.portee.all_branches")
 
 
 def scope(qs, request, field="branch"):

@@ -1,4 +1,5 @@
 import time
+from django.conf import settings
 
 from django.core.management.base import BaseCommand, CommandError
 from apps.plateforme.services import jobs
@@ -17,13 +18,21 @@ class Command(BaseCommand):
             raise CommandError('Use positive max-seconds and poll-seconds in (0, 60].')
         deadline = time.monotonic() + options['max_seconds']
         count = 0
-        while True:
+        def cycle(_tenant=None):
             job = jobs.claim_next()
             if job:
                 jobs.execute(job)
-                count += 1
+                return 1
+            return 0
+        while True:
+            if getattr(settings, "SAAS_ENABLED", False):
+                from apps.tenancy.workers import for_each_tenant
+                processed = sum(value or 0 for value in for_each_tenant(cycle, continue_on_error=True))
+            else:
+                processed = cycle()
+            count += processed
             if options['once'] or time.monotonic() >= deadline:
                 break
-            if not job:
+            if not processed:
                 time.sleep(min(options['poll_seconds'], max(0, deadline - time.monotonic())))
         self.stdout.write(f'{count} job(s) processed')

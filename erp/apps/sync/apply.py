@@ -8,6 +8,7 @@ last-write-wins conflict resolution stay coherent.
 import base64
 import os
 from pathlib import Path
+from apps.tenancy.storage import media_root
 
 from django.apps import apps as django_apps
 from django.conf import settings
@@ -26,7 +27,7 @@ def _write_media(payload):
     chemin relatif que la source -> le FileField (dont le chemin est déjà appliqué)
     résout un vrai fichier côté agence. Idempotent (n'écrase pas un fichier existant)."""
     media = (payload or {}).get("__media__") or {}
-    root = getattr(settings, "MEDIA_ROOT", "")
+    root = media_root() if getattr(settings, "MEDIA_ROOT", "") else ""
     if not root or not media:
         return
     for info in media.values():

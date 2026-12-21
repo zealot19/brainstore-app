@@ -1,5 +1,6 @@
 """Deployment-only opt-in; never available through tenant user editors or synchronization."""
 from django.core.management.base import BaseCommand, CommandError
+from apps.tenancy.commands import TenantCommand
 from apps.tenancy import db as transaction
 
 from apps.audit.services import emit
@@ -7,7 +8,10 @@ from apps.iam.models import User
 from apps.plateforme.models import PlatformOperatorGrant
 
 
-class Command(BaseCommand):
+class Command(TenantCommand):
+    allow_control = True
+    require_control = True
+
     help = "Accorde ou retire explicitement l'accès local à la console globale des institutions."
 
     def add_arguments(self, parser):

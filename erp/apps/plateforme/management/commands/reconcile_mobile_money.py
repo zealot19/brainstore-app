@@ -1,12 +1,13 @@
 """Bounded polling; never invent or resubmit a payment reference."""
 import json
 from django.core.management.base import BaseCommand,CommandError
+from apps.tenancy.commands import TenantCommand
 from django.utils import timezone
 from apps.core.models import Company
 from apps.treasury.models import MobileMoneyIntent
 from apps.treasury.momo import reconcile
 
-class Command(BaseCommand):
+class Command(TenantCommand):
     help='Verify due Mobile Money references with the authenticated provider; no automatic new charges.'
     def add_arguments(self,parser):
         parser.add_argument('--company',required=True)

@@ -1,10 +1,13 @@
 from django.core.management.base import BaseCommand
+from apps.tenancy.commands import TenantCommand
 
 from apps.messagerie.models import MailAccount
 from apps.messagerie.services.servers import sync_account
 
 
-class Command(BaseCommand):
+class Command(TenantCommand):
+    all_tenants = True
+
     help = "Synchronise les boîtes IMAP actives (à planifier toutes les 5 minutes)."
 
     def handle(self, *args, **opts):

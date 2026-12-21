@@ -41,7 +41,7 @@ class TenantMiddleware:
                 return HttpResponseNotFound("Company unavailable")
             try:
                 alias = register_database(tenant)
-                scope = TenantScope(tenant.pk, tenant.slug, alias)
+                scope = TenantScope(tenant.pk, tenant.slug, alias, cache_epoch=tenant.cache_epoch)
             except TenantContextError:
                 return HttpResponseNotFound("Company unavailable")
             request.tenant = tenant

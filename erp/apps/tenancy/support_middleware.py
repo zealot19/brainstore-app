@@ -42,4 +42,5 @@ class SupportMiddleware:
                 response = self.get_response(request)
             if not record_support_request(access, request, response.status_code):
                 return HttpResponse("Audit indisponible : assistance suspendue.", status=503)
-            return response
+            from .streams import bind_stream_response
+            return bind_stream_response(response)

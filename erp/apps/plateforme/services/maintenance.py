@@ -6,6 +6,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
+from apps.tenancy.storage import log_root
 from django.core.cache import cache
 from django.utils import timezone
 
@@ -19,13 +20,19 @@ def cache_size():
     if not isinstance(store, dict):
         return 0, 0
     try:
-        return sum(len(v) if isinstance(v, (bytes, bytearray)) else len(pickle.dumps(v)) for v in store.values()), len(store)
+        from apps.tenancy.context import current_scope
+        scope = current_scope()
+        values = list(store.values())
+        if scope is not None and scope.mode == "tenant":
+            prefix = cache.make_key("")
+            values = [value for key, value in store.items() if str(key).startswith(prefix)]
+        return sum(len(v) if isinstance(v, (bytes, bytearray)) else len(pickle.dumps(v)) for v in values), len(values)
     except Exception:
-        return 0, len(store)
+        return 0, 0
 
 
 def log_files(older_than_days=None):
-    root = Path(settings.LOG_ROOT)
+    root = log_root()
     if not root.exists():
         return []
     limit = time.time() - older_than_days * 86400 if older_than_days is not None else None
@@ -54,8 +61,17 @@ def drafts_count(company):
 
 
 def clear_cache(company, user):
+    from apps.tenancy.context import current_scope, database_alias, TenantContextError
+    database_alias()
+    scope = current_scope()
+    if scope is not None and scope.mode != "tenant":
+        raise TenantContextError("Company maintenance cannot clear the platform cache")
     size, n = cache_size()
-    cache.clear()
+    if scope is not None and scope.mode == "tenant":
+        from apps.tenancy.cache import invalidate_company_cache
+        invalidate_company_cache(company.pk)
+    else:
+        cache.clear()
     MaintenanceRun.objects.create(company=company, kind="CACHE", freed_bytes=size, items=n, user=user)
     emit("ADMIN", "maintenance", "delete", label="Cache vidé", response={"freed_bytes": size, "items": n})
     return size, n

@@ -201,3 +201,13 @@ def record_support_request(access, request, status_code):
             return central is not None
     except (DatabaseError, PermissionDenied, SupportSession.DoesNotExist):
         return False
+
+
+@contextmanager
+def without_support():
+    """System jobs cannot inherit a caller's temporary support permission."""
+    token = _support.set(None)
+    try:
+        yield
+    finally:
+        _support.reset(token)

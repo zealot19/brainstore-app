@@ -1,10 +1,11 @@
 import json
 from pathlib import Path
 from django.core.management.base import BaseCommand,CommandError
+from apps.tenancy.commands import TenantCommand
 from apps.core.models import Company
 from apps.plateforme.services.recovery import recovery_inventory,compare_inventory
 
-class Command(BaseCommand):
+class Command(TenantCommand):
     help='Read-only recovery inventory; --compare verifies restored records and referenced files.'
     def add_arguments(self,parser):
         parser.add_argument('--company',required=True)

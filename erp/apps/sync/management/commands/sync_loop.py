@@ -3,9 +3,10 @@ import time
 from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
+from apps.tenancy.commands import TenantCommand
 
 
-class Command(BaseCommand):
+class Command(TenantCommand):
     help = "Boucle de synchronisation (agence) : sync_once toutes les SYNC_INTERVAL secondes."
 
     def handle(self, *args, **opts):
