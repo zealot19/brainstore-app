@@ -1,6 +1,6 @@
 # BrainStore ERP — Full-platform QA test plan
 
-Version 1.0 · 20 December 2026 · Baseline application commit 79cd20b
+Version 1.0 · 21 December 2026 · Baseline application commit 79cd20b
 
 **Purpose:** give an independent QA team a repeatable way to test the entire platform, reconcile its financial/data effects and return a release recommendation. This is an unexecuted plan. Historical developer test results are background evidence, not QA results.
 

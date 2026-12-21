@@ -1,6 +1,6 @@
 # Detailed business test cases
 
-Version1.0 · All results initially NOT_RUN. Use TEST-PLAN.md universal protocols and ROLES-AND-DATA.md fixtures.
+Version 1.0 · All results initially NOT_RUN. Use TEST-PLAN.md universal protocols and ROLES-AND-DATA.md fixtures.
 
 ## Environment and smoke
 

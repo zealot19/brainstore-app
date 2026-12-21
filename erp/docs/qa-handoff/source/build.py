@@ -34,7 +34,7 @@ ALL_FUNCTIONS={m['code']+'.'+f['code'] for m in MANIFESTS for f in m['functions'
 
 def write_csv(name,fields,rows):
  with (ROOT/name).open('w',newline='',encoding='utf-8-sig') as file:
-  writer=csv.DictWriter(file,fieldnames=fields,extrasaction='raise');writer.writeheader();writer.writerows(rows)
+  writer=csv.DictWriter(file,fieldnames=fields,extrasaction='raise',lineterminator='\n');writer.writeheader();writer.writerows(rows)
 
 
 def write_json(name,data):(ROOT/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
@@ -145,9 +145,9 @@ def main():
  write_csv('requirements-traceability.csv',list(requirements[0]),requirements)
  acceptance=json.loads((HERE/'acceptance.json').read_text())
  write_csv('acceptance-results.csv',list(acceptance[0]),acceptance)
- inventory=dict(date='2026-12-20',baseline_application_commit='79cd20b',case_count=len(CASES),company_week_role_executions=len(week),cases_by_area=dict(Counter(c['area'] for c in CASES)),cases_by_priority=dict(Counter(c['priority'] for c in CASES)),functions=len(coverage),privileges=len(permissions),registered_navigation_entries=len(screens),configuration_functions=len(configs),document_catalogue_entries=len(docs),html_layouts=len(LAYOUTS),requirements=len(requirements),acceptance_tests=len(acceptance),database_access='Blocked: no company data or credentials read',initial_execution_status='NOT_RUN')
+ inventory=dict(date='2026-12-21',baseline_application_commit='79cd20b',case_count=len(CASES),company_week_role_executions=len(week),cases_by_area=dict(Counter(c['area'] for c in CASES)),cases_by_priority=dict(Counter(c['priority'] for c in CASES)),functions=len(coverage),privileges=len(permissions),registered_navigation_entries=len(screens),configuration_functions=len(configs),document_catalogue_entries=len(docs),html_layouts=len(LAYOUTS),requirements=len(requirements),acceptance_tests=len(acceptance),database_access='Blocked: no company data or credentials read',initial_execution_status='NOT_RUN')
  write_json('coverage-manifest.json',inventory)
- casebook=['# Detailed business test cases','','Version1.0 · All results initially NOT_RUN. Use TEST-PLAN.md universal protocols and ROLES-AND-DATA.md fixtures.','']
+ casebook=['# Detailed business test cases','','Version 1.0 · All results initially NOT_RUN. Use TEST-PLAN.md universal protocols and ROLES-AND-DATA.md fixtures.','']
  sections=[]
  for area in dict.fromkeys(c['area'] for c in CASES):
   casebook+=['## '+area,''];cards=[]
