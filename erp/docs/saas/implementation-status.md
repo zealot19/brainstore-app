@@ -41,9 +41,30 @@ databases using the same username and cross-company CSRF rejection. A fresh
 Company provisioning and the platform administration interface are still pending.
 This checkpoint does not enable SaaS on the existing demo.
 
+## Cameroon configuration checkpoint
+
+The versioned Cameroon pack supplies XAF, Africa/Douala, French by default,
+English availability, +237 and nine national digits. Company phone settings are
+editable in regional settings. Applying the same pack preserves overrides and
+existing payroll rule versions. Existing records are not rewritten on adoption.
+New company country-mode HR seeds omit driver rotation and a mutual scheme;
+those remain deliberate company choices. Payroll reference values require review
+and the HR settings page displays that requirement.
+
+Shared contact rules cover common forms (including HR phone1/phone2), import
+preview/execution, customer/ticket entry and baggage/parcel registration. Invalid
+new numbers return field errors; unchanged historical numbers survive unrelated
+edits. International contacts accept their explicit international prefix.
+Older company-settings submissions preserve omitted new phone settings.
+
+30 country/core configuration checks pass. The broader country, core, HR,
+import, ticket and courier selection passed 146 checks before the final HTTP
+error-handling additions; a fresh complete suite is running for this checkpoint.
+The migration-enabled country setup check passed and Django reports no drift.
+
 ## Remaining delivery
 
-Country onboarding; General Administrator and
+General Administrator country-selection/provisioning interface; General Administrator and
 company-owner handover; private files; export/migration tooling; agency pairing
 and initial bootstrap; automatic synchronization and offline authority; runtime
 services; actual Windows installer build and acceptance; end-user/QA procedures.

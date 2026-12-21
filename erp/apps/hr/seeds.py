@@ -127,6 +127,8 @@ def seed_holidays(company, year):
 
 
 def seed_company(company):
+    from apps.core.models import CompanySettings
+    country_pack = bool(CompanySettings.objects.filter(company=company).values_list("country_profile_version", flat=True).first())
     settings_for(company)
     for i, (code, mn) in enumerate(CATEGORIES):
         SalaryCategory.objects.get_or_create(company=company, code=code, defaults={"min_salary": mn, "sort_order": i + 1})
@@ -138,10 +140,14 @@ def seed_company(company):
     seed_expense_types(company)
     partners = {}
     for code, label, mode in PARTNERS:
+        if country_pack and code == "SYND":
+            continue  # A company solidarity scheme requires an explicit choice.
         partners[code], _ = Partner.objects.get_or_create(company=company, code=code, defaults={"label": label, "pay_mode": mode})
     for label, days in PERMISSIONS:
         LeavePermission.objects.get_or_create(company=company, label=label, defaults={"days": days})
     for code, label, hours, night, slots in SCHEDULES:
+        if country_pack and code == "ROUL":
+            continue  # A driver rotation is a transport-sector/company choice.
         WorkSchedule.objects.get_or_create(company=company, code=code, defaults={
             "label": label, "weekly_hours": hours, "night_work": night, "slots": {str(k): v for k, v in slots.items()},
             "is_system": code == "DEFAUT"})
@@ -169,6 +175,8 @@ def seed_company(company):
             b.allowances.set([allow[m] for m in members if m in allow])
         bases[code] = b
     for kind, attr, code, label, partner, base, dep, scale, rule, emp, pat, gl, order in DEDUCTIONS:
+        if country_pack and code == "MUTUELLE":
+            continue
         Deduction.objects.get_or_create(company=company, code=code, defaults={
             "kind": kind, "attribution": attr, "label": label, "beneficiary": partners.get(partner), "base": bases.get(base),
             "depends_on": dep, "scale": scales.get(scale), "rule": rules.get(rule), "rate_employee": emp,

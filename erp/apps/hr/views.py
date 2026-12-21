@@ -44,7 +44,8 @@ def settings_view(request):
         messages.error(request, "Vérifiez les champs signalés", extra_tags="x")
     else:
         form = HrSettingsForm(instance=s)
-    return render(request, "transport/settings.html", {"form": form, "can_edit": can_edit, "branch": None})
+    return render(request, "transport/settings.html", {"form": form, "can_edit": can_edit, "branch": None,
+        "statutory_review_required": request.company.settings.country_profile_data.get("statutory_review") == "REQUIRED"})
 
 
 # ─── Dossier salarié ────────────────────────────────────────────────────────

@@ -5,6 +5,7 @@ from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.core.errors import BusinessError
+from apps.tenancy.phones import clean_model_phones
 from apps.courier.models import Baggage, Parcel, ParcelEvent, ParcelHandover
 from apps.transport.services import (baggage_price, bk_emit, check_price_in_range, next_number, parcel_price,
                                      settings_for)
@@ -18,6 +19,7 @@ def parcel_event(p, kind, note="", user=None, trip=None, branch=None):
 # ─── Bagages ────────────────────────────────────────────────────────────────
 @transaction.atomic
 def register_baggage(b: Baggage, user, branch=None, price=None):
+    clean_model_phones(b, b.company)
     from apps.treasury.services import record_payment, require_session
     if b.trip.status != Trip.SCHEDULED:
         raise BusinessError("TRIP_NOT_OPEN", statut=b.trip.display_status_label.lower())
@@ -92,6 +94,7 @@ def weight_in_kg(weight, unit):
 
 @transaction.atomic
 def register_parcel(p: Parcel, user, branch=None, price=None):
+    clean_model_phones(p, p.company)
     from apps.treasury.services import record_payment, require_session
     if p.to_station_id not in {s.pk for s in p.route.destinations()}:
         raise BusinessError("FARE_DESTINATION", field="to_station")

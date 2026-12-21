@@ -1,6 +1,7 @@
 """G-Booking › Billetterie › Vente de billets (guichet), verrous de siège, recherche client."""
 from datetime import timedelta, date as Date
 
+from django.core.exceptions import ValidationError
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
@@ -118,6 +119,8 @@ def sell(request):
                              payment_ref=p.get("ref", ""), branch=getattr(request, "branch", None))
     except BusinessError as e:
         return JsonResponse({"error": e.message, "field": e.field}, status=409)
+    except ValidationError as error:
+        return JsonResponse({"error": "; ".join(error.messages), "field": "phone"}, status=422)
     except (ValueError, TypeError, OverflowError):
         return JsonResponse({"error": "Siège ou montant invalide"}, status=409)
     back = request.META.get("HTTP_REFERER") or reverse("ticketing:sale")

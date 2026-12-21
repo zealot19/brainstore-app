@@ -437,6 +437,13 @@ class CrudScreen:
         except BusinessError as e:
             form.add_error(e.field if e.field in form.fields else None, e.message)
             return self.render_form(request, form, obj, status=422)
+        except ValidationError as error:
+            if hasattr(error, "message_dict"):
+                for name, reasons in error.message_dict.items():
+                    form.add_error(name if name in form.fields else None, reasons)
+            else:
+                form.add_error(None, error)
+            return self.render_form(request, form, obj, status=422)
         except PermissionDenied as e:
             form.add_error(None, str(e))
             return self.render_form(request, form, obj, status=403)

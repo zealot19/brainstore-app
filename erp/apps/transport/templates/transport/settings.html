@@ -2,6 +2,7 @@
 {% block content %}
 <header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}{% if branch %} · numérotation de l'agence {{ branch.code }}{% endif %}</p></div>
 <div class="ph-act">{% if can_edit %}<button class="btn btn-s" data-settings-reset>Réinitialiser</button><button class="btn btn-p" data-settings-save disabled>{% ic "check" %}Enregistrer</button>{% endif %}</div></header>
+{% if statutory_review_required %}<div class="banner">Vérifiez les taux, barèmes et règles de paie avec votre responsable RH ou comptable avant la première paie. Les références fournies doivent être adaptées à la réglementation en vigueur et aux accords de votre entreprise.</div>{% endif %}
 <form method="post" data-settings-form novalidate>{% csrf_token %}
 <div class="set-grid"><nav class="set-nav" aria-label="Sections">{% for g in form.sections %}<button type="button" class="{% if forloop.first %}on{% endif %}" data-sec="sec-{{ forloop.counter0 }}">{{ g.title }}</button>{% endfor %}</nav>
 <div>{% for g in form.sections %}<section class="group" id="sec-{{ forloop.counter0 }}"><h3>{{ g.title }}</h3><div class="list">

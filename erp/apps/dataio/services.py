@@ -159,6 +159,31 @@ def validate_rows(routine, headers, rows):
             for f, table in target.choices_map.items():
                 if rec.get(f):
                     rec[f] = table.get(str(rec[f]).upper(), str(rec[f]).upper())
+        if target:
+            from apps.tenancy.phones import clean_model_phones, is_phone_field
+            from django.core.exceptions import ValidationError
+            phone_fields = [name for name in rec if is_phone_field(name) and name in target.fields]
+            if phone_fields:
+                model = django_apps.get_model(target.model_label)
+                instance = None
+                if target.natural_key and rec.get(target.natural_key):
+                    instance = model.objects.filter(company=routine.company, **{
+                        target.natural_key: str(rec[target.natural_key]).upper(),
+                    }).first()
+                instance = instance or model(company=routine.company)
+                for name in phone_fields:
+                    setattr(instance, name, rec[name])
+                if "country_code" in target.fields and rec.get("country_code"):
+                    instance.country_code = rec["country_code"]
+                try:
+                    clean_model_phones(instance, routine.company)
+                except ValidationError as error:
+                    for name, reasons in error.message_dict.items():
+                        column = next((item.source_column for item in mapping if item.target_field.split(".")[-1] == name), name)
+                        row_errs.append({"line": n, "field": column, "message": "; ".join(reasons)})
+                else:
+                    for name in phone_fields:
+                        rec[name] = getattr(instance, name)
         records.append((n, row, rec))
         errors.extend(row_errs)
     return records, errors, warnings
@@ -214,6 +239,8 @@ def _save_record(target, routine, rec, defaults, company):
         setattr(obj, k, v)
     if hasattr(obj, "last_name") and obj.last_name:
         obj.last_name = obj.last_name.upper()
+    from apps.tenancy.phones import clean_model_phones
+    clean_model_phones(obj, company)
     obj.full_clean(exclude=["company", "owner"])
     obj.save()
     return obj

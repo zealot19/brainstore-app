@@ -8,6 +8,7 @@ from apps.tenancy import db as transaction
 from django.utils import timezone
 
 from apps.core.errors import BusinessError
+from apps.tenancy.phones import normalize_company_phone
 from apps.ticketing.models import Customer, LoyaltyMove, SeatHold, Ticket
 from apps.transport.services import bk_emit, fare_amount, next_number, resolve_fare, settings_for, loyalty_for, fare_exchange_rate
 from apps.trips.models import Trip
@@ -41,7 +42,7 @@ def lookup_customer(company, phone):
 
 def upsert_customer(company, name, phone, id_type="CNI", id_number="", branch=None):
     from apps.sms.services import normalize_phone
-    p = normalize_phone(phone)
+    p = normalize_phone(normalize_company_phone(phone, company))
     if not p:
         return None
     c = Customer.objects.filter(company=company, phone=p).first()
@@ -161,7 +162,7 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
             raise BusinessError("AMOUNT_RECEIVED_LOW", field="amount_received")
     from apps.sms.services import normalize_phone
     t = Ticket(company=company, branch=branch, number=next_number(company, "ticket", branch), trip=trip, seat_number=seat,
-               customer=customer, passenger_name=name, phone=normalize_phone(passenger.get("phone", "")),
+               customer=customer, passenger_name=name, phone=normalize_phone(normalize_company_phone(passenger.get("phone", ""), company)),
                id_type=passenger.get("id_type", "CNI"), id_number=passenger.get("id_number", ""), route=trip.route,
                from_station=trip.route.from_station, to_station=to_station, fare_class=trip.fare_class, trip_type=trip_type,
                fare=fare, fare_amount=price-transit, transit_fee=transit,

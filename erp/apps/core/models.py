@@ -4,7 +4,7 @@ import uuid
 from decimal import Decimal
 
 from django.conf import settings as dj_settings
-from django.core.validators import MinValueValidator, RegexValidator
+from django.core.validators import MinValueValidator, MaxValueValidator, RegexValidator
 from django.db import models
 from django.utils import timezone
 
@@ -82,6 +82,12 @@ class CompanySettings(models.Model):
                                                   "langue, quelle que soit la langue d'interface de l'utilisateur.")
     timezone = models.CharField("Fuseau horaire", max_length=40, choices=TIMEZONES, default="Africa/Douala")
     date_format = models.CharField("Format de date", max_length=12, choices=DATE_FORMATS, default="DD/MM/YYYY")
+    phone_calling_code = models.CharField("Indicatif téléphonique", max_length=4, default="+237",
+        validators=[RegexValidator(r"^\+[1-9][0-9]{0,2}$", "Indicatif international invalide")])
+    phone_national_digits = models.PositiveSmallIntegerField("Chiffres du numéro national", default=9,
+        validators=[MinValueValidator(1), MaxValueValidator(14)])
+    country_profile_version = models.CharField(max_length=40, blank=True, editable=False)
+    country_profile_data = models.JSONField(default=dict, blank=True, editable=False)
     # Réplication
     replication_server_name = models.CharField("Nom du serveur", max_length=60, blank=True)
     replication_url = models.CharField("Adresse", max_length=200, blank=True)

@@ -45,12 +45,8 @@ class UiForm(NonNegative, forms.ModelForm):
         return getattr(self.request, "company", None)
 
     def clean(self):
-        """Contrôles communs : tout champ téléphone (`…phone`) doit être un numéro plausible."""
-        data = super().clean()
-        for name, v in list(data.items()):
-            if (name == "phone" or name.endswith("_phone")) and isinstance(v, str) and v.strip() and not phone_ok(v):
-                self.add_error(name, "Numéro de téléphone invalide (8 à 15 chiffres, indicatif + facultatif)")
-        return data
+        from apps.tenancy.phones import clean_form_phones
+        return clean_form_phones(self, super().clean())
 
 
 _PHONE = re.compile(r"^\+?\d{8,15}$")

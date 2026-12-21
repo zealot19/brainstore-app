@@ -51,7 +51,7 @@ SETTINGS_SECTIONS = [
     ("Sécurité des sessions", "Remplace le compte à rebours « Verrouiller l'écran » codé en dur.",
      ["lock_after_minutes", "password_min_length", "password_expiry_days", "max_failed_logins",
       "max_concurrent_sessions"]),
-    ("Régionalisation", "", ["default_language", "timezone", "date_format"]),
+    ("Régionalisation", "", ["default_language", "timezone", "date_format", "phone_calling_code", "phone_national_digits"]),
     ("Serveur de réplication", "Identifie ce site auprès du serveur central. Les échanges se pilotent dans "
                                "Surveillance › Réplication.",
      ["replication_server_name", "replication_url", "replication_site_code", "replication_token"]),
@@ -70,6 +70,12 @@ class SettingsForm(NonNegative, forms.ModelForm):
 
     def __init__(self, *a, company=None, **kw):
         super().__init__(*a, **kw)
+        if self.is_bound:
+            data = self.data.copy()
+            for name in ("phone_calling_code", "phone_national_digits"):
+                if name not in data:
+                    data[name] = getattr(self.instance, name)
+            self.data = data
         codes = list(Currency.objects.filter(company=company).values_list("code", flat=True)) if company else []
         cur = self.instance.local_currency_code
         if cur and cur not in codes:
@@ -89,6 +95,14 @@ class SettingsForm(NonNegative, forms.ModelForm):
                 continue
             w.attrs["class"] = cls
             w.attrs["aria-label"] = f.label
+
+    def clean(self):
+        from apps.tenancy.phones import clean_form_phones
+        data = clean_form_phones(self, super().clean())
+        code, digits = data.get("phone_calling_code"), data.get("phone_national_digits")
+        if code and digits and len(code) - 1 + digits > 15:
+            self.add_error("phone_national_digits", "Le numéro international ne peut pas dépasser 15 chiffres")
+        return data
 
     def sections(self):
         return [{"title": t, "foot": d, "rows": [self[f] for f in fs]} for t, d, fs in SETTINGS_SECTIONS]
