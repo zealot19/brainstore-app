@@ -132,6 +132,10 @@ Company creation spans a control database and tenant database, so it is a staged
 - Provisioning interruption/retry, suspended/unavailable/migrating company, slug conflicts, backup failure and recovery have explicit safe outcomes.
 - Extend the QA handoff with SaaS/onboarding/country/database/export cases and run current full regressions plus genuine multi-database/PostgreSQL tests. Existing 706 historical passes do not certify this new architecture.
 
+## Agency-local operation — clarified requirement
+
+The user explicitly requires installable local agency instances that continue offline and synchronize to the correct online company database when internet returns. This is part of the SaaS scope, not an optional browser cache. See the [agency installation and synchronization proposal](2026-12-21-agency-offline-installation-design.md) for the recommended one-server-per-agency topology, Company Administrator pairing, scoped bootstrap, local authority, offline limits, installer delivery and export-completeness rules.
+
 ## Delivery sequence after design approval
 
 1. Tenant directory and explicit request/task/database/transaction context, with concurrency/isolation tests.
