@@ -203,6 +203,12 @@ class User(AbstractBaseUser, BaseModel):
 
     @property
     def is_platform_operator(self):
+        from apps.tenancy.context import current_scope
+        scope = current_scope()
+        if scope is not None and scope.mode != "control":
+            return False
+        if getattr(settings, "SAAS_ENABLED", False) and (scope is None or self._state.db != "default"):
+            return False
         # Local deployment authority, deliberately absent from synchronized user fields.
         from apps.plateforme.models import PlatformOperatorGrant
         return self.is_active and self.company.is_active and PlatformOperatorGrant.objects.filter(

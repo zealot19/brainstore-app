@@ -1,21 +1,15 @@
 """An explicit control-plane allowlist; customer business URLs are absent."""
-from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse, HttpResponseForbidden
 from django.urls import include, path
 from apps.ui import views as ui_views
+from . import control_views
 
-
-@login_required
-def platform_home(request):
-    if not request.user.is_platform_operator:
-        return HttpResponseForbidden("General Administrator access required")
-    return HttpResponse("BrainStore platform administration", content_type="text/plain")
-
-
-app_name = "tenancy"
 urlpatterns = [
-    path("", platform_home, name="platform-home"),
-    path("", platform_home, name="home"),
+    path("", control_views.companies, name="platform-home"),
+    path("", control_views.companies, name="home"),
+    path("companies/new/", control_views.company_new, name="platform-company-new"),
+    path("companies/jobs/<uuid:pk>/", control_views.company_job, name="platform-company-job"),
+    path("companies/jobs/<uuid:pk>/retry/", control_views.company_retry, name="platform-company-retry"),
+    path("companies/jobs/<uuid:pk>/invite/", control_views.company_invite, name="platform-company-invite"),
     path("ui/", include(([
         path("langue/", ui_views.set_language, name="set_language"),
         path("i18n/<str:lang>.js", ui_views.i18n_js, name="i18n_js"),

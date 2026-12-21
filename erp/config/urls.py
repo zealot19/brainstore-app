@@ -3,6 +3,7 @@ from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect
 from django.urls import include, path, reverse
+from apps.tenancy.views import owner_activate
 
 from apps.audit.screens import SCREENS as AUDIT
 from apps.core.screens import SCREENS as CORE
@@ -42,6 +43,7 @@ def home(request):
 
 urlpatterns = [
     path("", home, name="home"),
+    path("activer/", owner_activate, name="company-activate"),
     path("", include("apps.iam.urls")),
     path("", include("apps.core.urls")),
     path("", include("apps.dataio.urls")),

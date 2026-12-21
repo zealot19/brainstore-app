@@ -257,3 +257,21 @@ class Draft(models.Model):
     object_id = models.UUIDField(null=True, blank=True)
     data = models.JSONField(default=dict)
     updated_at = models.DateTimeField(default=timezone.now)
+
+
+class CompanyOwnership(models.Model):
+    """One designated administrator in the company's own database."""
+    company = models.OneToOneField(Company, primary_key=True, on_delete=models.PROTECT, related_name="ownership")
+    owner = models.OneToOneField(dj_settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="owned_company")
+    activated_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class OwnerActivationReceipt(models.Model):
+    """Local durable proof committed together with the initial owner password."""
+    id = models.UUIDField(primary_key=True, editable=False)
+    company = models.ForeignKey(Company, on_delete=models.PROTECT, related_name="owner_activation_receipts")
+    tenant_id = models.UUIDField()
+    owner_id = models.UUIDField()
+    accepted_at = models.DateTimeField(default=timezone.now, editable=False)
+    central_acknowledged_at = models.DateTimeField(null=True, blank=True)

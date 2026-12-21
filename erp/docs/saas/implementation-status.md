@@ -38,7 +38,7 @@ The control URL configuration contains authentication and platform routes only.
 44 focused tenancy checks pass, including actual login/logout into two company
 databases using the same username and cross-company CSRF rejection. A fresh
 150-case IAM/UI compatibility run passes, along with 30 JavaScript checks.
-Company provisioning and the platform administration interface are still pending.
+The subsequent provisioning checkpoint adds the platform interface.
 This checkpoint does not enable SaaS on the existing demo.
 
 ## Cameroon configuration checkpoint
@@ -59,13 +59,49 @@ Older company-settings submissions preserve omitted new phone settings.
 
 30 country/core configuration checks pass. The broader country, core, HR,
 import, ticket and courier selection passed 146 checks before the final HTTP
-error-handling additions; a fresh complete suite is running for this checkpoint.
+error-handling additions. The completed full suite collected 781 checks:
+777 passed and four PostgreSQL-only checks skipped.
 The migration-enabled country setup check passed and Django reports no drift.
+
+## Company provisioning and handover checkpoint
+
+A General Administrator initializes a new control database and manages company
+creation through `/platform/`. Resumable worker jobs prepare physically separate
+databases, versioned Cameroon references and inactive designated owners. Stable
+identities and readiness checks survive interrupted schema acknowledgements.
+Retries do not reset activated passwords. Commercial module requests retain the
+existing signed-licence activation requirements.
+
+Private one-use invitations let owners choose their own password. The proof
+travels in the URL fragment and a sensitive POST field; responses prohibit
+caching. Local activation receipts prevent password-reset replay even after a
+lost central acknowledgement. Confirmation fields are redacted from audit.
+The account then follows the existing MFA enrollment flow.
+
+The General Administrator browser journey created Amour Mezam, waited for READY,
+issued an invitation, activated its owner, completed MFA and opened the company
+Administration dashboard under `/amour-mezam/`. A browser-discovered referrer
+policy failure was reproduced and corrected with CSRF protection kept enabled.
+The compact two-column company form was checked in dark mode.
+
+128 focused tenancy/institution/MFA/initialization checks pass, followed by 27
+fresh activation/context checks. The earlier clean-process physical SQLite test
+passed initialization, two-company provisioning, interrupted-schema recovery,
+owner activation and fresh-process authentication. A deliberately misplaced
+foreign-company file was rejected without changing its checksum. The actual
+PostgreSQL 18.6 test passed with a separate ordinary control role and two ordinary
+company roles/databases: own-company reads/writes work, no privileged role flags
+or inherited memberships exist, public-schema creation is denied, and actual
+connections to the other company and control databases are refused. This is
+provisioning/permission evidence, not yet a contention test. Windows evidence
+remains pending.
+
+See [company onboarding](company-onboarding.md) for task-based operator and
+administrator instructions.
 
 ## Remaining delivery
 
-General Administrator country-selection/provisioning interface; General Administrator and
-company-owner handover; private files; export/migration tooling; agency pairing
+Company administration/support access; private files; export/migration tooling; agency pairing
 and initial bootstrap; automatic synchronization and offline authority; runtime
 services; actual Windows installer build and acceptance; end-user/QA procedures.
 

@@ -45,5 +45,9 @@ class TenantRouter:
         if not getattr(settings, "SAAS_ENABLED", False) and current_scope() is None:
             return None
         if db == "default":
+            # Branch.site is a historical FK. Keep its empty technical target
+            # in the control schema; runtime replication remains tenant-only.
+            if app_label == "sync":
+                return model_name == "site"
             return app_label in CONTROL_APPS
         return db.startswith("tenant_")

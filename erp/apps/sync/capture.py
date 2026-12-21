@@ -94,9 +94,15 @@ def _node() -> str:
     return getattr(settings, "NODE_ID", "") or getattr(settings, "NODE_ROLE", "")
 
 
+def _control_scope():
+    from apps.tenancy.context import current_scope
+    scope = current_scope()
+    return scope is not None and scope.mode == "control"
+
+
 def record_change(instance, op):
     label = instance._meta.label_lower
-    if not getattr(settings, "SYNC_ENABLED", False) or _suspended() \
+    if not getattr(settings, "SYNC_ENABLED", False) or _suspended() or _control_scope() \
             or not membership.is_syncable_model(type(instance)):
         return None
     spec = registry.spec_for(label)
@@ -144,7 +150,7 @@ def m2m_object_id(label: str, ids: dict) -> str:
 
 
 def record_m2m(through, ids: dict, op):
-    if not getattr(settings, "SYNC_ENABLED", False) or _suspended():
+    if not getattr(settings, "SYNC_ENABLED", False) or _suspended() or _control_scope():
         return None
     label = through._meta.label_lower
     return ChangeLog.objects.create(

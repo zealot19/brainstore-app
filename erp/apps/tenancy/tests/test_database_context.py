@@ -120,3 +120,21 @@ def test_explicit_scope_keeps_orm_and_transactions_aligned_even_without_saas_htt
     from apps.tenancy.router import TenantRouter
     with override_settings(SAAS_ENABLED=False), scope(Scope(A, "amour-mezam", "tenant_a")):
         assert TenantRouter().db_for_write(Company) == database() == "tenant_a"
+
+
+
+def test_activation_password_confirmation_is_redacted_from_audit_parameters():
+    from apps.audit.services import sanitize
+    assert sanitize({"confirm": "Test-Only-Confirmation@2026"}) == {"confirm": "***"}
+
+
+def test_control_schema_preserves_only_the_required_sync_site_dependency():
+    Scope, scope, _, _, error = api()
+    from apps.tenancy.router import TenantRouter
+    from apps.sync.models import Site
+    router = TenantRouter()
+    with override_settings(SAAS_ENABLED=True), scope(Scope.control()):
+        assert router.allow_migrate("default", "sync", "site") is True
+        assert router.allow_migrate("default", "sync", "changelog") is False
+        with pytest.raises(error):
+            router.db_for_read(Site)

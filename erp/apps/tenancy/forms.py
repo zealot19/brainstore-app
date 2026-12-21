@@ -1,0 +1,58 @@
+"""Public onboarding values; connection credentials never come from this form."""
+import re
+
+from django import forms
+from django.utils.text import slugify
+
+from apps.plateforme import manifests
+
+RESERVED_SLUGS = frozenset({"platform", "static", "media", "api", "ui", "connexion", "deconnexion", "health", "favicon", "admin"})
+
+
+class CompanyProvisionForm(forms.Form):
+    name = forms.CharField(label="Nom de l'entreprise", max_length=120)
+    code = forms.CharField(label="Code de l'entreprise", max_length=20)
+    slug = forms.CharField(label="Adresse de l'entreprise", max_length=80, required=False)
+    country = forms.ChoiceField(label="Configuration du pays", choices=[("CM", "Cameroun")], initial="CM")
+    language = forms.ChoiceField(label="Langue initiale", choices=[("fr-FR", "Français"), ("en-GB", "English")], initial="fr-FR")
+    city = forms.CharField(label="Ville du siège", max_length=60)
+    admin_username = forms.RegexField(label="Identifiant de l'administrateur", regex=r"^[a-z0-9._-]{3,30}$")
+    admin_email = forms.EmailField(label="E-mail de l'administrateur", max_length=120)
+    admin_last_name = forms.CharField(label="Nom de l'administrateur", max_length=80)
+    modules = forms.MultipleChoiceField(label="Modules demandés", choices=[], initial=["ADMIN"])
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["modules"].choices = [(code, manifest["name"]) for code, manifest in manifests.all_manifests().items()]
+
+    def clean_code(self):
+        value = self.cleaned_data["code"].strip().upper()
+        if not re.fullmatch(r"[A-Z0-9][A-Z0-9_-]{0,19}", value) or value in {"CONTROL", "PLATFORM"}:
+            raise forms.ValidationError("Code d'entreprise invalide ou réservé")
+        return value
+
+    def clean_slug(self):
+        value = self.cleaned_data.get("slug", "").strip().lower() or slugify(self.cleaned_data.get("name", ""))
+        if value in RESERVED_SLUGS or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value) or len(value) > 80:
+            raise forms.ValidationError("Adresse d'entreprise invalide ou réservée")
+        return value
+
+    def clean_admin_email(self):
+        return self.cleaned_data["admin_email"].lower()
+
+    def clean_modules(self):
+        return sorted(set(self.cleaned_data["modules"]) | {"ADMIN"})
+
+
+class OwnerActivationForm(forms.Form):
+    activation_token = forms.CharField(max_length=128, widget=forms.HiddenInput)
+    password = forms.CharField(label="Nouveau mot de passe", min_length=8, max_length=256,
+                               widget=forms.PasswordInput(attrs={"autocomplete": "new-password", "class": "in"}))
+    confirm = forms.CharField(label="Confirmer le mot de passe", max_length=256,
+                              widget=forms.PasswordInput(attrs={"autocomplete": "new-password", "class": "in"}))
+
+    def clean(self):
+        data = super().clean()
+        if data.get("password") != data.get("confirm"):
+            self.add_error("confirm", "Les mots de passe doivent être identiques")
+        return data

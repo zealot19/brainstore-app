@@ -3,10 +3,12 @@ import contextlib
 from contextvars import ContextVar
 import uuid
 
+_UNSET = object()
+
 _request = ContextVar("brainstore_request", default=None)
 _request_id = ContextVar("brainstore_request_id", default=None)
-_user = ContextVar("brainstore_actor", default=None)
-_company = ContextVar("brainstore_company", default=None)
+_user = ContextVar("brainstore_actor", default=_UNSET)
+_company = ContextVar("brainstore_company", default=_UNSET)
 
 
 def set_request(request):
@@ -15,8 +17,10 @@ def set_request(request):
 
 
 def clear():
-    for variable in (_request, _request_id, _user, _company):
-        variable.set(None)
+    _request.set(None)
+    _request_id.set(None)
+    _user.set(_UNSET)
+    _company.set(_UNSET)
 
 
 def get_request():
@@ -29,7 +33,7 @@ def get_request_id():
 
 def get_user():
     user = _user.get()
-    if user is not None:
+    if user is not _UNSET:
         return user
     request = get_request()
     user = getattr(request, "user", None) if request is not None else None
@@ -38,7 +42,7 @@ def get_user():
 
 def get_company():
     company = _company.get()
-    if company is not None:
+    if company is not _UNSET:
         return company
     request = get_request()
     return getattr(request, "company", None) if request is not None else None
