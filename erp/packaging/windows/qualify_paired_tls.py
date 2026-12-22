@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import threading
 import traceback
 from urllib.error import HTTPError,URLError
 from urllib.parse import urlencode,urlsplit
@@ -102,6 +103,33 @@ def certificates(root):
     return ca.fingerprint(hashes.SHA1()).hex()  # Windows certificate-store identifier, not a signature algorithm.
 
 
+def task_sync_verified(local,receipt,status,started):
+    try:
+        from uuid import UUID
+        task=str(UUID(local['task_id']))
+        return (str(UUID(receipt['task_id']))==task and receipt['count']==1
+                and local['captured_count']>0 and local['unacked_count']==0
+                and status['state']=='CONNECTED' and status['pending_count']==0
+                and datetime.fromisoformat(status['last_contact_at'])>=started)
+    except (KeyError,ValueError,TypeError):return False
+
+
+def local_task_snapshot(database,title,node):
+    import psycopg
+    with psycopg.connect(dbname=database['NAME'],user=database['USER'],password=database['PASSWORD'],
+                         host=database['HOST'],port=database['PORT'],connect_timeout=10) as connection:
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT t.id FROM espace_task t JOIN iam_user u ON u.id=t.user_id WHERE t.title=%s AND u.username=%s',
+                           (title,'local.employee'))
+            rows=cursor.fetchall()
+            if len(rows)!=1:raise RuntimeError('Employee HTTP task did not persist exactly once locally')
+            task=str(rows[0][0])
+            cursor.execute('SELECT COUNT(*),COUNT(*) FILTER (WHERE synced_at IS NULL) FROM sync_changelog WHERE entity=%s AND object_id=%s AND origin_node=%s',
+                           ('espace.task',task,node))
+            captured,unacked=cursor.fetchone()
+            return {'task_id':task,'captured_count':captured,'unacked_count':unacked}
+
+
 def booking_read_tree(tree):
     privileges={key:['read'] for key,verbs in tree['privileges'].items()
                 if key.startswith('BOOKING/') and 'read' in verbs}
@@ -157,6 +185,26 @@ def serve(root):
         company.settings.logo.save('tls-proof.txt',ContentFile(b'actual-tls-private-media-proof'),save=True)
         approval=issue_pairing(company,branch,owner,company_url=ORIGIN+'/tls-qualification/')
         (root/'offer.json').write_text(json.dumps({'sync_token':approval.synchronization_token,'licence_code':licence,'company_id':str(company.pk),'branch_id':str(branch.pk)}))
+    # Observe the actual scoped cloud row; never create a cloud receipt by writing a Task.
+    def observe_task_receipt():
+        from django.db import connections
+        from apps.espace.models import Task
+        while True:
+            request_file=root/'task-request.json'
+            if request_file.is_file():
+                try:
+                    requested=json.loads(request_file.read_text())
+                    with tenant_scope(TenantScope(tenant.pk,tenant.slug,tenant.database_alias)):
+                        ids=list(Task.objects.filter(company_id=company.pk,title=requested['title'],user__username='local.employee').values_list('pk',flat=True))
+                    if len(ids)==1 and str(ids[0])==requested['task_id']:
+                        temporary=root/'task-receipt.tmp'
+                        temporary.write_text(json.dumps({'task_id':str(ids[0]),'count':len(ids)}))
+                        os.replace(temporary,root/'task-receipt.json')
+                except Exception:
+                    pass  # Absence of a scoped receipt fails the bounded controller check.
+                finally:connections.close_all()
+            time.sleep(2)
+    threading.Thread(target=observe_task_receipt,daemon=True).start()
     from django.core.wsgi import get_wsgi_application
     from wsgiref.simple_server import make_server,WSGIRequestHandler,WSGIServer
     from socketserver import ThreadingMixIn
@@ -180,9 +228,9 @@ def http_evidence(label,status,url):
             'final_path':urlsplit(url).path[:200]}
 
 
-def http(opener,path,fields=None,evidence=None):
+def http(opener,path,fields=None,headers=None,evidence=None):
     data=None if fields is None else urlencode(fields).encode()
-    request=Request(LOCAL+path,data=data,headers={'Referer':LOCAL+path})
+    request=Request(LOCAL+path,data=data,headers={'Referer':LOCAL+path,**(headers or {})})
     try:
         with opener.open(request,timeout=300) as response:
             if evidence:print(json.dumps(http_evidence(evidence,response.status,response.geturl())),flush=True)
@@ -274,13 +322,39 @@ def qualify(instance_root,report_path,installer):
                 if time.monotonic()>deadline:raise RuntimeError('Background scoped TLS heartbeat/synchronization did not confirm zero pending work')
                 time.sleep(2)
             if http(opener,'/transport/')[0]!=200:raise RuntimeError('BOOKING access failed after background verified grant refresh')
+            phase('employee-task-csrf-create')
+            task_path='/moi/calendrier/nouvelle/'
+            status,page=http(opener,task_path,headers={'X-Requested-With':'fetch'})
+            if status!=200:raise RuntimeError('Actual employee task form unavailable')
+            title='TLS sync task '+secrets.token_hex(16)
+            started=datetime.now(timezone.utc)
+            status,page=http(opener,task_path,{'csrfmiddlewaretoken':csrf_token(page),'title':title,
+                'priority':'3','due_date':started.date().isoformat(),'due_time':'09:00',
+                'description':'Disposable HTTP upload qualification'},headers={'X-Requested-With':'fetch'})
+            if status!=200 or 'redirect' not in json.loads(page):raise RuntimeError('Employee HTTP task creation refused')
+            database=load_instance(instance_root)['database']
+            local=local_task_snapshot(database,title,instance['installation_id'])
+            temporary=root/'task-request.tmp'
+            temporary.write_text(json.dumps({'title':title,'task_id':local['task_id']}))
+            os.replace(temporary,root/'task-request.json')
+            phase('employee-task-cloud-uuid-and-local-ack')
+            deadline=time.monotonic()+180
+            while True:
+                local=local_task_snapshot(database,title,instance['installation_id'])
+                try:receipt=json.loads((root/'task-receipt.json').read_text())
+                except (OSError,ValueError):receipt={}
+                try:sync_status=json.loads((instance_root/'state'/'sync-status.json').read_text())
+                except (OSError,ValueError):sync_status={}
+                if task_sync_verified(local,receipt,sync_status,started):break
+                if time.monotonic()>deadline:raise RuntimeError('Actual employee task UUID upload and local acknowledgment not confirmed')
+                time.sleep(2)
             phase('private-media-and-artifact-integrity')
             media=list((instance_root/'media').rglob('tls-proof*'))
             if not any(path.read_bytes()==b'actual-tls-private-media-proof' for path in media if path.is_file()):raise RuntimeError('Initial scoped private media bytes missing')
             if hashlib.sha256(installer.read_bytes()).hexdigest()!=original_digest:raise RuntimeError('Qualification changed the installer artifact')
             release=json.loads((Path(os.environ['ProgramFiles'])/'BrainStore'/'Agency'/'release.json').read_text())
             if release.get('uplink_base_url'):raise RuntimeError('Qualification must preserve an unconfigured installed release')
-            report={'installerSha256':original_digest,'actualWizardCsrfPost':True,'verifiedTlsPairing':True,'assignedEmployeeHttpLogin':True,'bookingHttpRead':True,'accountingHttpDenied':True,'platformHttpDenied':True,'initialPrivateMediaBytes':True,'backgroundTlsSyncConnected':True,'verifiedGrantRefreshPreservedBooking':True,'pendingCount':0,'installerRemainsUnconfigured':True,'actualReboot':'not-tested','browserVisual':'not-tested','LAN':'not-tested'}
+            report={'installerSha256':original_digest,'actualWizardCsrfPost':True,'verifiedTlsPairing':True,'assignedEmployeeHttpLogin':True,'bookingHttpRead':True,'accountingHttpDenied':True,'platformHttpDenied':True,'initialPrivateMediaBytes':True,'backgroundTlsSyncConnected':True,'verifiedGrantRefreshPreservedBooking':True,'pendingCount':0,'employeeTaskHttpCreated':True,'employeeTaskCloudUuid':local['task_id'],'employeeTaskLocalChangeAcknowledged':True,'installerRemainsUnconfigured':True,'actualReboot':'not-tested','browserVisual':'not-tested','LAN':'not-tested'}
             report_path.write_text(json.dumps(report))
         finally:
             if worker is not None:

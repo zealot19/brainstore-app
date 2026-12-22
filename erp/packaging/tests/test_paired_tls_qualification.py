@@ -91,6 +91,26 @@ class PairedQualificationTests(unittest.TestCase):
         self.assertEqual(identity.count(chr(92)),1)
 
 
+    def test_task_sync_requires_same_cloud_uuid_local_ack_and_fresh_zero_pending(self):
+        import copy
+        from datetime import datetime,timezone
+        source=Path(__file__).parents[1]/'windows'/'qualify_paired_tls.py'
+        spec=importlib.util.spec_from_file_location('qualification',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        task='87a7214c-f7b1-4f18-a218-065b186d35e9'
+        local={'task_id':task,'captured_count':1,'unacked_count':0}
+        receipt={'task_id':task,'count':1}
+        status={'state':'CONNECTED','pending_count':0,'last_contact_at':'2026-12-22T10:00:01+00:00'}
+        started=datetime(2026,12,22,10,0,tzinfo=timezone.utc)
+        self.assertTrue(module.task_sync_verified(local,receipt,status,started))
+        for changed in ({'task_id':'6cf2a3b0-660e-457f-a97e-d1f4cbcf0255'},{'count':2}):
+            self.assertFalse(module.task_sync_verified(local,dict(receipt,**changed),status,started))
+        self.assertFalse(module.task_sync_verified(dict(local,unacked_count=1),receipt,status,started))
+        self.assertFalse(module.task_sync_verified(dict(local,captured_count=0),receipt,status,started))
+        self.assertFalse(module.task_sync_verified(local,receipt,dict(status,pending_count=1),started))
+        self.assertFalse(module.task_sync_verified(local,receipt,dict(status,last_contact_at='2026-12-22T09:59:59+00:00'),started))
+
+
     def test_http_evidence_excludes_query_and_hostname(self):
         import json
         source=Path(__file__).parents[1]/'windows'/'qualify_paired_tls.py'
