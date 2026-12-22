@@ -11,7 +11,8 @@ Read [CONTINUE-HERE.md](CONTINUE-HERE.md) first for current progress. The user
 explicitly requests that it be kept updated while work continues. Run51047617705
 (source6b68e8a) completed with employee login HTTP500 after real TLS paired READY.
 The read-only role correction preserved MFA but did not resolve the server error.
-Private installed HTTP exception recording and its strict reader are implemented;
+Private installed HTTP exception recording and its strict reader are committed
+and pushed in93e28c0; native run51053203373 was IN PROGRESS. They are implemented;
 32 tests and 10 subtests passed (0.68 seconds), with a separate clean scoped review.
 The actual native exception is still unknown; inspect the next run after this
 diagnostic checkpoint. Argon2/CFFI packaging is only a hypothesis. Task code560a500
@@ -26,9 +27,10 @@ source pushes and manual builds remain enabled. Do not infer a native pass.
 - Branch: `codex/saas-agency-installer-20261221`.
 - Repository: https://github.com/zealot19/brainstore-app
 - [Open the implementation branch](https://github.com/zealot19/brainstore-app/tree/codex/saas-agency-installer-20261221).
-- Latest application runtime changes are in `a7e0530`; later commits extend
-  qualification and documentation. `560a500` preserves the latest Task upload
-  qualification. Its native Windows result is PENDING, not a pass.
+- Latest runtime checkpoint `93e28c0` adds private exception metadata after the
+  `a7e0530` financial-safety runtime. The last native lifecycle-qualified source
+  remains `a7e0530`. `560a500` preserves Task upload qualification; its native
+  result is PENDING, not a pass.
 - Work in the implementation worktree. The original checkout contains unrelated
   user changes and an existing application/database. Do not reset, stage, migrate,
   stop its servers, replace its data or merge into main during continuation.

@@ -1,6 +1,6 @@
 # Continue the Brainstore session
 
-Last updated: 2026-12-22 12:06 UTC. This is the live continuation entry; update it at every
+Last updated: 2026-12-22 12:08 UTC. This is the live continuation entry; update it at every
 substantial checkpoint and keep the original workspace copy synchronized.
 
 Read [the complete handoff](SESSION-HANDOFF-SAAS-2026-12-22.md) for architecture,
@@ -22,9 +22,10 @@ itself is account-specific; these files and Git preserve the project context.
 ## Current work checkpoint
 
 Live continuation/discovery files were committed and pushed in `7559d86`.
-The next code checkpoint adds private HTTP exception diagnostics and filters
-Windows rebuilds on documentation-only pushes. Source changes and the manual
-build trigger remain enabled; the workflow YAML has been parsed and checked.
+Checkpoint `93e28c0` is committed and pushed. It adds private HTTP exception
+diagnostics and filters Windows rebuilds on documentation-only pushes. Source
+changes and the manual build trigger remain enabled; the workflow YAML has been
+parsed and checked.
 
 Implemented: `apps/agency/diagnostics.py`, the runtime signal hookup and a
 strict qualification reader. The private atomic state file is
@@ -39,8 +40,12 @@ signal hookup, privacy, causes/context cycles, failed writes, links, runtime and
 packaging. A separate read-only review found no concrete issue. Evidence:
 `/private/tmp/agency-private-runtime-diagnostics.xml`.
 
-The underlying login exception is STILL UNKNOWN until the new native run emits
-that metadata. Argon2/CFFI omission remains a hypothesis. No hash algorithm,
+The active diagnostic native run is
+[51053203373](https://github.com/zealot19/brainstore-app/actions/runs/51053203373),
+source `93e28c0`. It was IN PROGRESS at this update.
+
+The underlying login exception is STILL UNKNOWN until that native run emits
+the metadata. Argon2/CFFI omission remains a hypothesis. No hash algorithm,
 TLS, CSRF, MFA or licence guard has been weakened or bypassed.
 
 ## Current state
@@ -69,7 +74,7 @@ a native Task pass. Check all newer runs before proceeding.
 
 ## Immediate next actions
 
-1. Inspect the native run after the private-diagnostics checkpoint and diagnose
+1. Inspect run51053203373 and any newer native run after the diagnostic checkpoint; diagnose
    the frozen Windows app's HTTP500 at login. Inspect only sanitized
    exception type/frame metadata from private service logs; never publish raw
    request bodies, passwords, tokens, hashes, keys or HTML. Missing packaged
