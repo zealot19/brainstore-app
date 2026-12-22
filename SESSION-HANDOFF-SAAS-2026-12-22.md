@@ -5,6 +5,16 @@ account. It does not transfer access to the original chat, GitHub permissions,
 or account credentials. Open the project folder and read this file first.
 No passwords, tokens, private keys or recovery codes are included.
 
+## Live status
+
+Read [CONTINUE-HERE.md](CONTINUE-HERE.md) first for current progress. The user
+explicitly requests that it be kept updated while work continues. Run51047617705
+(source6b68e8a) completed with employee login HTTP500 after real TLS paired READY.
+The read-only role correction preserved MFA but did not resolve the server error.
+Root is investigating packaged-app exception metadata; Argon2/CFFI packaging is
+only a hypothesis. Task code560a500 is committed; native qualification remains
+pending. Run51049084230 (dc55a06) was in progress. Do not infer a pass.
+
 ## Start here
 
 - Original workspace: `/Users/zealot/Desktop/brainstore-app`.
@@ -28,9 +38,9 @@ and push substantial checkpoints to GitHub. The user explicitly authorized
 parallel subagents. Do not repeatedly ask for confirmation already given.
 Prioritize an online SaaS that works and a Windows agency installer; full offline
 financial edge cases can follow. Do not claim unfinished work is complete.
-The latest steering instruction is to preserve this session before credits expire
-so another account can continue. This handoff and the saved code fulfill that
-continuity requirement; resume the original implementation afterward.
+The session was preserved before credits expired so another account can continue.
+The user then explicitly instructed: continue the implementation and keep
+CONTINUE-HERE.md updated while continuing. This remains an active requirement.
 
 Do not publish a public release, merge into main or perform a live original-data
 cutover as an incidental continuation step. No approved production HTTPS origin
