@@ -17,6 +17,7 @@ def worker(tmp_path, monkeypatch):
     (root/"pinned-public-key.txt").chmod(0o600)
     (root/"credential.json").chmod(0o600)
     monkeypatch.setattr(w,"_pending",lambda company:7)
+    monkeypatch.setattr(w,"_blocked",lambda company:0)
     monkeypatch.setattr(w,"_company",lambda company_id:SimpleNamespace(pk=company_id))
     monkeypatch.setattr(w,"_disable_users",Mock())
     monkeypatch.setattr(w,"verify_agency_grant",Mock(return_value={"modules":[]}))
@@ -127,3 +128,11 @@ def test_sync_client_refuses_redirect_before_forwarding_bearer(monkeypatch):
     with pytest.raises(HTTPError):
         client.request_json("https://erp.example.test/acme/api/v1/sync/ping/","scoped-private-token")
     assert opener.open.call_count==1
+
+
+def test_excluded_financial_changes_report_blocked_even_after_successful_batches(worker,monkeypatch):
+    w,root,instance=worker
+    monkeypatch.setattr(w,"_blocked",lambda company:2,raising=False)
+    result=w._synchronize(root,instance)
+    assert result["state"]=="BLOCKED" and result["blocked_count"]==2
+    assert result["pending_count"]==7 and result["error"]=="UnsupportedLocalChanges"

@@ -70,10 +70,27 @@ def outbound_changes(company):
     return (row for row in rows.iterator() if readable_entry(peer,entry_to_dict(row)))
 
 
+def pending_summary(company=None):
+    """Count retained source evidence even when it cannot pass upload policy.
+
+    An excluded entity is blocked work, never an acknowledgement. Explicit
+    foreign-company payloads and other nodes are outside this company's queue.
+    Rows without resolvable ownership remain visible for operator review.
+    """
+    if company is None or is_master():
+        return {"total": 0, "uploadable": 0, "blocked": 0}
+    payloads = ChangeLog.objects.filter(synced_at__isnull=True, origin_node=node_id()).values_list("payload", flat=True)
+    total = sum(1 for payload in payloads.iterator() if not isinstance(payload, dict)
+                or payload.get("company_id") in (None, str(company.pk)))
+    try:
+        uploadable = sum(1 for row in outbound_changes(company))
+    except SyncUnavailable:
+        uploadable = 0
+    return {"total": total, "uploadable": uploadable, "blocked": max(0, total - uploadable)}
+
+
 def pending_count(company=None):
-    if company is None or is_master():return 0
-    try:return sum(1 for row in outbound_changes(company))
-    except SyncUnavailable:return 0
+    return pending_summary(company)["total"]
 
 
 def status(company,user=None):
@@ -87,6 +104,7 @@ def status(company,user=None):
     if user is not None and not all_branches(user):
         branches=user.branches.all()
         batches=batches.filter(branch__in=branches);conflicts=conflicts.filter(branch__in=branches)
+    queue = pending_summary(company)
     return {
         "enabled": getattr(settings, "SYNC_ENABLED", False),
         "role": getattr(settings, "NODE_ROLE", "master"),
@@ -94,7 +112,9 @@ def status(company,user=None):
         "endpoint": master_endpoint(company),
         "has_token": bool(token(company)),
         "site": site,
-        "pending": pending_count(company),
+        "pending": queue["total"],
+        "blocked_count": queue["blocked"],
+        "queue_state": "BLOCKED" if queue["blocked"] else "READY",
         "cursor": SyncCursor.get(company).pull_cursor,
         "batches": list(batches[:20]),
         "conflicts": conflicts.filter(resolved_at__isnull=True).count(),

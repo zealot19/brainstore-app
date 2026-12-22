@@ -15,10 +15,23 @@ from apps.sync.capture import _suspended
 
 # Écritures locales légitimes sur des lignes « master » : suivi de connexion, mot de
 # passe, préférences (iam.user) ; dernier test d'un serveur/compte de messagerie.
+_UNSUPPORTED_FINANCIAL_APPS = {"accounting", "business", "payroll"}
+
+
+def _unsupported_financial(label):
+    return label.split(".", 1)[0] in _UNSUPPORTED_FINANCIAL_APPS or label == "ticketing.customer"
+
+
 _ALLOW_LOCAL = {"iam.user", "messagerie.mailserver", "messagerie.mailaccount"}
 
 
 def _readonly_here(label: str) -> bool:
+    if _suspended():
+        return False  # verified bootstrap and incoming sync apply
+    installed_agency = getattr(settings, "AGENCY_MODE", False)
+    syncing_agency = getattr(settings, "SYNC_ENABLED", False) and getattr(settings, "NODE_ROLE", "master") == "agency"
+    if (installed_agency or syncing_agency) and _unsupported_financial(label):
+        return True
     if not getattr(settings, "SYNC_ENABLED", False):
         return False
     if getattr(settings, "NODE_ROLE", "master") != "agency":
@@ -34,6 +47,9 @@ def _readonly_here(label: str) -> bool:
 def _block(sender, instance, **kwargs):
     label = sender._meta.label_lower
     if _readonly_here(label):
+        if _unsupported_financial(label):
+            from django.utils.translation import gettext as _
+            raise PermissionDenied(_("Cette opération financière n’est pas disponible sur une agence hors ligne. Utilisez la société en ligne. Les données existantes sont conservées."))
         raise PermissionDenied(
             f"Configuration en lecture seule sur une instance agence : {label} "
             f"(à modifier sur le master)."

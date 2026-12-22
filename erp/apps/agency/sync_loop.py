@@ -43,8 +43,13 @@ def _company(company_id):
 
 
 def _pending(company):
-    from apps.sync.services import outbound_changes
-    return sum(1 for _ in outbound_changes(company))
+    from apps.sync.services import pending_count
+    return pending_count(company)
+
+
+def _blocked(company):
+    from apps.sync.services import pending_summary
+    return pending_summary(company)["blocked"]
 
 
 def heartbeat(instance, credential, pending):
@@ -104,9 +109,11 @@ def _synchronize(root, instance):
     _save(root / "licence-grant.json", document)
     sent, received = push(company), pull(company)
     complete = all(batch.status == "SUCCESS" and not batch.ops_error for batch in (sent, received))
-    return {"state": "CONNECTED" if complete else "RETRY", "pending_count": _pending(company),
+    blocked = _blocked(company)
+    return {"state": "BLOCKED" if blocked else "CONNECTED" if complete else "RETRY",
+            "pending_count": _pending(company), "blocked_count": blocked,
             "last_contact_at": timezone.now().isoformat(), "reference_refresh_at": response.get("reference_refresh_at"),
-            "error": "" if complete else "SyncBatchIncomplete"}
+            "error": "UnsupportedLocalChanges" if blocked else "" if complete else "SyncBatchIncomplete"}
 
 
 def cycle(data_dir):

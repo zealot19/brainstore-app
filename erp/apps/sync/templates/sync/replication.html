@@ -1,6 +1,7 @@
 {% extends "ui/base.html" %}{% load ui %}
 {% block content %}
 {% include "ui/_ph.html" %}
+{% include "sync/_blocked_queue.html" %}
 {% if not st.enabled %}<div class="banner">{% ic "info" %}<span>La capture des changements est désactivée sur ce site (<code class="code">SYNC_ENABLED=0</code>) : aucune opération n'est mise en file. Activez-la dans l'environnement du nœud.</span></div>{% endif %}
 {% if st.master %}<div class="banner">{% ic "server" %}<span>Ce site est le <b>serveur central</b> (<code class="code">NODE_ROLE=master</code>). Les agences envoient et reçoivent depuis leurs propres écrans ; les points d'accès sont servis sous <code class="code">/api/v1/sync/</code>.</span></div>{% endif %}
 <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">
