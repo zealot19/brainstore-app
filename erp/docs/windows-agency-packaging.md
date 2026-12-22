@@ -1,15 +1,15 @@
 # Windows agency internal packaging candidate
 
-The Windows installer has been built and its installed service lifecycle tested.
-The current qualified runtime source is `1051bdadc4b451fabadd502d81b1b82e802f29aa`:
-[Windows run 50954410009](https://github.com/zealot19/brainstore-app/actions/runs/50954410009).
-Download its `agency-win64-unsigned-internal` artifact from that run.
-
-This remains an **unsigned internal, unconfigured** candidate. The production
-HTTPS upstream is absent, so company activation is deliberately blocked. Native
-lifecycle qualification does not qualify all offline business operations.
-See the [measured QA report](saas/essential-verification-2026-12-22.md) for exact
-results and remaining release gates.
+[Windows run 51055635951](https://github.com/zealot19/brainstore-app/actions/runs/51055635951)
+passed in 11m10s on source `2e42361`. The installed node paired over verified HTTPS,
+authenticated the assigned employee, allowed Booking read and denied Accounting
+and platform access. The worker refreshed its grant. A personal Task created
+through the employee's CSRF-protected form reached the cloud with the same UUID;
+the local change was acknowledged and the pending count returned to zero.
+The service lifecycle, restart and data-preserving uninstall checks passed.
+The installer is unsigned and unconfigured. Customer activation requires an
+approved production HTTPS origin. Reboot, LAN and financial offline workflows
+remain outside this qualification.
 
 ## Build inputs and provenance
 

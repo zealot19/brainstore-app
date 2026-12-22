@@ -1,5 +1,8 @@
 # Company and agency tasks — English
 
+Internal Windows candidate 2e42361 passed employee access and personal Task synchronization. Production activation requires an approved HTTPS origin.
+
+
 Goal: create an isolated company and prepare an authorized local agency. Prerequisites: a permitted General Administrator session, company contact details, synthetic QA environment for drills, selected valid module entitlements and a running provisioning worker. Source-confirmed labels below remain French in the current platform templates.
 
 ## Create a company (implemented UI)

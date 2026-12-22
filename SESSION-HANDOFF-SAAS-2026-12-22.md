@@ -1,20 +1,31 @@
 # Brainstore continuation handoff — 22 December 2026
 
-## Latest continuation checkpoint (supersedes earlier pending status)
+## Latest verified checkpoint
 
-Run 51053203373 failed at employee login. Private frame metadata identified
-Django Argon2PasswordHasher.decode calling _load_library, with ModuleNotFoundError.
-The Windows freeze now explicitly includes argon2, its native binding and CFFI
-backend. The build exercises encoding, verification and must_update inside the
-frozen executable before staging the installer. Check the newest Windows run
-for this packaging change. Native employee access and Task ACK are still pending.
+[Windows run 51055635951](https://github.com/zealot19/brainstore-app/actions/runs/51055635951)
+passed in 11m10s on source `2e42361`. The installed node paired over verified HTTPS,
+authenticated the assigned employee, allowed Booking read and denied Accounting
+and platform access. The worker refreshed its grant. A personal Task created
+through the employee's CSRF-protected form reached the cloud with the same UUID;
+the local change was acknowledged and the pending count returned to zero.
+The service lifecycle, restart and data-preserving uninstall checks passed.
+The installer is unsigned and unconfigured. Customer activation requires an
+approved production HTTPS origin. Reboot, LAN and financial offline workflows
+remain outside this qualification.
+
+Verified installer in the original workspace: `erp/var/installers/agency-win64-2e42361/`.
+101405078 bytes, SHA256 `b45b932c41a760c52b34f706291c49cff8e922a768c76949d0039b6a4c8f2ab7`,
+matching sidecar, source-labelled manifest and paired qualification report.
+The previous failure (run 51053203373) traced to the frozen Argon2 library
+load; this candidate bundles Argon2/CFFI and tests it in the frozen binary.
+All 20 portable packaging tests also passed.
 
 This document preserves the project work for another ChatGPT/Codex session or
 account. It does not transfer access to the original chat, GitHub permissions,
 or account credentials. Open the project folder and read this file first.
 No passwords, tokens, private keys or recovery codes are included.
 
-## Live status
+## Historical status before 2e42361 (superseded above)
 
 Read [CONTINUE-HERE.md](CONTINUE-HERE.md) first for current progress. The user
 explicitly requests that it be kept updated while work continues. Run51047617705
@@ -166,7 +177,7 @@ Evidence XML/logs are in `/private/tmp/saas-*` and `/private/tmp/agency-*`;
 see the tracked measured report for exact names. Do not upload private fixture
 folders, raw HTML, passwords, tokens, databases or key material as evidence.
 
-## Current native Windows qualification — immediate next work
+## Native Windows qualification history before 2e42361
 
 Known successful application-source lifecycle run:
 https://github.com/zealot19/brainstore-app/actions/runs/51040983208

@@ -1,5 +1,8 @@
 # Tâches entreprise et agence — français
 
+La version Windows interne 2e42361 a validé la connexion employé et la synchronisation des tâches personnelles. L’activation en production nécessite une adresse HTTPS approuvée.
+
+
 Objectif : créer une entreprise isolée et préparer une agence locale autorisée. Prérequis : session autorisée de l’Administrateur général, coordonnées de l’entreprise, environnement synthétique pour les essais, licences des modules et service de provisionnement actif.
 
 ## Créer une entreprise (interface implémentée)

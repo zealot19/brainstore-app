@@ -1,5 +1,17 @@
 # SaaS and Windows agency candidate: measured verification
 
+[Windows run 51055635951](https://github.com/zealot19/brainstore-app/actions/runs/51055635951)
+passed in 11m10s on source `2e42361`. The installed node paired over verified HTTPS,
+authenticated the assigned employee, allowed Booking read and denied Accounting
+and platform access. The worker refreshed its grant. A personal Task created
+through the employee's CSRF-protected form reached the cloud with the same UUID;
+the local change was acknowledged and the pending count returned to zero.
+The service lifecycle, restart and data-preserving uninstall checks passed.
+The installer is unsigned and unconfigured. Customer activation requires an
+approved production HTTPS origin. Reboot, LAN and financial offline workflows
+remain outside this qualification.
+
+
 Date: 2026-12-22. Branch: `codex/saas-agency-installer-20261221`.
 
 This is an internal candidate. No original company database was migrated or replaced.
