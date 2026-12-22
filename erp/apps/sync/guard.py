@@ -65,3 +65,53 @@ def _block(sender, instance, **kwargs):
 def connect():
     pre_save.connect(_block, dispatch_uid="sync_readonly_save")
     pre_delete.connect(_block, dispatch_uid="sync_readonly_delete")
+
+
+def unsupported_financial_entry(entry):
+    """Reject incomplete financial aggregates and their treasury cash legs.
+
+    Inspect stored originals as well as payloads: an old caller must not relabel
+    a business cash movement as manual or detach its reversal to evade review.
+    Unknown or cyclic reversal provenance remains quarantined.
+    """
+    label = str(entry.get("entity", "")).lower()
+    if _unsupported_financial(label):
+        return True
+    if label != "treasury.operation":
+        return False
+    from django.core.exceptions import ValidationError
+    from apps.treasury.models import Operation
+    payload = entry.get("payload")
+    if not isinstance(payload, dict):
+        return True
+    def unsafe(source, group):
+        return source in ("BUSINESS", "PAYROLL") or group in ("BUSINESS", "PAYROLL")
+    if unsafe(payload.get("source"), payload.get("group")):
+        return True
+    try:
+        existing = Operation.all_objects.filter(pk=entry.get("object_id")).first()
+        candidates = [(payload.get("source"), payload.get("reversal_of_id"), payload.get("company_id"))]
+        if existing is not None:
+            if unsafe(existing.source, existing.group):
+                return True
+            candidates.append((existing.source, existing.reversal_of_id, existing.company_id))
+        for source, parent_id, company_id in candidates:
+            if source == "REVERSAL" and not parent_id:
+                return True
+            seen = set()
+            while parent_id:
+                identity = str(parent_id)
+                if identity in seen or len(seen) >= 16:
+                    return True
+                seen.add(identity)
+                parent = Operation.all_objects.filter(pk=parent_id).first()
+                if parent is None or (company_id and str(parent.company_id) != str(company_id)):
+                    return True
+                if unsafe(parent.source, parent.group):
+                    return True
+                if parent.source == "REVERSAL" and not parent.reversal_of_id:
+                    return True
+                parent_id = parent.reversal_of_id
+        return False
+    except (ValidationError, ValueError, TypeError):
+        return True

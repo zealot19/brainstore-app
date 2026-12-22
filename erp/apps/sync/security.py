@@ -135,6 +135,9 @@ def authorize_entry(peer,entry,writing=False):
         if op not in ('upsert','delete') or not isinstance(payload,dict):raise PermissionDenied
         grants=peer.write_entities if writing else peer.read_entities
         if label not in grants:raise PermissionDenied
+        if writing:
+            from apps.sync.guard import unsupported_financial_entry
+            if unsupported_financial_entry(entry):raise PermissionDenied
         qs=scope_queryset(model,peer)
         if model._meta.auto_created:
             if writing:raise PermissionDenied

@@ -57,6 +57,12 @@ def central_site(company=None):
     return site
 
 
+def _pending_node_rows(company):
+    rows = ChangeLog.objects.filter(synced_at__isnull=True, origin_node=node_id()).order_by("id")
+    return (row for row in rows.iterator() if not isinstance(row.payload, dict)
+            or row.payload.get("company_id") in (None, str(company.pk)))
+
+
 def outbound_changes(company):
     from types import SimpleNamespace
     from apps.core.models import Branch
@@ -65,6 +71,11 @@ def outbound_changes(company):
     branch = Branch.objects.filter(pk=branch_id,company=company).first() if branch_id else None
     if branch is None:
         raise SyncUnavailable("NODE_AGENCY_ID doit désigner une agence de cette société.")
+    from apps.sync.guard import unsupported_financial_entry
+    # Do not separate historical cash/reversal/session legs from incomplete
+    # source documents. Keep this node's entire outbound queue for review.
+    if any(unsupported_financial_entry(entry_to_dict(row)) for row in _pending_node_rows(company)):
+        return iter(())
     peer = SimpleNamespace(company_id=company.pk,branch_id=branch.pk,read_entities=_WRITABLE)
     rows = ChangeLog.objects.filter(synced_at__isnull=True,origin_node=node_id(),entity__in=_WRITABLE).order_by('id')
     return (row for row in rows.iterator() if readable_entry(peer,entry_to_dict(row)))
@@ -79,9 +90,7 @@ def pending_summary(company=None):
     """
     if company is None or is_master():
         return {"total": 0, "uploadable": 0, "blocked": 0}
-    payloads = ChangeLog.objects.filter(synced_at__isnull=True, origin_node=node_id()).values_list("payload", flat=True)
-    total = sum(1 for payload in payloads.iterator() if not isinstance(payload, dict)
-                or payload.get("company_id") in (None, str(company.pk)))
+    total = sum(1 for _ in _pending_node_rows(company))
     try:
         uploadable = sum(1 for row in outbound_changes(company))
     except SyncUnavailable:
