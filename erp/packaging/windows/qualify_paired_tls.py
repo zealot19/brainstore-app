@@ -19,7 +19,7 @@ import tempfile
 import time
 import traceback
 from urllib.error import HTTPError,URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode,urlsplit
 from urllib.request import build_opener,HTTPCookieProcessor,Request
 
 ORIGIN='https://localhost:8843'
@@ -102,6 +102,13 @@ def certificates(root):
     return ca.fingerprint(hashes.SHA1()).hex()  # Windows certificate-store identifier, not a signature algorithm.
 
 
+def booking_read_tree(tree):
+    privileges={key:['read'] for key,verbs in tree['privileges'].items()
+                if key.startswith('BOOKING/') and 'read' in verbs}
+    functions=[key.split('/',1)[1] for key in privileges]
+    return {'modules':['BOOKING'],'functions':{'BOOKING':functions},'privileges':privileges}
+
+
 def serve(root):
     import django
     django.setup()
@@ -142,7 +149,11 @@ def serve(root):
         manifest=manifests.get('BOOKING');sync_catalog(manifest)
         licence=issue(company.code,'BOOKING',max_users=20,max_branches=3)
         InstalledModule.objects.create(company=company,code='BOOKING',name=manifest['name'],semver=manifest['version'],manifest=manifest,licence_key_enc=encrypt(licence))
-        save_profile_tree(profile,grant_full(profile,['BOOKING']),owner)
+        save_profile_tree(profile,booking_read_tree(grant_full(profile,['BOOKING'])),owner)
+        from django.test import override_settings
+        from apps.iam.mfa import requires_mfa
+        with override_settings(REQUIRE_PRIVILEGED_MFA=True):
+            if requires_mfa(staff):raise RuntimeError('Read-only employee fixture unexpectedly requires privileged MFA')
         company.settings.logo.save('tls-proof.txt',ContentFile(b'actual-tls-private-media-proof'),save=True)
         approval=issue_pairing(company,branch,owner,company_url=ORIGIN+'/tls-qualification/')
         (root/'offer.json').write_text(json.dumps({'sync_token':approval.synchronization_token,'licence_code':licence,'company_id':str(company.pk),'branch_id':str(branch.pk)}))
@@ -164,15 +175,25 @@ def serve(root):
         server.serve_forever()
 
 
-def http(opener,path,fields=None):
+def http_evidence(label,status,url):
+    return {'qualification':'paired-tls-http','request':label,'status':status,
+            'final_path':urlsplit(url).path[:200]}
+
+
+def http(opener,path,fields=None,evidence=None):
     data=None if fields is None else urlencode(fields).encode()
     request=Request(LOCAL+path,data=data,headers={'Referer':LOCAL+path})
     try:
         with opener.open(request,timeout=300) as response:
+            if evidence:print(json.dumps(http_evidence(evidence,response.status,response.geturl())),flush=True)
             status=response.status if fields is not None or response.geturl()==LOCAL+path else 302
             return status,response.read().decode('utf-8')
-    except HTTPError as error:return error.code,error.read().decode('utf-8')
-    except (URLError,OSError):return 0,''
+    except HTTPError as error:
+        if evidence:print(json.dumps(http_evidence(evidence,error.code,error.geturl())),flush=True)
+        return error.code,error.read().decode('utf-8')
+    except (URLError,OSError):
+        if evidence:print(json.dumps(http_evidence(evidence,0,'')),flush=True)
+        return 0,''
 
 
 def qualify(instance_root,report_path,installer):
@@ -239,8 +260,8 @@ def qualify(instance_root,report_path,installer):
                 if status==200:break
                 if time.monotonic()>deadline:raise RuntimeError('Login unavailable after verified READY restart')
                 time.sleep(1)
-            status,page=http(opener,'/connexion/',{'csrfmiddlewaretoken':csrf_token(page),'username':'local.employee','password':password})
-            if http(opener,'/transport/')[0]!=200:raise RuntimeError('Assigned employee BOOKING HTTP access failed')
+            status,page=http(opener,'/connexion/',{'csrfmiddlewaretoken':csrf_token(page),'username':'local.employee','password':password},evidence='employee-login-post')
+            if http(opener,'/transport/',evidence='booking-read')[0]!=200:raise RuntimeError('Assigned employee BOOKING HTTP access failed')
             if http(opener,'/comptabilite/')[0]!=403:raise RuntimeError('Unlicensed ACCOUNTING was not denied')
             if http(opener,'/platform/')[0]!=404:raise RuntimeError('Cloud platform was exposed on agency')
             phase('background-tls-heartbeat-and-grant-refresh')

@@ -89,3 +89,25 @@ class PairedQualificationTests(unittest.TestCase):
         identity=module.windows_account('RUNNER','runneradmin')
         self.assertEqual(identity.split(chr(92)),['RUNNER','runneradmin'])
         self.assertEqual(identity.count(chr(92)),1)
+
+
+    def test_http_evidence_excludes_query_and_hostname(self):
+        import json
+        source=Path(__file__).parents[1]/'windows'/'qualify_paired_tls.py'
+        spec=importlib.util.spec_from_file_location('qualification',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        result=module.http_evidence('employee-login-post',403,'http://localhost:8790/connexion/?token=private-marker')
+        self.assertEqual(result['status'],403)
+        self.assertEqual(result['final_path'],'/connexion/')
+        self.assertNotIn('private-marker',json.dumps(result))
+        self.assertNotIn('localhost',json.dumps(result))
+
+    def test_booking_fixture_tree_has_read_only_privileges(self):
+        source=Path(__file__).parents[1]/'windows'/'qualify_paired_tls.py'
+        spec=importlib.util.spec_from_file_location('qualification',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        original={'modules':['BOOKING'],'functions':{'BOOKING':['voyages','ventes']},
+                  'privileges':{'BOOKING/voyages':['read','validate'],'BOOKING/ventes':['read','refund','close']}}
+        result=module.booking_read_tree(original)
+        self.assertEqual(result['privileges'],{'BOOKING/voyages':['read'],'BOOKING/ventes':['read']})
+        self.assertIn('validate',original['privileges']['BOOKING/voyages'])
