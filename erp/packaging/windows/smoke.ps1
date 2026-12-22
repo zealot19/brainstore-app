@@ -9,8 +9,26 @@ $app = "$env:ProgramFiles\BrainStore\Agency"
 $data = "$env:ProgramData\BrainStore\Agency"
 $db = "$env:ProgramData\BrainStore\AgencyDatabase\data"
 if ((Test-Path $app) -or (Test-Path $data) -or (Test-Path $db)) { throw 'Smoke runner must start without an agency installation' }
-$process = Start-Process -FilePath $Installer -ArgumentList '/S' -Wait -PassThru
-if ($process.ExitCode -ne 0) { throw "Installer returned $($process.ExitCode)" }
+function Invoke-SilentInstaller([string]$Executable, [switch]$ExpectFailure) {
+    $process = Start-Process -FilePath $Executable -ArgumentList '/S' -PassThru
+    if (-not $process.WaitForExit(600000)) {
+        & taskkill.exe /PID $process.Id /T /F | Out-Null
+        throw 'Silent installer exceeded the ten minute qualification limit'
+    }
+    if ($ExpectFailure) {
+        if ($process.ExitCode -eq 0) { throw 'Expected installer refusal returned success' }
+        return
+    }
+    if ($process.ExitCode -ne 0) {
+        $diagnostic = Join-Path $app 'setup-failure.log'
+        if (Test-Path $diagnostic) {
+            Copy-Item $diagnostic "$Installer.setup-failure.txt"
+            Get-Content $diagnostic | Write-Host
+        }
+        throw "Silent installer returned $($process.ExitCode)"
+    }
+}
+Invoke-SilentInstaller $Installer
 & "$app\BrainStoreAgency.exe" health --data-dir $data
 if ($LASTEXITCODE) { throw 'Installed runtime health failed' }
 foreach ($name in @('BrainStoreDatabase','BrainStoreAgencyWeb','BrainStoreAgencySync')) {
@@ -30,11 +48,13 @@ Restart-Service BrainStoreAgencyWeb
 Start-Sleep -Seconds 3
 & "$app\BrainStoreAgency.exe" health --data-dir $data
 if ($LASTEXITCODE) { throw 'Runtime unhealthy after service restart' }
-$process = Start-Process -FilePath "$app\Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
-if ($process.ExitCode -ne 0) { throw "Uninstaller returned $($process.ExitCode)" }
+$identityDigest = (Get-FileHash "$data\instance.json").Hash
+Invoke-SilentInstaller -Executable $Installer -ExpectFailure
+if ((Get-FileHash "$data\instance.json").Hash -ne $identityDigest) { throw 'Refused reinstallation changed instance identity' }
+Invoke-SilentInstaller "$app\Uninstall.exe"
 Start-Sleep -Seconds 3
 if (-not (Test-Path "$data\instance.json") -or -not (Test-Path "$db\PG_VERSION")) { throw 'Uninstall did not preserve private instance/database files' }
 @{ installed=$true; health=$true; privateVirtualServiceIdentities=$true; localWizard=$true;
-   desktopShortcut=$true; serviceRestart=$true; uninstallPreservedData=$true;
+   desktopShortcut=$true; serviceRestart=$true; silentReinstallRefusal=$true; uninstallPreservedData=$true;
    actualReboot='not-tested'; pairedBusinessJourneys='not-tested' } | ConvertTo-Json |
     Set-Content "$Installer.windows-smoke.json"

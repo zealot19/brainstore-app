@@ -57,7 +57,9 @@ def checked(arguments):
     result = subprocess.run([str(arg) for arg in arguments], capture_output=True,
                             creationflags=0x08000000 if os.name == 'nt' else 0)
     if result.returncode:
-        raise RuntimeError(f'Host provisioning operation failed: {Path(str(arguments[0])).name}')
+        # Operation names are fixed executable names; never emit arguments/output.
+        print('Host provisioning operation failed: '+Path(str(arguments[0])).name, file=sys.stderr)
+        raise RuntimeError('Host provisioning operation failed')
 
 
 def protect(path, identities=()):

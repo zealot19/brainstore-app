@@ -160,5 +160,9 @@ if __name__ == '__main__':
         raise SystemExit(main())
     except Exception as error:
         # Exceptions may contain database credentials or pairing material.
-        print('Agency runtime failed: ' + type(error).__name__, file=sys.stderr)
+        import traceback
+        frames = [f'{Path(frame.f_code.co_filename).name}:{line}:{frame.f_code.co_name}'
+                  for frame,line in traceback.walk_tb(error.__traceback__)]
+        # Function locations only: no exception text, source lines, locals or secrets.
+        print('Agency runtime failed: '+type(error).__name__+' ['+' > '.join(frames)+']', file=sys.stderr)
         raise SystemExit(1)

@@ -321,3 +321,18 @@ Windows run 50943403513 built the unsigned internal unconfigured installer
 and entered native install/service qualification. A successful build is not a
 passed installation test; the final native result and all untested offline
 acceptance gates must still be reported separately.
+
+
+The initial full regression completed: 996 cases, 977 passed, 8 skipped,
+9 obsolete unlicensed-fixture expectations failed and 2 printer checks were
+blocked by sandbox socket permissions (2333.095 seconds). All eleven affected
+cases passed within the subsequent 57-case licensed/network-authorized run.
+This records the original result and correction separately; it does not label
+the initial run green. Physical company provisioning and migration tests passed.
+
+Silent Windows error handling now records the runtime operation and function
+locations without exception values/arguments. Failure dialogs have silent
+mode defaults and return nonzero. Native qualification has a ten minute process
+limit and checks that a refused second install preserves instance identity.
+These controls help expose native installation failures; they are not evidence
+that the native installation passed.
