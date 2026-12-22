@@ -29,6 +29,9 @@ def companies():
         user.save(using=alias)
         tenant = Tenant.objects.create(id=scope.tenant_id, slug=slug, name=code,
                                        database_alias=alias, company_id=company.pk, status=Tenant.Status.READY)
+        # Routing/session checks exercise an operating, authentically licensed company.
+        from apps.tenancy.tests.licence_fixtures import license_company
+        with tenant_scope(scope):license_company(company)
         result.append((scope, tenant))
     middleware = list(settings.MIDDLEWARE)
     if "apps.tenancy.middleware.TenantMiddleware" not in middleware:

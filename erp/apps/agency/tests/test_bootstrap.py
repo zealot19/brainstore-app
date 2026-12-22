@@ -153,3 +153,21 @@ def test_package_installs_into_a_truly_empty_database_and_preserves_file_bytes(a
         PYTHONDONTWRITEBYTECODE="1",PYTHONPATH=os.pathsep.join([str(tmp_path),str(erp)]))
     result=subprocess.run([sys.executable,"-c",textwrap.dedent(script)],cwd=erp,env=environment,capture_output=True,text=True,timeout=240)
     assert result.returncode==0,result.stdout[-2000:]+result.stderr[-4000:]
+
+
+def test_bootstrap_detaches_instance_local_site_without_changing_cloud_branch(agency):
+    from apps.agency.bootstrap import prepare_bootstrap
+    from apps.agency.pairing import redeem_pairing
+    from apps.sync.models import Site
+    company,branch,owner=agency
+    site=Site.objects.create(company=company,code="OLD-DLA",name="Legacy replication endpoint",url="https://old.example.test")
+    branch.site=site;branch.save(update_fields=["site"])
+    staff=colleague(owner,"branch.site.employee");staff.default_branch=branch;staff.save();staff.branches.add(branch)
+    install_fixture_licence(company)
+    device=redeem_pairing(URL,offer(agency).code,identity()).installation
+    package=prepare_bootstrap(device.peer)
+    row=next(row for row in package["rows"] if row["model"]=="core.branch" and row["pk"]==str(branch.pk))
+    assert row["fields"]["site"] is None
+    assert not any(row["model"]=="sync.site" for row in package["rows"])
+    branch.refresh_from_db()
+    assert branch.site_id==site.pk

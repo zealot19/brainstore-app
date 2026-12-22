@@ -94,6 +94,8 @@ def test_company_owner_queues_and_downloads_export_and_recovery_through_private_
     from django.test import Client
     from apps.tenancy.tests.test_handover import PASSWORD
     from apps.tenancy.exports import run_company_export
+    from apps.tenancy.tests.licence_fixtures import license_company
+    license_company(owned_company[3].company)
     from apps.tenancy.models import ExportJob
     from django.conf import settings
     general, tenant, scope, owner = owned_company

@@ -36,6 +36,9 @@ from .models import AgencyInstallation
 FORMAT="brainstore-agency-bootstrap/1"
 DENIED_APPS={"tenancy","agency","sessions","auth","sync"}
 DENIED_MODELS=set(membership.BLOCKLIST_MODELS)|{"messagerie.mailserver","messagerie.mailaccount"}
+# Legacy replication endpoints belong to the cloud host, not the installed node.
+# Keep this mapping explicit: unexpected private dependencies must still block.
+DETACHED_LOCAL_LINKS={("core.branch","site")}
 
 
 def _key(value):return str(value)
@@ -77,6 +80,7 @@ def _collect(peer):
         obj=queue[index];index+=1
         for field in obj._meta.concrete_fields:
             if not isinstance(field,ForeignKey):continue
+            if (obj._meta.label_lower,field.name) in DETACHED_LOCAL_LINKS:continue
             identifier=getattr(obj,field.attname)
             if identifier is None:continue
             related=field.related_model;label=related._meta.label_lower
@@ -105,6 +109,7 @@ def _rows(selected,login_ids,peer,company_url):
         for obj in values.values():
             clone=copy.copy(obj)
             for field in obj._meta.concrete_fields:
+                if (label,field.name) in DETACHED_LOCAL_LINKS:setattr(clone,field.attname,None)
                 if isinstance(field,BinaryField) and field.name.endswith("_enc"):setattr(clone,field.attname,None)
             if label=="iam.user":
                 clone.is_superuser=False

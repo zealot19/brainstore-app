@@ -40,6 +40,8 @@ def grant_hr(scope):
         sync_catalog(manifest)
         InstalledModule.objects.create(company=user.company, code="HRPAYROLL", name=manifest["name"],
                                        semver=manifest["version"], manifest=manifest)
+        from apps.tenancy.tests.licence_fixtures import license_company
+        license_company(user.company,"HRPAYROLL")
         profile = Profile.objects.create(company=user.company, name="HR_READER")
         save_profile_tree(profile, grant_full(profile, ["HRPAYROLL"]), user)
         user.profiles.add(profile)

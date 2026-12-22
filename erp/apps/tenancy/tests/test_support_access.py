@@ -120,6 +120,8 @@ def test_support_browser_entry_is_explicit_scoped_and_revocable(owned_company):
     from apps.plateforme.services.catalogue import sync_catalog
     from apps.tenancy.models import SupportSession
     from apps.tenancy.tests.test_handover import PASSWORD
+    from apps.tenancy.tests.licence_fixtures import license_company
+    license_company(owned_company[3].company)
     general, tenant, scope, owner = owned_company
     Branch.objects.create(company=owner.company, code="HQ", name="Head office", city="Douala")
     manifest = manifests.get("ADMIN")

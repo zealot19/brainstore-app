@@ -125,6 +125,8 @@ def test_lost_directory_acknowledgement_preserves_transfer_and_reconciles(owned_
 def test_owner_transfer_form_requires_password_and_logs_out_former_owner(owned_company):
     from django.test import Client
     from apps.core.models import Branch, OwnershipTransferReceipt
+    from apps.tenancy.tests.licence_fixtures import license_company
+    license_company(owned_company[3].company)
     owner = owned_company[3]
     branch = Branch.objects.create(company=owner.company, code="HQ", name="Head office", city="Douala")
     owner.default_branch = branch
