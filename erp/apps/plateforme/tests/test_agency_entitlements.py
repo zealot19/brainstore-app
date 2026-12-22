@@ -1,6 +1,7 @@
 import copy
 import uuid
 from datetime import timedelta
+from apps.plateforme.services.licences import issue as issue_test_licence
 import pytest
 from django.core.exceptions import PermissionDenied
 from django.test import override_settings
@@ -13,7 +14,11 @@ pytestmark=pytest.mark.django_db(databases='__all__',transaction=True)
 
 def enrolled(agency):
     from apps.agency.pairing import redeem_pairing
-    return redeem_pairing('https://erp.example.test/amour-mezam/',offer(agency).code,identity()).installation
+    installation=redeem_pairing('https://erp.example.test/amour-mezam/',offer(agency).code,identity(), software_key=issue_test_licence(agency[0].code,"ADMIN")).installation
+    # These cases cover company grants for installations predating branch licensing.
+    installation.branch_licensing=False
+    installation.save(update_fields=["branch_licensing"])
+    return installation
 
 
 def install_fixture_licence(company):

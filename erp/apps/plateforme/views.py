@@ -47,10 +47,19 @@ def _mod(request, code):
 
 @require_priv("ADMIN.modules.read")
 def modules(request):
-    mods = InstalledModule.objects.filter(company=request.company).order_by("installed_at")
-    jobs = ModuleUpdateJob.objects.filter(company=request.company)[:5]
-    return render(request, "plateforme/modules.html", {"mods": mods, "jobs": jobs,
-                                                       "can_install": request.user.has_priv("ADMIN.modules.install")})
+    from django.conf import settings
+    from urllib.parse import urlencode
+    from apps.plateforme.services.bundled import catalogue
+    cards = catalogue(request.company)
+    installed = {mod.code: mod for mod in InstalledModule.objects.filter(company=request.company)}
+    agency = getattr(settings, "AGENCY_MODE", False)
+    for card in cards:
+        card['installed'] = installed.get(card['code'])
+        if agency and card['code'] != 'ADMIN':
+            instance = settings.AGENCY_INSTANCE
+            card['activation_url'] = instance['company_url'].rstrip('/') + '/configuration/licences/?' + urlencode({
+                'agency': instance['branch_id'], 'module': card['code']})
+    return render(request, "plateforme/modules.html", {"cards": cards, "agency_node": agency})
 
 
 @require_priv("ADMIN.modules.configure")
@@ -77,9 +86,9 @@ def module_config(request, code):
 @require_POST
 @require_priv("ADMIN.modules.licence")
 def module_licence(request, code):
-    mod = _mod(request, code)
+    from apps.plateforme.services.bundled import activate_company_module
     try:
-        info = modsvc.renew_licence(mod, request.POST.get("note", ""), request.user)
+        info = activate_company_module(request.company, code, request.POST.get("note", ""), request.user)
     except BusinessError as e:
         return fail(request, e.message)
     until = info["expires_on"].strftime("%d/%m/%Y") if info["expires_on"] else "permanente"
@@ -107,6 +116,10 @@ def module_catalog(request, code):
 
 @require_priv("ADMIN.modules.install")
 def module_install(request):
+    from django.conf import settings
+    if getattr(settings, 'AGENCY_MODE', False) or getattr(settings, 'SAAS_ENABLED', False):
+        raise Http404
+    # Retain standalone publisher update compatibility for older deployments.
     job, err = None, ""
     if request.method == "POST":
         f = request.FILES.get("package")

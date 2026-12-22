@@ -41,6 +41,12 @@ def test_owner_issues_a_once_visible_code_and_empty_machine_redeems_it(owned_com
     body={"company_url":"https://erp.example.test/amour-mezam/","code":code,
         "node_identity":{"node_id":str(uuid.uuid4()),"label":"Douala server","version":"3.0.0","schema":schema_fingerprint()}}
     endpoint="/amour-mezam/api/v1/agency/pair/"
+    from apps.plateforme.services import licences
+    for key in ("", licences.issue(owner.company.code,"BOOKING"), licences.issue("OTHER","ADMIN")):
+        body["licence_code"]=key
+        assert machine.post(endpoint,json.dumps(body),content_type="application/json",secure=True).status_code==403
+        assert not AgencyInstallation.objects.exists()
+    body["licence_code"]=licences.issue(owner.company.code,"ADMIN")
     response=machine.post(endpoint,json.dumps(body),content_type="application/json",secure=True)
     assert response.status_code==200,response.content
     assert response.json()["company_id"]==str(owner.company_id)

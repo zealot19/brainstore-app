@@ -17,11 +17,24 @@ class EnrollmentError(Exception):
     pass
 
 
+def https_origin(value):
+    message = "Saisissez une adresse HTTPS sans identifiants, chemin, paramètres ni fragment."
+    if not isinstance(value, str) or not re.fullmatch(
+        r'https://(?:[A-Za-z0-9.-]+|\[[0-9A-Fa-f:]+\])(?::[0-9]+)?/?', value
+    ):
+        raise EnrollmentError(message)
+    try:
+        parsed = urlsplit(value)
+        port = parsed.port
+    except ValueError:
+        raise EnrollmentError(message) from None
+    if port == 0 or not parsed.hostname:
+        raise EnrollmentError(message)
+    return value.rstrip('/')
+
+
 def route_token(origin, token):
-    parsed = urlsplit(str(origin))
-    if (parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password
-            or parsed.path not in ('', '/') or parsed.query or parsed.fragment):
-        raise EnrollmentError('The approved company service address is not configured. Contact installation support.')
+    origin = https_origin(origin)
     match = re.fullmatch(r'BS1\.([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.([A-Z2-7 -]{32,64})', str(token).strip())
     if match is None:
         raise EnrollmentError('Enter the complete company synchronization token beginning with BS1.')

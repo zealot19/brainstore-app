@@ -152,10 +152,8 @@ def serve(root):
     from apps.iam.models import User,Profile
     from apps.core.models import Company,Branch
     from apps.plateforme import manifests
-    from apps.plateforme.models import InstalledModule
     from apps.plateforme.services.catalogue import sync_catalog
     from apps.plateforme.services.licences import issue
-    from apps.core.crypto import encrypt
     from apps.iam.services.privileges import grant_full,save_profile_tree
     from apps.agency.pairing import issue_pairing
     phase('cloud-control-migration')
@@ -178,7 +176,8 @@ def serve(root):
         profile=Profile.objects.create(company=company,name='BOOKING employee');staff.profiles.add(profile)
         manifest=manifests.get('BOOKING');sync_catalog(manifest)
         licence=issue(company.code,'BOOKING',max_users=20,max_branches=3)
-        InstalledModule.objects.create(company=company,code='BOOKING',name=manifest['name'],semver=manifest['version'],manifest=manifest,licence_key_enc=encrypt(licence))
+        from apps.plateforme.services.bundled import activate_branch_module
+        activate_branch_module(company,branch,'BOOKING',licence,user=owner)
         save_profile_tree(profile,booking_read_tree(grant_full(profile,['BOOKING'])),owner)
         from django.test import override_settings
         from apps.iam.mfa import requires_mfa
@@ -186,7 +185,7 @@ def serve(root):
             if requires_mfa(staff):raise RuntimeError('Read-only employee fixture unexpectedly requires privileged MFA')
         company.settings.logo.save('tls-proof.txt',ContentFile(b'actual-tls-private-media-proof'),save=True)
         approval=issue_pairing(company,branch,owner,company_url=ORIGIN+'/tls-qualification/')
-        (root/'offer.json').write_text(json.dumps({'sync_token':approval.synchronization_token,'licence_code':licence,'company_id':str(company.pk),'branch_id':str(branch.pk)}))
+        (root/'offer.json').write_text(json.dumps({'sync_token':approval.synchronization_token,'licence_code':issue(company.code,'ADMIN'),'company_id':str(company.pk),'branch_id':str(branch.pk)}))
     # Observe the actual scoped cloud row; never create a cloud receipt by writing a Task.
     def observe_task_receipt():
         from django.db import connections
@@ -282,15 +281,16 @@ def qualify(instance_root,report_path,installer):
     original_digest=hashlib.sha256(installer.read_bytes()).hexdigest()
     erp=Path(__file__).resolve().parents[2]
     sys.path.insert(0,str(erp))
-    from apps.agency.runtime_setup import load_instance,write_instance
+    from apps.agency.runtime_setup import load_instance
     phase('installed-instance-preflight')
     instance=load_instance(instance_root)
     if instance['state']!='UNPAIRED':raise RuntimeError('Qualification requires a fresh unpaired installed service')
-    # A raw, unconfigured artifact must expose its honest deployment gate first.
+    if instance.get('uplink_base_url','').rstrip('/')!=ORIGIN:raise RuntimeError('Fresh installer did not pin the operator-provided HTTPS origin')
     opener=http_client()
-    phase('initial-unconfigured-wizard')
+    phase('initial-universal-wizard')
     status,page=http(opener,'/setup/')
-    if status!=200 or 'activation reste bloquée' not in page:raise RuntimeError('Expected unconfigured installed wizard')
+    if status!=200 or any(f'name="{field}"' not in page for field in ('licence_code','sync_token')):
+        raise RuntimeError('Installed first-run form lacks activation fields')
     thumbprint=None;worker=None
     with tempfile.TemporaryDirectory(prefix='brainstore-private-tls-') as temporary:
         root=Path(temporary)
@@ -322,7 +322,6 @@ def qualify(instance_root,report_path,installer):
                     raise RuntimeError('Disposable migrated TLS cloud failed to start')
                 time.sleep(1)
             offer=json.loads((root/'offer.json').read_text())
-            instance['uplink_base_url']=ORIGIN;write_instance(instance_root,instance)
             status,page=http(opener,'/setup/')
             phase('actual-csrf-wizard-post')
             status,page=http(opener,'/setup/',{'csrfmiddlewaretoken':csrf_token(page),'licence_code':offer['licence_code'],'sync_token':offer['sync_token']})
@@ -332,6 +331,7 @@ def qualify(instance_root,report_path,installer):
                 if time.monotonic()>deadline:raise RuntimeError('Real wizard pairing/bootstrap did not reach verified readiness')
                 time.sleep(1)
             current=load_instance(instance_root)
+            if current.get('uplink_base_url','').rstrip('/')!=ORIGIN.rstrip('/'):raise RuntimeError('Installer did not retain the entered HTTPS origin')
             if current['installation_id']!=instance['installation_id'] or current['company_id']!=offer['company_id'] or current['branch_id']!=offer['branch_id']:raise RuntimeError('Paired identity differs')
             phase('employee-login-and-module-access')
             # New cookie jar after the scoped service reload; actual HTTP sessions only.
@@ -391,7 +391,7 @@ def qualify(instance_root,report_path,installer):
             if hashlib.sha256(installer.read_bytes()).hexdigest()!=original_digest:raise RuntimeError('Qualification changed the installer artifact')
             release=json.loads((Path(os.environ['ProgramFiles'])/'BrainStore'/'Agency'/'release.json').read_text())
             if release.get('uplink_base_url'):raise RuntimeError('Qualification must preserve an unconfigured installed release')
-            report={'installerSha256':original_digest,'actualWizardCsrfPost':True,'verifiedTlsPairing':True,'assignedEmployeeHttpLogin':True,'bookingHttpRead':True,'accountingHttpDenied':True,'platformHttpDenied':True,'initialPrivateMediaBytes':True,'backgroundTlsSyncConnected':True,'verifiedGrantRefreshPreservedBooking':True,'pendingCount':0,'employeeTaskHttpCreated':True,'employeeTaskCloudUuid':local['task_id'],'employeeTaskLocalChangeAcknowledged':True,'installerRemainsUnconfigured':True,'actualReboot':'not-tested','browserVisual':'not-tested','LAN':'not-tested'}
+            report={'installerSha256':original_digest,'actualWizardCsrfPost':True,'verifiedTlsPairing':True,'assignedEmployeeHttpLogin':True,'bookingHttpRead':True,'accountingHttpDenied':True,'platformHttpDenied':True,'initialPrivateMediaBytes':True,'backgroundTlsSyncConnected':True,'verifiedGrantRefreshPreservedBooking':True,'pendingCount':0,'employeeTaskHttpCreated':True,'employeeTaskCloudUuid':local['task_id'],'employeeTaskLocalChangeAcknowledged':True,'universalInstaller':True,'uplinkSuppliedAtInstallation':True,'actualReboot':'not-tested','browserVisual':'not-tested','LAN':'not-tested'}
             report_path.write_text(json.dumps(report))
         finally:
             if worker is not None:

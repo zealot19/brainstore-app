@@ -99,6 +99,9 @@ def initialize(root, postgres_bin):
         raise RuntimeError('Existing instance requires controlled repair; data preserved')
     dbroot = root.parent / 'AgencyDatabase'
     if dbroot.exists(): raise RuntimeError('Existing database preserved; recovery required')
+    from apps.agency.enrollment import https_origin
+    instance = new_instance()
+    instance['uplink_base_url'] = https_origin(instance['uplink_base_url'])
     root.mkdir(parents=True, exist_ok=True)
     dbroot.mkdir()
     protect(root)
@@ -145,7 +148,6 @@ def initialize(root, postgres_bin):
     with psycopg.connect(dbname='brainstore_agency', user='brainstore_owner', password=owner_password,
                          host='127.0.0.1', port=55432, autocommit=True, connect_timeout=10) as database:
         database.execute('REVOKE CREATE ON SCHEMA public FROM PUBLIC')
-    instance = new_instance()
     instance['database'] = {'ENGINE': 'django.db.backends.postgresql', 'NAME': 'brainstore_agency',
                             'USER': 'brainstore_app', 'PASSWORD': app_password,
                             'HOST': '127.0.0.1', 'PORT': '55432', 'CONN_MAX_AGE': 60}

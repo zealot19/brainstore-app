@@ -153,8 +153,10 @@ def issue_rotation(installation,actor,expires_minutes=15,*,reason="Credential ro
     return _offer(installation.company,installation.branch,actor,_url(previous.company_url),expires_minutes,installation.offline_hours,installation,reason=reason)
 
 
-@sensitive_variables("code","normalized","credential")
-def redeem_pairing(company_url,code,node_identity):
+@sensitive_variables("code","normalized","credential","software_key")
+def redeem_pairing(company_url,code,node_identity,*,software_key):
+    from apps.agency import software
+    from apps.core.crypto import encrypt
     _scope();url=_url(company_url)
     if not isinstance(node_identity,dict) or set(node_identity)-{"node_id","label","version","schema","branch_id","company_id"}:
         raise ValidationError("Invalid installation identity")
@@ -177,6 +179,7 @@ def redeem_pairing(company_url,code,node_identity):
         now=timezone.now()
         if record.consumed_at or record.revoked_at or record.expires_at<=now:
             raise PermissionDenied("Pairing approval is invalid, expired or already used")
+        software.validate(record.company,software_key)
         actor=authorize(record.created_by,record.company,branch)
         for key,expected in (("company_id",record.company_id),("branch_id",record.branch_id)):
             if key in node_identity and str(node_identity[key])!=str(expected):raise PermissionDenied("Company or agency differs from the approval")
@@ -187,6 +190,7 @@ def redeem_pairing(company_url,code,node_identity):
                 raise PermissionDenied("Rotation is bound to the approved installation")
             peer=device.peer
             peer.token_digest=hashlib.sha256(credential.encode()).hexdigest();peer.expires_at=now+timedelta(days=90);peer.save(update_fields=["token_digest","expires_at"])
+            device.software_licence_enc=encrypt(software_key)
             device.credential_rotated_at=now;device.app_version=version;device.schema_version=node_identity["schema"];device.save()
         else:
             if SyncPeer.objects.filter(branch=branch,revoked_at__isnull=True).exists() or SyncPeer.objects.filter(node_id=str(node)).exists() or AgencyInstallation.objects.filter(pk=node).exists():
@@ -203,6 +207,7 @@ def redeem_pairing(company_url,code,node_identity):
                 read_entities=record.read_entities,write_entities=record.write_entities,expires_at=now+timedelta(days=90))
             peer.full_clean();peer.save()
             device=AgencyInstallation.objects.create(id=node,company=record.company,branch=branch,peer=peer,label=label,
+                branch_licensing=True,software_licence_enc=encrypt(software_key),
                 app_version=version,schema_version=node_identity["schema"],offline_hours=record.offline_hours,last_contact_at=now,reference_namespace=namespace)
             record.installation=device
         record.consumed_at=now;record.save(update_fields=["consumed_at","installation"])

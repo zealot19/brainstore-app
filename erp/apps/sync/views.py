@@ -37,6 +37,8 @@ def peer_view(fn):
             return JsonResponse({"detail": "Lot trop volumineux."}, status=413)
         try:
             with transaction.atomic():
+                from apps.agency.replication_policy import authorize_cloud_sync
+                authorize_cloud_sync(peer)
                 return fn(request, *a, **kw)
         except StockBatchConflict as error:
             retain_conflicts(error)

@@ -64,8 +64,8 @@ class PackageTests(unittest.TestCase):
         installer = (MODULE.parent/'installer.nsi').read_text()
         self.assertNotIn('  ExecWait ', installer)
         self.assertEqual(installer.count('nsExec::ExecToStack'), 3)
-        self.assertEqual(installer.count('Pop $0'), 3)
-        self.assertEqual(installer.count('Pop $1'), 3)
+        for command in installer.split('nsExec::ExecToStack')[1:]:
+            self.assertEqual(command.splitlines()[1:3], ['  Pop $0', '  Pop $1'])
         tree = ast.parse((MODULE.parent/'service.py').read_text())
         children = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
                     and isinstance(node.func, ast.Attribute) and node.func.attr == 'Popen']

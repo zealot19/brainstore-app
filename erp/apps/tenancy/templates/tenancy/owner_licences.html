@@ -1,1 +1,5 @@
-{% extends "ui/base.html" %}{% block content %}<header class="ph"><div><h1 class="h1">Licences de l’entreprise</h1><p class="sub">Activez les modules avec les licences fournies pour votre entreprise.</p></div></header><section class="group" style="max-width:560px;padding:18px">{% if form.module.field.choices %}<p>Renseignez le code éditeur du module installé.</p><form method="post">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div style="margin-bottom:12px"><label style="display:block;margin-bottom:5px">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}<button class="btn btn-p">Vérifier et enregistrer</button></form>{% else %}<p>Aucun module métier n’est encore installé. Contactez l’Administrateur général pour installer un paquet signé, puis attribuer la licence correspondante.</p>{% endif %}</section>{% endblock %}
+{% extends "ui/base.html" %}
+{% block content %}
+<header class="ph"><h1 class="h1">Modules et licences</h1></header>
+{% include "tenancy/licence_catalogue.html" %}
+{% endblock %}

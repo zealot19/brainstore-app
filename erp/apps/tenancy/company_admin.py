@@ -4,12 +4,13 @@ from django import forms
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
+from urllib.parse import urlencode
+from django.http import Http404
+from django.urls import reverse
 from apps.core import context
 from apps.core.models import Branch, Company, CompanyOwnership
 from apps.core.errors import BusinessError
-from apps.plateforme.models import InstalledModule
-from apps.plateforme.services import licences, modules
+from apps.plateforme.services import bundled
 from .authorization import require_general_admin
 from .context import TenantScope, tenant_scope, current_scope
 from .databases import register_database
@@ -25,20 +26,38 @@ class AgencyForm(forms.Form):
     city=forms.CharField(label='Ville',max_length=60)
 
 
-class PackageForm(forms.Form):
-    package=forms.FileField(label="Paquet module signé par l’éditeur (.zip)")
-
-
 class LicenceForm(forms.Form):
-    module=forms.ChoiceField(label='Module',choices=[])
-    licence_code=forms.CharField(label="Code de licence fourni par l’éditeur",max_length=100,
-                                widget=forms.PasswordInput(render_value=False))
+    module = forms.ChoiceField(label='Module')
+    licence_code = forms.CharField(label='Licence du module', max_length=100,
+                                   widget=forms.PasswordInput(render_value=False))
 
-    def __init__(self,*args,company,**kwargs):
-        super().__init__(*args,**kwargs)
-        for field in self.fields.values():field.widget.attrs['class']='in'
-        self.fields['module'].choices=[(m.code,m.display_name) for m in InstalledModule.objects.filter(
-            company=company).exclude(code='ADMIN').exclude(status=InstalledModule.UNINSTALLED)]
+    def __init__(self, *args, rows, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['module'].choices = [(row['code'], row['name']) for row in rows if row['code'] != 'ADMIN']
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'in'
+
+
+def selected_branch(company, branch_id):
+    if not branch_id:
+        return None
+    try:
+        return get_object_or_404(Branch, company=company, pk=branch_id)
+    except ValidationError as exc:
+        raise Http404 from exc
+
+
+def licence_context(request, company):
+    branch = selected_branch(company, request.GET.get('agency'))
+    rows = bundled.catalogue(company, branch)
+    form = LicenceForm(request.POST if request.method == 'POST' and request.POST.get('action') == 'licence' else None,
+                       rows=rows, initial={'module': request.GET.get('module')})
+    return {'agency': branch, 'agencies': list(Branch.objects.filter(company=company).order_by('name')),
+            'catalogue': list(rows), 'licence_form': form}
+
+
+def scope_redirect(path, branch):
+    return redirect(path + ('?' + urlencode({'agency': str(branch.pk)}) if branch else ''))
 
 
 @contextmanager
@@ -74,36 +93,16 @@ def create_agency(actor,tenant_id,data):
         return agency
 
 
-def _assign(company,module_code,key,user=None):
-    module=InstalledModule.objects.select_for_update().get(company=company,code=module_code)
-    if module.code=='ADMIN' or module.status in (InstalledModule.UNINSTALLED,InstalledModule.MAINTENANCE):
-        raise ValidationError('Installer un module commercial vérifié avant attribution.')
-    info=licences.decode(key,company.code,module.code)
-    if info['expires_on'] is not None and info['expires_on'] < timezone.localdate():
-        raise ValidationError('Licence expirée.')
-    return modules.renew_licence(module,key,user)
-
-
-def assign_company_licence(actor,tenant_id,module_code,key):
+def assign_company_licence(actor,tenant_id,module_code,key,branch_id=None):
     require_general_admin(actor)
     with selected_company(actor,tenant_id) as (tenant,company),db.atomic():
-        info=_assign(company,module_code,key)
-        _audit(company,actor,tenant,'company_licence_assign')
+        branch = selected_branch(company, branch_id)
+        if branch:
+            info = bundled.activate_branch_module(company, branch, module_code, key)
+        else:
+            info = bundled.activate_company_module(company, module_code, key)
+        _audit(company,actor,tenant,'company_licence_assign',branch)
         return info
-
-
-def install_company_module(actor,tenant_id,uploaded):
-    require_general_admin(actor)
-    with selected_company(actor,tenant_id) as (tenant,company):
-        from apps.plateforme.services.entitlements import BUSINESS_MODULES
-        manifest=modules.read_package(uploaded.read())
-        if manifest['code'] not in BUSINESS_MODULES:
-            raise ValidationError('Paquet commercial pris en charge requis.')
-        uploaded.seek(0)
-        job,module=modules.install_package(company,uploaded,None)
-        with db.atomic():
-            _audit(company,actor,tenant,'company_module_install',module)
-        return job,module
 
 
 def is_company_owner(user,company):
@@ -117,45 +116,45 @@ def is_company_owner(user,company):
 @general_only
 def manage(request,pk):
     tenant=get_object_or_404(Tenant,pk=pk,status=Tenant.Status.READY)
-    package_form=PackageForm(request.POST if request.method=='POST' and request.POST.get('action')=='package' else None,request.FILES if request.method=='POST' else None)
-    agency_form=AgencyForm(request.POST if request.method=='POST' and request.POST.get('action')=='agency' else None)
+    action = request.POST.get('action')
+    agency_form = AgencyForm(request.POST if action == 'agency' else None)
     with selected_company(request.user,tenant.pk) as (_,company):
-        licence_form=LicenceForm(request.POST if request.method=='POST' and request.POST.get('action')=='licence' else None,company=company)
-        agencies=list(Branch.objects.filter(company=company))
-        installed=list(InstalledModule.objects.filter(company=company))
-        from apps.plateforme.services.entitlements import cloud_module_status
-        entitlement_status=cloud_module_status(company.pk,installed)
-        for module in installed:module.licence_is_valid=entitlement_status.get(module.code)==InstalledModule.ACTIVE
-    if request.method=='POST':
+        page = licence_context(request, company)
+    if request.method == 'POST':
+        form = page['licence_form']
         try:
-            if request.POST.get('action')=='package' and package_form.is_valid():
-                install_company_module(request.user,tenant.pk,package_form.cleaned_data['package'])
-            elif request.POST.get('action')=='agency' and agency_form.is_valid():
+            if action == 'agency' and agency_form.is_valid():
                 create_agency(request.user,tenant.pk,agency_form.cleaned_data)
-            elif request.POST.get('action')=='licence' and licence_form.is_valid():
-                assign_company_licence(request.user,tenant.pk,licence_form.cleaned_data['module'],licence_form.cleaned_data['licence_code'])
+            elif action == 'licence' and form.is_valid():
+                assign_company_licence(request.user, tenant.pk, form.cleaned_data['module'],
+                                       form.cleaned_data['licence_code'], getattr(page['agency'], 'pk', None))
             else:
                 raise ValidationError('Vérifiez les champs du formulaire.')
-        except (BusinessError,ValidationError,InstalledModule.DoesNotExist):
-            messages.error(request,'Opération refusée : vérifiez les données, le module et la licence éditeur valide pour cette entreprise.')
+        except (BusinessError, ValidationError):
+            messages.error(request,'Opération refusée. Vérifiez les données et la licence.')
         else:
-            messages.success(request,'Opération enregistrée pour cette entreprise.')
-            return redirect('platform-company-manage',pk=tenant.pk)
-    return render(request,'tenancy/company_manage.html',locals())
+            messages.success(request,'Opération enregistrée.')
+            return scope_redirect(reverse('platform-company-manage', kwargs={'pk':tenant.pk}), page['agency'])
+    return render(request,'tenancy/company_manage.html',dict(page,tenant=tenant,agency_form=agency_form))
 
 
 def owner_licences(request):
     company=getattr(request,'company',None)
     if company is None or not is_company_owner(getattr(request,'user',None),company):
         raise PermissionDenied
-    form=LicenceForm(request.POST if request.method=='POST' else None,company=company)
-    if request.method=='POST' and form.is_valid():
+    page = licence_context(request, company)
+    form = page['licence_form']
+    if request.method == 'POST' and form.is_valid():
+        code, key = form.cleaned_data['module'], form.cleaned_data['licence_code']
         try:
             with db.atomic():
-                _assign(company,form.cleaned_data['module'],form.cleaned_data['licence_code'],request.user)
-        except (BusinessError,ValidationError,InstalledModule.DoesNotExist):
-            form.add_error(None,'Licence refusée : vérifiez entreprise, module et date de validité.')
+                if page['agency']:
+                    bundled.activate_branch_module(company, page['agency'], code, key, user=request.user)
+                else:
+                    bundled.activate_company_module(company, code, key, user=request.user)
+        except (BusinessError, ValidationError):
+            form.add_error(None,'Licence refusée. Vérifiez l’entreprise, le module et la date de validité.')
         else:
             messages.success(request,'Licence enregistrée.')
-            return redirect(request.path)
-    return render(request,'tenancy/owner_licences.html',{'form':form})
+            return scope_redirect(request.path, page['agency'])
+    return render(request,'tenancy/owner_licences.html',page)

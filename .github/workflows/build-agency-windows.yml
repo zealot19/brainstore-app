@@ -55,13 +55,10 @@ jobs:
         shell: pwsh
         env:
           CANDIDATE_VERSION: ${{ inputs.version || '0.1.0' }}
-          BRAINSTORE_UPLINK_URL: ${{ vars.BRAINSTORE_UPLINK_URL }}
         run: |
           $env:Path += ';C:\Program Files (x86)\NSIS'
           Get-Command makensis -ErrorAction Stop
-          $uplinkArgument = @{}
-          if ($env:BRAINSTORE_UPLINK_URL) { $uplinkArgument.UplinkBaseUrl = $env:BRAINSTORE_UPLINK_URL }
-          & erp/packaging/windows/build.ps1 @uplinkArgument -Version $env:CANDIDATE_VERSION -RequirementsLock "$pwd/erp/packaging/windows/requirements-win64.lock" -PostgresUrl 'https://get.enterprisedb.com/postgresql/postgresql-17.12-1-windows-x64-binaries.zip' -PostgresSha256 'a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c'
+          & erp/packaging/windows/build.ps1 -Version $env:CANDIDATE_VERSION -RequirementsLock "$pwd/erp/packaging/windows/requirements-win64.lock" -PostgresUrl 'https://get.enterprisedb.com/postgresql/postgresql-17.12-1-windows-x64-binaries.zip' -PostgresSha256 'a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c'
       - name: Qualify fresh installation and service lifecycle on disposable Windows runner
         shell: pwsh
         run: |

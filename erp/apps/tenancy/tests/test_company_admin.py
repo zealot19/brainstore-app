@@ -129,16 +129,36 @@ def test_general_agency_creation_preserves_existing_branch_licence_limit(owned_c
         create_agency(general,tenant.pk,{'code':'DLA','name':'Douala','city':'Douala'})
 
 
-def test_general_invalid_module_package_creates_no_entitlement(owned_company):
-    from django.core.files.uploadedfile import SimpleUploadedFile
-    from apps.core.errors import BusinessError
-    from apps.tenancy import company_admin
-    general,tenant,scope,owner=owned_company
-    assert hasattr(company_admin,'install_company_module')
-    with tenant_scope(TenantScope.control()),pytest.raises(BusinessError):
-        company_admin.install_company_module(general,tenant.pk,SimpleUploadedFile('invalid.zip',b'not a signed package'))
-    with tenant_scope(scope):
-        assert not InstalledModule.objects.filter(company=owner.company).exists()
+def test_owner_activation_from_catalogue_is_limited_to_requested_branch(owned_company, monkeypatch):
+    from django.http import Http404
+    from django.template.loader import render_to_string
+    from apps.plateforme.services import bundled, licences
+    from apps.tenancy.company_admin import owner_licences, licence_context
+
+    _, tenant, scope, owner = owned_company
+    company = owner.company
+    branch = Branch.objects.create(company=company, code='DLA', name='Douala', city='Douala')
+    other = Branch.objects.create(company=company, code='YDE', name='Yaoundé', city='Yaoundé')
+    url = f'/{tenant.slug}/configuration/licences/?agency={branch.pk}&module=BOOKING'
+    request = RequestFactory().get(url)
+    page = licence_context(request, company)
+    html = render_to_string('tenancy/licence_catalogue.html', page)
+    assert 'Activer ou renouveler pour Douala' in html
+    assert {r['code'] for r in page['catalogue']} == {'ADMIN','BOOKING','ACCOUNTING','BUSINESS','HRPAYROLL'}
+    assert [r['code'] for r in page['catalogue'] if r['active']] == ['ADMIN']
+
+    request = RequestFactory().post(url, {'action':'licence', 'module':'BOOKING',
+                                           'licence_code':licences.issue(company.code,'BOOKING')})
+    request.user,request.company = owner,company
+    monkeypatch.setattr('apps.tenancy.company_admin.messages.success',lambda *args: None)
+    assert owner_licences(request).status_code == 302
+    assert any(row['code']=='BOOKING' and row['active'] for row in bundled.catalogue(company,branch))
+    for scope_branch in (other,None):
+        assert not any(row['code']=='BOOKING' and row['active'] for row in bundled.catalogue(company,scope_branch))
+    request = RequestFactory().get(url.replace(str(branch.pk), str(uuid.uuid4())))
+    request.user,request.company = owner,company
+    with pytest.raises(Http404):
+        owner_licences(request)
 
 
 def test_missing_recovery_key_keeps_business_locked(owned_company,tmp_path):

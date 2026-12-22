@@ -86,6 +86,9 @@ class BusinessLicenceMiddleware:
             return self._locked(request)
         from apps.tenancy.company_admin import is_company_owner
         owner = authenticated and is_company_owner(user, company)
+        if authenticated and path.startswith('/configuration/installations/'):
+            # Provisioning views enforce branch permission and require a fresh password for approvals.
+            return self.get_response(request)
         if owner and (path == '/configuration/licences/' or path == '/securite/modules/'
                       or path == '/securite/modules/installer/'
                       or (path.startswith('/securite/modules/') and path.endswith('/licence/'))):

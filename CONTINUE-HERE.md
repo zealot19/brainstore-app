@@ -1,5 +1,14 @@
 # Continue the Brainstore session
 
+## Active work — universal installer and agency licensing
+
+In progress, unqualified. Three workstreams cover installer/setup, agency module
+licensing and Windows CI. Fresh setup must accept an operator-selected verified
+HTTPS origin and vendor software licence. Administration is included; business
+modules require agency activation. Existing data, MFA and offline safety guards
+remain in scope for regression checks. Historical build 2e42361 below predates
+this change. Do not deploy the working changes before native qualification.
+
 ## Latest verified checkpoint
 
 [Windows run 51055635951](https://github.com/zealot19/brainstore-app/actions/runs/51055635951)

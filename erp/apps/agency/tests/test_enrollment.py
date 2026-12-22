@@ -18,6 +18,9 @@ class EnrollmentProtocolTests(unittest.TestCase):
         self.assertEqual(url, 'https://brainstore.example/amour-mezam/')
         self.assertEqual(code, 'ABCD'*8)
         for origin, token in [('http://example.com', 'BS1.amour.'+'ABCD'*8),
+                              ('https://user:pass@example.com', 'BS1.amour.'+'ABCD'*8),
+                              ('https://example.com:99999', 'BS1.amour.'+'ABCD'*8),
+                              ('https://example.com?foo', 'BS1.amour.'+'ABCD'*8),
                               ('https://example.com/other/', 'BS1.amour.'+'ABCD'*8),
                               ('https://example.com', 'BS1.../evil.'+'ABCD'*8)]:
             with self.assertRaises(module.EnrollmentError): module.route_token(origin, token)

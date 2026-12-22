@@ -10,7 +10,9 @@ $data = "$env:ProgramData\BrainStore\Agency"
 $db = "$env:ProgramData\BrainStore\AgencyDatabase\data"
 if ((Test-Path $app) -or (Test-Path $data) -or (Test-Path $db)) { throw 'Smoke runner must start without an agency installation' }
 function Invoke-SilentInstaller([string]$Executable, [switch]$ExpectFailure) {
-    $process = Start-Process -FilePath $Executable -ArgumentList '/S' -PassThru
+    $arguments = @('/S')
+    if ($Executable -eq $Installer) { $arguments += '/UPLINK=https://localhost:8843' }
+    $process = Start-Process -FilePath $Executable -ArgumentList $arguments -PassThru
     if (-not $process.WaitForExit(600000)) {
         & taskkill.exe /PID $process.Id /T /F | Out-Null
         throw 'Silent installer exceeded the ten minute qualification limit'

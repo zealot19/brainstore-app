@@ -31,7 +31,8 @@ def setup(request):
     form = SetupForm(request.POST if request.method == 'POST' else None)
     message = ''
     ready = instance['state'] == 'READY'
-    if request.method == 'POST' and not ready and form.is_valid():
+    configured = instance.get('uplink_base_url') or ''
+    if request.method == 'POST' and configured and not ready and form.is_valid():
         try:
             enroll(settings.AGENCY_DATA_DIR, form.cleaned_data['sync_token'], form.cleaned_data['licence_code'])
             ready = True
@@ -44,7 +45,7 @@ def setup(request):
         # Never reflect submitted credentials into the returned page.
         form = SetupForm()
     return render(request, 'agency/setup.html', {'form': form, 'message': message,
-                    'ready': ready, 'configured': bool(instance.get('uplink_base_url'))})
+                    'ready': ready, 'uplink_base_url': configured})
 
 
 def home(request):

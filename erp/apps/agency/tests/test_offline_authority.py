@@ -1,6 +1,7 @@
 """Distributed writers must use the agency that owns the resource."""
 import uuid
 from types import SimpleNamespace
+from apps.plateforme.services.licences import issue as issue_test_licence
 import pytest
 from django.core.exceptions import PermissionDenied
 from django.test import override_settings
@@ -13,7 +14,7 @@ pytestmark = pytest.mark.django_db(databases="__all__", transaction=True)
 def enrolled(agency):
     from apps.agency.pairing import redeem_pairing
     from apps.agency.tests.test_pairing import URL
-    return redeem_pairing(URL, offer(agency).code, identity()).installation
+    return redeem_pairing(URL, offer(agency).code, identity(), software_key=issue_test_licence(agency[0].code,"ADMIN")).installation
 
 def test_cloud_cannot_mutate_agency_owned_capacity(enrolled):
     from apps.agency.authority import require_branch_authority

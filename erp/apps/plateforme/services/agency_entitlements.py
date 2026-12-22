@@ -78,13 +78,19 @@ def issue_agency_grant(peer):
         raise PermissionDenied('Active company installation required')
     expires=min(now+timedelta(hours=installation.offline_hours),peer.expires_at)
     entitlements={}
-    for module in InstalledModule.objects.filter(company=peer.company,code__in=BUSINESS_MODULES,status=InstalledModule.ACTIVE):
-        if not module.licence_key_enc:
-            continue
-        try:
-            info=licences.decode(decrypt(module.licence_key_enc),peer.company.code,module.code)
-        except (BusinessError,ValueError,OSError,ImproperlyConfigured):
-            continue
+    if installation.branch_licensing:
+        from apps.agency.software import expiry_for
+        from .bundled import live_branch_licences
+        software_expiry = expiry_for(installation)
+        if software_expiry:
+            expires = min(expires, software_expiry)
+        live = live_branch_licences(peer.company, peer.branch)
+    else:
+        from .entitlements import _live_vendor_info
+        rows = InstalledModule.objects.filter(company=peer.company, code__in=BUSINESS_MODULES,
+                                              status=InstalledModule.ACTIVE)
+        live = {module.code: info for module in rows if (info := _live_vendor_info(module, peer.company))}
+    for code, info in live.items():
         end=None
         if info['expires_on'] is not None:
             end=datetime.combine(info['expires_on']+timedelta(days=1),time.min,
@@ -92,10 +98,10 @@ def issue_agency_grant(peer):
             if end<=now:
                 continue
             expires=min(expires,end)
-        entitlements[module.code]={
+        entitlements[code]={
             'expires_on':info['expires_on'].isoformat() if end else None,
             'max_users':info['max_users'],'max_branches':info['max_branches']}
-    if not entitlements:
+    if not entitlements and not installation.branch_licensing:
         raise PermissionDenied('A valid vendor business licence is required')
     payload={'version':1,'company_id':str(peer.company_id),'branch_id':str(peer.branch_id),
              'installation_id':str(installation.pk),'issued_at':int(now.timestamp()),
@@ -123,7 +129,7 @@ def verify_agency_grant(document,expected_company,expected_branch,expected_insta
         if type(issued) is not int or type(expires) is not int or not issued<=now<expires:
             raise ValueError('Expired or future delegation')
         modules=payload['modules']
-        if not isinstance(modules,dict) or not modules or set(modules)-set(BUSINESS_MODULES):
+        if not isinstance(modules,dict) or set(modules)-set(BUSINESS_MODULES):
             raise ValueError('Invalid delegated modules')
         for info in modules.values():
             if not isinstance(info,dict):

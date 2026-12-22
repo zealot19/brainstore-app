@@ -32,6 +32,7 @@ from apps.tenancy.storage import media_root,private_path
 from apps.tenancy.native import json_bytes
 from apps.plateforme.services.agency_entitlements import issue_agency_grant,verify_agency_grant
 from .models import AgencyInstallation
+from .replication_policy import restrict_peer, module_for
 
 FORMAT="brainstore-agency-bootstrap/1"
 DENIED_APPS={"tenancy","agency","sessions","auth","sync"}
@@ -85,6 +86,10 @@ def _collect(peer):
             if identifier is None:continue
             related=field.related_model;label=related._meta.label_lower
             if str(identifier) in selected.get(label,{}):continue
+            if hasattr(peer, 'licensed_modules') and module_for(label) not in peer.licensed_modules:
+                if field.null:
+                    continue
+                raise ValidationError("Required dependency belongs to an inactive module")
             target=related._base_manager.filter(pk=identifier).first()
             if target is None:raise ValidationError("Missing bootstrap dependency: "+obj._meta.label_lower+"."+field.name)
             if label=="iam.user":
@@ -109,6 +114,9 @@ def _rows(selected,login_ids,peer,company_url):
         for obj in values.values():
             clone=copy.copy(obj)
             for field in obj._meta.concrete_fields:
+                if (isinstance(field, ForeignKey) and hasattr(peer, 'licensed_modules')
+                        and module_for(field.related_model._meta.label_lower) not in peer.licensed_modules):
+                    setattr(clone, field.attname, None)
                 if (label,field.name) in DETACHED_LOCAL_LINKS:setattr(clone,field.attname,None)
                 if isinstance(field,BinaryField) and field.name.endswith("_enc"):setattr(clone,field.attname,None)
             if label=="iam.user":
@@ -134,7 +142,7 @@ def _cloud_root(peer,package_id):
     return Path(settings.TENANT_CONFIG_ROOT).resolve()/"bootstrap"/str(peer.node_id)/str(package_id)
 
 
-def prepare_bootstrap(peer):
+def prepare_bootstrap(peer, *, refresh=False):
     scope=current_scope()
     if scope is None or scope.mode!="tenant" or peer._state.db!=scope.database:raise PermissionDenied("Select the peer's cloud company")
     peer=SyncPeer.objects.select_related("company","branch").get(pk=peer.pk,revoked_at__isnull=True)
@@ -146,6 +154,12 @@ def prepare_bootstrap(peer):
         if connections[scope.database].vendor=="postgresql":
             with connections[scope.database].cursor() as cursor:cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         grant=issue_agency_grant(peer)
+        if refresh and (device.state != 'READY' or not device.branch_licensing):
+            raise PermissionDenied("Only an active agency can refresh its module data")
+        # The local outbox retains its branch-scoped ceiling across later licence additions.
+        policy_reads, policy_writes = peer.read_entities, peer.write_entities
+        if device.branch_licensing:
+            restrict_peer(peer, grant["payload"]["modules"])
         selected,login_ids=_collect(peer)
         from .models import PairingCode
         approval=PairingCode.objects.filter(installation=device,consumed_at__isnull=False).order_by("-consumed_at").first()
@@ -172,11 +186,13 @@ def prepare_bootstrap(peer):
             "installation_id":str(device.pk),"company_slug":scope.slug,"company_url":company_url,"schema":schema_fingerprint(),
             "watermark":ChangeLog.objects.aggregate(value=Max("id"))["value"] or 0,"rows":rows,"files":list(files.values()),"licence_grant":grant,
             "installation":{"label":device.label,"reference_namespace":device.reference_namespace,"offline_hours":device.offline_hours,
-                "app_version":device.app_version,"read_entities":peer.read_entities,"write_entities":peer.write_entities,
+                "app_version":device.app_version,"branch_licensing":device.branch_licensing,"read_entities":policy_reads,"write_entities":policy_writes,
                 "credential_expires_at":peer.expires_at.isoformat()}}
         package["package_sha256"]=hashlib.sha256(json_bytes(package)).hexdigest()
         if len(json_bytes(package))>64*1024*1024:raise ValidationError("Bootstrap exceeds supported JSON size; prepare a bounded transfer")
         path=root/"manifest.json";path.write_bytes(json_bytes(package));path.chmod(0o600)
+    if refresh:
+        return package
     device.bootstrap_sha256=package["package_sha256"]
     device.authorized_user_ids=sorted(login_ids)
     device.save(update_fields=["bootstrap_sha256","authorized_user_ids"])
@@ -194,7 +210,7 @@ def _peer(request):
 
 @require_GET
 def bootstrap_download(request):
-    try:package=prepare_bootstrap(_peer(request))
+    try:package=prepare_bootstrap(_peer(request), refresh=request.GET.get("refresh") == "modules")
     except PermissionDenied:return JsonResponse({"detail":"Agency credential or licence refused"},status=403)
     except ValidationError:return JsonResponse({"detail":"Agency preparation requires matching schema, assigned staff and complete files"},status=409)
     response=JsonResponse(package);response["Cache-Control"]="private, no-store";return response
@@ -208,6 +224,10 @@ def bootstrap_file(request,package_id,digest):
         root=_cloud_root(peer,package_id);manifest=json.loads((root/"manifest.json").read_bytes())
         if (manifest["installation_id"]!=peer.node_id or manifest["company_id"]!=str(peer.company_id)
                 or digest not in {item["sha256"] for item in manifest["files"]}):raise PermissionDenied
+        if peer.installation.branch_licensing:
+            live = issue_agency_grant(peer)["payload"]["modules"]
+            if not set(manifest["licence_grant"]["payload"]["modules"]).issubset(live):
+                raise PermissionDenied
         source=root/digest
         if hashlib.sha256(source.read_bytes()).hexdigest()!=digest:raise ValidationError("File changed")
     except (OSError,ValueError,PermissionDenied,ValidationError):return JsonResponse({"detail":"Agency file unavailable"},status=404)
@@ -289,7 +309,7 @@ def install_bootstrap(package,data_dir,*,fetch_file):
             "expires_at":meta["credential_expires_at"]})
         AgencyInstallation.objects.update_or_create(pk=instance["installation_id"],defaults={"company":company,"branch":branch,"peer":peer,
             "label":meta["label"],"app_version":meta["app_version"],"schema_version":package["schema"],"state":"READY",
-            "offline_hours":meta["offline_hours"],"reference_namespace":meta["reference_namespace"],"bootstrap_sha256":expected,
+            "branch_licensing":meta.get("branch_licensing",False),"offline_hours":meta["offline_hours"],"reference_namespace":meta["reference_namespace"],"bootstrap_sha256":expected,
             "authorized_user_ids":[str(row["pk"]) for row in login_rows]})
         SyncCursor.objects.update_or_create(company=company,defaults={"pull_cursor":package["watermark"]})
         connection.check_constraints()
@@ -299,6 +319,8 @@ def install_bootstrap(package,data_dir,*,fetch_file):
     for item in package["files"]:
         target=private_path(media_root(),item["name"]);target.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
         shutil.copyfile(staging/item["sha256"],target);target.chmod(0o600)
+    if meta.get("branch_licensing"):
+        _private_json(root/"state"/"replicated-modules.json", sorted(grant["modules"]))
     _private_json(root/"licence-grant.json",document)
     if pin_path.is_file() and pin_path.read_text().strip()!=pin:raise PermissionDenied("Pinned issuer changed")
     pin_path.write_text(pin);pin_path.chmod(0o600)

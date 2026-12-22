@@ -86,20 +86,10 @@ def pair(request):
         if not isinstance(data,dict) or not {"company_url","code","node_identity"}<=set(data) or set(data)-{"company_url","code","node_identity","licence_code"}:raise ValidationError("Invalid enrollment request")
         expected=pairing._url(request.build_absolute_uri(request.company_prefix))
         if pairing._url(data["company_url"])!=expected:raise PermissionDenied
-        if data.get("licence_code"):
-            from apps.plateforme.services import licences
-            from apps.plateforme.models import InstalledModule
-            from apps.core.models import Company
-            from apps.core.errors import BusinessError
-            from django.utils import timezone
-            company=Company.objects.get(is_active=True)
-            valid=False
-            for module in InstalledModule.objects.filter(company=company).exclude(code="ADMIN"):
-                try:info=licences.decode(data["licence_code"],company.code,module.code)
-                except BusinessError:continue
-                if info["expires_on"] is None or info["expires_on"]>=timezone.localdate():valid=True
-            if not valid:raise PermissionDenied
-        enrollment=pairing.redeem_pairing(data["company_url"],data["code"],data["node_identity"])
+        if not data.get("licence_code"):
+            raise PermissionDenied
+        enrollment=pairing.redeem_pairing(data["company_url"],data["code"],data["node_identity"],
+                                          software_key=data["licence_code"])
     except PermissionDenied:return private(JsonResponse({"detail":"Approbation invalide, expirée ou déjà utilisée."},status=403))
     except (ValidationError,ValueError,TypeError):return private(JsonResponse({"detail":"Identité, agence ou version incompatible."},status=400))
     return private(JsonResponse(enrollment.payload()))

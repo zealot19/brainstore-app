@@ -16,6 +16,8 @@ class AgencyInstallation(models.Model):
     app_version=models.CharField(max_length=40)
     schema_version=models.CharField(max_length=64)
     state=models.CharField(max_length=20,default="ENROLLED")
+    branch_licensing = models.BooleanField(default=False)
+    software_licence_enc=models.BinaryField(null=True, editable=False)
     bootstrap_sha256=models.CharField(max_length=64,blank=True)
     authorized_user_ids=models.JSONField(default=list,blank=True)
     offline_hours=models.PositiveSmallIntegerField(default=72)
@@ -53,3 +55,12 @@ class PairingCode(models.Model):
     expires_at=models.DateTimeField()
     consumed_at=models.DateTimeField(null=True,blank=True)
     revoked_at=models.DateTimeField(null=True,blank=True)
+
+
+class BranchModuleLicence(models.Model):
+    branch = models.ForeignKey("core.Branch", on_delete=models.CASCADE)
+    code = models.CharField(max_length=20)
+    licence_key_enc = models.BinaryField(editable=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["branch", "code"], name="uniq_branch_module_licence")]

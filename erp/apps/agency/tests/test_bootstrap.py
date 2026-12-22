@@ -1,5 +1,6 @@
 """An empty agency receives only approved dependencies and required private files."""
 import uuid
+from apps.plateforme.services.licences import issue as issue_test_licence
 import pytest
 from django.core.files.base import ContentFile
 from django.core.exceptions import PermissionDenied,ValidationError
@@ -33,7 +34,7 @@ def test_bootstrap_contains_assigned_staff_safe_actor_references_and_files(agenc
     install_fixture_licence(company)
     branch.logo=None if hasattr(branch,"logo") else None
     company.settings.logo.save("brand.txt",ContentFile(b"private-brand-evidence"),save=True)
-    installation=redeem_pairing(URL,offer(agency).code,identity()).installation
+    installation=redeem_pairing(URL,offer(agency).code,identity(), software_key=issue_test_licence(agency[0].code,"ADMIN")).installation
     package=prepare_bootstrap(installation.peer)
     assert package["format"]=="brainstore-agency-bootstrap/1"
     assert package["installation_id"]==str(installation.pk)
@@ -54,7 +55,7 @@ def test_bootstrap_refuses_ready_when_no_login_capable_assigned_staff(agency):
     from apps.agency.bootstrap import prepare_bootstrap
     from apps.agency.pairing import redeem_pairing
     install_fixture_licence(agency[0])
-    installation=redeem_pairing(URL,offer(agency).code,identity()).installation
+    installation=redeem_pairing(URL,offer(agency).code,identity(), software_key=issue_test_licence(agency[0].code,"ADMIN")).installation
     with pytest.raises(ValidationError,match="staff|employee|utilisateur|employ"):
         prepare_bootstrap(installation.peer)
 
@@ -92,7 +93,7 @@ def test_package_installs_into_a_truly_empty_database_and_preserves_file_bytes(a
     manifest=manifests.get("BOOKING");sync_catalog(manifest)
     module.manifest=manifest;module.save(update_fields=["manifest"])
     save_profile_tree(profile,grant_full(profile,["BOOKING"]),owner)
-    enrollment=redeem_pairing(URL,offer(agency).code,identity())
+    enrollment=redeem_pairing(URL,offer(agency).code,identity(), software_key=issue_test_licence(agency[0].code,"ADMIN"))
     package=prepare_bootstrap(enrollment.installation.peer)
     credential=enrollment.credential
     cloud=_cloud_root(enrollment.installation.peer,package["package_id"])
@@ -197,7 +198,7 @@ def test_bootstrap_detaches_instance_local_site_without_changing_cloud_branch(ag
     branch.site=site;branch.save(update_fields=["site"])
     staff=colleague(owner,"branch.site.employee");staff.default_branch=branch;staff.save();staff.branches.add(branch)
     install_fixture_licence(company)
-    device=redeem_pairing(URL,offer(agency).code,identity()).installation
+    device=redeem_pairing(URL,offer(agency).code,identity(), software_key=issue_test_licence(agency[0].code,"ADMIN")).installation
     package=prepare_bootstrap(device.peer)
     row=next(row for row in package["rows"] if row["model"]=="core.branch" and row["pk"]==str(branch.pk))
     assert row["fields"]["site"] is None

@@ -77,7 +77,9 @@ def migrated_package(tmp_path):
             from apps.sync.schema import schema_fingerprint
             url="https://erp.example.test/amour-mezam/"
             approval=issue_pairing(company,branch,owner,company_url=url)
-            enrollment=redeem_pairing(url,approval.code,dict(node_id=str(uuid.uuid4()),label="Physical integration node",version="3.0.0",schema=schema_fingerprint()))
+            from apps.plateforme.services.bundled import activate_branch_module
+            activate_branch_module(company,branch,"BOOKING",issue(company.code,"BOOKING"),owner)
+            enrollment=redeem_pairing(url,approval.code,dict(node_id=str(uuid.uuid4()),label="Physical integration node",version="3.0.0",schema=schema_fingerprint()),software_key=issue(company.code,"ADMIN"))
             package=prepare_bootstrap(enrollment.installation.peer)
             output=root/"bootstrap-result.json"
             output.write_text(json.dumps({"package":package,"credential":enrollment.credential,

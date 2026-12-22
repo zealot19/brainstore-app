@@ -1,17 +1,24 @@
 {% extends "ui/base.html" %}{% load ui %}
 {% block content %}
-<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div>
-<div class="ph-act">{% if can_install %}<button class="btn btn-p" data-sheet="{% url 'plateforme:install' %}">{% ic "up" %}Ajouter un module / mise à jour</button>{% endif %}</div></header>
-<div class="mod-grid">{% for m in mods %}
-<section class="card mod-card"><div class="card-b"><div style="display:flex;gap:14px;align-items:center"><span class="mod-ic">{{ m.short }}</span><div style="flex:1;min-width:0"><h2 class="card-t">{{ m.display_name }}</h2><span class="tiny">Version {{ m.semver }}{% if m.status != "ACTIVE" %} · {{ m.get_status_display }}{% endif %}</span></div><button class="icon-btn" data-menu="mm-{{ m.code }}" aria-label="Actions">{% ic "more" %}</button></div>
-  <template id="mm-{{ m.code }}"><div class="pop-h">{{ m.display_name }}</div>
-    {% if request.user|has:"ADMIN.modules.configure" %}<button data-sheet="{% url 'plateforme:config' m.code %}">{% ic "sliders" %}<span>Configuration</span></button>{% endif %}
-    {% if request.user|has:"ADMIN.modules.licence" %}<button data-post="{% url 'plateforme:licence' m.code %}" data-confirm="Renouveler la licence" data-text="{{ m.display_name }} — saisissez le nouveau code (XXXX-XXXX-XXXX-XXXX)." data-ask="Code de licence" data-ok="Valider">{% ic "key" %}<span>Renouveler la licence</span></button>{% endif %}
-    <button data-sheet="{% url 'plateforme:catalog' m.code %}">{% ic "eye" %}<span>Détail</span></button><hr>
-    {% if request.user|has:"ADMIN.modules.uninstall" %}<button {% if m.is_system or m.status == "UNINSTALLED" %}disabled{% endif %} data-post="{% url 'plateforme:uninstall' m.code %}" data-confirm="Désinstaller {{ m.display_name }} ?" data-text="Une sauvegarde de moins de 24 h est requise. Les données du module seront archivées puis retirées. Saisissez le nom du module pour confirmer." data-ask="{{ m.display_name }}" data-ok="Désinstaller">{% ic "trash" %}<span>{% if m.is_system %}Désinstallation impossible{% else %}Désinstaller{% endif %}</span></button>{% endif %}
-  </template>
-  <dl class="kv" style="margin-top:16px"><dt>Installé le</dt><dd>{{ m.installed_at|fdate }}</dd><dt>Mis à jour le</dt><dd>{{ m.upgraded_at|fdate }}</dd><dt>Licence</dt><dd>{% if m.licence_days is None %}Permanente{% elif m.licence_days < 0 %}Expirée · lecture seule{% elif m.licence_days > 30 %}Active · {{ m.licence_days }} jours{% else %}Expire bientôt · {{ m.licence_days }} jours{% endif %}</dd><dt>Sauvegarde données</dt><dd>{{ m.get_backup_data_every_display }}</dd><dt>Sauvegarde fichiers</dt><dd>{{ m.get_backup_files_every_display }}</dd><dt>Quota</dt><dd>{{ m.quota_max_mb }} Mo (alerte {{ m.quota_alert_mb }} Mo) · utilisé {{ m.storage_used_bytes|mb }} Mo</dd></dl>
-  <div class="prog" style="margin-top:14px"><i style="width:{{ m.licence_pct }}%"></i></div></div></section>
-{% endfor %}</div>
-{% if jobs %}<section class="card" style="margin-top:16px"><div class="card-h"><h2 class="card-t">Dernières installations / mises à jour</h2></div><div class="card-b" style="padding-top:8px"><div class="tw"><table class="t"><thead><tr><th>Date</th><th>Paquet</th><th>Module</th><th>Version</th><th>Résultat</th></tr></thead><tbody>{% for j in jobs %}<tr><td class="num">{{ j.started_at|fdt }}</td><td>{{ j.package_name }}</td><td>{{ j.module_code|default:"—" }}</td><td class="num">{{ j.from_version|default:"—" }} → {{ j.to_version|default:"—" }}</td><td>{% if j.status == "DONE" %}<span class="st st-solid">Terminée</span>{% else %}<span class="st st-out" title="{{ j.error }}">Échouée</span> <span class="tiny">{{ j.error|truncatechars:70 }}</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div></section>{% endif %}
+<header class="ph"><div class="ph-txt"><h1 class="h1">{{ cur.title|default:"Modules" }}</h1><p class="sub">{% if agency_node %}Modules disponibles pour cette agence.{% else %}Modules disponibles pour cette entreprise.{% endif %}</p></div></header>
+<div class="mod-grid">
+{% for card in cards %}
+<section class="card mod-card"><div class="card-b">
+  <h2 class="card-t">{{ card.name }}</h2>
+  <p>{% if card.code == "ADMIN" %}Inclus avec le logiciel{% elif card.active %}Licence active{% else %}Licence requise{% endif %}</p>
+  {% if card.code != "ADMIN" and request.user|has:"ADMIN.modules.licence" %}
+    {% if card.activation_url %}<a class="btn btn-p" href="{{ card.activation_url }}" rel="noreferrer">{% if card.active %}Renouveler la licence{% else %}Saisir la licence{% endif %}</a>
+    {% else %}<form method="post" action="{% url 'plateforme:licence' card.code %}">{% csrf_token %}
+      <label for="licence-{{ card.code }}">Code de licence</label>
+      <input class="in" id="licence-{{ card.code }}" name="note" type="password" autocomplete="off" maxlength="100" required>
+      <button class="btn btn-p">{% if card.active %}Renouveler la licence{% else %}Activer le module{% endif %}</button>
+    </form>{% endif %}
+  {% endif %}
+  {% if card.installed %}
+    <button class="btn btn-s" data-sheet="{% url 'plateforme:catalog' card.code %}">Détail</button>
+    {% if request.user|has:"ADMIN.modules.configure" %}<button class="btn btn-s" data-sheet="{% url 'plateforme:config' card.code %}">Configuration</button>{% endif %}
+  {% endif %}
+</div></section>
+{% endfor %}
+</div>
 {% endblock %}

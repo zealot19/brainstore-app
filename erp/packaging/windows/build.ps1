@@ -1,6 +1,5 @@
 param([Parameter(Mandatory)][ValidatePattern('^[0-9]+\.[0-9]+\.[0-9]+$')][string]$Version,
       [Parameter(Mandatory)][string]$RequirementsLock,
-      [uri]$UplinkBaseUrl,
       [Parameter(Mandatory)][uri]$PostgresUrl,
       [Parameter(Mandatory)][ValidatePattern('^[a-fA-F0-9]{64}$')][string]$PostgresSha256)
 $ErrorActionPreference = 'Stop'
@@ -10,7 +9,6 @@ if ($PostgresUrl.Scheme -ne 'https' -or $PostgresUrl.Host -ne 'get.enterprisedb.
     $PostgresUrl.AbsolutePath -notmatch '^/postgresql/postgresql-[0-9.]+-[0-9]+-windows-x64-binaries.zip$') {
     throw 'Use the approved versioned PostgreSQL Windows binary distribution linked by postgresql.org'
 }
-if ($UplinkBaseUrl -and ($UplinkBaseUrl.Scheme -ne 'https' -or $UplinkBaseUrl.UserInfo -or $UplinkBaseUrl.Query -or $UplinkBaseUrl.Fragment)) { throw 'Approved HTTPS uplink release URL required' }
 $erp = (Resolve-Path "$PSScriptRoot\..\..").Path
 Push-Location $erp
 try {
@@ -29,16 +27,13 @@ try {
     # pgAdmin is a separate desktop product with its own Python/Node development tree.
     python packaging/windows/stage_postgres.py $archive dist/BrainStoreAgency/postgresql
     if ($LASTEXITCODE) { throw 'PostgreSQL server staging failed' }
-    @{ version=$Version; uplink_base_url=$(if ($UplinkBaseUrl) { $UplinkBaseUrl.AbsoluteUri } else { '' }) } | ConvertTo-Json | Set-Content dist/BrainStoreAgency/release.json
+    @{ version=$Version; uplink_base_url='' } | ConvertTo-Json | Set-Content dist/BrainStoreAgency/release.json
     Copy-Item packaging/windows/service.ps1 dist/BrainStoreAgency/
     python packaging/windows/validate_package.py dist/BrainStoreAgency
     if ($LASTEXITCODE) { throw 'Payload rejected' }
-    $configurationFlag = @()
-    if ($UplinkBaseUrl) { $configurationFlag += '/DRELEASE_CONFIGURED' }
-    & makensis @configurationFlag "/DVERSION=$Version" "/DPAYLOAD=$erp\dist\BrainStoreAgency" packaging/windows/installer.nsi
+    & makensis "/DVERSION=$Version" "/DPAYLOAD=$erp\dist\BrainStoreAgency" packaging/windows/installer.nsi
     if ($LASTEXITCODE) { throw 'NSIS failed' }
-    $suffix = if ($UplinkBaseUrl) { '' } else { '-unconfigured' }
-    $artifact = "packaging/windows/BrainStore-Agency-Setup-$Version-win64-unsigned-internal$suffix.exe"
+    $artifact = "packaging/windows/BrainStore-Agency-Setup-$Version-win64-unsigned-internal-universal.exe"
     python -m pip freeze --all | Set-Content "$artifact.dependencies.txt"
     python --version | Set-Content "$artifact.python.txt"
     & makensis /VERSION | Set-Content "$artifact.nsis.txt"
@@ -46,6 +41,6 @@ try {
     "$digest  $(Split-Path $artifact -Leaf)" | Set-Content "$artifact.sha256"
     @{ version=$Version; sourceRevision=(& git rev-parse HEAD); postgresUrl=$PostgresUrl.AbsoluteUri;
        postgresSha256=$PostgresSha256; requirementsSha256=(Get-FileHash $RequirementsLock).Hash;
-       artifactSha256=$digest; signing='unsigned-internal'; configuration=$(if ($UplinkBaseUrl) { 'configured' } else { 'unconfigured-activation-blocked' }); windowsQualification='pending' } |
+       artifactSha256=$digest; signing='unsigned-internal'; configuration='universal-install-time-uplink'; windowsQualification='pending' } |
        ConvertTo-Json | Set-Content "$artifact.manifest.json"
 } finally { Pop-Location }

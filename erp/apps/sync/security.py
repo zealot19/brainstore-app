@@ -95,6 +95,14 @@ def scope_queryset(model,peer):
     manager=getattr(model,'all_objects',model._base_manager)
     qs=manager.all()
     label=model._meta.label_lower
+    if hasattr(peer, 'licensed_modules'):
+        from apps.agency.replication_policy import module_for
+        if module_for(label) not in peer.licensed_modules:
+            raise PermissionDenied
+        if label == 'treasury.operation':
+            # Historical reversals may conceal an unlicensed financial origin.
+            qs = qs.exclude(source__in=['BUSINESS', 'PAYROLL', 'REVERSAL']).exclude(
+                group__in=['BUSINESS', 'PAYROLL']).filter(reversal_of__isnull=True)
     if model._meta.auto_created:
         for f in model._meta.concrete_fields:
             if f.is_relation:
@@ -135,6 +143,10 @@ def authorize_entry(peer,entry,writing=False):
         if op not in ('upsert','delete') or not isinstance(payload,dict):raise PermissionDenied
         grants=peer.write_entities if writing else peer.read_entities
         if label not in grants:raise PermissionDenied
+        if hasattr(peer, 'licensed_modules') and label == 'treasury.operation':
+            from apps.sync.guard import unsupported_financial_entry
+            if unsupported_financial_entry(entry):
+                raise PermissionDenied
         if writing:
             from apps.sync.guard import unsupported_financial_entry
             if unsupported_financial_entry(entry):raise PermissionDenied
