@@ -15,3 +15,5 @@ PyInstaller>=6.11
 pefile
 pywin32-ctypes
 tzdata
+# qrcode enables console colors on Windows through a platform marker.
+colorama==0.4.6

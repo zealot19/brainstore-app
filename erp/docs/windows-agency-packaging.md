@@ -86,3 +86,5 @@ setup-python manifest supplies no Windows artifact for that patch. The candidate
 now uses available Windows Python 3.14.11, with all27 dependency versions unchanged
 and replacement wheel hashes verified for its ABI. This matches the development
 minor version; actual Windows build and lifecycle results remain the acceptance gate.
+
+Windows build verification (2026-12-22): the first runner rejected unavailable Python 3.12.12; the build now pins available CPython 3.14.11 and its matching wheel hashes. The next runner exposed qrcode's Windows-only colorama dependency. The lock now includes colorama 0.4.6 and all 28 downloaded wheel metadata dependencies were checked against a Windows CPython 3.14 environment. Native installer qualification remains pending until the Windows workflow succeeds.
