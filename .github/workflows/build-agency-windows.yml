@@ -60,7 +60,7 @@ jobs:
           $installer = @(Get-ChildItem erp/packaging/windows/BrainStore-Agency-Setup-*-win64-unsigned-internal*.exe)
           if ($installer.Count -ne 1) { throw 'Expected exactly one candidate installer' }
           & erp/packaging/windows/smoke.ps1 -Installer $installer[0].FullName
-      - name: Retain internal candidate (installation qualification still pending)
+      - name: Retain internal candidate and qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

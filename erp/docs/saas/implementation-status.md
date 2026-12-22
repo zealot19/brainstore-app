@@ -374,3 +374,16 @@ The owned disposable browser preview was restarted with current source to clear
 cached templates. The owner licence recovery page now correctly explains that
 a signed business module must first be installed, without an impossible empty
 form. Business access returns the expected HTTP423 and the recovery link works.
+
+
+Windows native installation qualification PASSED in
+[run 50949940700](https://github.com/zealot19/brainstore-app/actions/runs/50949940700)
+at source `ffd08b1840aaf549f9d2a3af76b6b194e56330ab`.
+Fresh installation, dedicated virtual service identities, auto-start configuration,
+local HTTP setup page, desktop shortcut, service restart, silent reinstall refusal
+without identity changes, and uninstall preserving private data all passed.
+The result remains an unsigned internal unconfigured candidate: production HTTPS
+configuration, actual reboot and paired business journeys are still pending.
+See [the measured QA report](essential-verification-2026-12-22.md) for the full
+results and remaining offline acceptance gates. No production cutover or original
+database change was performed.

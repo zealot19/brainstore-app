@@ -58,3 +58,9 @@ if (-not (Test-Path "$data\instance.json") -or -not (Test-Path "$db\PG_VERSION")
    desktopShortcut=$true; serviceRestart=$true; silentReinstallRefusal=$true; uninstallPreservedData=$true;
    actualReboot='not-tested'; pairedBusinessJourneys='not-tested' } | ConvertTo-Json |
     Set-Content "$Installer.windows-smoke.json"
+
+# Publish the measured lifecycle result only after every check above succeeds.
+$manifestPath = "$Installer.manifest.json"
+$manifest = Get-Content -Raw $manifestPath | ConvertFrom-Json
+$manifest.windowsQualification = 'installed-service-lifecycle-passed'
+$manifest | ConvertTo-Json -Depth 8 | Set-Content $manifestPath
