@@ -55,3 +55,28 @@ class PairedQualificationTests(unittest.TestCase):
             self.assertEqual(completed,{'client','server'})
             self.assertEqual(client_context.verify_mode,ssl.CERT_REQUIRED)
             self.assertTrue(client_context.check_hostname)
+
+
+    def test_real_cookie_enabled_http_client_can_be_constructed(self):
+        from http.cookiejar import CookieJar
+        from urllib.request import HTTPCookieProcessor
+        source=Path(__file__).parents[1]/'windows'/'qualify_paired_tls.py'
+        spec=importlib.util.spec_from_file_location('qualification',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        client=module.http_client()
+        handlers=[handler for handler in client.handlers if isinstance(handler,HTTPCookieProcessor)]
+        self.assertEqual(len(handlers),1)
+        self.assertIsInstance(handlers[0].cookiejar,CookieJar)
+
+
+    def test_failure_metadata_excludes_exception_messages_and_locals(self):
+        import json
+        source=Path(__file__).parents[1]/'windows'/'qualify_paired_tls.py'
+        spec=importlib.util.spec_from_file_location('qualification',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        try:raise RuntimeError('private-license-and-token-marker')
+        except RuntimeError as error:metadata=module.failure_metadata(error)
+        self.assertNotIn('private-license-and-token-marker',json.dumps(metadata))
+        self.assertEqual(set(metadata),{'qualification','phase','error_type','function','line'})
+        self.assertEqual(metadata['error_type'],'RuntimeError')
+        self.assertGreater(metadata['line'],0)

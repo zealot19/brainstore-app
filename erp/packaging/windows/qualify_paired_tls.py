@@ -7,7 +7,7 @@ import argparse
 from datetime import datetime,timedelta,timezone
 from html.parser import HTMLParser
 import hashlib
-import http.cookiejar
+from http.cookiejar import CookieJar
 import json
 import os
 from pathlib import Path
@@ -17,12 +17,33 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 from urllib.error import HTTPError,URLError
 from urllib.parse import urlencode
 from urllib.request import build_opener,HTTPCookieProcessor,Request
 
 ORIGIN='https://localhost:8843'
 LOCAL='http://localhost:8790'
+_PHASE='startup'
+_PRIVATE_STATUS=None
+
+
+def phase(value):
+    global _PHASE
+    _PHASE=value
+
+
+def failure_metadata(error):
+    frames=traceback.extract_tb(error.__traceback__)
+    frame=frames[-1] if frames else None
+    return {'qualification':'paired-tls-http','phase':_PHASE[:80],
+            'error_type':type(error).__name__[:80],
+            'function':frame.name[:80] if frame else '',
+            'line':frame.lineno if frame else 0}
+
+
+def http_client():
+    return build_opener(HTTPCookieProcessor(CookieJar()))
 
 
 def csrf_token(html):
@@ -96,15 +117,18 @@ def serve(root):
     from apps.core.crypto import encrypt
     from apps.iam.services.privileges import grant_full,save_profile_tree
     from apps.agency.pairing import issue_pairing
+    phase('cloud-control-migration')
     call_command('saas_init',username='general',email='general@example.test',password_file=str(root/'password.txt'),verbosity=0)
     password=(root/'password.txt').read_text()
     with tenant_scope(TenantScope.control()):
         general=User.objects.get(username='general')
+        phase('cloud-company-provisioning')
         job=run_provisioning(provision_company(general,dict(name='TLS qualification company',code='TLSQA',slug='tls-qualification',country='CM',language='fr-FR',city='Douala',admin_username='admin',admin_email='admin@example.test',admin_last_name='Owner',modules=['ADMIN']),secrets.token_hex(16)))
         if job.status!='READY':raise RuntimeError('Migrated test company provisioning failed')
         job.tenant.refresh_from_db();tenant=job.tenant
         invitation=issue_owner_invite(tenant,general)
     with tenant_scope(TenantScope(tenant.pk,tenant.slug,tenant.database_alias)):
+        phase('cloud-owner-employee-licence-seed')
         owner=accept_owner_invite(invitation,password)
         company=Company.objects.get(pk=tenant.company_id)
         branch=Branch.objects.create(company=company,code='TLS',name='TLS qualification agency',city='Douala')
@@ -128,6 +152,7 @@ def serve(root):
     def tls_application(environ,start_response):
         environ['HTTPS']='on';environ['wsgi.url_scheme']='https'
         return application(environ,start_response)
+    phase('cloud-tls-server')
     context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);context.load_cert_chain(root/'leaf.pem',root/'leaf-key.pem')
     with make_server('127.0.0.1',8843,tls_application,server_class=ThreadedServer,handler_class=QuietHandler) as server:
         server.socket=context.wrap_socket(server.socket,server_side=True)
@@ -151,10 +176,12 @@ def qualify(instance_root,report_path,installer):
     erp=Path(__file__).resolve().parents[2]
     sys.path.insert(0,str(erp))
     from apps.agency.runtime_setup import load_instance,write_instance
+    phase('installed-instance-preflight')
     instance=load_instance(instance_root)
     if instance['state']!='UNPAIRED':raise RuntimeError('Qualification requires a fresh unpaired installed service')
     # A raw, unconfigured artifact must expose its honest deployment gate first.
-    opener=build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    opener=http_client()
+    phase('initial-unconfigured-wizard')
     status,page=http(opener,'/setup/')
     if status!=200 or 'activation reste bloquée' not in page:raise RuntimeError('Expected unconfigured installed wizard')
     thumbprint=None;worker=None
@@ -163,6 +190,7 @@ def qualify(instance_root,report_path,installer):
         identity=os.environ['USERDOMAIN']+'\\'+os.environ['USERNAME']
         checked(['icacls.exe',str(root),'/inheritance:r','/grant:r',identity+':(OI)(CI)F','*S-1-5-18:(OI)(CI)F','*S-1-5-32-544:(OI)(CI)F'])
         try:
+            phase('test-ca-profile-and-machine-trust')
             thumbprint=certificates(root)
             checked(['certutil.exe','-addstore','Root',str(root/'test-ca.cer')])
             password='Test-Only-'+secrets.token_urlsafe(24)+'@2026'
@@ -173,23 +201,33 @@ def qualify(instance_root,report_path,installer):
             configuration+='SECRET_KEY='+repr(secrets.token_urlsafe(48))+'\nLICENCE_SECRET='+repr(secrets.token_urlsafe(48))+'\n'
             (root/'tls_cloud_settings.py').write_text(configuration)
             env=dict(os.environ,DJANGO_SETTINGS_MODULE='tls_cloud_settings',PYTHONPATH=os.pathsep.join([str(root),str(erp)]))
+            phase('migrated-cloud-worker-startup')
             worker=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--serve',str(root)],cwd=erp,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=0x08000000)
             deadline=time.monotonic()+600
             while not (root/'listening').exists():
-                if worker.poll() is not None or time.monotonic()>deadline:raise RuntimeError('Disposable migrated TLS cloud failed to start')
+                if worker.poll() is not None or time.monotonic()>deadline:
+                    diagnostic=root/'worker-failure.json'
+                    if diagnostic.is_file():
+                        value=json.loads(diagnostic.read_bytes()[:4096])
+                        safe={key:str(value.get(key,''))[:80] for key in ('phase','error_type','function','line')}
+                        print(json.dumps({'qualification':'disposable-cloud-worker',**safe}),file=sys.stderr)
+                    raise RuntimeError('Disposable migrated TLS cloud failed to start')
                 time.sleep(1)
             offer=json.loads((root/'offer.json').read_text())
             instance['uplink_base_url']=ORIGIN;write_instance(instance_root,instance)
             status,page=http(opener,'/setup/')
+            phase('actual-csrf-wizard-post')
             status,page=http(opener,'/setup/',{'csrfmiddlewaretoken':csrf_token(page),'licence_code':offer['licence_code'],'sync_token':offer['sync_token']})
+            phase('verified-ready-transition')
             deadline=time.monotonic()+90
             while load_instance(instance_root)['state']!='READY':
                 if time.monotonic()>deadline:raise RuntimeError('Real wizard pairing/bootstrap did not reach verified readiness')
                 time.sleep(1)
             current=load_instance(instance_root)
             if current['installation_id']!=instance['installation_id'] or current['company_id']!=offer['company_id'] or current['branch_id']!=offer['branch_id']:raise RuntimeError('Paired identity differs')
+            phase('employee-login-and-module-access')
             # New cookie jar after the scoped service reload; actual HTTP sessions only.
-            opener=build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+            opener=http_client()
             deadline=time.monotonic()+60
             while True:
                 status,page=http(opener,'/connexion/')
@@ -200,6 +238,7 @@ def qualify(instance_root,report_path,installer):
             if http(opener,'/transport/')[0]!=200:raise RuntimeError('Assigned employee BOOKING HTTP access failed')
             if http(opener,'/comptabilite/')[0]!=403:raise RuntimeError('Unlicensed ACCOUNTING was not denied')
             if http(opener,'/platform/')[0]!=404:raise RuntimeError('Cloud platform was exposed on agency')
+            phase('background-tls-heartbeat-and-grant-refresh')
             deadline=time.monotonic()+180
             while True:
                 try:sync_status=json.loads((instance_root/'state'/'sync-status.json').read_text())
@@ -209,6 +248,7 @@ def qualify(instance_root,report_path,installer):
                 if time.monotonic()>deadline:raise RuntimeError('Background scoped TLS heartbeat/synchronization did not confirm zero pending work')
                 time.sleep(2)
             if http(opener,'/transport/')[0]!=200:raise RuntimeError('BOOKING access failed after background verified grant refresh')
+            phase('private-media-and-artifact-integrity')
             media=list((instance_root/'media').rglob('tls-proof*'))
             if not any(path.read_bytes()==b'actual-tls-private-media-proof' for path in media if path.is_file()):raise RuntimeError('Initial scoped private media bytes missing')
             if hashlib.sha256(installer.read_bytes()).hexdigest()!=original_digest:raise RuntimeError('Qualification changed the installer artifact')
@@ -227,11 +267,18 @@ def qualify(instance_root,report_path,installer):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--serve',type=Path);parser.add_argument('--instance',type=Path);parser.add_argument('--report',type=Path);parser.add_argument('--installer',type=Path);args=parser.parse_args()
     if os.name!='nt' or os.environ.get('GITHUB_ACTIONS')!='true' or os.environ.get('RUNNER_ENVIRONMENT')!='github-hosted':raise RuntimeError('Disposable hosted Windows qualification only')
-    if args.serve:serve(args.serve)
+    if args.serve:
+        global _PRIVATE_STATUS
+        _PRIVATE_STATUS=args.serve/'worker-failure.json'
+        serve(args.serve)
     else:qualify(args.instance,args.report,args.installer)
 
 if __name__=='__main__':
     try:main()
     except Exception as error:
-        print('Paired TLS qualification failed: '+(str(error) if type(error) is RuntimeError else type(error).__name__),file=sys.stderr)
+        diagnostic=failure_metadata(error)
+        if _PRIVATE_STATUS is not None:
+            try:_PRIVATE_STATUS.write_text(json.dumps(diagnostic))
+            except OSError:pass
+        print(json.dumps(diagnostic),file=sys.stderr)
         raise SystemExit(1)
