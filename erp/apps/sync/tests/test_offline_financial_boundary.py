@@ -70,3 +70,49 @@ def test_blocked_queue_is_rendered_as_unsynchronized():
     html=render_to_string("sync/_blocked_queue.html",{"st":{"blocked_count":2,"queue_state":"BLOCKED"}})
     assert "Synchronisation bloquée" in html and "2 changement" in html and "ne sont pas synchronisés" in html
     assert render_to_string("sync/_blocked_queue.html",{"st":{"blocked_count":0}}).strip()==""
+
+
+from apps.payroll.tests.test_flows import hr
+
+@pytest.mark.parametrize("status,method",[("SIMULATED","validate_payslips"),("VALIDATED","invalidate_payslips")])
+def test_imported_payroll_bulk_status_change_is_denied_without_sideeffects(hr,status,method):
+    from apps.payroll import services as P
+    from apps.payroll.models import Payslip
+    from apps.sync.capture import suspend_capture
+    from apps.audit.models import AuditEvent
+    company=hr["admin"].company
+    period=P.get_period(company,"2026-11")
+    with override_settings(SYNC_ENABLED=True,NODE_ROLE="agency"),suspend_capture():
+        slip=Payslip.objects.create(company=company,period=period,person=hr["person"],contract=hr["contract"],branch=hr["branch"],pay_mode="TRANSFER",status=status)
+    before=Payslip.objects.filter(pk=slip.pk).values().get()
+    audit_before=AuditEvent.objects.count()
+    with override_settings(SYNC_ENABLED=True,NODE_ROLE="agency"):
+        with pytest.raises(PermissionDenied,match="société en ligne"):
+            getattr(P,method)(company,"2026-11",[slip.pk],hr["admin"])
+    assert Payslip.objects.filter(pk=slip.pk).values().get()==before
+    assert AuditEvent.objects.count()==audit_before
+    with override_settings(SYNC_ENABLED=True,NODE_ROLE="master",AGENCY_MODE=False):
+        assert getattr(P,method)(company,"2026-11",[slip.pk],hr["admin"])==1
+    slip.refresh_from_db()
+    assert slip.status==("VALIDATED" if status=="SIMULATED" else "SIMULATED")
+
+
+def test_existing_customer_points_cannot_mutate_offline(agency):
+    from apps.ticketing.models import Customer,LoyaltyMove
+    from apps.ticketing.services import add_points
+    customer=Customer.objects.create(company=agency,code="REVIEW-CUSTOMER",name="Existing",phone="+237690000001",points=10)
+    with override_settings(SYNC_ENABLED=True,NODE_ROLE="agency"):
+        with pytest.raises(PermissionDenied,match="société en ligne"):
+            add_points(customer,5,"ADJUST",note="Offline attempt")
+    customer.refresh_from_db()
+    assert customer.points==10 and not LoyaltyMove.objects.filter(customer=customer).exists()
+
+
+def test_existing_customer_points_still_mutate_online(agency):
+    from apps.ticketing.models import Customer,LoyaltyMove
+    from apps.ticketing.services import add_points
+    customer=Customer.objects.create(company=agency,code="REVIEW-CUSTOMER",name="Existing",phone="+237690000001",points=10)
+    with override_settings(SYNC_ENABLED=True,NODE_ROLE="master",AGENCY_MODE=False):
+        add_points(customer,5,"ADJUST",note="Online action")
+    customer.refresh_from_db()
+    assert customer.points==15 and LoyaltyMove.objects.filter(customer=customer,points=5).count()==1

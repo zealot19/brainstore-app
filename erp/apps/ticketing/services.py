@@ -7,6 +7,7 @@ from django.db import IntegrityError
 from apps.tenancy import db as transaction
 from django.utils import timezone
 
+from apps.sync.guard import require_financial_write
 from apps.core.errors import BusinessError
 from apps.tenancy.phones import normalize_company_phone
 from apps.ticketing.models import Customer, LoyaltyMove, SeatHold, Ticket
@@ -56,6 +57,7 @@ def upsert_customer(company, name, phone, id_type="CNI", id_number="", branch=No
 def add_points(customer, points, reason, user=None, ticket=None, note=""):
     if not customer or not points:
         return
+    require_financial_write("ticketing.customer")
     customer.refresh_from_db(from_queryset=Customer.objects.select_for_update())
     LoyaltyMove.objects.create(customer=customer, ticket=ticket, points=points, reason=reason, note=note, user=user)
     Customer.objects.filter(pk=customer.pk).update(points=max(0, customer.points + points))

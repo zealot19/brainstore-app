@@ -7,6 +7,7 @@ from apps.tenancy import db as transaction
 from django.db.models import Count, Q, Sum
 from django.utils import timezone
 
+from apps.sync.guard import require_financial_write
 from apps.core.errors import BusinessError
 from apps.hr.models import ExpenseType, period_key
 from apps.hr.services import assert_open, hr_emit, money, period_label, settings_for
@@ -92,6 +93,7 @@ def _lock(company, key):
 
 @transaction.atomic
 def validate_payslips(company, key, ids, user):
+    require_financial_write("payroll.payslip")
     p = _lock(company, key)
     if p.status == "CLOSED":
         raise BusinessError("PERIOD_CLOSED", periode=period_label(key))
@@ -105,6 +107,7 @@ def validate_payslips(company, key, ids, user):
 
 @transaction.atomic
 def invalidate_payslips(company, key, ids, user):
+    require_financial_write("payroll.payslip")
     p = _lock(company, key)
     if p.status == "CLOSED":
         raise BusinessError("PERIOD_CLOSED", periode=period_label(key))

@@ -44,12 +44,18 @@ def _readonly_here(label: str) -> bool:
     return bool(spec and spec.direction == registry.DOWN)
 
 
+
+def require_financial_write(label: str):
+    """Service-boundary check for updates that bypass Django model signals."""
+    if _unsupported_financial(label) and _readonly_here(label):
+        from django.utils.translation import gettext as _
+        raise PermissionDenied(_("Cette opération financière n’est pas disponible sur une agence hors ligne. Utilisez la société en ligne. Les données existantes sont conservées."))
+
+
 def _block(sender, instance, **kwargs):
     label = sender._meta.label_lower
     if _readonly_here(label):
-        if _unsupported_financial(label):
-            from django.utils.translation import gettext as _
-            raise PermissionDenied(_("Cette opération financière n’est pas disponible sur une agence hors ligne. Utilisez la société en ligne. Les données existantes sont conservées."))
+        require_financial_write(label)
         raise PermissionDenied(
             f"Configuration en lecture seule sur une instance agence : {label} "
             f"(à modifier sur le master)."
