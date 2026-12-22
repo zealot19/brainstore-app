@@ -116,5 +116,19 @@ class BusinessLicenceMiddleware:
                 required = _route_module(path)
                 if required and required not in grant['modules']:
                     return self._locked(request, status=403, module_only=True)
+                if required == 'ACCOUNTING':
+                    # The bootstrap protocol does not yet transfer integer
+                    # journal lines. Never present that partial ledger as valid.
+                    message = ('La comptabilité doit être utilisée dans la version en ligne. '
+                               'Le transfert complet du grand livre vers cette agence locale '
+                               'n’est pas encore disponible.')
+                    if request.headers.get('X-Requested-With') == 'fetch':
+                        response = JsonResponse({'code': 'AGENCY_MODULE_UNAVAILABLE',
+                                                 'message': message}, status=503)
+                    else:
+                        response = render(request, 'agency/module_unavailable.html',
+                                          {'message': message}, status=503)
+                    response['Cache-Control'] = 'no-store'
+                    return response
                 return self.get_response(request)
         return self._locked(request)

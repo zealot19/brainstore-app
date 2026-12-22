@@ -1,9 +1,15 @@
 # Windows agency internal packaging candidate
 
-This is build infrastructure, not a qualified installer release. No Windows executable
-has been built or installed by the portable checks. Do not dispatch the workflow
-until the integrated runtime provisioning command has been reviewed. Unsigned
-output is explicitly labelled **unsigned internal** and is not a public release.
+The Windows installer has been built and its installed service lifecycle tested.
+The current qualified runtime source is `1051bdadc4b451fabadd502d81b1b82e802f29aa`:
+[Windows run 50954410009](https://github.com/zealot19/brainstore-app/actions/runs/50954410009).
+Download its `agency-win64-unsigned-internal` artifact from that run.
+
+This remains an **unsigned internal, unconfigured** candidate. The production
+HTTPS upstream is absent, so company activation is deliberately blocked. Native
+lifecycle qualification does not qualify all offline business operations.
+See the [measured QA report](saas/essential-verification-2026-12-22.md) for exact
+results and remaining release gates.
 
 ## Build inputs and provenance
 
@@ -21,8 +27,9 @@ output is explicitly labelled **unsigned internal** and is not a public release.
   retrieved 2026-12-21 is
   `a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c`.
   The build verifies the archive against that recorded digest before extraction.
-- NSIS comes from the Windows runner image. Record its actual version in build
-  evidence; reproducibility across runner-image revisions is a remaining gate.
+- NSIS 3.12.0 is installed explicitly through its versioned Chocolatey package.
+  Its actual version is retained beside the artifact. Runner-image variation
+  remains a reproducibility consideration.
   No runtime/company keys, `.env`, development `var`, database or uploaded media
   are included. PyInstaller takes code/templates/migrations/locales and a fresh
   collectstatic output through an explicit allowlist.
@@ -39,9 +46,9 @@ BrainStoreAgency.exe setup --initialize --postgres-bin "C:\Program Files\BrainSt
 The runtime must initialize PostgreSQL, create a private ordinary application
 role, configure the `BrainStoreDatabase` virtual-account service, restrict instance
 secrets with Windows ACLs, and set `setup_complete` in `instance.json` after successful checks.
-The runtime implementation is in `apps/agency/runtime_setup.py`; its native
-Windows provisioning is implemented but has not been executed here. Service
-activation checks the instance format and successful host provisioning flag.
+The runtime implementation is in `apps/agency/runtime_setup.py`. Native Windows
+provisioning passed in the run above. Service activation checks the instance
+format and successful host provisioning flag.
 
 The web and sync SCM services run as separate passwordless virtual service accounts
 `NT SERVICE\BrainStoreAgencyWeb` and `NT SERVICE\BrainStoreAgencySync`. Both need
@@ -69,26 +76,41 @@ service/port/disk conflicts, upgrade/repair refusal and data preservation on uni
 A full update/repair implementation and tested restore are release blockers.
 Exercise multiuser LAN and printing on representative hardware. Signing is a
 separate protected release pipeline gate; this workflow does not publish releases
-or expose signing secrets. No Windows CI build or VM evidence exists yet.
+or expose signing secrets. The current Windows CI evidence covers fresh install,
+private virtual service identities, auto-start configuration, the local setup
+page and shortcut, controlled restart after a synthetic READY transition,
+manual service restart, reinstall refusal, and uninstall preserving private data.
+Actual reboot, a clean customer machine, and real paired employee workflows
+remain untested.
 
 The desktop `Brainstore.url` opens `http://localhost:8790/`. Release builds
 require the approved HTTPS uplink from Actions variable `BRAINSTORE_UPLINK_URL`,
 bundled as public `release.json`; this is not an extra operator wizard field.
 The runtime protects raw PostgreSQL storage in the sibling `AgencyDatabase`
 directory, outside the app-service-writable `Agency` instance root. Waitress
-starts on loopback until READY and re-executes on atomic instance changes.
+starts on loopback until READY. On atomic instance changes, managed workers
+request a controlled restart while the same Windows service host supervises
+the successor process.
 A private backup ZIP includes a PostgreSQL dump and instance recovery files;
 it contains credentials and must remain protected. Its live snapshot is not
 a substitute for an exercised restore or a fenced upgrade backup.
 
-The first native runner attempt rejected Python 3.12.12 because the official
-setup-python manifest supplies no Windows artifact for that patch. The candidate
-now uses available Windows Python 3.14.11, with all27 dependency versions unchanged
-and replacement wheel hashes verified for its ABI. This matches the development
-minor version; actual Windows build and lifecycle results remain the acceptance gate.
 
-Windows build verification (2026-12-22): the first runner rejected unavailable Python 3.12.12; the build now pins available CPython 3.14.11 and its matching wheel hashes. The next runner exposed qrcode's Windows-only colorama dependency. The lock now includes colorama 0.4.6 and all 28 downloaded wheel metadata dependencies were checked against a Windows CPython 3.14 environment. Native installer qualification remains pending until the Windows workflow succeeds.
+## Download and verification
 
-The Windows runner now installs NSIS 3.12.0 explicitly through its versioned Chocolatey package; compiler availability is checked before freezing. Run 50940996183 passed hashed dependency installation, pip check, and static collection, then identified the missing compiler.
+The qualified artifact contains the installer, `.sha256`, build manifest,
+dependency and tool versions, and `.windows-smoke.json`. Check the executable
+hash against both the sidecar and manifest before a disposable installation.
+For the source revision above the executable SHA256 is:
 
-Run 50942439424 successfully froze the application and verified the official PostgreSQL archive digest. Payload validation then rejected bundled pgAdmin development files. Packaging now stages only PostgreSQL bin/lib/share/doc and root legal notices; pgAdmin is excluded. Traversal and existing-destination refusal are covered by portable tests.
+```text
+6a58d399cd084dc42d551d77c7fd0aa02264088353e5e73f6c671f5e92762ff4
+```
+
+The manifest reports `installed-service-lifecycle-passed` only after native checks
+succeed. Its configuration remains `unconfigured-activation-blocked`. A later
+source commit requires its own build evidence; do not reuse this hash for a
+new executable. Production installation, upgrade/repair, full offline financial
+reconciliation, LAN/TLS provisioning and final independent review are still
+release gates. The runtime is bundled: operators do not install Python or Node
+manually or provide GitHub repository credentials in the activation wizard.

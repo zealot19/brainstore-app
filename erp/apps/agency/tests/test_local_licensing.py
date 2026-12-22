@@ -119,3 +119,28 @@ def test_valid_agency_booking_grant_does_not_unlock_accounting_url(tmp_path):
         assert gate(request).status_code==403
         request.path_info='/transport/billetterie/client/'
         assert gate(request).status_code==200
+
+
+@pytest.mark.parametrize('path',['/comptabilite/','/comptabilite','/comptabilite/ecritures/'])
+def test_even_licensed_agency_cannot_show_incomplete_accounting_ledger(tmp_path,path):
+    from apps.plateforme.middleware import BusinessLicenceMiddleware
+    config,_=signed_fixture(tmp_path,modules={'ACCOUNTING':{'expires_on':None,'max_users':20,'max_branches':3}})
+    request=RequestFactory().get(path)
+    request.company=SimpleNamespace(pk=uuid.UUID(config['AGENCY_COMPANY_ID']))
+    with override_settings(**config):
+        response=BusinessLicenceMiddleware(lambda request:HttpResponse('incomplete ledger'))(request)
+    assert response.status_code==503
+    assert response['Cache-Control']=='no-store'
+    assert 'version en ligne' in response.content.decode()
+    assert b'incomplete ledger' not in response.content
+
+
+def test_agency_accounting_unavailable_has_machine_readable_reason(tmp_path):
+    from apps.plateforme.middleware import BusinessLicenceMiddleware
+    config,_=signed_fixture(tmp_path,modules={'ACCOUNTING':{'expires_on':None,'max_users':20,'max_branches':3}})
+    request=RequestFactory().get('/comptabilite/',HTTP_X_REQUESTED_WITH='fetch')
+    request.company=SimpleNamespace(pk=uuid.UUID(config['AGENCY_COMPANY_ID']))
+    with override_settings(**config):
+        response=BusinessLicenceMiddleware(lambda request:HttpResponse('incomplete ledger'))(request)
+    assert response.status_code==503
+    assert json.loads(response.content)['code']=='AGENCY_MODULE_UNAVAILABLE'

@@ -107,3 +107,20 @@ protocol, and bulk-created POS document lines can escape change capture. A zero
 outbound count must not be interpreted as proof that these financial operations
 were synchronized. Full offline financial use remains unqualified while these
 paths are corrected or explicitly restricted.
+
+
+## Offline accounting display safety boundary
+
+A valid local Accounting grant previously allowed journal pages despite the
+initial package omitting integer journal child lines. Four new regression cases
+reproduced that exposure. Agency Accounting URLs now return HTTP503 with an
+explicit instruction to use the online company; fetch requests receive
+`AGENCY_MODULE_UNAVAILABLE`. Responses are not cached. Missing or invalid grants
+still receive the existing licence response first. This boundary does not enable
+or certify the incomplete dataset protocol.
+
+The full local licence selection passed 15/15 in 4.80 seconds. A broader combined
+company administration, tenant request isolation, local licence and branch
+authority selection passed 50/50 in 33.33 seconds. Logs and JUnit evidence are
+retained locally in `/private/tmp/agency-accounting-boundary-after.xml` and
+`/private/tmp/saas-accounting-gate-online-regression.xml`.
