@@ -411,3 +411,12 @@ the earlier unpaired-only lifecycle candidate. The current complete essentials
 gate passed 107/107 in 77.926 seconds and portable package/controller checks
 passed 10/10. The production origin, actual reboot, real paired business journeys,
 and the other recorded offline financial acceptance gates remain outstanding.
+
+
+Real-migration bootstrap integration passed for SQLite and ordinary-role
+PostgreSQL agency targets, including fresh employee login, permitted Transport
+access and denied Accounting/platform access. Interrupted file-copy retry and
+READY overwrite protection also passed. See the measured QA report for timings
+and transport limitations. Follow-up review reproduced accounting child-row and
+POS bulk-line capture gaps; unrestricted offline financial operation remains a
+release blocker. No production or original company database was changed.

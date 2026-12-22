@@ -7,6 +7,7 @@ from django.test import override_settings
 from apps.agency.tests.test_pairing import agency,offer,identity,URL
 from apps.tenancy.tests.test_owner_support import owned_company,colleague
 from apps.plateforme.tests.test_agency_entitlements import install_fixture_licence
+from apps.agency.tests.bootstrap_databases import agency_database
 
 pytestmark=pytest.mark.django_db(databases="__all__",transaction=True)
 
@@ -70,41 +71,49 @@ def test_replica_reference_identity_cannot_be_enabled_for_login(agency):
             with pytest.raises(PermissionDenied):user.save()
 
 
-def test_package_installs_into_a_truly_empty_database_and_preserves_file_bytes(agency,tmp_path):
+def test_package_installs_into_a_truly_empty_database_and_preserves_file_bytes(agency,tmp_path,agency_database):
     import json,os,subprocess,sys,textwrap
     from pathlib import Path
     from apps.agency.bootstrap import prepare_bootstrap,_cloud_root
     from apps.agency.pairing import redeem_pairing
     from apps.agency.runtime_setup import new_instance,write_instance
     company,branch,owner=agency
-    staff=colleague(owner,"local.employee");staff.default_branch=branch;staff.save();staff.branches.add(branch)
+    database,use_migrations=agency_database
+    staff=colleague(owner,"local.employee");staff.default_branch=branch;staff.must_change_password=False
+    from django.utils import timezone
+    staff.password_changed_at=timezone.now();staff.save();staff.branches.add(branch)
     from apps.iam.models import Profile
     profile=Profile.objects.create(company=company,name="Local clerk");staff.profiles.add(profile)
     company.settings.logo.save("brand.txt",ContentFile(b"private-brand-evidence"),save=True)
-    install_fixture_licence(company)
+    from apps.plateforme import manifests
+    from apps.plateforme.services.catalogue import sync_catalog
+    from apps.iam.services.privileges import grant_full,save_profile_tree
+    module=install_fixture_licence(company)
+    manifest=manifests.get("BOOKING");sync_catalog(manifest)
+    module.manifest=manifest;module.save(update_fields=["manifest"])
+    save_profile_tree(profile,grant_full(profile,["BOOKING"]),owner)
     enrollment=redeem_pairing(URL,offer(agency).code,identity())
     package=prepare_bootstrap(enrollment.installation.peer)
+    credential=enrollment.credential
+    cloud=_cloud_root(enrollment.installation.peer,package["package_id"])
+    if use_migrations:
+        from apps.agency.tests.physical_cloud import migrated_package
+        package,credential,cloud=migrated_package(tmp_path)
     root=tmp_path/"local-node";root.mkdir(mode=0o700)
     (root/"state").mkdir(mode=0o700)
     instance=new_instance();instance.update(installation_id=package["installation_id"],state="BOOTSTRAPPING",setup_complete=True,
-        database={"ENGINE":"django.db.backends.sqlite3","NAME":str(root/"local.sqlite3")},uplink_base_url="https://erp.example.test")
+        database=database,uplink_base_url="https://erp.example.test")
     write_instance(root,instance)
     from apps.agency.enrollment import save_credential
-    save_credential(root,{"credential":enrollment.credential,"company_url":URL,"installation_id":package["installation_id"]})
+    save_credential(root,{"credential":credential,"company_url":URL,"installation_id":package["installation_id"]})
     data=root/"package.json";data.write_text(json.dumps(package));data.chmod(0o600)
-    cloud=_cloud_root(enrollment.installation.peer,package["package_id"])
     for item in package["files"]:
         (root/item["sha256"]).write_bytes((cloud/item["sha256"]).read_bytes())
     settings_file=tmp_path/"local_bootstrap_settings.py"
-    settings_file.write_text(textwrap.dedent(f"""
-        from config.settings.agency import *
-        class NoMigrations(dict):
-            def __contains__(self,item):return True
-            def __getitem__(self,item):return None
-        MIGRATION_MODULES=NoMigrations()
-        PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"]
-        REQUIRE_PRIVILEGED_MFA=False
-    """))
+    settings_text='from config.settings.agency import *\nPASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"]\nREQUIRE_PRIVILEGED_MFA=False\n'
+    if not use_migrations:
+        settings_text+='class NoMigrations(dict):\n    def __contains__(self,item):return True\n    def __getitem__(self,item):return None\nMIGRATION_MODULES=NoMigrations()\n'
+    settings_file.write_text(settings_text)
     script=r"""
         import django,json
         from pathlib import Path
@@ -151,8 +160,32 @@ def test_package_installs_into_a_truly_empty_database_and_preserves_file_bytes(a
     erp=Path(__file__).resolve().parents[3]
     environment=dict(os.environ,DJANGO_SETTINGS_MODULE="local_bootstrap_settings",BRAINSTORE_AGENCY_DATA_DIR=str(root),
         PYTHONDONTWRITEBYTECODE="1",PYTHONPATH=os.pathsep.join([str(tmp_path),str(erp)]))
-    result=subprocess.run([sys.executable,"-c",textwrap.dedent(script)],cwd=erp,env=environment,capture_output=True,text=True,timeout=240)
+    result=subprocess.run([sys.executable,"-c",textwrap.dedent(script)],cwd=erp,env=environment,capture_output=True,text=True,timeout=600)
     assert result.returncode==0,result.stdout[-2000:]+result.stderr[-4000:]
+
+    probe=r"""
+        import django
+        django.setup()
+        from django.test import Client
+        from django.db import connections
+        from apps.tenancy.context import tenant_scope,TenantScope
+        from apps.iam.models import User
+        with tenant_scope(TenantScope.agency()):
+            staff=User.objects.get(username="local.employee")
+            assert staff.has_priv("BOOKING.voyages.read")
+            assert not staff.is_superuser and not staff.is_platform_operator
+        client=Client(HTTP_HOST="localhost")
+        response=client.post("/connexion/",{"username":"local.employee","password":"Test-Only-Owner@2026"})
+        assert response.status_code==302, response.status_code
+        response=client.get("/transport/")
+        assert response.status_code==200, (response.status_code,response.get("Location"))
+        assert client.get("/comptabilite/").status_code==403
+        assert client.get("/platform/").status_code==404
+        connections.close_all()
+        print("PASS: cold-start assigned employee login and licensed dashboard; foreign module and platform remain unavailable")
+    """
+    checked=subprocess.run([sys.executable,"-c",textwrap.dedent(probe)],cwd=erp,env=environment,capture_output=True,text=True,timeout=90)
+    assert checked.returncode==0,checked.stdout[-2000:]+checked.stderr[-4000:]
 
 
 def test_bootstrap_detaches_instance_local_site_without_changing_cloud_branch(agency):

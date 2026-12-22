@@ -78,3 +78,32 @@ artifact. The build manifest is marked `installed-service-lifecycle-passed` only
 all native lifecycle checks succeed. The separate smoke report identifies
 `syntheticReadyRestart: true`, and explicitly keeps actual reboot and paired
 business journeys marked `not-tested`.
+
+
+## Migrated agency bootstrap and fresh employee session
+
+A separate integration test now creates an actually migrated disposable SaaS
+control database and company database, accepts the owner invitation, provisions
+a licensed Booking employee, and produces a scoped agency package. The target
+runs its real migration history before applying that package. No production
+schema compatibility checks were bypassed.
+
+- Schema-only SQLite regression: 1 passed in 14.634 seconds.
+- Migrated SQLite source to migrated SQLite agency: 1 passed in 385.017 seconds.
+- Migrated SQLite source to migrated PostgreSQL agency: 1 passed in 389.494 seconds.
+
+The PostgreSQL target uses a fresh ordinary role without administrative database
+privileges. Both migrated cases also start a separate process with the READY
+configuration: employee login succeeds, Transport returns HTTP200, Accounting
+returns HTTP403, and the platform administrator route returns HTTP404. The same
+tests check interrupted private-file installation, exact snapshot retry, UUID
+and password preservation, and rejection of overwriting a READY installation.
+These are service-level bootstrap tests with fresh login sessions, not a real
+HTTPS pairing journey or a Windows employee acceptance test.
+
+Follow-up offline capture review reproduced additional release blockers:
+validated accounting headers can lack their integer child lines in the upload
+protocol, and bulk-created POS document lines can escape change capture. A zero
+outbound count must not be interpreted as proof that these financial operations
+were synchronized. Full offline financial use remains unqualified while these
+paths are corrected or explicitly restricted.
