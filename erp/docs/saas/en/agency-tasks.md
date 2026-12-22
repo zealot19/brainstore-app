@@ -21,21 +21,64 @@ Prerequisites: the private unexpired company-prefixed invitation supplied throug
 
 Result: one designated owner sets their own password. If the company is wrong, stop using that link. For an expired/used invitation ask the authorized administrator for a replacement; do not share another employee's account.
 
-## Local installation and daily agency work (planned procedure; not an implemented UI contract)
+## Check the current Windows candidate before installation
 
-The following is an acceptance checklist, not executable button instructions. Pairing, empty bootstrap, automatic synchronization and Windows operations must be checked against their final delivered UI before publication of a release-specific operator guide. No installer artifact or Windows pass is certified by this document.
+The current executable is **UNSIGNED INTERNAL UNCONFIGURED**, not a qualified production release. Source `1051bda`, [Windows run 50954410009](https://github.com/zealot19/brainstore-app/actions/runs/50954410009), passed installed-service lifecycle checks and a synthetic READY configuration restart. That fixture did not pair a real company. The distributed candidate has no production service origin configured, so **company activation is blocked**. A real TLS-paired Windows journey and an actual Windows reboot remain unverified.
 
-Prerequisites: supported tested installer, Company Administrator approval for the correct agency, assigned staff/roles/data, initial internet connection and protected backup location. Prepare one active local server per agency; staff use its approved LAN address.
+Use this candidate only for an authorized technical drill with synthetic data. Its lifecycle result does not qualify offline business operation. See [measured release evidence](../essential-verification-2026-12-22.md) and [Windows packaging notes](../../windows-agency-packaging.md). The procedures below describe the implemented UI; they are not permission or proof that this candidate can activate an agency.
 
-1. Have the Company Administrator authorize the company/agency and provide one-use enrollment through the delivered management interface.
-2. Install the actual supported build. Verify the company URL/identity, agency and device scope before enrollment. Never enter cloud credentials into an unrelated installer.
-3. Complete authorized initial download and required file verification. Do not start business while initialization is incomplete. If interrupted, use the delivered recovery procedure without deleting local data.
-4. Sign in using an assigned local account. Keep using the local address during WAN loss. Perform only actions within local authority; provider payments remain pending until verified.
-5. Inspect delivered sync status for pending records/files, last success and conflicts. On reconnect reconcile source IDs, cash, stock and file bytes; retry does not authorize re-entering a sale.
-6. Before update/repair/replacement, capture a verified protected backup including unsynced work. Preserve data on uninstall and fence the old writer during replacement.
+## Approve an agency installation online
 
-Troubleshooting: unavailable local app requires checking LAN/server power and service health; missing records/files require completing authorized bootstrap; rejected or revoked enrollment requires Company Administrator action; incompatible versions require a supported update; retained conflicts need authorized reconciliation. A cloud export cannot recover a local-only sale lost with the local disk.
+Goal: give one approved agency server a short-lived synchronization token. Prerequisites: sign in at the correct company URL as its owner or an employee with installation-provisioning rights for that branch; complete MFA when required. Configure the agency, assigned staff and valid commercial module licences first. Keep one active server per agency.
 
-Acceptance and evidence: [QA packet](../qa/README.md). Existing detailed daily business procedures and role journeys: [full QA plan](../../qa-handoff/TEST-PLAN.md). Export, migration and support procedures remain in their separate manuals.
+1. Open **Configuration → Installations locales**, or the company-prefixed `/configuration/installations/` address.
+2. Under **Ajouter une installation**, choose **Agence**, review **Validité du code (minutes)** and **Autorisation hors ligne (heures)**, and enter **Votre mot de passe**.
+3. Click **Générer le code**. On **Code d’appairage**, check the displayed company and agency, **Adresse de l’entreprise**, and expiry.
+4. Click **Copier le code** to copy the full **Jeton de synchronisation à usage unique**. Deliver it privately to the authorized server operator. Obtain the separate authentic software licence code through the company’s approved licence handover.
+5. Click **Installations locales** to return to the installation list.
 
-Source baseline: `apps/tenancy/templates/tenancy/{companies,company_new,activate}.html` and `apps/tenancy/forms.py`; inspected 21 December 2026. Recheck against final integrated commit.
+Result: an expiring approval exists. The token is not redisplayed after leaving its page. **Appairée · initialisation requise** means enrollment occurred but initial download is still required; it does not mean READY. If a token expires or is refused, have the authorized administrator resolve its state. A cashier cannot authorize a server by copying another account’s password.
+
+## Verify the blocked candidate on its Windows server — technical drill only
+
+Prerequisites: authorized internal test machine, supported candidate and its recorded checksums, synthetic fixtures and the Windows installation rights required by setup. Preserve existing private data before repair or replacement; do not install a second active writer.
+
+1. Install the approved internal candidate using the supplied installer. Open the desktop **Brainstore** shortcut or Start menu **BrainStore Agency → Open Brainstore** on the agency server.
+2. At **Connecter votre agence**, inspect the notice. The current unconfigured candidate says its company service address is absent and activation is blocked; no configuration form is offered.
+3. Record the notice and candidate version as technical evidence. Ask the deployment owner for a configured, qualified build. Do not change private configuration or invent an upstream address to bypass this block.
+
+Result: the current candidate can be checked for its installation/setup behavior, but cannot activate a company. Windows install/restart evidence is distinct from a real reboot, LAN qualification or paired business acceptance.
+
+## Connect a configured build — controlled qualification procedure
+
+This procedure is for a future administrator-supplied build with an approved verified HTTPS origin. It is executable UI guidance for a controlled test, not a claim that the distributed unconfigured candidate supports activation. Prerequisites: authorized agency approval, unexpired full synchronization token, authentic company licence code, initial internet access, assigned users and a protected backup destination. Open setup on the server itself; setup refuses remote LAN access.
+
+1. Open **Connecter votre agence**. If the activation-blocked notice appears, stop and follow the preceding task.
+2. Enter **Code de licence du logiciel** and the full **Jeton de synchronisation** supplied privately. The local form has two code fields; the service origin is supplied by the configured build.
+3. Click **Configurer l’agence** and keep the window open during initial download and checks.
+4. Continue only when **Votre agence est prête** appears. The service restarts automatically; click **Ouvrir Brainstore** and sign in with an assigned employee account.
+5. Verify the company, agency and permitted modules before recording an authorized synthetic transaction. Confirm its result and reconciliation before any retry.
+
+Result: successful initialization creates the scoped local workspace. A READY screen proves neither complete offline financial functionality nor release qualification. If configuration fails, follow the displayed message and retry only through the supported setup flow. If approval was consumed, ask for a renewal code for the same installation; do not create a duplicate writer or delete pending data. Missing dependencies/files or an invalid licence must be resolved before work starts.
+
+## Work within the local financial limits
+
+Use the **online SaaS** for accounting and for commerce/payroll financial writes. Local accounting is blocked; local commerce/payroll financial writes are restricted. Do not treat a READY installation or valid licence as permission to bypass these limits. Complete all-module offline financial reconciliation remains unqualified.
+
+Use the local application only for tasks explicitly permitted for the assigned employee and branch. Keep the same approved local address when connectivity changes. A provider payment is pending until verified. On the online **Installations locales** page, inspect **Dernier contact** and **Opérations en attente**; these are last reported values and cannot prove that a disconnected server has no pending work. Reconcile source IDs, cash, stock and file bytes after reconnect rather than re-entering a sale. A cloud export cannot recover a local-only sale lost with its only local disk.
+
+## Renew or revoke access without losing pending work
+
+Prerequisites: authorized company administrator/provisioner, current password and required MFA; a protected backup and reconciliation plan before replacement.
+
+1. On **Installations locales**, find the correct server and agency.
+2. To renew the same server, click **Renouveler l’accès**, fill **Votre mot de passe** and **Motif**, then click **Générer le code**. Deliver the resulting one-use token privately through the controlled recovery process.
+3. To revoke, click **Révoquer**, review the pending-work warning, fill **Votre mot de passe** and **Motif**, then click **Révoquer**. **Annuler** returns without submitting the action.
+
+Result: renewal targets the same server; the old access stops when the renewal code is used. Revocation is received at the next contact; a disconnected server can retain local access until its authorization expires. Preserve/reconcile pending work and fence the old writer before replacement. Do not replace a pinned public key to bypass a refused grant.
+
+Troubleshooting: if the local app is unavailable, check server power, LAN and service health through the deployment operator. If a module is blocked, use its online company workflow and ask the administrator to check entitlement/allowed local operations. Incompatible versions, missing files and retained conflicts require the supported recovery process, not deletion of local records.
+
+Acceptance and evidence: [QA packet](../qa/README.md). Detailed business role journeys: [full QA plan](../../qa-handoff/TEST-PLAN.md). Export, migration and support have separate manuals.
+
+UI sources checked 22 December 2026: `apps/agency/setup_views.py`, `apps/agency/templates/agency/{setup,installations,pairing_offer,installation_action}.html`, `apps/agency/{forms,views,enrollment}.py`, and the Windows installer shortcuts. Recheck this technical guide against the exact configured release before operator handover.
