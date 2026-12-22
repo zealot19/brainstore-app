@@ -8,6 +8,8 @@ import binascii
 import json
 import os
 import stat
+import tempfile
+from pathlib import Path
 from datetime import datetime, timedelta, time
 from zoneinfo import ZoneInfo
 from cryptography.exceptions import InvalidSignature
@@ -32,16 +34,20 @@ def _bytes(payload):
 def _signer():
     from apps.tenancy.keys import _path
     path=_path().with_suffix('.agency-delegation.pem')
-    flags=os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,'O_NOFOLLOW',0)
-    try:
-        descriptor=os.open(path,flags,0o600)
-    except FileExistsError:
-        pass
-    else:
-        with os.fdopen(descriptor,'wb') as output:
-            output.write(Ed25519PrivateKey.generate().private_bytes(serialization.Encoding.PEM,
-                serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
-            output.flush();os.fsync(output.fileno())
+    if not path.exists():
+        descriptor,temporary=tempfile.mkstemp(dir=path.parent,prefix=".agency-delegation-",suffix=".tmp")
+        try:
+            with os.fdopen(descriptor,'wb') as output:
+                output.write(Ed25519PrivateKey.generate().private_bytes(serialization.Encoding.PEM,
+                    serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
+                output.flush();os.fsync(output.fileno())
+            try:
+                # Publish a complete key without replacing a concurrent winner.
+                os.link(temporary,path)
+            except FileExistsError:
+                pass
+        finally:
+            Path(temporary).unlink(missing_ok=True)
     descriptor=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0))
     with os.fdopen(descriptor,'rb') as source:
         mode=os.fstat(source.fileno()).st_mode

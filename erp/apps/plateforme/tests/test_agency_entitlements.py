@@ -63,3 +63,36 @@ def test_pinned_library_verification_binds_identity_caps_and_offline_expiry(agen
             verify_agency_grant(document,agency[0].pk,agency[1].pk,installation.pk,document['public_key'])
     keys=list(tmp_path.rglob('*.pem'))
     assert len(keys)==1 and keys[0].stat().st_mode & 0o077==0
+
+
+def test_concurrent_first_delegations_publish_one_complete_key(owned_company,tmp_path,monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event,Lock
+    from apps.plateforme.services import agency_entitlements as service
+    from apps.tenancy.context import tenant_scope
+    from cryptography.hazmat.primitives import serialization
+    original=service.Ed25519PrivateKey.generate
+    pending=Event();release=Event();guard=Lock();calls=[]
+    class DelayedKey:
+        def __init__(self):self.key=original()
+        def private_bytes(self,*args,**kwargs):
+            pending.set()
+            if not release.wait(5):raise AssertionError("Concurrent key test timed out")
+            return self.key.private_bytes(*args,**kwargs)
+    def generate():
+        with guard:
+            first=not calls;calls.append(True)
+        return DelayedKey() if first else original()
+    monkeypatch.setattr(service.Ed25519PrivateKey,"generate",staticmethod(generate))
+    def signer():
+        with tenant_scope(owned_company[2]):return service._signer()
+    with override_settings(TENANT_KEY_ROOT=tmp_path),ThreadPoolExecutor(max_workers=2) as pool:
+        first=pool.submit(signer)
+        try:
+            assert pending.wait(3)
+            second=pool.submit(signer).result(timeout=3)
+        finally:release.set()
+        first=first.result(timeout=3)
+    def public(key):return key.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)
+    assert public(first)==public(second)
+    assert len(list(tmp_path.iterdir()))==1

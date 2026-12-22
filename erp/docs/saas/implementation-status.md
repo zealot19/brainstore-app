@@ -302,3 +302,22 @@ upgraded disposable tenant; the owner saw the expected licence423 lock and
 successfully reached licence recovery. Screenshots were inspected locally.
 The signed-package upgrade fixture now derives a newer version from its seeded
 installation; production downgrade/signature verification was unchanged.
+
+
+Verification follow-up (2026-12-22): 57 licensed tenant journeys passed in
+50.223 seconds, including routing/session isolation, owner transfer, private
+HR files, private exports/recovery, support access and local print helper.
+Older test companies now receive authentic test-issued licences; negative
+licence tests remain intact. Pairing/bootstrap passed 19/19 in 21.228 seconds,
+including a legacy Branch.site link detached only in the downloaded package.
+The original cloud branch remains unchanged.
+
+A deterministic concurrent first-enrolment test reproduced an incomplete
+signer-file read. Delegation keys now publish atomically after a private,
+flushed temporary file is complete, retaining the concurrent winner's key.
+Delegation/local licensing/bootstrap regression passed 19/19 in 17.077 seconds.
+
+Windows run 50943403513 built the unsigned internal unconfigured installer
+and entered native install/service qualification. A successful build is not a
+passed installation test; the final native result and all untested offline
+acceptance gates must still be reported separately.
