@@ -68,6 +68,18 @@ def protect(path, identities=()):
              *[f'{identity}:(OI)(CI)M' for identity in identities]])
 
 
+def installer_identity():
+    import win32api
+    import win32con
+    import win32security
+    token=win32security.OpenProcessToken(win32api.GetCurrentProcess(),win32con.TOKEN_QUERY)
+    try:
+        sid=win32security.GetTokenInformation(token,win32security.TokenUser)[0]
+        return '*'+win32security.ConvertSidToStringSid(sid)
+    finally:
+        token.Close()
+
+
 def migrate_schema():
     from django.core.management import call_command
     from apps.tenancy.context import tenant_scope, TenantScope
@@ -90,7 +102,10 @@ def initialize(root, postgres_bin):
     root.mkdir(parents=True, exist_ok=True)
     dbroot.mkdir()
     protect(root)
-    protect(dbroot)
+    # initdb re-executes with Administrators disabled. Give its actual user
+    # temporary access instead of depending on the elevated group membership.
+    installer=installer_identity()
+    protect(dbroot,[installer])
     for directory in ('media', 'backups', 'logs', 'state', 'company-keys', 'capture-locks'):
         (root / directory).mkdir(exist_ok=True)
     owner_password, app_password = secrets.token_urlsafe(48), secrets.token_urlsafe(48)
@@ -109,6 +124,8 @@ def initialize(root, postgres_bin):
     checked(['sc.exe', 'config', DB_SERVICE, 'obj=', 'NT SERVICE\\' + DB_SERVICE])
     checked(['sc.exe', 'sidtype', DB_SERVICE, 'unrestricted'])
     protect(dbroot, ['NT SERVICE\\' + DB_SERVICE])
+    if installer != '*S-1-5-18':
+        checked(['icacls.exe',dbroot,'/remove:g',installer])
     checked(['sc.exe', 'start', DB_SERVICE])
     import psycopg
     connection = None

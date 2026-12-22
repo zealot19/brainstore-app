@@ -336,3 +336,12 @@ mode defaults and return nonzero. Native qualification has a ten minute process
 limit and checks that a refused second install preserves instance identity.
 These controls help expose native installation failures; they are not evidence
 that the native installation passed.
+
+
+Native run 50944792218 built the installer but failed fresh installation at
+initdb.exe. The prior silent error dialog was confirmed by its prompt failure
+once silent defaults were supplied. PostgreSQL's Windows restricted token drops
+the Administrators group, so setup now grants the installing user's SID temporary
+access to the database directory, then removes that grant before service startup.
+The dedicated database service keeps its own grant. Native requalification is
+required; this is still an installation failure until a later run passes.
