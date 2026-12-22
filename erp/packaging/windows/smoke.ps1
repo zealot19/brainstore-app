@@ -44,14 +44,13 @@ for ($attempt = 0; $attempt -lt 30; $attempt++) {
 }
 if (-not $response -or $response.StatusCode -ne 200 -or $response.Content -notmatch 'Brainstore') { throw 'Installed local wizard unavailable' }
 if (-not (Test-Path "$env:PUBLIC\Desktop\Brainstore.url")) { throw 'Desktop browser shortcut missing' }
-# Exercise the configuration transition without inventing a license or pairing.
-# This fixture creates no login-capable employee and business access must stay locked.
+# Exercise actual CSRF wizard pairing against a migrated, TLS-verified disposable cloud.
 $servicePids = @{}
 foreach ($name in @('BrainStoreAgencyWeb','BrainStoreAgencySync')) {
     $servicePids[$name] = (Get-CimInstance Win32_Service -Filter "Name='$name'").ProcessId
 }
-& python "$PSScriptRoot\qualify_ready_restart.py" $data
-if ($LASTEXITCODE) { throw 'Synthetic readiness fixture failed' }
+& python "$PSScriptRoot\qualify_paired_tls.py" --instance $data --report "$Installer.paired-tls-http.json" --installer $Installer
+if ($LASTEXITCODE) { throw 'Actual paired TLS/employee HTTP qualification failed' }
 Start-Sleep -Seconds 40
 foreach ($name in @('BrainStoreAgencyWeb','BrainStoreAgencySync')) {
     $service = Get-CimInstance Win32_Service -Filter "Name='$name'"
@@ -61,8 +60,6 @@ foreach ($name in @('BrainStoreAgencyWeb','BrainStoreAgencySync')) {
 }
 $login = Invoke-WebRequest 'http://localhost:8790/connexion/' -TimeoutSec 10
 if ($login.StatusCode -ne 200) { throw 'Login unavailable after configuration transition' }
-$locked = Invoke-WebRequest 'http://localhost:8790/administration/' -SkipHttpErrorCheck -TimeoutSec 10
-if ($locked.StatusCode -ne 423) { throw 'Synthetic READY without a licence must remain locked' }
 Restart-Service BrainStoreAgencyWeb
 Start-Sleep -Seconds 3
 & "$app\BrainStoreAgency.exe" health --data-dir $data
@@ -74,8 +71,8 @@ Invoke-SilentInstaller "$app\Uninstall.exe"
 Start-Sleep -Seconds 3
 if (-not (Test-Path "$data\instance.json") -or -not (Test-Path "$db\PG_VERSION")) { throw 'Uninstall did not preserve private instance/database files' }
 @{ installed=$true; health=$true; privateVirtualServiceIdentities=$true; localWizard=$true;
-   desktopShortcut=$true; syntheticReadyRestart=$true; serviceRestart=$true; silentReinstallRefusal=$true; uninstallPreservedData=$true;
-   actualReboot='not-tested'; pairedBusinessJourneys='not-tested' } | ConvertTo-Json |
+   desktopShortcut=$true; pairedTlsEmployeeHttp=$true; supervisedReadyRestart=$true; serviceRestart=$true; silentReinstallRefusal=$true; uninstallPreservedData=$true;
+   actualReboot='not-tested'; pairedBusinessJourneys='employee-http-booking-read-only'; browserVisual='not-tested'; LAN='not-tested' } | ConvertTo-Json |
     Set-Content "$Installer.windows-smoke.json"
 
 # Publish the measured lifecycle result only after every check above succeeds.

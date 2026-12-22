@@ -1,0 +1,225 @@
+"""Disposable Windows-only REAL pairing/employee HTTP qualification, never production config.
+
+Creates a locally trusted ephemeral TEST CA and an actually migrated isolated SaaS
+fixture. Nothing under its private temporary directory is an upload artifact.
+"""
+import argparse
+from datetime import datetime,timedelta,timezone
+from html.parser import HTMLParser
+import hashlib
+import http.cookiejar
+import json
+import os
+from pathlib import Path
+import secrets
+import ssl
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.error import HTTPError,URLError
+from urllib.parse import urlencode
+from urllib.request import build_opener,HTTPCookieProcessor,Request
+
+ORIGIN='https://localhost:8843'
+LOCAL='http://localhost:8790'
+
+
+def csrf_token(html):
+    class TokenParser(HTMLParser):
+        token=None
+        def handle_starttag(self,tag,attrs):
+            values=dict(attrs)
+            if tag=='input' and values.get('name')=='csrfmiddlewaretoken':self.token=values.get('value')
+    parser=TokenParser();parser.feed(html)
+    if not parser.token:raise RuntimeError('Actual HTTP form did not supply CSRF protection')
+    return parser.token
+
+
+def checked(args):
+    result=subprocess.run(args,capture_output=True,creationflags=0x08000000 if os.name=='nt' else 0)
+    if result.returncode:raise RuntimeError('Qualification host operation failed')
+
+
+def certificates(root):
+    from cryptography import x509
+    from cryptography.x509.oid import NameOID
+    from cryptography.hazmat.primitives import hashes,serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    ca_key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    leaf_key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    now=datetime.now(timezone.utc)
+    name=x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,'BrainStore disposable qualification TEST CA '+secrets.token_hex(6))])
+    ca=(x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(ca_key.public_key())
+        .serial_number(x509.random_serial_number()).not_valid_before(now-timedelta(minutes=5)).not_valid_after(now+timedelta(days=1))
+        .add_extension(x509.BasicConstraints(ca=True,path_length=0),critical=True).sign(ca_key,hashes.SHA256()))
+    leaf=(x509.CertificateBuilder().subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,'localhost')]))
+        .issuer_name(name).public_key(leaf_key.public_key()).serial_number(x509.random_serial_number())
+        .not_valid_before(now-timedelta(minutes=5)).not_valid_after(now+timedelta(days=1))
+        .add_extension(x509.SubjectAlternativeName([x509.DNSName('localhost')]),critical=False)
+        .add_extension(x509.ExtendedKeyUsage([x509.oid.ExtendedKeyUsageOID.SERVER_AUTH]),critical=False)
+        .sign(ca_key,hashes.SHA256()))
+    (root/'test-ca.cer').write_bytes(ca.public_bytes(serialization.Encoding.DER))
+    (root/'leaf.pem').write_bytes(leaf.public_bytes(serialization.Encoding.PEM))
+    (root/'leaf-key.pem').write_bytes(leaf_key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
+    return ca.fingerprint(hashes.SHA1()).hex()  # Windows certificate-store identifier, not a signature algorithm.
+
+
+def serve(root):
+    import django
+    django.setup()
+    from django.conf import settings
+    from django.core.management import call_command
+    from django.core.files.base import ContentFile
+    from django.utils import timezone as django_timezone
+    from apps.tenancy.context import tenant_scope,TenantScope
+    from apps.tenancy.provisioning import provision_company,run_provisioning
+    from apps.tenancy.invitations import issue_owner_invite,accept_owner_invite
+    from apps.iam.models import User,Profile
+    from apps.core.models import Company,Branch
+    from apps.plateforme import manifests
+    from apps.plateforme.models import InstalledModule
+    from apps.plateforme.services.catalogue import sync_catalog
+    from apps.plateforme.services.licences import issue
+    from apps.core.crypto import encrypt
+    from apps.iam.services.privileges import grant_full,save_profile_tree
+    from apps.agency.pairing import issue_pairing
+    call_command('saas_init',username='general',email='general@example.test',password_file=str(root/'password.txt'),verbosity=0)
+    password=(root/'password.txt').read_text()
+    with tenant_scope(TenantScope.control()):
+        general=User.objects.get(username='general')
+        job=run_provisioning(provision_company(general,dict(name='TLS qualification company',code='TLSQA',slug='tls-qualification',country='CM',language='fr-FR',city='Douala',admin_username='admin',admin_email='admin@example.test',admin_last_name='Owner',modules=['ADMIN']),secrets.token_hex(16)))
+        if job.status!='READY':raise RuntimeError('Migrated test company provisioning failed')
+        job.tenant.refresh_from_db();tenant=job.tenant
+        invitation=issue_owner_invite(tenant,general)
+    with tenant_scope(TenantScope(tenant.pk,tenant.slug,tenant.database_alias)):
+        owner=accept_owner_invite(invitation,password)
+        company=Company.objects.get(pk=tenant.company_id)
+        branch=Branch.objects.create(company=company,code='TLS',name='TLS qualification agency',city='Douala')
+        staff=User(company=company,username='local.employee',work_email='employee@example.test',last_name='Employee',default_branch=branch,must_change_password=False,password_changed_at=django_timezone.now())
+        staff.set_password(password);staff.save();staff.branches.add(branch)
+        profile=Profile.objects.create(company=company,name='BOOKING employee');staff.profiles.add(profile)
+        manifest=manifests.get('BOOKING');sync_catalog(manifest)
+        licence=issue(company.code,'BOOKING',max_users=20,max_branches=3)
+        InstalledModule.objects.create(company=company,code='BOOKING',name=manifest['name'],semver=manifest['version'],manifest=manifest,licence_key_enc=encrypt(licence))
+        save_profile_tree(profile,grant_full(profile,['BOOKING']),owner)
+        company.settings.logo.save('tls-proof.txt',ContentFile(b'actual-tls-private-media-proof'),save=True)
+        approval=issue_pairing(company,branch,owner,company_url=ORIGIN+'/tls-qualification/')
+        (root/'offer.json').write_text(json.dumps({'sync_token':approval.synchronization_token,'licence_code':licence,'company_id':str(company.pk),'branch_id':str(branch.pk)}))
+    from django.core.wsgi import get_wsgi_application
+    from wsgiref.simple_server import make_server,WSGIRequestHandler,WSGIServer
+    from socketserver import ThreadingMixIn
+    class QuietHandler(WSGIRequestHandler):
+        def log_message(self,*args):pass
+    class ThreadedServer(ThreadingMixIn,WSGIServer):daemon_threads=True
+    application=get_wsgi_application()
+    def tls_application(environ,start_response):
+        environ['HTTPS']='on';environ['wsgi.url_scheme']='https'
+        return application(environ,start_response)
+    context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);context.load_cert_chain(root/'leaf.pem',root/'leaf-key.pem')
+    with make_server('127.0.0.1',8843,tls_application,server_class=ThreadedServer,handler_class=QuietHandler) as server:
+        server.socket=context.wrap_socket(server.socket,server_side=True)
+        (root/'listening').write_text('ready')
+        server.serve_forever()
+
+
+def http(opener,path,fields=None):
+    data=None if fields is None else urlencode(fields).encode()
+    request=Request(LOCAL+path,data=data,headers={'Referer':LOCAL+path})
+    try:
+        with opener.open(request,timeout=300) as response:
+            status=response.status if fields is not None or response.geturl()==LOCAL+path else 302
+            return status,response.read().decode('utf-8')
+    except HTTPError as error:return error.code,error.read().decode('utf-8')
+    except (URLError,OSError):return 0,''
+
+
+def qualify(instance_root,report_path,installer):
+    original_digest=hashlib.sha256(installer.read_bytes()).hexdigest()
+    erp=Path(__file__).resolve().parents[2]
+    sys.path.insert(0,str(erp))
+    from apps.agency.runtime_setup import load_instance,write_instance
+    instance=load_instance(instance_root)
+    if instance['state']!='UNPAIRED':raise RuntimeError('Qualification requires a fresh unpaired installed service')
+    # A raw, unconfigured artifact must expose its honest deployment gate first.
+    opener=build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    status,page=http(opener,'/setup/')
+    if status!=200 or 'activation reste bloquée' not in page:raise RuntimeError('Expected unconfigured installed wizard')
+    thumbprint=None;worker=None
+    with tempfile.TemporaryDirectory(prefix='brainstore-private-tls-') as temporary:
+        root=Path(temporary)
+        identity=os.environ['USERDOMAIN']+'\\'+os.environ['USERNAME']
+        checked(['icacls.exe',str(root),'/inheritance:r','/grant:r',identity+':(OI)(CI)F','*S-1-5-18:(OI)(CI)F','*S-1-5-32-544:(OI)(CI)F'])
+        try:
+            thumbprint=certificates(root)
+            checked(['certutil.exe','-addstore','Root',str(root/'test-ca.cer')])
+            password='Test-Only-'+secrets.token_urlsafe(24)+'@2026'
+            (root/'password.txt').write_text(password)
+            configuration="from config.settings.base import *\nSAAS_ENABLED=True\nSAAS_ALLOW_SQLITE=True\nREQUIRE_PRIVILEGED_MFA=False\nEMAIL_BACKEND='django.core.mail.backends.dummy.EmailBackend'\nALLOWED_HOSTS=['localhost']\nSAAS_PUBLIC_ORIGIN="+repr(ORIGIN)+'\n'
+            configuration+='DATABASES='+repr({'default':{'ENGINE':'django.db.backends.sqlite3','NAME':str(root/'control.sqlite3')}})+'\n'
+            for key,directory in [('TENANT_CONFIG_ROOT','connections'),('TENANT_DATABASE_ROOT','databases'),('TENANT_KEY_ROOT','keys'),('TENANT_LOCK_ROOT','locks'),('MEDIA_ROOT','media'),('BACKUP_ROOT','backups'),('LOG_ROOT','logs')]:configuration+=key+'='+repr(str(root/directory))+'\n'
+            configuration+='SECRET_KEY='+repr(secrets.token_urlsafe(48))+'\nLICENCE_SECRET='+repr(secrets.token_urlsafe(48))+'\n'
+            (root/'tls_cloud_settings.py').write_text(configuration)
+            env=dict(os.environ,DJANGO_SETTINGS_MODULE='tls_cloud_settings',PYTHONPATH=os.pathsep.join([str(root),str(erp)]))
+            worker=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--serve',str(root)],cwd=erp,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=0x08000000)
+            deadline=time.monotonic()+600
+            while not (root/'listening').exists():
+                if worker.poll() is not None or time.monotonic()>deadline:raise RuntimeError('Disposable migrated TLS cloud failed to start')
+                time.sleep(1)
+            offer=json.loads((root/'offer.json').read_text())
+            instance['uplink_base_url']=ORIGIN;write_instance(instance_root,instance)
+            status,page=http(opener,'/setup/')
+            status,page=http(opener,'/setup/',{'csrfmiddlewaretoken':csrf_token(page),'licence_code':offer['licence_code'],'sync_token':offer['sync_token']})
+            deadline=time.monotonic()+90
+            while load_instance(instance_root)['state']!='READY':
+                if time.monotonic()>deadline:raise RuntimeError('Real wizard pairing/bootstrap did not reach verified readiness')
+                time.sleep(1)
+            current=load_instance(instance_root)
+            if current['installation_id']!=instance['installation_id'] or current['company_id']!=offer['company_id'] or current['branch_id']!=offer['branch_id']:raise RuntimeError('Paired identity differs')
+            # New cookie jar after the scoped service reload; actual HTTP sessions only.
+            opener=build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+            deadline=time.monotonic()+60
+            while True:
+                status,page=http(opener,'/connexion/')
+                if status==200:break
+                if time.monotonic()>deadline:raise RuntimeError('Login unavailable after verified READY restart')
+                time.sleep(1)
+            status,page=http(opener,'/connexion/',{'csrfmiddlewaretoken':csrf_token(page),'username':'local.employee','password':password})
+            if http(opener,'/transport/')[0]!=200:raise RuntimeError('Assigned employee BOOKING HTTP access failed')
+            if http(opener,'/comptabilite/')[0]!=403:raise RuntimeError('Unlicensed ACCOUNTING was not denied')
+            if http(opener,'/platform/')[0]!=404:raise RuntimeError('Cloud platform was exposed on agency')
+            deadline=time.monotonic()+180
+            while True:
+                try:sync_status=json.loads((instance_root/'state'/'sync-status.json').read_text())
+                except (OSError,ValueError):sync_status={}
+                if (sync_status.get('state')=='CONNECTED' and sync_status.get('last_contact_at')
+                        and sync_status.get('reference_refresh_at') and sync_status.get('pending_count')==0):break
+                if time.monotonic()>deadline:raise RuntimeError('Background scoped TLS heartbeat/synchronization did not confirm zero pending work')
+                time.sleep(2)
+            if http(opener,'/transport/')[0]!=200:raise RuntimeError('BOOKING access failed after background verified grant refresh')
+            media=list((instance_root/'media').rglob('tls-proof*'))
+            if not any(path.read_bytes()==b'actual-tls-private-media-proof' for path in media if path.is_file()):raise RuntimeError('Initial scoped private media bytes missing')
+            if hashlib.sha256(installer.read_bytes()).hexdigest()!=original_digest:raise RuntimeError('Qualification changed the installer artifact')
+            release=json.loads((Path(os.environ['ProgramFiles'])/'BrainStore'/'Agency'/'release.json').read_text())
+            if release.get('uplink_base_url'):raise RuntimeError('Qualification must preserve an unconfigured installed release')
+            report={'installerSha256':original_digest,'actualWizardCsrfPost':True,'verifiedTlsPairing':True,'assignedEmployeeHttpLogin':True,'bookingHttpRead':True,'accountingHttpDenied':True,'platformHttpDenied':True,'initialPrivateMediaBytes':True,'backgroundTlsSyncConnected':True,'verifiedGrantRefreshPreservedBooking':True,'pendingCount':0,'installerRemainsUnconfigured':True,'actualReboot':'not-tested','browserVisual':'not-tested','LAN':'not-tested'}
+            report_path.write_text(json.dumps(report))
+        finally:
+            if worker is not None:
+                worker.terminate()
+                try:worker.wait(timeout=20)
+                except subprocess.TimeoutExpired:worker.kill();worker.wait()
+            if thumbprint is not None:checked(['certutil.exe','-delstore','Root',thumbprint])
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--serve',type=Path);parser.add_argument('--instance',type=Path);parser.add_argument('--report',type=Path);parser.add_argument('--installer',type=Path);args=parser.parse_args()
+    if os.name!='nt' or os.environ.get('GITHUB_ACTIONS')!='true' or os.environ.get('RUNNER_ENVIRONMENT')!='github-hosted':raise RuntimeError('Disposable hosted Windows qualification only')
+    if args.serve:serve(args.serve)
+    else:qualify(args.instance,args.report,args.installer)
+
+if __name__=='__main__':
+    try:main()
+    except Exception as error:
+        print('Paired TLS qualification failed: '+(str(error) if type(error) is RuntimeError else type(error).__name__),file=sys.stderr)
+        raise SystemExit(1)
