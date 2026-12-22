@@ -1,5 +1,17 @@
 # SaaS and Windows agency candidate: measured verification
 
+## Universal installer qualification
+
+The universal installer on `43b8a59` [passed native qualification in 10m28s](https://github.com/zealot19/brainstore-app/actions/runs/51069235150). The disposable Windows deployment supplied the HTTPS origin during silent installation, then paired using the software licence and synchronization token. Booking was already assigned to the agency. Employee login, Booking read, Accounting and platform denial, personal Task synchronization, service restart, reinstall refusal and data-preserving uninstall passed.
+
+Verified installer in the original workspace: `erp/var/installers/agency-win64-43b8a59/`. The unsigned universal executable is 101420499 bytes. SHA256 `d873a002d40049b73b6ef5b06e11448dcb69c100811b6fb87d9557ef13dc792f` matches the sidecar, source-labelled manifest, paired qualification report and archived copy.
+
+The [first Windows attempt for `12981ee`](https://github.com/zealot19/brainstore-app/actions/runs/51064548263/attempts/1) was cancelled. [Attempt 2](https://github.com/zealot19/brainstore-app/actions/runs/51064548263/attempts/2) exposed an NSIS option delimiter that truncated the unquoted HTTPS origin. Commit `43b8a59` corrected the parser. The [follow-up run for `b9a8266`](https://github.com/zealot19/brainstore-app/actions/runs/51070360287) also passed. Its only additional change assigned Booking to the agency in the schema-only bootstrap test.
+
+Actual reboot, interactive browser acceptance, multiuser LAN/TLS deployment and complete financial offline workflows remain pending.
+
+## Earlier installer qualification
+
 [Windows run 51055635951](https://github.com/zealot19/brainstore-app/actions/runs/51055635951)
 passed in 11m10s on source `2e42361`. The installed node paired over verified HTTPS,
 authenticated the assigned employee, allowed Booking read and denied Accounting
