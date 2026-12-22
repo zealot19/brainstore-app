@@ -86,3 +86,5 @@ handler404 = "apps.ui.views.not_found"
 if settings.DEBUG and not getattr(settings, "SAAS_ENABLED", False):
     from django.conf.urls.static import static
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+handler500 = "apps.tenancy.error_pages.unavailable"

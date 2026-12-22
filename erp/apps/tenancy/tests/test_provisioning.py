@@ -156,7 +156,18 @@ def test_general_console_creates_a_queued_company_with_country_preview(operator)
         assert response.status_code == 200
         assert b"Amour Mezam" in response.content
         assert Tenant.objects.get().status == Tenant.Status.PROVISIONING
-        assert client.get("/platform/commerce/").status_code == 404
+        assert "no-store" in response["Cache-Control"]
+        assert "base-uri" in response["Content-Security-Policy"]
+        assert b"saas_worker" not in response.content
+        from datetime import timedelta
+        from django.utils import timezone
+        from apps.tenancy.models import ProvisioningJob
+        job = ProvisioningJob.objects.get(tenant=Tenant.objects.get())
+        ProvisioningJob.objects.filter(pk=job.pk).update(updated_at=timezone.now() - timedelta(minutes=3))
+        delayed = client.get(f"/platform/companies/jobs/{job.pk}/")
+        assert b"saas_worker" in delayed.content
+        missing = client.get("/platform/commerce/")
+        assert missing.status_code == 404 and "Retour à l’accueil" in missing.content.decode()
 
 
 @pytest.mark.django_db

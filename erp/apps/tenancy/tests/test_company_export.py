@@ -108,6 +108,9 @@ def test_company_owner_queues_and_downloads_export_and_recovery_through_private_
         response = client.get("/amour-mezam/moi/exports/")
         assert response.status_code == 200
         key = uuid.uuid4()
+        denied = client.post("/amour-mezam/moi/exports/", {"password": "wrong", "request_key": str(key)})
+        assert "password" in denied.context["form"].errors
+        assert not ExportJob.objects.filter(request_key=key).exists()
         response = client.post("/amour-mezam/moi/exports/", {"password": PASSWORD, "request_key": str(key)})
         assert response.status_code == 302
         job = ExportJob.objects.get(request_key=key)
@@ -116,7 +119,7 @@ def test_company_owner_queues_and_downloads_export_and_recovery_through_private_
         with tenant_scope(TenantScope.control()):
             assert run_company_export(job).status == "COMPLETE"
         detail = client.get(response["Location"])
-        assert detail.status_code == 200 and b"COMPLETE" in detail.content
+        assert detail.status_code == 200 and "Terminé" in detail.content.decode()
         url = response["Location"]+"telecharger/"
         assert client.post(url, {"password": "wrong", "kind": "package"}).status_code == 403
         data = client.post(url, {"password": PASSWORD, "kind": "package"})

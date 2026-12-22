@@ -86,6 +86,8 @@ def create_agency(actor,tenant_id,data):
         raise ValidationError('Informations d’agence invalides.')
     with selected_company(actor,tenant_id) as (tenant,company),db.atomic():
         agency=Branch(company=company,**form.cleaned_data)
+        if Branch.objects.filter(company=company, code=agency.code).exists():
+            raise BusinessError("BRANCH_EXISTS", field="code")
         agency.full_clean()
         from apps.core.services.references import save_branch
         save_branch(agency,is_new=True)
@@ -130,7 +132,12 @@ def manage(request,pk):
                                        form.cleaned_data['licence_code'], getattr(page['agency'], 'pk', None))
             else:
                 raise ValidationError('Vérifiez les champs du formulaire.')
-        except (BusinessError, ValidationError):
+        except BusinessError as error:
+            if action == "agency" and error.code == "BRANCH_EXISTS":
+                agency_form.add_error("code", "Ce code est déjà utilisé par une agence de cette entreprise.")
+            else:
+                messages.error(request, str(error))
+        except ValidationError:
             messages.error(request,'Opération refusée. Vérifiez les données et la licence.')
         else:
             messages.success(request,'Opération enregistrée.')

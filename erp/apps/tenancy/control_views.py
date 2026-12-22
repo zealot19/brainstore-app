@@ -1,4 +1,5 @@
 """General Administrator tasks use central metadata and explicit services only."""
+from datetime import timedelta
 from functools import wraps
 import uuid
 
@@ -66,7 +67,8 @@ def company_job(request, pk):
             current_owner = owner_summary(job.tenant)
         except (DatabaseError, TenantContextError, ObjectDoesNotExist):
             pass
-    return render(request, "tenancy/company_job.html", {"job": job, "invitation": latest, "current_owner": current_owner})
+    return render(request, "tenancy/company_job.html", {"job": job, "invitation": latest, "current_owner": current_owner,
+        "queue_delayed": job.status == "QUEUED" and job.updated_at <= timezone.now() - timedelta(minutes=2)})
 
 
 @general_only

@@ -9,6 +9,7 @@ from .capture import company_operation, CaptureBusy
 from .context import TenantContextError, TenantScope, tenant_scope
 from .cookies import prepare_request, prepare_response
 from .databases import register_database
+from .error_pages import missing
 from .models import Tenant
 
 
@@ -29,12 +30,15 @@ class TenantMiddleware:
 
     def __call__(self, request):
         try:
-            return self._scoped_request(request)
+            response = self._scoped_request(request)
         except CaptureBusy:
             response = HttpResponse("Entreprise en cours de sauvegarde. Réessayez dans quelques instants.", status=503)
             response["Retry-After"] = "5"
             response["Cache-Control"] = "no-store"
-            return response
+        if getattr(settings, "SAAS_ENABLED", False):
+            response["Cache-Control"] = "private, no-store"
+            response.setdefault("Content-Security-Policy", "object-src 'none'; base-uri 'self'; frame-ancestors 'self'")
+        return response
 
     def _scoped_request(self, request):
         if getattr(settings,"AGENCY_MODE",False):
@@ -62,12 +66,12 @@ class TenantMiddleware:
         else:
             tenant = Tenant.objects.filter(slug=segment, status=Tenant.Status.READY).first()
             if tenant is None:
-                return HttpResponseNotFound("Company unavailable")
+                return missing(request)
             try:
                 alias = register_database(tenant)
                 scope = TenantScope(tenant.pk, tenant.slug, alias, cache_epoch=tenant.cache_epoch)
             except TenantContextError:
-                return HttpResponseNotFound("Company unavailable")
+                return missing(request)
             request.tenant = tenant
         prefix = f"/{segment}/"
         if not separator:

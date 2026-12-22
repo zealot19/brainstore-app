@@ -1,6 +1,6 @@
 {% extends "iam/auth_base.html" %}{% load ui %}
 {% block card %}
-<h1>Connexion</h1><p class="sub muted">Identifiez-vous pour accéder à l'ERP.</p>
+<h1>Connexion{% if request.tenant %} · {{ request.tenant.name }}{% endif %}</h1><p class="sub muted">Identifiez-vous pour accéder à l'ERP.</p>
 {% if error %}<div class="auth-err" role="alert">{% ic "lock" "" "width:15px;height:15px;flex:none" %}{{ error }}</div>{% endif %}
 <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
 <div class="fg">

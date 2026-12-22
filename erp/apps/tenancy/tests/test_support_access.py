@@ -207,3 +207,18 @@ def test_company_support_can_read_all_its_branches_without_write_privileges(owne
         rows = scope(Branch.objects.filter(company=owner.company), SimpleNamespace(user=access.user), field="pk")
         assert set(rows.values_list("pk", flat=True)) == {first.pk, second.pk}
         assert not any(code.endswith(".create") or code.endswith(".edit") for code in effective(access.user))
+
+
+def test_failed_local_claim_revokes_consumed_authorization(owned_company, monkeypatch):
+    from apps.tenancy import support
+    from apps.tenancy.models import SupportSession
+
+    raw = issue_support(owned_company)
+
+    def fail(scope, session):
+        raise ValidationError("Local session creation failed")
+
+    monkeypatch.setattr(support, "_create_local_access", fail)
+    with pytest.raises(ValidationError):
+        support.claim_support_session(raw)
+    assert SupportSession.objects.filter(used_at__isnull=False, revoked_at__isnull=False).exists()

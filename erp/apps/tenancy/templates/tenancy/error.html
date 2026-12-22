@@ -1,0 +1,6 @@
+{% load static %}<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · Brainstore</title><link rel="stylesheet" href="{% static 'ui/app.css' %}"></head>
+<body><main class="auth"><section class="auth-card"><p>Brainstore · {{ status }}</p><h1>{{ title }}</h1>
+{% if status == 500 %}<p>Le service a rencontré une difficulté. Réessayez dans quelques instants.</p>{% endif %}
+<a class="btn btn-s" href="{{ home }}">Retour à l’accueil</a></section></main></body></html>

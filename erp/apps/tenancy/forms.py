@@ -12,7 +12,7 @@ RESERVED_SLUGS = frozenset({"platform", "static", "media", "api", "ui", "connexi
 class CompanyProvisionForm(forms.Form):
     name = forms.CharField(label="Nom de l'entreprise", max_length=120)
     code = forms.CharField(label="Code de l'entreprise", max_length=20)
-    slug = forms.CharField(label="Adresse de l'entreprise", max_length=80, required=False)
+    slug = forms.CharField(label="Identifiant dans l’adresse web de l’entreprise", help_text="Exemple : amour-mezam pour /amour-mezam/.", max_length=80, required=False)
     country = forms.ChoiceField(label="Configuration du pays", choices=[("CM", "Cameroun")], initial="CM")
     language = forms.ChoiceField(label="Langue initiale", choices=[("fr-FR", "Français"), ("en-GB", "English")], initial="fr-FR")
     city = forms.CharField(label="Ville du siège", max_length=60)

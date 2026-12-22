@@ -92,6 +92,7 @@ MIDDLEWARE = [
     "apps.plateforme.middleware.ModuleMaintenanceMiddleware",
 ]
 
+CSRF_FAILURE_VIEW = "apps.tenancy.error_pages.csrf_failure"
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"

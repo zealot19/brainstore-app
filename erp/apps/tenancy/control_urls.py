@@ -23,3 +23,7 @@ urlpatterns = [
     ], "ui"))),
     path("", include("apps.iam.urls")),
 ]
+
+handler403 = "apps.tenancy.error_pages.forbidden"
+handler404 = "apps.tenancy.error_pages.missing"
+handler500 = "apps.tenancy.error_pages.unavailable"

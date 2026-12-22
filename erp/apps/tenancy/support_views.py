@@ -17,7 +17,7 @@ from .context import current_scope, TenantScope, tenant_scope
 from .control_views import general_only
 from .forms import SupportIssueForm, SupportEntryForm
 from .models import Tenant, SupportSession
-from .support import open_support_session, claim_support_session, current_support, revoke_support_session
+from .support import close_failed_claim, open_support_session, claim_support_session, current_support, revoke_support_session
 
 log = logging.getLogger(__name__)
 
@@ -67,17 +67,21 @@ def support_enter(request):
         except ValidationError as error:
             form.add_error(None, "; ".join(error.messages))
         else:
-            previous = sessions.current(request)
-            if previous is not None:
-                sessions.end_session(previous, "LOGOUT")
-            logout(request)
-            login(request, access.user, backend="apps.tenancy.support_backend.SupportBackend")
-            session = sessions.start_session(request, access.user, access.user.default_branch)
-            access.app_session_id = session.pk
-            access.save(update_fields=["app_session_id"])
-            request.session["support_access_id"] = str(access.pk)
-            if access.user.default_branch_id:
-                request.session["branch_id"] = str(access.user.default_branch_id)
+            try:
+                previous = sessions.current(request)
+                if previous is not None:
+                    sessions.end_session(previous, "LOGOUT")
+                logout(request)
+                login(request, access.user, backend="apps.tenancy.support_backend.SupportBackend")
+                session = sessions.start_session(request, access.user, access.user.default_branch)
+                access.app_session_id = session.pk
+                access.save(update_fields=["app_session_id"])
+                request.session["support_access_id"] = str(access.pk)
+                if access.user.default_branch_id:
+                    request.session["branch_id"] = str(access.user.default_branch_id)
+            except Exception:
+                close_failed_claim(access.central_session_id)
+                raise
             return private(redirect("home"))
     return private(render(request, "tenancy/support_enter.html", {"form": form}))
 

@@ -103,6 +103,21 @@ def claim_support_session(raw):
         session.save(update_fields=["used_at"])
     # The proof is consumed first. A local failure requires a new authorization;
     # it can never produce two sessions or partially replace an employee account.
+    try:
+        return _create_local_access(scope, session)
+    except Exception:
+        close_failed_claim(session.pk)
+        raise
+
+
+def close_failed_claim(session_id):
+    # Only a consumed authorization can reach local session setup.
+    with tenant_scope(TenantScope.control()):
+        SupportSession.objects.filter(pk=session_id, used_at__isnull=False,
+                                      revoked_at__isnull=True).update(revoked_at=timezone.now())
+
+
+def _create_local_access(scope, session):
     with transaction.atomic():
         company = Company.objects.get(pk=session.tenant.company_id, is_active=True)
         identifier = session.pk.hex

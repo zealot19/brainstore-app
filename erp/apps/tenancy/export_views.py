@@ -39,11 +39,15 @@ def _tenant(request, pk=None):
     return tenant
 
 
+class ExportAssuranceError(PermissionDenied):
+    pass
+
+
 def _assurance(request, password):
     if not request.user.check_password(password or ""):
-        raise PermissionDenied("Confirmez votre mot de passe actuel")
+        raise ExportAssuranceError("Confirmez votre mot de passe actuel")
     if mfa.requires_mfa(request.user) and not mfa.assured(request):
-        raise PermissionDenied("Terminez la vérification MFA")
+        raise ExportAssuranceError("Terminez la vérification MFA")
 
 
 def _base():
@@ -57,9 +61,11 @@ def company_exports(request, pk=None):
     form = ExportRequestForm(request.POST if request.method == "POST" else None,
                              initial={"request_key": uuid.uuid4()})
     if request.method == "POST" and form.is_valid():
-        _assurance(request, form.cleaned_data["password"])
         try:
+            _assurance(request, form.cleaned_data["password"])
             job = export_company(tenant, request.user, request_key=form.cleaned_data["request_key"])
+        except ExportAssuranceError as error:
+            form.add_error("password", str(error))
         except ValidationError as error:
             form.add_error(None, "; ".join(error.messages))
         else:
