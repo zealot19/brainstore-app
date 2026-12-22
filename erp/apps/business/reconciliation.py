@@ -114,6 +114,8 @@ def match_line(company, user, line, operation=None, payment=None):
 
 @transaction.atomic
 def unmatch_line(company, user, line):
+    from apps.sync.guard import require_financial_write
+    require_financial_write('business.bankstatementline')
     statement = BankStatement.objects.get(pk=line.statement_id, company=company)
     _bank(company, user, statement.treasury)
     Treasury.objects.select_for_update().get(pk=statement.treasury_id)

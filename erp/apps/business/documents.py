@@ -669,6 +669,8 @@ def chain(doc):
 
 def archive_documents(company):
     """§13.14 : les documents antérieurs à la date d'archivage de leur type sortent des listes."""
+    from apps.sync.guard import require_financial_write
+    require_financial_write('business.document')
     st = settings_for(company)
     n = 0
     for kind, field in ARCHIVE_FIELDS.items():

@@ -124,3 +124,33 @@ company administration, tenant request isolation, local licence and branch
 authority selection passed 50/50 in 33.33 seconds. Logs and JUnit evidence are
 retained locally in `/private/tmp/agency-accounting-boundary-after.xml` and
 `/private/tmp/saas-accounting-gate-online-regression.xml`.
+
+
+## Offline write and queue safeguards
+
+Unsupported local Accounting, Commerce and Payroll saves/deletes are rejected;
+trusted bootstrap/incoming application and online master execution retain their
+existing paths. The displayed pending count now includes retained captured
+changes that upload policy cannot accept. Such records show BLOCKED rather than
+a misleading zero/CONNECTED result and are not acknowledged or deleted.
+
+A separate code review found normal bulk-update service bypasses for existing
+payslip validation/invalidation and customer loyalty. Explicit service checks
+now reject those actions before state, audit or loyalty-ledger effects. The same
+check protects bank-match reopening and document archiving. Regressions assert
+unchanged imported evidence after denial and successful online effects on the
+same records. The reviewer confirmed these concrete bypasses closed; this was a
+scoped review, not final all-module acceptance.
+
+The first expanded regression passed 57/57, the service-boundary selection passed
+16/16, and the combined reconciliation, online visibility, financial boundary,
+worker, local licence and durable delivery selection passed 63/63 in 84.04 seconds
+(`/private/tmp/agency-financial-integrated-regression.xml`). These selections
+overlap and must not be added together as distinct coverage.
+
+Global loyalty changes are unavailable locally. An identified-customer ticket
+sale that would award points is rejected and rolled back rather than silently
+changing a company-wide balance. Use the online company for these operations.
+These safeguards do not complete aggregate synchronization or guarantee that
+arbitrary raw/bulk ORM callers are fenced. Previously queued financial evidence
+also requires quarantine review before unrestricted uploads can resume.
