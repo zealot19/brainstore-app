@@ -80,3 +80,12 @@ class PairedQualificationTests(unittest.TestCase):
         self.assertEqual(set(metadata),{'qualification','phase','error_type','function','line'})
         self.assertEqual(metadata['error_type'],'RuntimeError')
         self.assertGreater(metadata['line'],0)
+
+
+    def test_windows_account_identity_has_one_domain_separator(self):
+        source=Path(__file__).parents[1]/'windows'/'qualify_paired_tls.py'
+        spec=importlib.util.spec_from_file_location('qualification',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        identity=module.windows_account('RUNNER','runneradmin')
+        self.assertEqual(identity.split(chr(92)),['RUNNER','runneradmin'])
+        self.assertEqual(identity.count(chr(92)),1)

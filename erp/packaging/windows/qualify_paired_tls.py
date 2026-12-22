@@ -57,6 +57,10 @@ def csrf_token(html):
     return parser.token
 
 
+def windows_account(domain,user):
+    return domain + chr(92) + user
+
+
 def checked(args):
     result=subprocess.run(args,capture_output=True,creationflags=0x08000000 if os.name=='nt' else 0)
     if result.returncode:raise RuntimeError('Qualification host operation failed')
@@ -187,7 +191,8 @@ def qualify(instance_root,report_path,installer):
     thumbprint=None;worker=None
     with tempfile.TemporaryDirectory(prefix='brainstore-private-tls-') as temporary:
         root=Path(temporary)
-        identity=os.environ['USERDOMAIN']+'\\'+os.environ['USERNAME']
+        phase('private-disposable-fixture-acl')
+        identity=windows_account(os.environ['USERDOMAIN'],os.environ['USERNAME'])
         checked(['icacls.exe',str(root),'/inheritance:r','/grant:r',identity+':(OI)(CI)F','*S-1-5-18:(OI)(CI)F','*S-1-5-32-544:(OI)(CI)F'])
         try:
             phase('test-ca-profile-and-machine-trust')
