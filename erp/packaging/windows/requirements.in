@@ -1,5 +1,5 @@
 # Runtime inputs mirror erp/requirements.txt excluding test-only packages.
-# Resolve Windows CPython 3.12 x64 wheels; include Windows-specific dependencies
+# Resolve Windows CPython 3.14 x64 wheels; include Windows-specific dependencies
 # explicitly when downloading from macOS. Review new pins before release.
 Django>=5.2,<6.1
 argon2-cffi>=23.1

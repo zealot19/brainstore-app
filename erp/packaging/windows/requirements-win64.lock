@@ -1,57 +1,83 @@
-# Windows CPython 3.12 x64 wheel lock, resolved 2026-12-21 from PyPI.
-# Hashes computed from downloaded wheel bytes; actual Windows pip check is a release gate.
-# Explicit Windows deps included because resolution host is macOS. macholib is harmless host-marker overcollection.
+# Windows CPython 3.14 x64 wheel lock, verified 2026-12-22 from PyPI.
+# Exact versions preserved; platform wheel hashes updated for CPython 3.14.
+
 # altgraph-0.17.5-py2.py3-none-any.whl
 altgraph==0.17.5 --hash=sha256:f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597
+
 # argon2_cffi-25.1.0-py3-none-any.whl
 argon2-cffi==25.1.0 --hash=sha256:fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741
+
 # argon2_cffi_bindings-26.2.0-cp310-abi3-win_amd64.whl
 argon2-cffi-bindings==26.2.0 --hash=sha256:d2d4ae065e7cce4b286d3eb7c59128bfd11f8e407863b88629e9d391b864a3df
+
 # asgiref-3.14.0-py3-none-any.whl
 asgiref==3.14.0 --hash=sha256:45b323f140cf35211151344b25541a7221a54ac103353dff0eb9ef3a70817bf9
-# cffi-2.1.1-cp312-cp312-win_amd64.whl
-cffi==2.1.1 --hash=sha256:f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a
+
+# cffi-2.1.1-cp314-cp314-win_amd64.whl
+cffi==2.1.1 --hash=sha256:3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48
+
 # cryptography-51.0.1-cp311-abi3-win_amd64.whl
 cryptography==51.0.1 --hash=sha256:4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854
+
 # django-6.0.11-py3-none-any.whl
 django==6.0.11 --hash=sha256:409d1ecf060c390f3538f782bfdd89c459152f477b530eb0285d1e73d17561ed
+
 # et_xmlfile-2.0.0-py3-none-any.whl
 et-xmlfile==2.0.0 --hash=sha256:7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa
+
 # jinja2-3.1.6-py3-none-any.whl
 jinja2==3.1.6 --hash=sha256:85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67
+
 # macholib-1.16.4-py2.py3-none-any.whl
 macholib==1.16.4 --hash=sha256:da1a3fa8266e30f0ce7e97c6a54eefaae8edd1e5f86f3eb8b95457cae90265ea
-# markupsafe-3.0.4-cp312-cp312-win_amd64.whl
-markupsafe==3.0.4 --hash=sha256:11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7
+
+# markupsafe-3.0.4-cp314-cp314-win_amd64.whl
+markupsafe==3.0.4 --hash=sha256:c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe
+
 # openpyxl-3.1.5-py2.py3-none-any.whl
 openpyxl==3.1.5 --hash=sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2
+
 # packaging-26.4-py3-none-any.whl
 packaging==26.4 --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+
 # pefile-2024.8.26-py3-none-any.whl
 pefile==2024.8.26 --hash=sha256:76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f
-# pillow-13.0.0-cp312-cp312-win_amd64.whl
-pillow==13.0.0 --hash=sha256:ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b
+
+# pillow-13.0.0-cp314-cp314-win_amd64.whl
+pillow==13.0.0 --hash=sha256:f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a
+
 # psycopg-3.3.10-py3-none-any.whl
 psycopg==3.3.10 --hash=sha256:a0c6910e905c0bf28ece8a5c6374ecacdb21c32938dc376090add4b59b433440
-# psycopg_binary-3.3.10-cp312-cp312-win_amd64.whl
-psycopg-binary==3.3.10 --hash=sha256:06519a1c0f5a4247212aca50c87572a8152e00dd2886d010ddd45d97d0528701
+
+# psycopg_binary-3.3.10-cp314-cp314-win_amd64.whl
+psycopg-binary==3.3.10 --hash=sha256:9440af15b23eda26c93a1f0021c8a4c0cb3f79e0163080ec2453bb4b9622958f
+
 # pycparser-3.12-py3-none-any.whl
 pycparser==3.12 --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
+
 # pyinstaller-6.22.3-py3-none-win_amd64.whl
 pyinstaller==6.22.3 --hash=sha256:500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b
+
 # pyinstaller_hooks_contrib-2026.11-py3-none-any.whl
 pyinstaller-hooks-contrib==2026.11 --hash=sha256:20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b
-# pywin32-312-cp312-cp312-win_amd64.whl
-pywin32==312 --hash=sha256:b457f6d628a47e8a7346ce22acb7e1a46a4a78b52e1d17e1af56871bd19a93bc
+
+# pywin32-312-cp314-cp314-win_amd64.whl
+pywin32==312 --hash=sha256:a4dd3a848290ef724347b19f301045831d8e802fa4464f491b98b1e0a081432e
+
 # pywin32_ctypes-0.2.3-py3-none-any.whl
 pywin32-ctypes==0.2.3 --hash=sha256:8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8
+
 # qrcode-8.3.1-py3-none-any.whl
 qrcode==8.3.1 --hash=sha256:2676ce398e63997f1b56398940dd7371188de4953c6443f42f4d039f17a0f905
+
 # setuptools-84.2.1-py3-none-any.whl
 setuptools==84.2.1 --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
+
 # sqlparse-0.6.1-py3-none-any.whl
 sqlparse==0.6.1 --hash=sha256:3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f
+
 # tzdata-2026.6-py2.py3-none-any.whl
 tzdata==2026.6 --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec
+
 # waitress-3.0.2-py3-none-any.whl
 waitress==3.0.2 --hash=sha256:c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e

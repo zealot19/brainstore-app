@@ -7,7 +7,7 @@ output is explicitly labelled **unsigned internal** and is not a public release.
 
 ## Build inputs and provenance
 
-- Python 3.12.12 x64, pinned by the Windows workflow; PyPI wheel contents are pinned
+- Python 3.14.11 x64, pinned by the Windows workflow; PyPI wheel contents are pinned
   in `packaging/windows/requirements-win64.lock`. The lock is generated from
   downloaded Windows wheels, not fabricated hashes. A real Windows `pip check`
   is required because cross-platform resolution evaluates some host markers.
@@ -80,3 +80,9 @@ starts on loopback until READY and re-executes on atomic instance changes.
 A private backup ZIP includes a PostgreSQL dump and instance recovery files;
 it contains credentials and must remain protected. Its live snapshot is not
 a substitute for an exercised restore or a fenced upgrade backup.
+
+The first native runner attempt rejected Python 3.12.12 because the official
+setup-python manifest supplies no Windows artifact for that patch. The candidate
+now uses available Windows Python 3.14.11, with all27 dependency versions unchanged
+and replacement wheel hashes verified for its ABI. This matches the development
+minor version; actual Windows build and lifecycle results remain the acceptance gate.
