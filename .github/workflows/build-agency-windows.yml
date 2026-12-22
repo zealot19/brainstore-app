@@ -38,6 +38,11 @@ jobs:
           Set-Location erp
           python -c "import django; from django.conf import settings; settings.STATIC_ROOT='staticfiles'; django.setup(); from django.core.management import call_command; call_command('collectstatic', interactive=False)"
           if ($LASTEXITCODE) { throw 'Static collection failed' }
+      - name: Install pinned NSIS compiler
+        shell: pwsh
+        run: |
+          choco install nsis.install --version=3.12.0 --yes --no-progress
+          if ($LASTEXITCODE) { throw 'NSIS compiler installation failed' }
       - name: Freeze and build unsigned internal installer
         shell: pwsh
         env:
