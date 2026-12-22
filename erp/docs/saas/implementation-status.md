@@ -353,3 +353,11 @@ array splatting bound only the first item to Invoke-Sc's single array parameter.
 Calls now bind the complete argument array explicitly by name, and registration
 checks the actual Windows service binary path retains its required quotes.
 The corrected native qualification has not yet returned a result.
+
+
+Run 50947503045 still rejected the complex quoted command in Windows
+PowerShell's native argument marshalling. Application service creation now uses
+the structured Win32_Service.Create CIM API, with an explicit virtual account,
+automatic startup, database dependency, and non-interactive service type.
+The registered quoted command is read back before startup. Real Windows
+qualification remains the acceptance check.

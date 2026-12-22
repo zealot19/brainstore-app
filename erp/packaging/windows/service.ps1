@@ -33,7 +33,14 @@ foreach ($mode in @('web','sync')) {
         throw 'Existing installation requires the runtime backup/update gate before replacement.'
     }
     $binary = '"' + $AppDir + '\BrainStoreAgency.exe" --service ' + $mode
-    Invoke-Sc -Arguments @('create', $name, 'binPath=', $binary, 'start=', 'auto', 'depend=', 'BrainStoreDatabase', 'obj=', "NT SERVICE\$name")
+    # CIM keeps the executable's embedded quotes intact on Windows PowerShell 5.1.
+    $created = Invoke-CimMethod -ClassName Win32_Service -MethodName Create -Arguments @{
+        Name = $name; DisplayName = $name; PathName = $binary
+        ServiceType = [byte]16; ErrorControl = [byte]1; StartMode = 'Automatic'
+        DesktopInteract = $false; StartName = "NT SERVICE\$name"; StartPassword = ''
+        ServiceDependencies = [string[]]@('BrainStoreDatabase')
+    }
+    if ($created.ReturnValue -ne 0) { throw "Windows service creation failed with code $($created.ReturnValue)" }
     $registered = Get-CimInstance Win32_Service -Filter "Name='$name'"
     if ($registered.PathName -cne $binary) { throw 'Service executable quoting was not preserved' }
     Invoke-Sc -Arguments @('sidtype', $name, 'unrestricted')
