@@ -89,7 +89,7 @@ def _synchronize(root, instance):
     try:
         response = heartbeat(instance, saved["credential"], pending)
     except HTTPError as error:
-        if error.code not in {401, 403}:
+        if error.code not in {401, 403, 423}:
             raise
         grant = root / "licence-grant.json"
         if grant.exists():

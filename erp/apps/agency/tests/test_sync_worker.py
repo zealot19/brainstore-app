@@ -41,10 +41,11 @@ def test_partial_batch_remains_pending(worker):
     status=w._synchronize(root,instance)
     assert status["state"]=="RETRY" and status["pending_count"]==7
 
-def test_revocation_quarantines_grant_without_syncing(worker):
+@pytest.mark.parametrize("http_status",[401,403,423])
+def test_revocation_quarantines_grant_without_syncing(worker,http_status):
     w,root,instance=worker
     (root/"licence-grant.json").write_text("old evidence")
-    w.heartbeat.side_effect=HTTPError(instance["company_url"],403,"Forbidden",{},None)
+    w.heartbeat.side_effect=HTTPError(instance["company_url"],http_status,"Cloud access locked",{},None)
     status=w._synchronize(root,instance)
     assert status["state"]=="REVOKED"
     assert not (root/"licence-grant.json").exists()
