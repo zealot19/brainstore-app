@@ -1,5 +1,9 @@
 # Continue the Brainstore session
 
+## Online QA retest
+
+Online QA fixes are pushed in `a048265`. The isolated Amour Mezam database was backed up and upgraded using the tenant schema migration command. The port-8794 preview and its separate saas_worker are running. The previously queued MOGHAMO company reached READY. Chrome retested the French login, MFA, assistance, export, agency and mobile-width paths. All 93 selected tests passed on the clean committed source. See the [eight-defect retest record](erp/docs/saas/qa/online-retest-2026-12-22.md). The original application database was not used. When resuming this QA environment, check both web and worker and the migration state of each READY company. Local preview uses runserver with static serving explicitly enabled.
+
 ## Active work — universal installer and agency licensing
 
 The universal installer on `43b8a59` [passed native qualification in 10m28s](https://github.com/zealot19/brainstore-app/actions/runs/51069235150). The disposable Windows deployment supplied the HTTPS origin during silent installation, then paired using the software licence and synchronization token. Booking was already assigned to the agency. Employee login, Booking read, Accounting and platform denial, personal Task synchronization, service restart, reinstall refusal and data-preserving uninstall passed.
