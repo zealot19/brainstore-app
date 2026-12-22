@@ -23,9 +23,10 @@ try {
     $archive = Join-Path $env:RUNNER_TEMP 'brainstore-approved-postgres.zip'
     Invoke-WebRequest $PostgresUrl -OutFile $archive
     if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $PostgresSha256) { throw 'PostgreSQL digest mismatch' }
-    Expand-Archive $archive -DestinationPath dist/BrainStoreAgency -Force
-    # Official archive contains pgsql/. Normalize the payload layout.
-    Move-Item dist/BrainStoreAgency/pgsql dist/BrainStoreAgency/postgresql
+    # Ship the database server, libraries, catalogues and documentation only.
+    # pgAdmin is a separate desktop product with its own Python/Node development tree.
+    python packaging/windows/stage_postgres.py $archive dist/BrainStoreAgency/postgresql
+    if ($LASTEXITCODE) { throw 'PostgreSQL server staging failed' }
     @{ version=$Version; uplink_base_url=$(if ($UplinkBaseUrl) { $UplinkBaseUrl.AbsoluteUri } else { '' }) } | ConvertTo-Json | Set-Content dist/BrainStoreAgency/release.json
     Copy-Item packaging/windows/service.ps1 dist/BrainStoreAgency/
     python packaging/windows/validate_package.py dist/BrainStoreAgency
