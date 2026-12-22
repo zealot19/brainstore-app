@@ -12,7 +12,7 @@ for base in ('apps', 'config', 'locale', 'staticfiles'):
 a = Analysis([str(Path(SPECPATH) / 'service.py')], pathex=[str(root)], datas=datas,
              hiddenimports=[name for name in collect_submodules('apps') + collect_submodules('config')
                             if not any(part in {'tests', 'test', 'dev'} or part.startswith('test_') for part in name.split('.'))] +
-             ['win32timezone', 'waitress', 'psycopg'], excludes=['pytest'])
+             ['win32timezone', 'waitress', 'psycopg', 'argon2', '_argon2_cffi_bindings._ffi', '_cffi_backend'], excludes=['pytest'])
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name='BrainStoreAgency', console=True)
 coll = COLLECT(exe, a.binaries, a.datas, name='BrainStoreAgency')

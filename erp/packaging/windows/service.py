@@ -31,6 +31,15 @@ def supervise_child(mode,data,*,stop_requested,on_child):
 
 
 def main():
+    if sys.argv[1:] == ['--check-password-backend']:
+        from django.contrib.auth.hashers import Argon2PasswordHasher
+
+        hasher = Argon2PasswordHasher()
+        probe = "agency packaging check"
+        encoded = hasher.encode(probe, hasher.salt())
+        if not hasher.verify(probe, encoded) or hasher.must_update(encoded):
+            raise SystemExit("Frozen Argon2 backend check failed")
+        return
     if len(sys.argv) < 3 or sys.argv[1] != '--service':
         runpy.run_module('apps.agency.runtime', run_name='__main__')
         return

@@ -1,5 +1,14 @@
 # Brainstore continuation handoff — 22 December 2026
 
+## Latest continuation checkpoint (supersedes earlier pending status)
+
+Run 51053203373 failed at employee login. Private frame metadata identified
+Django Argon2PasswordHasher.decode calling _load_library, with ModuleNotFoundError.
+The Windows freeze now explicitly includes argon2, its native binding and CFFI
+backend. The build exercises encoding, verification and must_update inside the
+frozen executable before staging the installer. Check the newest Windows run
+for this packaging change. Native employee access and Task ACK are still pending.
+
 This document preserves the project work for another ChatGPT/Codex session or
 account. It does not transfer access to the original chat, GitHub permissions,
 or account credentials. Open the project folder and read this file first.

@@ -20,6 +20,8 @@ try {
     if (-not (Test-Path 'staticfiles')) { throw 'Offline collectstatic output required' }
     python -m PyInstaller --clean --noconfirm packaging/windows/agency.spec
     if ($LASTEXITCODE) { throw 'Freeze failed' }
+    & ./dist/BrainStoreAgency/BrainStoreAgency.exe --check-password-backend
+    if ($LASTEXITCODE) { throw 'Frozen password backend check failed' }
     $archive = Join-Path $env:RUNNER_TEMP 'brainstore-approved-postgres.zip'
     Invoke-WebRequest $PostgresUrl -OutFile $archive
     if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $PostgresSha256) { throw 'PostgreSQL digest mismatch' }

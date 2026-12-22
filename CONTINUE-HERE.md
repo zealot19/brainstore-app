@@ -1,5 +1,14 @@
 # Continue the Brainstore session
 
+## Latest continuation checkpoint (supersedes earlier pending status)
+
+Run 51053203373 failed at employee login. Private frame metadata identified
+Django Argon2PasswordHasher.decode calling _load_library, with ModuleNotFoundError.
+The Windows freeze now explicitly includes argon2, its native binding and CFFI
+backend. The build exercises encoding, verification and must_update inside the
+frozen executable before staging the installer. Check the newest Windows run
+for this packaging change. Native employee access and Task ACK are still pending.
+
 Last updated: 2026-12-22 12:08 UTC. This is the live continuation entry; update it at every
 substantial checkpoint and keep the original workspace copy synchronized.
 
