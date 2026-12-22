@@ -24,12 +24,12 @@ jobs:
         with:
           python-version: '3.14.11'
           architecture: x64
-      - name: Validate portable packaging checks
-        run: python -m unittest discover -s erp/packaging/tests -v
       - name: Install pinned build/runtime wheels
         run: python -m pip install --require-hashes -r erp/packaging/windows/requirements-win64.lock
       - name: Validate dependency graph on actual Windows
         run: python -m pip check
+      - name: Validate portable packaging checks
+        run: python -m unittest discover -s erp/packaging/tests -v
       - name: Collect offline static assets in isolated output
         shell: pwsh
         env:
