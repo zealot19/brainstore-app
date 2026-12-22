@@ -92,6 +92,8 @@ def test_package_installs_into_a_truly_empty_database_and_preserves_file_bytes(a
     module=install_fixture_licence(company)
     manifest=manifests.get("BOOKING");sync_catalog(manifest)
     module.manifest=manifest;module.save(update_fields=["manifest"])
+    from apps.plateforme.services.bundled import activate_branch_module
+    activate_branch_module(company, branch, "BOOKING", issue_test_licence(company.code, "BOOKING"), owner)
     save_profile_tree(profile,grant_full(profile,["BOOKING"]),owner)
     enrollment=redeem_pairing(URL,offer(agency).code,identity(), software_key=issue_test_licence(agency[0].code,"ADMIN"))
     package=prepare_bootstrap(enrollment.installation.peer)
