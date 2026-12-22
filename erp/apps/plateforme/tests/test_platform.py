@@ -39,15 +39,18 @@ def test_renew_licence_view(admin_client):
 
 def test_signed_package_update_and_bad_signature(admin_client, seeded):
     priv = modules.ensure_dev_keys()
-    # A valid older publisher package keeps its signed payload and receives the current display name.
-    man = dict(manifests.get("BOOKING"), version="2.0.5", name="G-Booking")
+    # A newer publisher package preserves its signed legacy display name.
+    current=InstalledModule.objects.get(code="BOOKING").semver
+    major,minor,patch=(int(value) for value in current.split("."))
+    version=f"{major}.{minor}.{patch+1}"
+    man = dict(manifests.get("BOOKING"), version=version, name="G-Booking")
     man["functions"] = man["functions"] + [{"code": "fidelite", "label": "Fidélité", "privileges": [
         {"code": "read", "label": "Consulter", "is_read": True}]}]
     pkg = modules.build_package(man, priv)
     r = admin_client.post("/securite/modules/installer/", {"package": SimpleUploadedFile("booking.zip", pkg)}, **H)
     assert r.status_code == 200 and "mis à jour" in r.content.decode()
     m = InstalledModule.objects.get(code="BOOKING")
-    assert m.semver == "2.0.5" and m.status == "ACTIVE"
+    assert m.semver == version and m.status == "ACTIVE"
     assert m.name == "Transvia · Transport" and m.manifest["name"] == "G-Booking"
     assert Backup.objects.filter(module_code="BOOKING", origin="PRE_UPDATE", status="DONE").exists()
     from apps.iam.models import User
@@ -55,7 +58,7 @@ def test_signed_package_update_and_bad_signature(admin_client, seeded):
     # même version -> refus ; paquet altéré -> signature invalide
     r = admin_client.post("/securite/modules/installer/", {"package": SimpleUploadedFile("b.zip", pkg)}, **H)
     assert "supérieure" in r.content.decode()
-    bad = pkg.replace(b"2.0.5", b"9.9.9")
+    bad = pkg.replace(version.encode(), b"9.9.9")
     r = admin_client.post("/securite/modules/installer/", {"package": SimpleUploadedFile("b.zip", bad)}, **H)
     assert "signature" in r.content.decode().lower() or "invalide" in r.content.decode().lower()
 

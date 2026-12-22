@@ -29,7 +29,17 @@ def invalidate(company_id=None):
 
 def _module_status(company_id):
     from apps.plateforme.models import InstalledModule
-    return dict(InstalledModule.objects.filter(company_id=company_id).values_list("code", "status"))
+    from django.conf import settings
+    modules = InstalledModule.objects.filter(company_id=company_id)
+    if getattr(settings, "AGENCY_MODE", False):
+        from apps.agency.licensing import local_module_status
+        return local_module_status(company_id, modules)
+    from apps.tenancy.context import current_scope
+    scope = current_scope()
+    if getattr(settings, "SAAS_ENABLED", False) and scope is not None and scope.mode == "tenant":
+        from apps.plateforme.services.entitlements import cloud_module_status
+        return cloud_module_status(company_id, modules)
+    return dict(modules.values_list("code", "status"))
 
 
 def all_codes():
@@ -83,6 +93,14 @@ def effective(user) -> set:
         return set()
     from apps.tenancy.support import support_for
     if support_for(user):
+        return compute_effective(user)
+    from django.conf import settings
+    from apps.tenancy.context import current_scope
+    scope = current_scope()
+    if (getattr(settings, "AGENCY_MODE", False)
+            or (getattr(settings, "SAAS_ENABLED", False) and scope is not None and scope.mode == "tenant")):
+        # No privilege cache may outlive a device grant or a vendor licence,
+        # even while a different business module keeps the global gate open.
         return compute_effective(user)
     key = f"iam:priv:{user.company_id}:{_gen(user.company_id)}:{user.pk}"
     codes = cache.get(key)

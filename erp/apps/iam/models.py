@@ -155,6 +155,7 @@ class User(AbstractBaseUser, BaseModel):
     last_name = models.CharField("Nom", max_length=60)
     first_name = models.CharField("Prénom", max_length=80, blank=True)
     employee_no = models.CharField("Matricule", max_length=20, blank=True, db_index=True)
+    is_replica_reference = models.BooleanField(default=False, editable=False)
     person_id = models.UUIDField(null=True, blank=True, editable=False)  # lien futur G-HR
     job_title = models.CharField("Fonction", max_length=80, blank=True)
     birth_date = models.DateField("Date de naissance", null=True, blank=True)

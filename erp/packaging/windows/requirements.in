@@ -1,0 +1,17 @@
+# Runtime inputs mirror erp/requirements.txt excluding test-only packages.
+# Resolve Windows CPython 3.12 x64 wheels; include Windows-specific dependencies
+# explicitly when downloading from macOS. Review new pins before release.
+Django>=5.2,<6.1
+argon2-cffi>=23.1
+cryptography>=42
+Jinja2>=3.1
+openpyxl>=3.1
+Pillow>=10
+qrcode>=7.4
+waitress>=3.0
+psycopg[binary]>=3.2
+pywin32>=308
+PyInstaller>=6.11
+pefile
+pywin32-ctypes
+tzdata

@@ -9,6 +9,7 @@ from .context import current_scope
 def scoped_url(value):
     value = str(value or "")
     scope = current_scope()
+    if scope and scope.mode=="agency":return value
     if not scope or not value.startswith("/") or value.startswith("//"):
         return value
     if value.startswith("/static/"):

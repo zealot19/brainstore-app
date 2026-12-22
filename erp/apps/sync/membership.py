@@ -8,12 +8,15 @@ from django.apps import apps as django_apps
 
 # Apps dont les données sont internes / propres à l'instance : jamais synchronisées.
 BLOCKLIST_APPS = {
+    "tenancy", "agency", # control authority, pairing approvals and device state never replicate
+
     "admin", "auth", "contenttypes", "sessions", "messages",   # internes Django
     "sync",                                                    # état du moteur de synchro
 }
 
 # Modèles précis exclus, dans des apps par ailleurs synchronisées.
 BLOCKLIST_MODELS = {
+    "core.companyownership", "core.owneractivationreceipt", "core.ownershiptransferreceipt", "core.supportaccess",
     "treasury.mobilemoneyaccount", "treasury.mobilemoneyintent", # central merchant credentials and payment authority
     "plateforme.backgroundjob", # worker leases are instance-local
     "audit.auditevent",            # journal d'audit propre à l'instance

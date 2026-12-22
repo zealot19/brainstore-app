@@ -64,6 +64,8 @@ def default_warehouse(company, branch=None):
 
 def _move(company, lot, direction, qty, origin, *, on=None, unit_cost=None, unit_price=None, document=None, reference="",
           reason="", user=None, reversal_of=None):
+    from apps.agency.authority import require_branch_authority
+    require_branch_authority(company, lot.warehouse.branch)
     item = lot.item
     before = on_hand(company, item)
     lot.qty_on_hand = lot.qty_on_hand + (qty if direction == "IN" else -qty)
@@ -81,6 +83,8 @@ def _move(company, lot, direction, qty, origin, *, on=None, unit_cost=None, unit
 def entry(company, item, warehouse, qty, unit_cost, origin, *, location=None, expiry=None, on=None, document=None,
           reference="", reason="", user=None, same_lot=None):
     """Entrée : nouveau lot, ou ajout au lot identique (même emplacement, coût et péremption)."""
+    from apps.agency.authority import require_branch_authority
+    require_branch_authority(company, warehouse.branch if warehouse else None)
     qty = D(qty)
     if qty <= 0:
         raise BusinessError("LINE_QTY")
@@ -126,10 +130,15 @@ def exit_(company, item, qty, origin, *, warehouse=None, on=None, unit_price=Non
         if not allow_expired:
             qs = qs.filter(Q(expiry_date__isnull=True) | Q(expiry_date__gte=on or timezone.localdate()))
         lots = sorted(qs, key=lambda l: (l.expiry_date or date.max, l.deposit_date, l.created_at))
+    from apps.agency.authority import require_branch_authority, agency_mode
+    for owned_lot in lots:
+        require_branch_authority(company, owned_lot.warehouse.branch)
+    if not lots and warehouse is not None:
+        require_branch_authority(company, warehouse.branch)
     have = sum((l.qty_on_hand for l in lots), ZERO)
     if isinstance(item, Article) and origin in ("DELIVERY", "DIRECT_INVOICE", "POS"):
         have = min(have, available(company, item, warehouse, exclude_order))
-    if have < qty and not st.allow_negative_stock:
+    if have < qty and (agency_mode() or not st.allow_negative_stock):
         name = item.name if hasattr(item, "name") else str(item)
         if lot is not None:
             raise BusinessError("STOCK_NEGATIVE", warehouse=lot.warehouse.code, available=_q(lot.qty_on_hand))

@@ -28,6 +28,12 @@ def require_company_owner(actor):
 
 def guard_user_save(user):
     scope = current_scope()
+    if scope is not None and scope.mode=="agency":
+        from apps.sync.capture import _suspended
+        if user.is_superuser or (user.is_replica_reference and (user.status!=User.INACTIVE or user.has_usable_password())):
+            raise PermissionDenied("Historical reference identities cannot become login administrators")
+        if not _suspended() and user._state.adding:raise PermissionDenied("Create agency staff in the company cloud")
+        return
     if scope is None or scope.mode != "tenant":
         return
     from apps.core.models import SupportAccess

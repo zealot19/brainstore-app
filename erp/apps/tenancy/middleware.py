@@ -37,6 +37,20 @@ class TenantMiddleware:
             return response
 
     def _scoped_request(self, request):
+        if getattr(settings,"AGENCY_MODE",False):
+            if request.path_info.startswith("/platform/"):return HttpResponseNotFound("Platform unavailable on agency nodes")
+            scope=TenantScope.agency()
+            request.tenant_scope=scope
+            request.company_prefix="/"
+            prepare_request(request,scope)
+            with request_scope(scope,"/"):
+                if getattr(settings,"AGENCY_INSTANCE",{}).get("state")=="READY":
+                    from apps.core.models import Company
+                    if Company.objects.count()!=1 or not Company.objects.filter(pk=getattr(settings,"AGENCY_COMPANY_ID",None),is_active=True).exists():
+                        return HttpResponse("Agency installation identity unavailable",status=503)
+                response=self.get_response(request)
+                prepare_response(response,scope,"/")
+                return response
         if not getattr(settings, "SAAS_ENABLED", False):
             return self.get_response(request)
         segment, separator, remainder = request.path_info.lstrip("/").partition("/")

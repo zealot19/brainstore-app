@@ -3,6 +3,7 @@ licence, configuration de sauvegarde, désinstallation."""
 import base64
 import io
 import json
+import os
 import re
 import zipfile
 from datetime import timedelta
@@ -14,6 +15,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from django.conf import settings
 from django.core.cache import cache
 from django.core.management import call_command
+from django.core.exceptions import PermissionDenied
+from apps.tenancy.context import current_scope,database_alias
+from apps.tenancy.storage import backup_root
 from apps.tenancy import db as transaction
 from django.utils import timezone
 
@@ -120,6 +124,7 @@ def _step(job, i, extra=""):
 def install_package(company, uploaded, user):
     """Installation / mise à jour. Tout échec après la sauvegarde préalable
     restaure le module à son état antérieur."""
+    if getattr(settings,"AGENCY_MODE",False):raise PermissionDenied("Install verified modules in the company cloud")
     data = uploaded.read()
     job = ModuleUpdateJob.objects.create(company=company, package_name=getattr(uploaded, "name", "paquet.zip"),
                                          user=user)
@@ -127,6 +132,13 @@ def install_package(company, uploaded, user):
         man = read_package(data)
         _step(job, 0, "signature Ed25519 vérifiée")
         code = man["code"]
+        scope=current_scope()
+        if scope is not None and scope.mode=="tenant":
+            from django.db import connections
+            from django.db.migrations.executor import MigrationExecutor
+            executor=MigrationExecutor(connections[database_alias()])
+            if executor.migration_plan(executor.loader.graph.leaf_nodes()):
+                raise BusinessError("PACKAGE_INVALID",detail="Mettre à jour le schéma avec saas_migrate avant d’activer le module")
         current = InstalledModule.objects.filter(company=company, code=code).first()
         job.module_code, job.to_version = code, man["version"]
         job.from_version = current.semver if current else ""
@@ -156,11 +168,14 @@ def install_package(company, uploaded, user):
     else:
         _step(job, 1, "première installation : pas de sauvegarde préalable")
     try:
-        pkg_dir = Path(settings.BASE_DIR) / "var" / "packages"
-        pkg_dir.mkdir(parents=True, exist_ok=True)
-        (pkg_dir / f"{code}-{man['version']}.zip").write_bytes(data)
+        pkg_dir = backup_root() / "packages"
+        pkg_dir.mkdir(mode=0o700,parents=True, exist_ok=True)
+        package_path=pkg_dir / f"{code}-{man['version']}.zip"
+        if package_path.is_symlink():raise PermissionDenied("Symbolic package archive refused")
+        package_path.write_bytes(data);package_path.chmod(0o600)
         _step(job, 2, "paquet archivé")
-        call_command("migrate", interactive=False, verbosity=0)
+        if current_scope() is None:
+            call_command("migrate", interactive=False, verbosity=0)
         _step(job, 3, "migrations appliquées")
         with transaction.atomic():
             catalogue.sync_catalog(man)
@@ -173,7 +188,11 @@ def install_package(company, uploaded, user):
             mod.save()
             _seed_from_manifest(company, man)
         _step(job, 4, "catalogue synchronisé (nouveaux droits accordés au seul profil ADMINISTRATEUR)")
-        cache.clear()
+        if current_scope() is not None and current_scope().mode=="tenant":
+            from apps.tenancy.cache import invalidate_company_cache
+            invalidate_company_cache(company.pk)
+        else:
+            cache.clear()
         invalidate(company.pk)
         _step(job, 5)
     except Exception as e:

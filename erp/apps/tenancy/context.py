@@ -23,7 +23,14 @@ class TenantScope:
     def __post_init__(self):
         if isinstance(self.cache_epoch, bool) or not isinstance(self.cache_epoch, int) or self.cache_epoch < 0:
             raise TenantContextError("Invalid company cache epoch")
-        if self.mode == "control":
+        if self.mode == "agency":
+            try:expected=UUID(str(getattr(settings,"AGENCY_INSTALLATION_ID",getattr(settings,"NODE_ID",""))))
+            except (ValueError,TypeError,AttributeError):raise TenantContextError("Installed agency identity required") from None
+            slug=getattr(settings,"AGENCY_COMPANY_SLUG","") or "agency-setup"
+            if not getattr(settings,"AGENCY_MODE",False) or self.tenant_id!=expected or self.database!="default" or self.slug!=slug:
+                raise TenantContextError("Agency scope differs from this installed node")
+        elif self.mode == "control":
+            if getattr(settings,"AGENCY_MODE",False):raise TenantContextError("Agency nodes have no platform database")
             if (self.tenant_id, self.slug, self.database) != (None, "", "default"):
                 raise TenantContextError("Invalid control database scope")
         elif self.mode == "tenant":
@@ -35,6 +42,12 @@ class TenantScope:
                 raise TenantContextError("Invalid company database alias")
         else:
             raise TenantContextError("Unknown database scope mode")
+
+    @classmethod
+    def agency(cls):
+        try:node=UUID(str(getattr(settings,"AGENCY_INSTALLATION_ID",getattr(settings,"NODE_ID",""))))
+        except (ValueError,TypeError,AttributeError):raise TenantContextError("Installed agency identity required") from None
+        return cls(node,getattr(settings,"AGENCY_COMPANY_SLUG","") or "agency-setup","default",mode="agency",cache_epoch=getattr(settings,"AGENCY_CACHE_EPOCH",0))
 
     @classmethod
     def control(cls):
@@ -63,14 +76,14 @@ def database_alias():
     scope = current_scope()
     if scope is not None:
         return scope.database
-    if getattr(settings, "SAAS_ENABLED", False):
+    if getattr(settings, "SAAS_ENABLED", False) or getattr(settings,"AGENCY_MODE",False):
         raise TenantContextError("Select a company or control scope before database access")
     return "default"
 
 
 def set_cache_epoch(epoch):
     scope = current_scope()
-    if scope is None or scope.mode != "tenant":
+    if scope is None or scope.mode not in {"tenant","agency"}:
         raise TenantContextError("Select a company before cache maintenance")
     updated = replace(scope, cache_epoch=epoch)
     _scope.set(updated)

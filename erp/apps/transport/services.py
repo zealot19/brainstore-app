@@ -55,7 +55,12 @@ def next_number(company, key, branch=None):
     n = seq.next_value
     seq.next_value = n + 1
     seq.save(update_fields=["next_value", "updated_at"])
-    return format_number(fmt, n, size, branch, today)
+    reference = format_number(fmt, n, size, branch, today)
+    from apps.agency.authority import agency_mode, require_branch_authority, format_agency_reference
+    if agency_mode():
+        installation = require_branch_authority(company, branch)
+        reference = format_agency_reference(installation.reference_namespace, reference, max_length=20 if key == "customer" else 30)
+    return reference
 
 
 def last_number(company, key, branch=None):

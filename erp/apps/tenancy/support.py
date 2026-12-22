@@ -177,6 +177,8 @@ def revoke_support_session(actor, session_id):
 
 def deny_identity_changes(user=None):
     scope = current_scope()
+    if scope is not None and scope.mode=="agency" and (user is None or getattr(user,"is_replica_reference",False)):
+        raise PermissionDenied("Manage agency accounts and role assignments in the company cloud")
     is_technical = (user is not None and scope is not None and scope.mode == "tenant"
                     and SupportAccess.objects.filter(user_id=user.pk).exists())
     if current_support() is not None or is_technical:

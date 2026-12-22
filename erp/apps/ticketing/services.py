@@ -105,6 +105,8 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
          reserve=False, advance=0, payment_ref="", branch=None):
     from apps.treasury.services import record_payment, require_session, requires_payment, payment_method
     from apps.trips.services import free_seats, live_tickets, remaining_on_sale
+    from apps.agency.authority import require_branch_authority
+    require_branch_authority(trip.company, trip.branch)
     company = trip.company
     st = settings_for(company)
     collect_payment = requires_payment(company, payment_mode)
@@ -287,6 +289,8 @@ def cancel(t, reason, user):
 def refund(t, user, treasury=None):
     from apps.treasury.services import refund as treasury_refund
     t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
+    from apps.agency.authority import require_branch_authority
+    require_branch_authority(t.company, t.branch)
     _need(t, Ticket.CANCELLED)
     amount = max(0, t.paid_amount - t.penalty_amount - t.refunded_amount)
     treasury = treasury or t.treasury

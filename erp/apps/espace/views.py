@@ -15,6 +15,9 @@ from apps.espace.forms import TaskForm
 from apps.espace.models import Contact, Task
 from apps.espace.services import complete, reopen, visible_contacts
 from apps.iam.models import User
+from apps.iam.decorators import require_module
+from apps.iam.services.role_templates import installed_modules
+from apps.ui.registry import module_installed
 from apps.iam.services.sessions import active_sessions, current, end_user_sessions
 from apps.messagerie.models import InternalMessage, InternalRecipient, MailAccount, MailMessage
 from apps.messagerie.services import sending
@@ -40,8 +43,7 @@ def profile(request):
             module = request.POST.get("preferred_module", "")
             tz = request.POST.get("timezone", "")
             if (language not in dict(LANGUAGES) or (tz and tz not in dict(TIMEZONES))
-                    or (module and not InstalledModule.objects.filter(company=u.company, code=module).exclude(
-                        status=InstalledModule.UNINSTALLED).exists())):
+                    or (module and not module_installed(u, module))):
                 return fail(request, "Préférences invalides", reverse("espace:profile"), status=422)
             u.language, u.preferred_module, u.timezone = language, module, tz
             u.save(update_fields=["language", "preferred_module", "timezone"])
@@ -64,7 +66,7 @@ def profile(request):
         "todo": tasks.filter(status=Task.TODO).count(), "tasks_total": tasks.count(),
         "contacts": visible_contacts(u).count(), "signature": sig, "sessions": sessions, "me": me,
         "languages": LANGUAGES, "timezones": TIMEZONES,
-        "modules": InstalledModule.objects.filter(company=u.company).exclude(status=InstalledModule.UNINSTALLED)})
+        "modules": InstalledModule.objects.filter(company=u.company, code__in=installed_modules(u.company))})
 
 
 # ─── Messagerie ─────────────────────────────────────────────────────────────
@@ -336,6 +338,7 @@ def my_person(user):
 
 
 @login_required
+@require_module("HRPAYROLL")
 def my_payslips(request):
     from apps.payroll.models import Payslip
     p = my_person(request.user)
@@ -345,6 +348,7 @@ def my_payslips(request):
 
 
 @login_required
+@require_module("HRPAYROLL")
 def my_payslip(request, pk):
     from apps.hr.services import settings_for
     from apps.payroll.models import Payslip
@@ -363,6 +367,7 @@ def my_payslip(request, pk):
 
 
 @login_required
+@require_module("HRPAYROLL")
 def my_leaves(request):
     from apps.hr import services as hrs
     from apps.hr.models import LEAVE_TYPES, LeaveRequest

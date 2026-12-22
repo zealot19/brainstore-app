@@ -35,7 +35,7 @@
       <button data-href="{% url 'espace:profile' %}">{% ic "user" %}<span>Mon profil</span></button>
       {% if user_branches|length > 1 %}<hr><div class="pop-h">Agence de travail</div>
       {% for b in user_branches %}<button data-post="{% url 'iam:switch_branch' %}" data-field-branch="{{ b.code }}" {% if work_branch and b.pk == work_branch.pk %}disabled{% endif %}>{% ic "grid" %}<span>{{ b.name }}</span></button>{% endfor %}{% endif %}
-      {% if request.tenant_scope.mode == 'tenant' and request.user.is_superuser %}<hr><button data-href="{% url 'company-exports' %}">{% ic "download" %}<span>Exporter l’entreprise</span></button><button data-href="{% url 'company-owner-transfer' %}">{% ic "user" %}<span>Transférer l'administration</span></button>{% endif %}
+      {% if request.tenant_scope.mode == 'tenant' and request.user.is_superuser %}<hr><button data-href="{% url 'agency:installations' %}">{% ic "home" %}<span>Installations locales</span></button><button data-href="{% url 'company-exports' %}">{% ic "download" %}<span>Exporter l’entreprise</span></button><button data-href="{% url 'company-owner-transfer' %}">{% ic "user" %}<span>Transférer l'administration</span></button>{% endif %}
       <hr><button data-lock-now>{% ic "lock" %}<span>Verrouiller l'écran</span></button>
       <button data-post="{% url 'iam:logout' %}">{% ic "logout" %}<span>Se déconnecter</span></button>
     </template>

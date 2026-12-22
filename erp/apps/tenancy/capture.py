@@ -24,7 +24,7 @@ class CaptureBusy(TimeoutError):
 @contextmanager
 def company_operation(*, exclusive=False):
     scope = current_scope()
-    if not getattr(settings, "SAAS_ENABLED", False) or scope is None or scope.mode != "tenant":
+    if not(getattr(settings, "SAAS_ENABLED", False) or getattr(settings,"AGENCY_MODE",False)) or scope is None or scope.mode not in {"tenant","agency"}:
         yield
         return
     identifier = str(scope.tenant_id)

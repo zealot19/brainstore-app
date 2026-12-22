@@ -104,7 +104,7 @@ def scope_queryset(model,peer):
     path=_company_path(model)
     if path:qs=qs.filter(**{path:peer.company_id})
     if label in _SHARED or label=='core.company' or label=='core.branch':return qs
-    if label=='iam.user':return qs.filter(Q(default_branch_id=peer.branch_id)|Q(branches=peer.branch_id)).distinct()
+    if label=='iam.user':return qs.filter(is_superuser=False).filter(Q(default_branch_id=peer.branch_id)|Q(branches=peer.branch_id)).distinct()
     path=_BRANCH_PATH.get(label)
     if path is None and any(f.name=='branch' for f in model._meta.concrete_fields):path='branch'
     if path is None:raise PermissionDenied

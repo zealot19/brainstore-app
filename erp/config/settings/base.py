@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     # Plateforme Administration
     "apps.tenancy",
+    "apps.agency",
     "apps.core",
     "apps.iam",
     "apps.plateforme",
@@ -84,6 +85,7 @@ MIDDLEWARE = [
     "apps.tenancy.support_middleware.SupportMiddleware",
     # Sessions applicatives : suivi, fin de session, verrouillage d'écran, mot de passe expiré
     "apps.iam.middleware.SessionSecurityMiddleware",
+    "apps.plateforme.middleware.BusinessLicenceMiddleware",
     # Langues : interface selon l'utilisateur, documents imprimés selon la société
     "apps.ui.i18n_middleware.LanguageMiddleware",
     # Modules en maintenance -> 503

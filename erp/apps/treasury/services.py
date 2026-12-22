@@ -19,6 +19,9 @@ def lock_treasuries(company, *accounts):
     rows = list(Treasury.objects.select_for_update().filter(company=company, pk__in=ids).order_by('pk'))
     if len(rows) != len(ids):
         raise BusinessError('FORBIDDEN')
+    from apps.agency.authority import require_branch_authority
+    for row in rows:
+        require_branch_authority(company, row.branch)
     return {row.pk: row for row in rows}
 
 
@@ -62,6 +65,8 @@ def require_session(user, t: Treasury):
     t = Treasury.objects.select_for_update().filter(pk=t.pk, company=user.company).first()
     if t is None:
         raise BusinessError("FORBIDDEN")
+    from apps.agency.authority import require_branch_authority
+    require_branch_authority(t.company, t.branch)
     if not t.active or t.closed:
         raise BusinessError("STATUS_INCOMPATIBLE")
     if not is_manager(user, t):

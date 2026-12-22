@@ -239,3 +239,66 @@ services; actual Windows installer build and acceptance; end-user/QA procedures.
 
 No existing demonstration/company database has been migrated or replaced. No
 Windows installer has been built by this checkpoint.
+
+
+## 22 December essential delivery integration
+
+General Administrators can create agencies in an explicitly selected company,
+verify and install publisher-signed module packages, and assign authentic
+company/module-bound licences. SaaS module routes, roles, navigation and personal
+HR views require the corresponding live licence. No business licence produces a
+423 lock with owner licence recovery and control administration retained.
+Source issuer secrets are never delivered to agency installations.
+
+Agency enrollment uses one-use, branch/schema/company-bound approvals, one active
+writer per branch, rotation and revocation. Its setup wizard accepts the software
+licence and a routed synchronization token. An empty agency download includes
+assigned employees, safe non-login historical actors, authorized dependencies,
+private files and an identity/time-bound grant verified with the established
+Ed25519 implementation. The public grant key is pinned through approved HTTPS;
+cloud signer private keys remain under platform custody.
+
+Actual empty SQLite installation tests cover missing-file rejection, preserved
+staff passwords/roles/branches, file bytes, interrupted file installation after
+database commit, exact-snapshot retry and refusal to overwrite READY data.
+The background worker uses durable push/pull acknowledgements, bounded retries,
+pinned grant refresh, credential/route checks, redirect refusal and scoped
+staff/session revocation. Capture gates are released while idle.
+
+Measured integration selections passed 107 checks and, earlier, 74 checks;
+bootstrap recovery/membership passed 4/4. Individual worker/authority checks
+passed 19/19, business compatibility 63 passed with one PostgreSQL-only skip,
+and the last installer/runtime portable selection passed 17/17. These counts
+are overlapping selections, not an additive complete-suite total. Dedicated
+per-module licence and upgrade selections also passed before integration.
+Django reported no migration drift. A disposable browser control and one company
+schema were backed up and successfully upgraded with saas_migrate; originals
+were not changed. A final candidate selection is required after the latest
+signed-package archive/schema-boundary correction.
+
+Windows packaging includes a hash-locked CPython/runtime dependency set,
+PostgreSQL vendor digest, PyInstaller/NSIS, hidden service/tool launches,
+startup services and browser shortcuts. The feature-branch workflow builds an
+unsigned internal candidate and performs real Windows install/service/restart/
+uninstall checks; no Windows result is claimed until that workflow completes.
+No genuine shared HTTPS origin is configured in repository variables. Such a
+build is explicitly unconfigured and activation-blocked; no production domain
+or issuer credentials have been invented.
+
+Outstanding acceptance work includes actual Windows evidence, configured
+production connectivity, PostgreSQL agency bootstrap/concurrency, complete
+cross-module offline transaction/identifier reconciliation and the full
+platform regression and independent review. In particular, integer accounting
+child identities and global offline quotas are not yet proven by this checkpoint.
+The QA packet records NOT_RUN cases separately from measured automated results.
+
+
+Candidate gate before push: 115 targeted integration cases passed without skips
+(67.250 seconds). The later role-removal/read-scope fix and preserved initial
+memberships passed 18/18 (23.226 seconds). Signed package/private archive/cache
+isolation and existing platform compatibility passed 8/8 (33.401 seconds).
+The General Administrator browser created DLA · Amour Mezam Douala in the
+upgraded disposable tenant; the owner saw the expected licence423 lock and
+successfully reached licence recovery. Screenshots were inspected locally.
+The signed-package upgrade fixture now derives a newer version from its seeded
+installation; production downgrade/signature verification was unchanged.

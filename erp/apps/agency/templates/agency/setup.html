@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurer Brainstore</title><style>
+body{font:16px system-ui,sans-serif;background:#f4f6fa;color:#17253d;margin:0;padding:40px 18px}main{max-width:540px;margin:auto;background:white;padding:32px;border-radius:16px;box-shadow:0 10px 40px #17253d14}h1{font-size:26px}p{line-height:1.6}label{display:block;font-weight:600;margin-top:20px}input{box-sizing:border-box;width:100%;padding:12px;margin-top:8px;border:1px solid #aeb9c9;border-radius:6px;font:inherit}button,a.button{display:inline-block;margin-top:24px;background:#234eab;color:white;border:0;border-radius:6px;padding:13px 20px;font:inherit;text-decoration:none}button{cursor:pointer}.notice{background:#fff4d8;padding:14px;border-radius:6px}.errorlist{color:#9b2020;padding-left:20px}
+</style></head><body><main><p>Brainstore · Agence</p><h1>{% if ready %}Votre agence est prête{% else %}Connecter votre agence{% endif %}</h1>
+{% if ready %}<p>La configuration vérifiée est terminée. Le service redémarre automatiquement pour ouvrir votre espace.</p><a class="button" href="/">Ouvrir Brainstore</a>
+{% elif not configured %}<p class="notice" role="alert">Cette version interne ne dispose pas encore de l’adresse du service de votre entreprise. L’installation Windows peut être vérifiée ; l’activation reste bloquée. Contactez le responsable du déploiement pour obtenir la version configurée.</p>
+{% else %}<p>Saisissez les deux codes transmis par votre administrateur. Gardez cette fenêtre ouverte pendant le téléchargement initial.</p>
+{% if message %}<p class="notice" role="alert">{{ message }}</p>{% endif %}
+<form method="post" autocomplete="off">{% csrf_token %}{{ form.as_p }}<button type="submit">Configurer l’agence</button></form>
+<p>Une connexion internet est nécessaire pour cette première configuration. Vos informations restent limitées à l’agence autorisée.</p>{% endif %}
+</main></body></html>

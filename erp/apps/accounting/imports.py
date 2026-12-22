@@ -78,9 +78,9 @@ def seed_sources(company):
 
 
 def module_installed(company, module):
-    from apps.plateforme.models import InstalledModule
+    from apps.iam.services.privileges import _module_status
     code = MODULE_CODE[module]
-    return InstalledModule.objects.filter(company=company, code=code).exclude(status=InstalledModule.UNINSTALLED).exists()
+    return _module_status(company.pk).get(code) not in (None, "UNINSTALLED")
 
 
 def month_range(year, month):

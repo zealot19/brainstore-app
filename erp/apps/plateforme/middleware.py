@@ -1,5 +1,5 @@
 """Module en maintenance (mise à jour / restauration en cours) -> 503."""
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render
 
 from apps.core.errors import msg
@@ -24,3 +24,97 @@ class ModuleMaintenanceMiddleware:
                                             status=503)
                     return render(request, "ui/maintenance.html", {"message": msg("MODULE_MAINTENANCE")}, status=503)
         return self.get_response(request)
+
+
+# Confirmed module roots from config.urls and the included app URL/screen tables.
+# Provider callbacks, device enrollment/bootstrap and sync keep their own guards.
+BUSINESS_ROUTE_MODULES = (
+    ('/transport/', 'BOOKING'), ('/rh/', 'HRPAYROLL'), ('/paie/', 'HRPAYROLL'),
+    ('/comptabilite/', 'ACCOUNTING'), ('/commerce/', 'BUSINESS'),
+    ('/moi/bulletins/', 'HRPAYROLL'), ('/moi/conges/', 'HRPAYROLL'),
+)
+
+
+def _route_module(path):
+    return next((code for prefix, code in BUSINESS_ROUTE_MODULES
+                 if path == prefix.rstrip('/') or path.startswith(prefix)), None)
+
+
+class BusinessLicenceMiddleware:
+    """Tenant/module access requires authentic live vendor or pinned agency grants."""
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    @staticmethod
+    def _safe(path):
+        return path.startswith(('/connexion/', '/deconnexion/', '/mot-de-passe/', '/moi/securite/mfa/',
+                                '/moi/session/', '/ui/langue/', '/ui/i18n/', '/static/'))
+
+    @staticmethod
+    def _locked(request, owner=False, status=423, module_only=False):
+        from django.middleware.csrf import get_token
+        from django.template.loader import render_to_string
+        content = render_to_string('tenancy/licence_locked.html', {
+            'licence_owner': owner, 'request': request, 'csrf_token': get_token(request),
+            'module_licence_required': module_only})
+        response = HttpResponse(content, status=status)
+        response['Cache-Control'] = 'no-store'
+        return response
+
+    def __call__(self, request):
+        from django.conf import settings
+        from apps.tenancy.context import current_scope
+        if getattr(settings, 'AGENCY_MODE', False):
+            return self._agency(request)
+        scope = current_scope()
+        if not getattr(settings, 'SAAS_ENABLED', False) or scope is None or scope.mode != 'tenant':
+            return self.get_response(request)
+        path = request.path_info
+        if self._safe(path):
+            return self.get_response(request)
+        company = getattr(request, 'company', None)
+        user = getattr(request, 'user', None)
+        authenticated = getattr(user, 'is_authenticated', False)
+        required = _route_module(path)
+        if not authenticated and required is None:
+            return self.get_response(request)
+        if company is None and required:
+            from apps.core.models import Company
+            company_id = getattr(getattr(request, 'tenant', None), 'company_id', None)
+            company = Company.objects.filter(pk=company_id, is_active=True).first()
+        if company is None:
+            return self._locked(request)
+        from apps.tenancy.company_admin import is_company_owner
+        owner = authenticated and is_company_owner(user, company)
+        if owner and (path == '/configuration/licences/' or path == '/securite/modules/'
+                      or path == '/securite/modules/installer/'
+                      or (path.startswith('/securite/modules/') and path.endswith('/licence/'))):
+            return self.get_response(request)
+        from apps.plateforme.services.entitlements import valid_business_licence
+        if not valid_business_licence(company):
+            return self._locked(request, owner)
+        if required:
+            from apps.iam.services.privileges import _module_status
+            if _module_status(company.pk).get(required) in (None, 'UNINSTALLED'):
+                return self._locked(request, owner, status=403, module_only=True)
+        return self.get_response(request)
+
+    def _agency(self, request):
+        from django.conf import settings
+        path = request.path_info
+        state = getattr(settings, 'AGENCY_INSTANCE', {}).get('state')
+        if state != 'READY':
+            if path in ('/', '/setup/') or path.startswith('/static/'):
+                return self.get_response(request)
+        else:
+            if self._safe(path):
+                return self.get_response(request)
+            from apps.agency.licensing import agency_grant
+            company = getattr(request, 'company', None)
+            grant = agency_grant(getattr(company, 'pk', None))
+            if grant:
+                required = _route_module(path)
+                if required and required not in grant['modules']:
+                    return self._locked(request, status=403, module_only=True)
+                return self.get_response(request)
+        return self._locked(request)

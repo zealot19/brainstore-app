@@ -3,7 +3,7 @@ from django.conf import settings
 
 
 def cookie_names(scope):
-    suffix = scope.tenant_id.hex if scope.mode == "tenant" else "platform"
+    suffix = scope.tenant_id.hex if scope.mode in {"tenant","agency"} else "platform"
     return {name: f"{name}_{suffix}" for name in
             (settings.SESSION_COOKIE_NAME, settings.CSRF_COOKIE_NAME)}
 

@@ -87,9 +87,8 @@ TEMPLATES = [
 
 
 def installed_modules(company):
-    from apps.plateforme.models import InstalledModule
-    return set(InstalledModule.objects.filter(company=company).exclude(status=InstalledModule.UNINSTALLED)
-               .values_list("code", flat=True))
+    from apps.iam.services.privileges import _module_status
+    return {code for code, status in _module_status(company.pk).items() if status != "UNINSTALLED"}
 
 
 def build_tree(spec, modules):

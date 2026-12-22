@@ -28,6 +28,7 @@ ADMIN = {
         _f("parametrage", "Paramétrage", GEN[:3], "Configuration"),
         _f("devises", "Devises", GEN, "Configuration"),
         _f("agences", "Agences", GEN, "Configuration"),
+        _f("installations", "Installations locales", [("read", "Consulter", True), ("provision", "Appairer et gérer", False)], "Configuration"),
         _f("modeles", "Modèles de documents", GEN + [("edit_file", "Éditer le fichier", False)], "Configuration"),
         _f("corbeille", "Corbeille", [("read", "Consulter", True), ("restore", "Restaurer", False)], "Sécurité"),
         _f("profils", "Profils", GEN + [("edit_privileges", "Éditer les privilèges", False)], "Sécurité"),

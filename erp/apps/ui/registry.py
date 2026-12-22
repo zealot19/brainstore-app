@@ -72,6 +72,7 @@ class Entry:
     url_args: tuple = ()
     any_privs: tuple = ()
     platform_only: bool = False
+    tenant_only: bool = False
 
     @property
     def module(self):
@@ -85,6 +86,11 @@ class Entry:
     def allowed(self, user):
         if not user.is_authenticated:
             return False
+        if self.tenant_only:
+            from apps.tenancy.context import current_scope
+            from django.conf import settings
+            scope=current_scope()
+            if scope is None or scope.mode!="tenant" or getattr(settings,"NODE_ROLE","master")!="master":return False
         if self.platform_only:
             return bool(getattr(user,'is_platform_operator',False))
         if self.module != "ADMIN" and not module_installed(user, self.module):
@@ -100,6 +106,7 @@ class Entry:
 
 
 ENTRIES = [
+    Entry("agency-installations","conf","Installations locales","agency:installations","Appairer et gérer le serveur local de chaque agence.",any_privs=("ADMIN.installations.read","ADMIN.installations.provision"),tenant_only=True),
     Entry("tableau-de-bord", "dash", "Tableau de bord", "plateforme:dashboard",
           "Utilisateurs, modules et licences, espace disque, sauvegardes, activité et maintenance.", any_prefix="ADMIN."),
     Entry("conf-parametrage", "conf", "Paramétrage", "core:settings",
@@ -432,9 +439,8 @@ BY_ID = {e.id: e for e in ENTRIES}
 
 
 def module_installed(user, code):
-    from apps.plateforme.models import InstalledModule
-    return InstalledModule.objects.filter(company_id=user.company_id, code=code).exclude(
-        status=InstalledModule.UNINSTALLED).exists()
+    from apps.iam.services.privileges import _module_status
+    return _module_status(user.company_id).get(code) not in (None, "UNINSTALLED")
 
 
 def entry(screen_id):

@@ -1,9 +1,10 @@
 """An explicit control-plane allowlist; customer business URLs are absent."""
 from django.urls import include, path
 from apps.ui import views as ui_views
-from . import control_views, support_views, export_views
+from . import control_views, support_views, export_views, company_admin
 
 urlpatterns = [
+    path("companies/<uuid:pk>/manage/", company_admin.manage, name="platform-company-manage"),
     path("migrations/<uuid:pk>/", control_views.migration_detail, name="platform-migration-detail"),
     path("companies/<uuid:pk>/exports/", export_views.company_exports, name="platform-company-exports"),
     path("exports/<uuid:pk>/", export_views.export_detail, name="platform-export-detail"),
