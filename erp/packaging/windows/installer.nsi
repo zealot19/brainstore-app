@@ -46,7 +46,9 @@ Function OpenAgencySetup
 FunctionEnd
 Function .onInit
   ${GetParameters} $0
-  ${GetOptions} $0 "/UPLINK=" $Uplink
+  ; GetOptions uses the first character as its delimiter. HTTPS contains slashes.
+  StrCpy $0 " $0"
+  ${GetOptions} $0 " /UPLINK=" $Uplink
   StrCpy $INSTDIR "$PROGRAMFILES64\BrainStore\Agency"
 FunctionEnd
 !macro FailSetup MESSAGE
