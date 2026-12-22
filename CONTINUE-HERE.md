@@ -6,10 +6,10 @@ Run 51053203373 failed at employee login. Private frame metadata identified
 Django Argon2PasswordHasher.decode calling _load_library, with ModuleNotFoundError.
 The Windows freeze now explicitly includes argon2, its native binding and CFFI
 backend. The build exercises encoding, verification and must_update inside the
-frozen executable before staging the installer. Check the newest Windows run
-for this packaging change. Native employee access and Task ACK are still pending.
+frozen executable before staging the installer. Source 2e42361 passed all 20 portable packaging tests and the source-mode
+backend check. [Native run 51055635951](https://github.com/zealot19/brainstore-app/actions/runs/51055635951) is in progress. Native employee access and Task ACK are still pending.
 
-Last updated: 2026-12-22 12:08 UTC. This is the live continuation entry; update it at every
+Last updated: 2026-12-22, after the push of 2e42361. This is the live continuation entry; update it at every
 substantial checkpoint and keep the original workspace copy synchronized.
 
 Read [the complete handoff](SESSION-HANDOFF-SAAS-2026-12-22.md) for architecture,
@@ -28,7 +28,7 @@ itself is account-specific; these files and Git preserve the project context.
 - Do not publish/merge/cut over original production data incidentally. Do not
   invent the missing approved production HTTPS upstream.
 
-## Current work checkpoint
+## Earlier work checkpoint (before the Argon2 fix)
 
 Live continuation/discovery files were committed and pushed in `7559d86`.
 Checkpoint `93e28c0` is committed and pushed. It adds private HTTP exception
@@ -81,7 +81,7 @@ production MFA enabled but did NOT resolve this separate server error.
 source `dc55a06`, completed with failure and includes Task qualification; this does not establish
 a native Task pass. Check all newer runs before proceeding.
 
-## Immediate next actions
+## Earlier action list (see latest checkpoint above)
 
 1. Inspect run51053203373 and any newer native run after the diagnostic checkpoint; diagnose
    the frozen Windows app's HTTP500 at login. Inspect only sanitized
