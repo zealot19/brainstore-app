@@ -399,3 +399,15 @@ worker exits enter Windows recovery handling. The synthetic fixture creates no
 staff credentials, pairing approval or licence grant and must remain HTTP423
 locked. This expanded native check is pending after the fix; earlier unpaired
 lifecycle passes remain recorded separately.
+
+
+Expanded Windows lifecycle qualification PASSED in
+[run 50954410009](https://github.com/zealot19/brainstore-app/actions/runs/50954410009),
+source `1051bdadc4b451fabadd502d81b1b82e802f29aa`. Both SCM hosts survived the
+synthetic READY transition; login remained available and missing-licence business
+access remained HTTP423 locked. Manual restart, refusal of reinstallation,
+identity preservation and uninstall preserving data also passed. This supersedes
+the earlier unpaired-only lifecycle candidate. The current complete essentials
+gate passed 107/107 in 77.926 seconds and portable package/controller checks
+passed 10/10. The production origin, actual reboot, real paired business journeys,
+and the other recorded offline financial acceptance gates remain outstanding.

@@ -12,9 +12,10 @@ This is an internal candidate. No original company database was migrated or repl
 | Latest runtime, restricted-token permissions, worker, node licensing and General Admin checks | 43 passed, zero failures/errors/skips; 14.850 seconds |
 | Atomic delegation publication / node licensing / bootstrap | 19 passed; 17.077 seconds |
 | Pairing / bootstrap including legacy branch replication site | 19 passed; 21.228 seconds |
-| Portable Windows package checks | 7 passed |
+| Latest complete essentials gate, including supervised restarts | 107 passed, zero failures/errors/skips; 77.926 seconds |
+| Portable Windows package/controller checks | 10 passed |
 | Migration/model drift check | No changes detected |
-| Native Windows installer | PASSED: [run 50949940700](https://github.com/zealot19/brainstore-app/actions/runs/50949940700), source `ffd08b1840aaf549f9d2a3af76b6b194e56330ab` |
+| Expanded native Windows installer | PASSED: [run 50954410009](https://github.com/zealot19/brainstore-app/actions/runs/50954410009), source `1051bdadc4b451fabadd502d81b1b82e802f29aa` |
 
 The nine original failures expected normal access from company fixtures without
 business licences. Those fixtures now receive authentic test-issued licences;
@@ -60,13 +61,20 @@ check; no deployment origin has been inferred or invented.
 
 `BrainStore-Agency-Setup-0.1.0-win64-unsigned-internal-unconfigured.exe` passed
 fresh installation and the service lifecycle checks listed above on the
-Windows 2025 GitHub-hosted runner. The report explicitly leaves actual reboot
+Windows 2025 GitHub-hosted runner. The expanded test also changed an isolated
+synthetic configuration from UNPAIRED to READY and verified that both original
+SCM host processes remained running, login returned HTTP200 and business access
+without a licence returned HTTP423. The fixture created no employee credentials,
+pairing approval or licence grant. It is not a paired business journey.
+Earlier artifacts qualified only for the unpaired lifecycle are superseded by
+this configuration-restart-qualified candidate. The report explicitly leaves actual reboot
 and paired business journeys untested. The installer has no production upstream
 configured and cannot activate a company. This qualification proves the tested
 installation lifecycle; it does not satisfy the remaining release gates.
 
 The workflow retains the executable, SHA256, dependency list, build manifest,
 and `.windows-smoke.json` report under the `agency-win64-unsigned-internal`
-artifact. A pre-qualification manifest may say `pending`; the successful run and
-its smoke report are the qualification evidence. Later builds update the manifest
-only after all native lifecycle checks pass.
+artifact. The build manifest is marked `installed-service-lifecycle-passed` only after
+all native lifecycle checks succeed. The separate smoke report identifies
+`syntheticReadyRestart: true`, and explicitly keeps actual reboot and paired
+business journeys marked `not-tested`.
