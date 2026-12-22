@@ -11,9 +11,13 @@ Read [CONTINUE-HERE.md](CONTINUE-HERE.md) first for current progress. The user
 explicitly requests that it be kept updated while work continues. Run51047617705
 (source6b68e8a) completed with employee login HTTP500 after real TLS paired READY.
 The read-only role correction preserved MFA but did not resolve the server error.
-Root is investigating packaged-app exception metadata; Argon2/CFFI packaging is
-only a hypothesis. Task code560a500 is committed; native qualification remains
-pending. Run51049084230 (dc55a06) was in progress. Do not infer a pass.
+Private installed HTTP exception recording and its strict reader are implemented;
+32 tests and 10 subtests passed (0.68 seconds), with a separate clean scoped review.
+The actual native exception is still unknown; inspect the next run after this
+diagnostic checkpoint. Argon2/CFFI packaging is only a hypothesis. Task code560a500
+is committed; native qualification remains pending. Run51049084230 (dc55a06)
+completed with failure. Documentation-only pushes now avoid duplicate builds;
+source pushes and manual builds remain enabled. Do not infer a native pass.
 
 ## Start here
 

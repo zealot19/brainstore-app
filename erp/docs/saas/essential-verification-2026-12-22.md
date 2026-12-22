@@ -191,3 +191,24 @@ Commit `6567dcb` adds a native actual HTTPS pairing/employee HTTP qualification
 using a disposable cloud and explicitly trusted test CA. Its portable checks
 passed, but its native result is pending. It must not yet be treated as proof
 of real Windows pairing, browser visual acceptance, reboot or financial writes.
+
+
+## Installed Windows login investigation
+
+Native run51047617705 (source6b68e8a) completed real HTTPS pairing and bootstrap
+readiness, but employee login returned HTTP500. A subsequent Booking GET
+redirected to login and correctly failed qualification. The read-only test role
+preserves production MFA; its correction did not resolve the separate server
+error. The actual packaged exception is not yet known. Installed Argon2/CFFI
+dependencies alone do not prove inclusion in the frozen executable.
+
+A private runtime signal recorder now retains only bounded exception classes,
+causal/context chains, frame basenames/functions/line numbers and a timestamp.
+It excludes request fields, messages, arguments, locals and full paths. Atomic
+private writes reject linked state/destinations; failures preserve the original
+exception. The native qualifier independently validates and allowlists the
+metadata before reporting it on HTTP500. The separate scoped review found no
+concrete issue. Root validation passed32 tests and10 subtests in0.68 seconds
+(`/private/tmp/agency-private-runtime-diagnostics.xml`). The Windows workflow
+runs the diagnostics unit tests before freezing. Native exception capture and
+real paired/Task acceptance remain pending; no authentication policy was relaxed.

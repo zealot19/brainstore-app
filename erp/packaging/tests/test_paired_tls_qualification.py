@@ -131,3 +131,24 @@ class PairedQualificationTests(unittest.TestCase):
         result=module.booking_read_tree(original)
         self.assertEqual(result['privileges'],{'BOOKING/voyages':['read'],'BOOKING/ventes':['read']})
         self.assertIn('validate',original['privileges']['BOOKING/voyages'])
+
+
+    def test_private_http_error_is_bounded_and_allowlisted_before_printing(self):
+        import json,tempfile
+        source=Path(__file__).parents[1]/'windows'/'qualify_paired_tls.py'
+        spec=importlib.util.spec_from_file_location('qualification',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'state').mkdir()
+            private=root/'state'/'last-http-error.json'
+            private.write_text(json.dumps({'format':'brainstore-agency-http-error/1','timestamp':'2026-12-22T12:00:00+00:00',
+                'request':'SECRET-token','message':'SECRET-password','exceptions':[{'class':'ValueError','message':'SECRET-hash',
+                    'frames':[{'file':'hashers.py','function':'_load_library','line':100,'locals':'SECRET-licence'}]}]}))
+            value=module.safe_private_http_error(root)
+            self.assertNotIn('SECRET',json.dumps(value))
+            self.assertEqual(value['exceptions'][0]['frames'][0],{'file':'hashers.py','function':'_load_library','line':100})
+            private.write_text('x'*32769)
+            self.assertEqual(module.safe_private_http_error(root),{'unavailable':True})
+            private.unlink();outside=root/'other.json';outside.write_text('{"message":"SECRET"}')
+            private.symlink_to(outside)
+            self.assertEqual(module.safe_private_http_error(root),{'unavailable':True})

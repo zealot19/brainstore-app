@@ -1,6 +1,6 @@
 # Continue the Brainstore session
 
-Last updated: 2026-12-22 11:48 UTC. This is the live continuation entry; update it at every
+Last updated: 2026-12-22 12:06 UTC. This is the live continuation entry; update it at every
 substantial checkpoint and keep the original workspace copy synchronized.
 
 Read [the complete handoff](SESSION-HANDOFF-SAAS-2026-12-22.md) for architecture,
@@ -18,6 +18,30 @@ itself is account-specific; these files and Git preserve the project context.
   substantial checkpoints and update this document while continuing.
 - Do not publish/merge/cut over original production data incidentally. Do not
   invent the missing approved production HTTPS upstream.
+
+## Current work checkpoint
+
+Live continuation/discovery files were committed and pushed in `7559d86`.
+The next code checkpoint adds private HTTP exception diagnostics and filters
+Windows rebuilds on documentation-only pushes. Source changes and the manual
+build trigger remain enabled; the workflow YAML has been parsed and checked.
+
+Implemented: `apps/agency/diagnostics.py`, the runtime signal hookup and a
+strict qualification reader. The private atomic state file is
+`state/last-http-error.json`; only bounded exception classes, cause/context chain
+and frame basenames/functions/line numbers/timestamp are retained. No messages,
+request data, secrets or full paths. Link/junction paths are refused; diagnostic
+I/O failures do not replace the original error. The reader validates and
+allowlists again before printing metadata on HTTP500.
+
+Verification: 32 tests and 10 subtests passed in 0.68 seconds, including actual
+signal hookup, privacy, causes/context cycles, failed writes, links, runtime and
+packaging. A separate read-only review found no concrete issue. Evidence:
+`/private/tmp/agency-private-runtime-diagnostics.xml`.
+
+The underlying login exception is STILL UNKNOWN until the new native run emits
+that metadata. Argon2/CFFI omission remains a hypothesis. No hash algorithm,
+TLS, CSRF, MFA or licence guard has been weakened or bypassed.
 
 ## Current state
 
@@ -40,12 +64,13 @@ fixture had full Booking rights requiring MFA; changing it to read-only kept
 production MFA enabled but did NOT resolve this separate server error.
 
 [run51049084230](https://github.com/zealot19/brainstore-app/actions/runs/51049084230),
-source `dc55a06`, was in progress at this update and includes Task qualification.
-Check all newer runs before proceeding.
+source `dc55a06`, completed with failure and includes Task qualification; this does not establish
+a native Task pass. Check all newer runs before proceeding.
 
 ## Immediate next actions
 
-1. Diagnose the frozen Windows app's HTTP500 at login. Inspect only sanitized
+1. Inspect the native run after the private-diagnostics checkpoint and diagnose
+   the frozen Windows app's HTTP500 at login. Inspect only sanitized
    exception type/frame metadata from private service logs; never publish raw
    request bodies, passwords, tokens, hashes, keys or HTML. Missing packaged
    Argon2/CFFI dependencies are a hypothesis, not a confirmed cause.

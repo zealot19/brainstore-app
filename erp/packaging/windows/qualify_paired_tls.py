@@ -12,6 +12,8 @@ import json
 import os
 from pathlib import Path
 import secrets
+import re
+import stat
 import ssl
 import subprocess
 import sys
@@ -223,6 +225,38 @@ def serve(root):
         server.serve_forever()
 
 
+def safe_private_http_error(root):
+    try:
+        root=Path(root);state=root/'state';path=state/'last-http-error.json'
+        for candidate in (root,state,path):
+            if candidate.is_symlink() or getattr(candidate,'is_junction',lambda:False)():raise ValueError('Linked diagnostic')
+        descriptor=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0))
+        with os.fdopen(descriptor,'rb') as source:
+            info=os.fstat(source.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_size>32768:raise ValueError('Invalid diagnostic')
+            value=json.loads(source.read(32769))
+        if value.get('format')!='brainstore-agency-http-error/1':raise ValueError('Unknown diagnostic')
+        timestamp=datetime.fromisoformat(value['timestamp']).isoformat()
+        if len(timestamp)>40:raise ValueError('Invalid timestamp')
+        exceptions=value['exceptions']
+        if not isinstance(exceptions,list) or not 1<=len(exceptions)<=4:raise ValueError('Invalid chain')
+        def identifier(value,limit):
+            if not isinstance(value,str) or not re.fullmatch(r'[A-Za-z0-9_.<>-]{1,'+str(limit)+'}',value):raise ValueError('Invalid identifier')
+            return value
+        result=[]
+        for error in exceptions:
+            frames=error['frames']
+            if not isinstance(frames,list) or len(frames)>12:raise ValueError('Invalid frames')
+            sanitized=[]
+            for frame in frames:
+                line=frame['line']
+                if type(line) is not int or not 0<=line<=10000000:raise ValueError('Invalid location')
+                sanitized.append({'file':identifier(frame['file'],120),'function':identifier(frame['function'],80),'line':line})
+            result.append({'class':identifier(error['class'],80),'frames':sanitized})
+        return {'format':value['format'],'timestamp':timestamp,'exceptions':result}
+    except Exception:return {'unavailable':True}
+
+
 def http_evidence(label,status,url):
     return {'qualification':'paired-tls-http','request':label,'status':status,
             'final_path':urlsplit(url).path[:200]}
@@ -309,7 +343,10 @@ def qualify(instance_root,report_path,installer):
                 if time.monotonic()>deadline:raise RuntimeError('Login unavailable after verified READY restart')
                 time.sleep(1)
             status,page=http(opener,'/connexion/',{'csrfmiddlewaretoken':csrf_token(page),'username':'local.employee','password':password},evidence='employee-login-post')
-            if http(opener,'/transport/',evidence='booking-read')[0]!=200:raise RuntimeError('Assigned employee BOOKING HTTP access failed')
+            if status>=500:print(json.dumps({'qualification':'installed-http-exception','metadata':safe_private_http_error(instance_root)}),flush=True)
+            status,page=http(opener,'/transport/',evidence='booking-read')
+            if status>=500:print(json.dumps({'qualification':'installed-http-exception','metadata':safe_private_http_error(instance_root)}),flush=True)
+            if status!=200:raise RuntimeError('Assigned employee BOOKING HTTP access failed')
             if http(opener,'/comptabilite/')[0]!=403:raise RuntimeError('Unlicensed ACCOUNTING was not denied')
             if http(opener,'/platform/')[0]!=404:raise RuntimeError('Cloud platform was exposed on agency')
             phase('background-tls-heartbeat-and-grant-refresh')

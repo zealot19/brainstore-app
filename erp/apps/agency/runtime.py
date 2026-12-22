@@ -31,6 +31,8 @@ def configure(root):
     os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings.agency'
     import django
     django.setup()
+    from .diagnostics import install
+    install(root)
     return instance
 
 

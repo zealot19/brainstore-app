@@ -2,6 +2,12 @@ name: Agency Windows internal candidate
 on:
   push:
     branches: [codex/saas-agency-installer-20261221]
+    paths-ignore:
+      - CONTINUE-HERE.md
+      - SESSION-HANDOFF-SAAS-2026-12-22.md
+      - AGENTS.md
+      - docs/**
+      - erp/docs/**
   workflow_dispatch:
     inputs:
       version:
@@ -30,6 +36,8 @@ jobs:
         run: python -m pip check
       - name: Validate portable packaging checks
         run: python -m unittest discover -s erp/packaging/tests -v
+      - name: Validate private runtime exception diagnostics
+        run: python -m unittest discover -s erp/apps/agency/tests -t erp -p test_diagnostics.py -v
       - name: Collect offline static assets in isolated output
         shell: pwsh
         env:
