@@ -345,3 +345,11 @@ the Administrators group, so setup now grants the installing user's SID temporar
 access to the database directory, then removes that grant before service startup.
 The dedicated database service keeps its own grant. Native requalification is
 required; this is still an installation failure until a later run passes.
+
+
+Native run 50946123223 passed host database initialization and real application
+migrations, then failed application service registration. PowerShell positional
+array splatting bound only the first item to Invoke-Sc's single array parameter.
+Calls now bind the complete argument array explicitly by name, and registration
+checks the actual Windows service binary path retains its required quotes.
+The corrected native qualification has not yet returned a result.

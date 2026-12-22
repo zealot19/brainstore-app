@@ -12,7 +12,7 @@ if ($Action -eq 'Remove') {
     foreach ($name in ($names + @('BrainStoreDatabase'))) {
         if (Get-Service $name -ErrorAction SilentlyContinue) {
             Stop-Service $name -Force
-            Invoke-Sc @('delete', $name)
+            Invoke-Sc -Arguments @('delete', $name)
         }
     }
     # Persistent database files, queues, keys and media deliberately survive removal.
@@ -33,10 +33,12 @@ foreach ($mode in @('web','sync')) {
         throw 'Existing installation requires the runtime backup/update gate before replacement.'
     }
     $binary = '"' + $AppDir + '\BrainStoreAgency.exe" --service ' + $mode
-    Invoke-Sc @('create', $name, 'binPath=', $binary, 'start=', 'auto', 'depend=', 'BrainStoreDatabase', 'obj=', "NT SERVICE\$name")
-    Invoke-Sc @('sidtype', $name, 'unrestricted')
+    Invoke-Sc -Arguments @('create', $name, 'binPath=', $binary, 'start=', 'auto', 'depend=', 'BrainStoreDatabase', 'obj=', "NT SERVICE\$name")
+    $registered = Get-CimInstance Win32_Service -Filter "Name='$name'"
+    if ($registered.PathName -cne $binary) { throw 'Service executable quoting was not preserved' }
+    Invoke-Sc -Arguments @('sidtype', $name, 'unrestricted')
     & icacls.exe $data /grant "NT SERVICE\${name}:(OI)(CI)M"
     if ($LASTEXITCODE -ne 0) { throw 'Data ACL failed' }
-    Invoke-Sc @('failure', $name, 'reset=', '86400', 'actions=', 'restart/5000/restart/30000/restart/60000')
+    Invoke-Sc -Arguments @('failure', $name, 'reset=', '86400', 'actions=', 'restart/5000/restart/30000/restart/60000')
 }
 foreach ($name in $names) { Start-Service $name }
