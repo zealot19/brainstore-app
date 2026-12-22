@@ -65,6 +65,8 @@ Result: successful initialization creates the scoped local workspace. A READY sc
 
 Use the **online SaaS** for accounting and for commerce/payroll financial writes. Local accounting is blocked; local commerce/payroll financial writes are restricted. Do not treat a READY installation or valid licence as permission to bypass these limits. Complete all-module offline financial reconciliation remains unqualified.
 
+New shared-customer creation and global loyalty changes are unavailable locally. A sale for an identified customer that would award loyalty points is refused and rolled back; complete that task in online SaaS. Do not assume every Booking workflow works offline.
+
 Use the local application only for tasks explicitly permitted for the assigned employee and branch. Keep the same approved local address when connectivity changes. A provider payment is pending until verified. On the online **Installations locales** page, inspect **Dernier contact** and **Opérations en attente**; these are last reported values and cannot prove that a disconnected server has no pending work. Reconcile source IDs, cash, stock and file bytes after reconnect rather than re-entering a sale. A cloud export cannot recover a local-only sale lost with its only local disk.
 
 ## Renew or revoke access without losing pending work
@@ -78,6 +80,8 @@ Prerequisites: authorized company administrator/provisioner, current password an
 Result: renewal targets the same server; the old access stops when the renewal code is used. Revocation is received at the next contact; a disconnected server can retain local access until its authorization expires. Preserve/reconcile pending work and fence the old writer before replacement. Do not replace a pinned public key to bypass a refused grant.
 
 Troubleshooting: if the local app is unavailable, check server power, LAN and service health through the deployment operator. If a module is blocked, use its online company workflow and ask the administrator to check entitlement/allowed local operations. Incompatible versions, missing files and retained conflicts require the supported recovery process, not deletion of local records.
+
+If pending work has status **BLOCKED**, it remains unsynchronized and must be reviewed by an authorized operator. Preserve the queue and its source IDs; do not clear it or re-enter the transactions. A pending legacy unsupported financial aggregate or related financial cash movement quarantines the node’s entire outbound queue for review. All queued records are retained without acknowledgement; unrelated new uploads also wait until that review. This work does not constitute native Windows business qualification.
 
 Acceptance and evidence: [QA packet](../qa/README.md). Detailed business role journeys: [full QA plan](../../qa-handoff/TEST-PLAN.md). Export, migration and support have separate manuals.
 

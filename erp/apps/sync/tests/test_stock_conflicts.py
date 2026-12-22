@@ -102,7 +102,7 @@ def test_replication_status_separates_company_history_and_central_targets(seeded
     assert central_site(seeded).pk!=central_site(other).pk
 
 
-def test_peer_stock_conflict_rolls_back_batch_and_preserves_quarantine(stock,client):
+def test_peer_stock_aggregate_is_rejected_before_any_partial_apply(stock,client):
     import json,uuid
     from apps.business.models import StockMove
     from tests_support.sync import provision_peer
@@ -115,10 +115,12 @@ def test_peer_stock_conflict_rolls_back_batch_and_preserves_quarantine(stock,cli
          'version':timezone.now().isoformat(),'origin_node':'test-peer'}
     response=client.post('/api/v1/sync/push/',json.dumps({'changes':[one,two]}),content_type='application/json',
         HTTP_AUTHORIZATION='Bearer test-scoped-peer-credential',HTTP_X_SCHEMA_VERSION=schema_fingerprint())
-    assert response.status_code==409 and response.json()['failed']==2
+    # Whole business aggregates are unavailable upstream until complete child
+    # delivery is qualified; admission must refuse even an older peer grant.
+    assert response.status_code==403
     lot.refresh_from_db();assert lot.qty_on_hand==10
     assert not StockMove.objects.filter(pk=new_id).exists()
-    assert SyncConflict.objects.get().details['batch_changes']
+    assert not SyncConflict.objects.exists()
 
 
 def test_peer_cannot_claim_a_provider_verified_treasury_receipt(stock):

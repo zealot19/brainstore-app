@@ -65,7 +65,9 @@ Résultat : une initialisation réussie crée l’espace local limité à l’ag
 
 Utiliser le **SaaS en ligne** pour la comptabilité et les écritures financières du commerce ou de la paie. La comptabilité locale est bloquée ; les écritures financières locales du commerce et de la paie sont restreintes. L’état READY ou une licence valide n’autorise pas à contourner ces limites. Le rapprochement financier hors ligne de tous les modules reste non qualifié.
 
-Utiliser l’application locale uniquement pour les tâches expressément permises à l’employé et à son agence. Garder la même adresse locale approuvée lorsque la connexion change. Un paiement fournisseur reste en attente jusqu’à vérification. Dans **Installations locales** en ligne, consulter **Dernier contact** et **Opérations en attente** : ces dernières valeurs reçues ne prouvent pas qu’un serveur déconnecté n’a plus de travail en attente. Après reconnexion, rapprocher les UUID sources, la caisse, le stock et les fichiers au lieu de ressaisir une vente. Un export cloud ne récupère pas une vente restée uniquement sur un disque local perdu.
+La création de nouveaux clients partagés et les modifications de fidélité globale sont indisponibles localement. Une vente pour un client identifié qui devrait attribuer des points de fidélité est refusée et annulée transactionnellement ; réaliser cette tâche dans le SaaS en ligne. Ne pas supposer que tous les parcours Booking fonctionnent hors ligne.
+
+Utiliser l’application locale uniquement pour les tâches expressément permises à l’employé et à son agence. Garder la même adresse locale approuvée lorsque la connexion change. Un paiement par un opérateur externe reste en attente jusqu’à vérification. Dans **Installations locales** en ligne, consulter **Dernier contact** et **Opérations en attente** : ces dernières valeurs reçues ne prouvent pas qu’un serveur déconnecté n’a plus de travail en attente. Après reconnexion, rapprocher les UUID sources, la caisse, le stock et les fichiers au lieu de ressaisir une vente. Un export cloud ne récupère pas une vente restée uniquement sur un disque local perdu.
 
 ## Renouveler ou révoquer sans perdre les opérations en attente
 
@@ -78,6 +80,8 @@ Prérequis : administrateur d’entreprise ou opérateur autorisé, mot de passe
 Résultat : le renouvellement cible le même serveur ; l’ancien accès cesse lors de l’utilisation du code de renouvellement. La révocation est reçue au prochain contact ; un serveur déconnecté peut garder son accès local jusqu’à l’expiration de son autorisation. Préserver et rapprocher le travail en attente, puis neutraliser l’ancien serveur avant remplacement. Ne pas remplacer une clé publique épinglée pour contourner une autorisation refusée.
 
 Dépannage : si l’application locale est inaccessible, faire vérifier l’alimentation, le LAN et l’état des services par l’opérateur du déploiement. Si un module est bloqué, utiliser son parcours dans l’entreprise en ligne et faire vérifier la licence et les opérations locales autorisées. Versions incompatibles, fichiers manquants et conflits conservés nécessitent la procédure de récupération prise en charge, sans effacement des opérations locales.
+
+Si des opérations en attente portent le statut **BLOCKED**, elles restent non synchronisées et doivent être examinées par un opérateur autorisé. Préserver la file et ses UUID sources ; ne pas la vider ni ressaisir les opérations. Un ancien ensemble financier non pris en charge ou son mouvement de caisse associé met tous les envois du nœud en quarantaine pour examen. La file entière est conservée sans accusé de réception ; les autres nouveaux envois attendent également cet examen. Ce travail ne constitue pas une qualification métier sur Windows.
 
 Acceptation et preuves : [dossier QA](../qa/README.md). Parcours métier détaillés et séparation des rôles : [plan QA](../../qa-handoff/TEST-PLAN.md). Export, migration et assistance disposent de guides distincts.
 

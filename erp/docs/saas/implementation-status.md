@@ -420,3 +420,21 @@ READY overwrite protection also passed. See the measured QA report for timings
 and transport limitations. Follow-up review reproduced accounting child-row and
 POS bulk-line capture gaps; unrestricted offline financial operation remains a
 release blocker. No production or original company database was changed.
+
+
+Offline financial safety checkpoints now reject unsupported local aggregate
+writes, explicitly hide incomplete Accounting pages and preserve unsendable
+captured work as BLOCKED. Reviewed service checks cover payroll validation,
+loyalty updates, bank-match reopening and document archiving. Existing incomplete
+financial queues quarantine all outbound work from that node without ACK/deletion;
+cloud authorization rejects the unsupported aggregates too. Safe independent
+transport/manual cash delivery remains tested. These restrictions preserve the
+online SaaS paths and do not complete all-module offline financial support.
+
+
+Post-safety actual migrated SQLite bootstrap and fresh employee session passed
+again (441.27 seconds). Wider sync/agency checks yielded 155 passes and one
+outdated conflict-status assertion; the corrected stock selection passed 13/13.
+The initial broad result and corrected rerun are retained separately in the QA
+report. Actual Windows HTTPS pairing qualification has been added but requires
+its own native result before it can replace the earlier synthetic-READY evidence.

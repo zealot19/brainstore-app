@@ -154,3 +154,40 @@ changing a company-wide balance. Use the online company for these operations.
 These safeguards do not complete aggregate synchronization or guarantee that
 arbitrary raw/bulk ORM callers are fenced. Previously queued financial evidence
 also requires quarantine review before unrestricted uploads can resume.
+
+
+Historical partial-financial queue quarantine passed 18/18 regression cases.
+Any own-node/current-company unsupported financial header or related Commerce /
+Payroll cash leg now holds that node's entire outbound queue before batching.
+No records are uploaded, acknowledged or deleted from that queue. Cloud upstream
+authorization also rejects those financial aggregates even under older peer
+grants. Stored originals and reversal ancestry prevent relabelled financial cash
+from slipping through the boundary; unresolved/cyclic provenance stays blocked.
+Malformed retained treasury payloads remain visible without crashing status.
+Actual independent MANUAL and ROAD_FEE_AUTO cash rows still authorize, upload
+and receive acknowledgements when the queue has no unsupported financial work.
+The separate reviewer found no other concrete issue in this narrow policy;
+this remains separate from final all-module offline acceptance.
+
+
+The wider synchronization/agency source selection completed with 155 passes and
+one stale stock endpoint expectation (240.98 seconds; two migration-backed
+bootstrap parameters deliberately deselected). The previous assertion expected
+HTTP409 after stock conflict application; unsupported Commerce aggregates now
+receive HTTP403 before any partial application. That regression now asserts the
+early refusal, unchanged stock, no movement and no fabricated conflict record.
+All 13 stock conflict/admission/review tests passed in the corrected rerun
+(64.55 seconds). The original broad run remains recorded with its failure; its
+unchanged application paths and the corrected test are reported separately.
+
+The actual migrated SQLite bootstrap plus cold employee session was rerun after
+the financial safety changes and passed in 441.27 seconds. This checks that the
+trusted initial download still works under the stricter agency guards. Evidence:
+`/private/tmp/agency-migrated-bootstrap-after-financial-boundary.xml`.
+The earlier ordinary-role PostgreSQL proof remains recorded above; it was not
+rerun for this checkpoint.
+
+Commit `6567dcb` adds a native actual HTTPS pairing/employee HTTP qualification
+using a disposable cloud and explicitly trusted test CA. Its portable checks
+passed, but its native result is pending. It must not yet be treated as proof
+of real Windows pairing, browser visual acceptance, reboot or financial writes.
