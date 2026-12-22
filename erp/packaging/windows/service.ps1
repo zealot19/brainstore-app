@@ -52,6 +52,7 @@ foreach ($mode in @('web','sync')) {
     & icacls.exe $data /grant "NT SERVICE\${name}:(OI)(CI)M"
     if ($LASTEXITCODE -ne 0) { throw 'Data ACL failed' }
     Invoke-Sc -Arguments @('failure', $name, 'reset=', '86400', 'actions=', 'restart/5000/restart/30000/restart/60000')
+    Invoke-Sc -Arguments @('failureflag', $name, '1')
     Invoke-Sc -Arguments @('config', $name, 'start=', 'auto')
 }
 foreach ($name in $names) { Start-Service $name }

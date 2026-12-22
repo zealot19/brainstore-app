@@ -139,6 +139,8 @@ def cycle(data_dir):
 
 
 def _restart(root):
+    from .process_control import request_service_restart
+    request_service_restart()
     args = [sys.executable]
     if not getattr(sys, "frozen", False):
         args += ["-m", "apps.agency.runtime"]

@@ -79,3 +79,15 @@ class RuntimeTests(unittest.TestCase):
             module.checked(['initdb.exe', '--version'])
             self.assertEqual(run.call_args.kwargs['creationflags'], 0x08000000)
             self.assertTrue(run.call_args.kwargs['capture_output'])
+
+    def test_windows_service_restart_exits_for_supervisor_before_exec(self):
+        from apps.agency import runtime,sync_loop,process_control
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        class RestartRequested(Exception):pass
+        for restart in (runtime.restart_web,sync_loop._restart):
+            with self.subTest(restart=restart.__name__),patch.object(process_control,'os',
+                    SimpleNamespace(name='nt',environ={'BRAINSTORE_SERVICE_CHILD':'1'},_exit=lambda code:(_ for _ in ()).throw(RestartRequested(code)))), \
+                 patch.object(runtime.os,'execv',side_effect=AssertionError('Untracked Windows exec refused')):
+                with self.assertRaises(RestartRequested) as result:restart(Path('/private/agency'))
+                self.assertEqual(result.exception.args,(process_control.RESTART_EXIT_CODE,))

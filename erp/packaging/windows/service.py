@@ -8,6 +8,26 @@ from pathlib import Path
 import runpy
 import subprocess
 import sys
+from apps.agency.process_control import RESTART_EXIT_CODE
+
+
+def supervise_child(mode,data,*,stop_requested,on_child):
+    environment=dict(os.environ,BRAINSTORE_AGENCY_DATA_DIR=str(data),BRAINSTORE_SERVICE_CHILD="1")
+    while not stop_requested():
+        child=subprocess.Popen([sys.executable,mode,'--data-dir',str(data)],cwd=data,env=environment,
+                               creationflags=0x08000000 if os.name=='nt' else 0)
+        on_child(child)
+        try:
+            if stop_requested():
+                child.terminate()
+                child.wait()
+                return
+            code=child.wait()
+        finally:
+            on_child(None)
+        if stop_requested():return
+        if code==RESTART_EXIT_CODE:continue
+        raise RuntimeError(f'{mode} exited unexpectedly with status {code}')
 
 
 def main():
@@ -28,23 +48,21 @@ def main():
 
         def __init__(self, args):
             super().__init__(args)
-            self.stop_event = win32event.CreateEvent(None, 0, 0, None)
+            self.stop_event = win32event.CreateEvent(None, True, False, None)
             self.child = None
 
         def SvcStop(self):
             self.ReportServiceStatus(win32service.SERVICE_STOP_PENDING)
             win32event.SetEvent(self.stop_event)
-            if self.child is not None:
-                self.child.terminate()
+            child=self.child
+            if child is not None and child.poll() is None:
+                child.terminate()
 
         def SvcDoRun(self):
             data = Path(os.environ['ProgramData']) / 'BrainStore' / 'Agency'
-            environment = dict(os.environ, BRAINSTORE_AGENCY_DATA_DIR=str(data))
-            self.child = subprocess.Popen([sys.executable, mode, '--data-dir', str(data)], cwd=data, env=environment,
-                                          creationflags=0x08000000 if os.name == 'nt' else 0)
-            code = self.child.wait()
-            if code:
-                raise RuntimeError(f'{mode} exited with status {code}')
+            def current_child(child):self.child=child
+            supervise_child(mode,data,on_child=current_child,
+                stop_requested=lambda:win32event.WaitForSingleObject(self.stop_event,0)==win32event.WAIT_OBJECT_0)
 
     servicemanager.Initialize()
     servicemanager.PrepareToHostSingle(AgencyService)

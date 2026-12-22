@@ -46,6 +46,8 @@ def health(root):
 
 
 def restart_web(root):
+    from .process_control import request_service_restart
+    request_service_restart()
     arguments = [sys.executable]
     if not getattr(sys, 'frozen', False): arguments += ['-m', 'apps.agency.runtime']
     os.execv(sys.executable, arguments + ['web', '--data-dir', str(root)])

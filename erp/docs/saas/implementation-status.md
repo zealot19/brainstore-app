@@ -387,3 +387,15 @@ configuration, actual reboot and paired business journeys are still pending.
 See [the measured QA report](essential-verification-2026-12-22.md) for the full
 results and remaining offline acceptance gates. No production cutover or original
 database change was performed.
+
+
+Additional native readiness-transition testing in run 50952355477 reproduced
+loss of Windows service supervision after a synthetic configuration change.
+Windows exec creates a successor process, so the previous service host stopped
+tracking its worker. Managed children now request a controlled restart exit;
+the same SCM host starts and tracks the successor. Stops remain sticky and a
+stop arriving during process creation terminates that new child. Unexpected
+worker exits enter Windows recovery handling. The synthetic fixture creates no
+staff credentials, pairing approval or licence grant and must remain HTTP423
+locked. This expanded native check is pending after the fix; earlier unpaired
+lifecycle passes remain recorded separately.
