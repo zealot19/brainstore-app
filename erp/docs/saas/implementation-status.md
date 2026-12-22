@@ -361,3 +361,16 @@ the structured Win32_Service.Create CIM API, with an explicit virtual account,
 automatic startup, database dependency, and non-interactive service type.
 The registered quoted command is read back before startup. Real Windows
 qualification remains the acceptance check.
+
+
+Native run 50948694753 returned Windows service creation code 22 for the
+not-yet-created virtual account. Service creation now stages a stopped,
+manual-start LocalService registration, creates its service SID, assigns and
+verifies the dedicated virtual account, applies the private directory grant,
+and only then enables automatic startup and starts the service. The application
+is never launched under the staging identity. Native requalification is pending.
+
+The owned disposable browser preview was restarted with current source to clear
+cached templates. The owner licence recovery page now correctly explains that
+a signed business module must first be installed, without an impossible empty
+form. Business access returns the expected HTTP423 and the recovery link works.
