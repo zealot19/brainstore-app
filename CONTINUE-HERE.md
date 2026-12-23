@@ -1,5 +1,27 @@
 # Continue the Brainstore session
 
+## QA sign-in outage corrected (23 December 2026)
+
+The licence-feature QA web restart used the wrong, obsolete bootstrap launcher.
+This pointed web at an older dataset while the surviving worker still used the
+current QA dataset, causing missing-column HTTP 500s. **Do not migrate or use
+`/private/tmp/brainstore-saas-preview-20261221-nhgmmc3g/run.py` for port 8794.**
+Use the existing `run.py` beside the private environment located by
+`/private/tmp/brainstore-saas-export-preview-location.txt`. This is the dataset
+with all three READY companies: amour-mezam, moghamo-qa and qa-activation.
+All four current schema migration plans are empty. No schema/data/credential
+changes were needed; only the QA web service was restarted through the correct
+launcher (session 99070). The worker was preserved.
+
+Verified GET 200 for General and all three company sign-in pages; correct
+General/Amour-owner passwords plus normal MFA reached authenticated HTTP 200
+pages and signed out; invalid-account POSTs on all company forms return ordinary
+validation, not 500. No traceback/missing-column errors in the corrected log.
+Other-company valid credentials and the full manual campaign remain for QA.
+Keep the original QA failures and append retests; **do not overwrite the QA
+results file**. Original application and both preview datasets were preserved.
+See [the incident and restart procedure](erp/docs/saas/qa/qa-preview-signin-incident-2026-12-23.md).
+
 ## Single-file local QA handoff (23 December 2026)
 
 [QA-LOCAL-PREHOSTING.md](QA-LOCAL-PREHOSTING.md) is the standalone file requested
