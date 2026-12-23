@@ -123,11 +123,16 @@ def manage(request,pk):
     agency_form = AgencyForm(request.POST if action == 'agency' else None)
     with selected_company(request.user,tenant.pk) as (_,company):
         page = licence_context(request, company)
+    from .licence_issuance import GenerateLicenceForm,generate_company_licence,saved_company_licences
+    generation_form=GenerateLicenceForm(request.POST if action=='generate_licence' else None,rows=page['catalogue'])
     if request.method == 'POST':
         form = page['licence_form']
         try:
             if action == 'agency' and agency_form.is_valid():
                 create_agency(request.user,tenant.pk,agency_form.cleaned_data)
+            elif action == 'generate_licence' and generation_form.is_valid():
+                generate_company_licence(request.user,tenant.pk,generation_form.cleaned_data,
+                                         getattr(page['agency'],'pk',None))
             elif action == 'licence' and form.is_valid():
                 assign_company_licence(request.user, tenant.pk, form.cleaned_data['module'],
                                        form.cleaned_data['licence_code'], getattr(page['agency'], 'pk', None))
@@ -142,8 +147,15 @@ def manage(request,pk):
             messages.error(request,'Opération refusée. Vérifiez les données et la licence.')
         else:
             messages.success(request,'Opération enregistrée.')
-            return scope_redirect(reverse('platform-company-manage', kwargs={'pk':tenant.pk}), page['agency'])
-    return render(request,'tenancy/company_manage.html',dict(page,tenant=tenant,agency_form=agency_form))
+            response=scope_redirect(reverse('platform-company-manage', kwargs={'pk':tenant.pk}), page['agency'])
+            response['Cache-Control']='private, no-store'
+            return response
+    page.update(saved_company_licences(request.user,tenant.pk,getattr(page['agency'],'pk',None)))
+    response=render(request,'tenancy/company_manage.html',dict(page,tenant=tenant,agency_form=agency_form,
+                    generation_form=generation_form))
+    response['Cache-Control']='private, no-store'
+    response['Referrer-Policy']='same-origin'
+    return response
 
 
 @login_required(login_url="iam:login")

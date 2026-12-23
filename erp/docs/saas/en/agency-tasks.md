@@ -1,5 +1,7 @@
 # Company and agency tasks — English
 
+For General Administrator issuance, expiry dates and lost-code recovery, see [Generate module licences](generate-module-licences.md).
+
 ## Create a company (implemented UI)
 
 1. Open `/platform/` and click **Créer une entreprise**.

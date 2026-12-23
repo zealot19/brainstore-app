@@ -1,5 +1,7 @@
 # Tâches entreprise et agence — français
 
+Pour générer les licences, choisir leurs dates et retrouver un code perdu, consultez [Générer les licences des modules](generer-licences-modules.md).
+
 ## Créer une entreprise (interface implémentée)
 
 1. Ouvrir `/platform/`, puis cliquer sur **Créer une entreprise**.

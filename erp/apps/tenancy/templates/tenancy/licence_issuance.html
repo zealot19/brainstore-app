@@ -1,0 +1,34 @@
+{% load static %}
+<style>
+.licence-issuance .generation-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.licence-issuance .generation-fields>.f{grid-column:auto;min-width:0}
+.licence-issuance .licence-code-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(180px,2fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.licence-issuance .licence-code-row small{display:block;color:var(--muted);font-size:12px}
+.licence-issuance .licence-code{font:13px ui-monospace,monospace;width:100%;box-sizing:border-box}
+@media(max-width:700px){.licence-issuance .generation-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.licence-issuance .licence-code-row{grid-template-columns:1fr auto}.licence-issuance .licence-code-row>div:first-child{grid-column:1/-1}}
+</style>
+<section class="card licence-issuance" style="margin-bottom:16px">
+  <div class="card-h"><h2 class="card-t">Générer et retrouver les licences</h2></div>
+  <div class="card-b">
+    <form method="get" class="licence-scope"><label for="generation-agency">Entreprise ou agence</label>
+      <select id="generation-agency" name="agency" class="in"><option value="">Entreprise (SaaS)</option>{% for branch in agencies %}<option value="{{ branch.pk }}"{% if agency.pk == branch.pk %} selected{% endif %}>{{ branch.name }} · {{ branch.code }}</option>{% endfor %}</select>
+      <button class="btn btn-s">Afficher</button>
+    </form>
+    <p>Destination : <b>{% if agency %}{{ agency.name }}{% else %}{{ tenant.name }} · Entreprise (SaaS){% endif %}</b></p>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="generate_licence">
+      {{ generation_form.non_field_errors }}
+      <div class="generation-fields">{% for field in generation_form %}<div class="f"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}</div>
+      <button class="btn btn-p" style="margin-top:12px">Générer et activer la licence</button>
+      <p class="muted">Pour renouveler un module, choisissez sa nouvelle date d’expiration. Sa licence actuelle sera remplacée.</p>
+    </form>
+    <h3>Licences actuelles</h3>
+    {% for row in issued_licences %}<div class="licence-code-row">
+      <div><b>{{ row.name }}</b>{% if row.code == 'ADMIN' %}<small>Gratuit · accès permanent · aucune licence requise</small>{% elif row.licence_code %}<small>Expiration : {% if row.expires_on %}{{ row.expires_on|date:"d/m/Y" }}{% else %}permanente{% endif %}{% if row.expired %} · Expirée{% elif not row.active %} · Inactive{% endif %}</small><small>Utilisateurs : {{ row.max_users|default:"illimité" }} · Agences : {{ row.max_branches|default:"illimité" }}</small>{% else %}<small>Aucune licence générée</small>{% endif %}</div>
+      {% if row.licence_code %}<input class="in licence-code" id="licence-{{ row.code }}" aria-label="Licence {{ row.name }}" value="{{ row.licence_code }}" readonly autocomplete="off"><button type="button" class="btn btn-s" data-copy-licence="licence-{{ row.code }}">Copier</button>{% endif %}
+    </div>{% endfor %}
+    {% if licence_share_text %}<details style="margin-top:12px"><summary>Copier toutes les licences pour les transmettre</summary><textarea class="in licence-code" id="licence-summary" readonly rows="5" aria-label="Résumé des licences">{{ licence_share_text }}</textarea><button type="button" class="btn btn-s" data-copy-licence="licence-summary">Copier toutes les licences</button></details>{% endif %}
+    <p data-licence-copy-status role="status" aria-live="polite"></p>
+    <p class="muted">Si le destinataire perd son code, retrouvez-le ici et copiez-le à nouveau. Les codes ne sont pas envoyés automatiquement.</p>
+  </div>
+</section>
+<script src="{% static 'tenancy/licences.js' %}" defer></script>

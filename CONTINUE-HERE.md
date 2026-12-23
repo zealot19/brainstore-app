@@ -1,5 +1,42 @@
 # Continue the Brainstore session
 
+## General Administrator licence issuance (23 December 2026)
+
+Implemented on the active branch: after company creation, **Agences et licences**
+now lets the General Administrator select the company or one agency, generate
+and activate a business-module code with its own required expiration date and
+optional user/agency limits, then copy that code or all current codes. Codes
+remain retrievable on later visits for lost-code recovery. Renewal replaces the
+current saved code; there is no issuance-history ledger or automatic messaging.
+Administration remains free, permanent and excluded from paid generation.
+
+Uses the existing issuer and normal activation checks. Current codes use the
+existing encrypted company/agency storage; disclosure/generation require General
+Administrator authority and audit. Responses disclosing codes are private/no-store.
+No schema migration, signing-algorithm change or agency issuer secret was added.
+Company administrators and ordinary users cannot generate/retrieve these codes.
+
+Verification: new issuance plus company-administration tests **30 passed in
+26.33s**, `/private/tmp/saas-licence-final-focused.xml`. Earlier issuance, company
+admin and signed-module-install selection **31 passed in 26.28s**; existing
+company/cloud/agency/local entitlement selection **30 passed in 17.00s** (these
+selections overlap; do not add their totals). JS syntax and diff checks passed.
+An isolated in-memory browser preview verified login, two modules with different
+expiries, configured limits, per-code and copy-all buttons, leaving/reopening the
+page with the same saved codes, and free Administration. Desktop form controls
+fit one row; 390px phone view has no horizontal overflow. No original database
+was used. Synthetic screenshots are local evidence, not customer credentials.
+
+Full project suite is RUNNING, not passed: session 70749; log
+`/private/tmp/saas-licence-full-suite.log`, planned XML
+`/private/tmp/saas-licence-full-suite.xml`. Do not infer whole-platform acceptance.
+Owned disposable preview: session 86155, port 62109 (in-memory data).
+
+Task guides: [English](erp/docs/saas/en/generate-module-licences.md) and
+[français](erp/docs/saas/fr/generer-licences-modules.md). The feature is source-side;
+the previously running QA server/Windows installer has not been replaced by it.
+Existing production, offline-financial, reboot and LAN release gates below remain.
+
 ## QA run 6 fixes (23 December 2026)
 
 Run 6 confirmed DEF-01–11 and DEF-13–20 fixed. Fixed after run 6, each with a
