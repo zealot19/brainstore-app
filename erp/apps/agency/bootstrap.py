@@ -32,7 +32,7 @@ from apps.tenancy.storage import media_root,private_path
 from apps.tenancy.native import json_bytes
 from apps.plateforme.services.agency_entitlements import issue_agency_grant,verify_agency_grant
 from .models import AgencyInstallation
-from .replication_policy import restrict_peer, module_for
+from .replication_policy import restrict_peer, module_for, module_versions
 
 FORMAT="brainstore-agency-bootstrap/1"
 DENIED_APPS={"tenancy","agency","sessions","auth","sync"}
@@ -188,6 +188,8 @@ def prepare_bootstrap(peer, *, refresh=False):
             "installation":{"label":device.label,"reference_namespace":device.reference_namespace,"offline_hours":device.offline_hours,
                 "app_version":device.app_version,"branch_licensing":device.branch_licensing,"read_entities":policy_reads,"write_entities":policy_writes,
                 "credential_expires_at":peer.expires_at.isoformat()}}
+        if device.branch_licensing:
+            package["module_versions"] = module_versions(peer, grant["payload"]["modules"])
         package["package_sha256"]=hashlib.sha256(json_bytes(package)).hexdigest()
         if len(json_bytes(package))>64*1024*1024:raise ValidationError("Bootstrap exceeds supported JSON size; prepare a bounded transfer")
         path=root/"manifest.json";path.write_bytes(json_bytes(package));path.chmod(0o600)
@@ -320,7 +322,7 @@ def install_bootstrap(package,data_dir,*,fetch_file):
         target=private_path(media_root(),item["name"]);target.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
         shutil.copyfile(staging/item["sha256"],target);target.chmod(0o600)
     if meta.get("branch_licensing"):
-        _private_json(root/"state"/"replicated-modules.json", sorted(grant["modules"]))
+        _private_json(root/"state"/"replicated-modules.json", package["module_versions"])
     _private_json(root/"licence-grant.json",document)
     if pin_path.is_file() and pin_path.read_text().strip()!=pin:raise PermissionDenied("Pinned issuer changed")
     pin_path.write_text(pin);pin_path.chmod(0o600)
@@ -353,6 +355,8 @@ def heartbeat(request):
             device.last_contact_at=timezone.now();device.last_reported_pending=pending;device.state="READY"
             device.save(update_fields=["authorized_user_ids","last_contact_at","last_reported_pending","state"])
         result={"state":"READY","licence_grant":grant,"disabled_user_ids":disabled,"reference_refresh_at":device.last_contact_at.isoformat()}
+        if device.branch_licensing:
+            result["module_versions"] = module_versions(peer, grant["payload"]["modules"])
     except PermissionDenied:return JsonResponse({"detail":"Device or licence authorization refused"},status=403)
     except (ValidationError,ValueError,TypeError,AgencyInstallation.DoesNotExist):return JsonResponse({"detail":"Bootstrap, heartbeat or schema differs"},status=409)
     response=JsonResponse(result);response["Cache-Control"]="private, no-store";return response

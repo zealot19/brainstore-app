@@ -136,3 +136,70 @@ def test_excluded_financial_changes_report_blocked_even_after_successful_batches
     result=w._synchronize(root,instance)
     assert result["state"]=="BLOCKED" and result["blocked_count"]==2
     assert result["pending_count"]==7 and result["error"]=="UnsupportedLocalChanges"
+
+
+@pytest.fixture
+def licensed(worker, monkeypatch):
+    """A branch-licensed agency whose cloud grant lists BOOKING and BUSINESS."""
+    w, root, instance = worker
+    (root / "state").mkdir(mode=0o700)
+    versions = {"BOOKING": "v-booking-1", "BUSINESS": "v-business-1"}
+    w.heartbeat.return_value = dict(w.heartbeat.return_value, module_versions=versions)
+    w.verify_agency_grant.return_value = {"modules": {"BOOKING": {}, "BUSINESS": {}}}
+    monkeypatch.setattr(w, "_pending", lambda company: 0)
+    refresh = Mock()
+    monkeypatch.setattr("apps.agency.module_refresh.refresh", refresh)
+    return w, root, instance, versions, refresh
+
+
+def receipt(root):
+    return json.loads((root / "state" / "replicated-modules.json").read_text())
+
+
+def test_legacy_list_receipt_refreshes_only_new_modules(licensed):
+    w, root, instance, versions, refresh = licensed
+    (root / "state" / "replicated-modules.json").write_text(json.dumps(["BOOKING"]))
+    assert w._synchronize(root, instance)["state"] == "CONNECTED"
+    assert refresh.call_args.args[3] == {"BUSINESS"}
+    assert receipt(root) == versions
+
+
+def test_renewed_licence_triggers_refresh_and_unchanged_does_not(licensed):
+    w, root, instance, versions, refresh = licensed
+    (root / "state" / "replicated-modules.json").write_text(json.dumps(versions))
+    w._synchronize(root, instance)
+    refresh.assert_not_called()
+    renewed = dict(versions, BOOKING="v-booking-2")
+    w.heartbeat.return_value = dict(w.heartbeat.return_value, module_versions=renewed)
+    w._synchronize(root, instance)
+    assert refresh.call_args.args[3] == {"BOOKING"} and receipt(root) == renewed
+
+
+def test_receipt_inconsistent_with_signed_grant_is_refused(licensed):
+    w, root, instance, versions, refresh = licensed
+    w.heartbeat.return_value = dict(w.heartbeat.return_value, module_versions={"BOOKING": "v"})
+    with pytest.raises(ValueError, match="Inconsistent"):
+        w._synchronize(root, instance)
+    refresh.assert_not_called()
+    assert not (root / "licence-grant.json").exists()
+
+
+def test_undelivered_local_edits_block_module_refresh(licensed, monkeypatch):
+    w, root, instance, versions, refresh = licensed
+    monkeypatch.setattr(w, "_pending", lambda company: 3)
+    w.push.return_value = SimpleNamespace(status="PARTIAL", ops_error=1)
+    with pytest.raises(ValueError, match="Pending local edits"):
+        w._synchronize(root, instance)
+    refresh.assert_not_called()
+    assert not (root / "state" / "replicated-modules.json").exists()
+
+
+def test_failed_refresh_does_not_leave_the_old_grant_active(licensed):
+    w, root, instance, versions, refresh = licensed
+    (root / "licence-grant.json").write_text(json.dumps({"signed": "old"}))
+    refresh.side_effect = RuntimeError("network")
+    with pytest.raises(RuntimeError):
+        w._synchronize(root, instance)
+    assert not (root / "licence-grant.json").exists()
+    assert (root / "licence-grant.before-refresh.json").exists()
+    assert not (root / "state" / "replicated-modules.json").exists()

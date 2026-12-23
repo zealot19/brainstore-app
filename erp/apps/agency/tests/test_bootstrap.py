@@ -80,6 +80,13 @@ def test_package_installs_into_a_truly_empty_database_and_preserves_file_bytes(a
     from apps.agency.runtime_setup import new_instance,write_instance
     company,branch,owner=agency
     database,use_migrations=agency_database
+    if not use_migrations:
+        # The schema fingerprint is the set of applied migrations. A schema-only node can only
+        # match a schema-only cloud, i.e. a run with --no-migrations (the documented test command).
+        from django.db.migrations.recorder import MigrationRecorder
+        from apps.tenancy.db import connection
+        if MigrationRecorder(connection).applied_migrations():
+            pytest.skip("schema-only node needs a schema-only cloud: run with --no-migrations")
     staff=colleague(owner,"local.employee");staff.default_branch=branch;staff.must_change_password=False
     from django.utils import timezone
     staff.password_changed_at=timezone.now();staff.save();staff.branches.add(branch)

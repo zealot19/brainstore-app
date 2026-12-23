@@ -30,3 +30,10 @@ def authorize_cloud_sync(peer):
     from apps.plateforme.services.bundled import live_branch_licences
     expiry_for(device)
     restrict_peer(peer, live_branch_licences(peer.company, peer.branch))
+
+def module_versions(peer, modules):
+    """Opaque receipt identifies renewals even when the agency missed an expiry."""
+    import hashlib
+    from apps.agency.models import BranchModuleLicence
+    return {row.code: hashlib.sha256(bytes(row.licence_key_enc)).hexdigest()
+            for row in BranchModuleLicence.objects.filter(branch=peer.branch, code__in=modules)}

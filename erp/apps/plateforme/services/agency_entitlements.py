@@ -15,12 +15,9 @@ from zoneinfo import ZoneInfo
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
-from django.core.exceptions import PermissionDenied, ImproperlyConfigured
+from django.core.exceptions import PermissionDenied
 from django.utils import timezone
-from apps.core.crypto import decrypt
-from apps.core.errors import BusinessError
 from apps.plateforme.models import InstalledModule
-from . import licences
 from .entitlements import BUSINESS_MODULES
 
 

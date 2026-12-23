@@ -12,6 +12,8 @@ def test_restricted_initdb_gets_temporary_user_access_then_only_database_service
     root=tmp_path/"Agency";binary=tmp_path/"bin";binary.mkdir()
     for name in ("initdb.exe","pg_ctl.exe","postgres.exe","pg_dump.exe"):(binary/name).touch()
     dbroot=tmp_path/"AgencyDatabase";access={}
+    # The installer refuses to initialize without the deployment's approved HTTPS uplink.
+    monkeypatch.setenv("BRAINSTORE_UPLINK_URL","https://cloud.example.test")
     monkeypatch.setattr(setup,"os",SimpleNamespace(name="nt",environ=dict(os.environ)))
     monkeypatch.setattr(ctypes,"windll",SimpleNamespace(shell32=SimpleNamespace(IsUserAnAdmin=lambda:True)),raising=False)
     monkeypatch.setattr(setup,"installer_identity",lambda:sid,raising=False)
@@ -33,3 +35,15 @@ def test_restricted_initdb_gets_temporary_user_access_then_only_database_service
     monkeypatch.setattr(setup,"protect",protect)
     monkeypatch.setattr(setup,"checked",checked)
     with pytest.raises(ServiceStartReached):setup.initialize(root,binary)
+
+
+def test_initialize_refuses_a_missing_uplink_before_creating_anything(tmp_path,monkeypatch):
+    from apps.agency import runtime_setup as setup
+    from apps.agency.enrollment import EnrollmentError
+    root=tmp_path/"Agency";binary=tmp_path/"bin";binary.mkdir()
+    for name in ("initdb.exe","pg_ctl.exe","postgres.exe","pg_dump.exe"):(binary/name).touch()
+    monkeypatch.delenv("BRAINSTORE_UPLINK_URL",raising=False)
+    monkeypatch.setattr(setup,"os",SimpleNamespace(name="nt",environ=dict(os.environ)))
+    monkeypatch.setattr(ctypes,"windll",SimpleNamespace(shell32=SimpleNamespace(IsUserAnAdmin=lambda:True)),raising=False)
+    with pytest.raises(EnrollmentError):setup.initialize(root,binary)
+    assert not root.exists() and not (tmp_path/"AgencyDatabase").exists()

@@ -42,6 +42,8 @@ def login_view(request):
                 if nxt and safe_next(request, nxt):request.session['mfa_next']=nxt
                 return redirect('iam:mfa')
             if passwords.is_expired(user):
+                if nxt and safe_next(request, nxt):
+                    request.session["password_change_next"] = nxt
                 return redirect("iam:password_change")
             if nxt and safe_next(request, nxt):
                 return redirect(nxt)
@@ -74,7 +76,10 @@ def password_change(request):
             if request.headers.get("X-Requested-With") == "fetch":
                 return JsonResponse({"error": e.message}, status=422)
         else:
-            return done(request, _home(user) if forced else reverse("espace:profile"),
+            target = request.session.pop("password_change_next", "")
+            destination = target if forced and target and safe_next(request, target) else (
+                _home(user) if forced else reverse("espace:profile"))
+            return done(request, destination,
                         "Mot de passe changé · autres sessions fermées", "lock")
     return render(request, "iam/password_change.html", {
         "forced": forced, "err": err, "min": user.company.settings.password_min_length,

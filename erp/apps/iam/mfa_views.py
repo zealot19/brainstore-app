@@ -30,9 +30,12 @@ def _failure(request):
 
 def _destination(request):
     target=request.session.pop('mfa_next','')
-    if target and safe_next(request,target):return target
     from apps.iam.services import passwords
-    if passwords.is_expired(request.user):return reverse('iam:password_change')
+    if passwords.is_expired(request.user):
+        if target and safe_next(request,target):
+            request.session['password_change_next'] = target
+        return reverse('iam:password_change')
+    if target and safe_next(request,target):return target
     from apps.iam.views import _home
     return _home(request.user)
 

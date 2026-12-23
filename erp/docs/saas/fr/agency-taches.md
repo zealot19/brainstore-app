@@ -1,10 +1,5 @@
 # Tâches entreprise et agence — français
 
-La version Windows interne 2e42361 a validé la connexion employé et la synchronisation des tâches personnelles. L’activation en production nécessite une adresse HTTPS approuvée.
-
-
-Objectif : créer une entreprise isolée et préparer une agence locale autorisée. Prérequis : session autorisée de l’Administrateur général, coordonnées de l’entreprise, environnement synthétique pour les essais, licences des modules et service de provisionnement actif.
-
 ## Créer une entreprise (interface implémentée)
 
 1. Ouvrir `/platform/`, puis cliquer sur **Créer une entreprise**.
@@ -24,15 +19,9 @@ Prérequis : invitation privée, non expirée, avec le préfixe de la bonne entr
 
 Résultat : l’unique propriétaire désigné choisit son mot de passe. Si l’entreprise est incorrecte, cesser d’utiliser le lien. Si l’invitation est expirée ou utilisée, demander son remplacement à l’administrateur autorisé ; ne pas emprunter un autre compte.
 
-## Vérifier le candidat Windows avant installation
-
-L’exécutable actuel est **UNSIGNED INTERNAL UNCONFIGURED** : version interne non signée, non configurée, sans qualification de production. Le commit source `1051bda`, [exécution Windows 50954410009](https://github.com/zealot19/brainstore-app/actions/runs/50954410009), a réussi les contrôles du cycle de vie des services installés et un redémarrage de configuration READY synthétique. Cette simulation n’a pas appairé d’entreprise réelle. Le candidat distribué ne contient pas l’origine du service de production : **l’activation d’une entreprise reste bloquée**. Un parcours Windows réellement appairé par TLS et un véritable redémarrage Windows restent à vérifier.
-
-Réserver ce candidat à un exercice technique autorisé avec des données synthétiques. Ce résultat d’installation ne qualifie pas le travail métier hors ligne. Voir les [preuves mesurées](../essential-verification-2026-12-22.md) et les [notes de packaging Windows](../../windows-agency-packaging.md). Les tâches ci-dessous décrivent l’interface implémentée ; elles ne prouvent pas que ce candidat peut activer une agence.
-
 ## Autoriser une installation d’agence en ligne
 
-Objectif : remettre un jeton temporaire à un seul serveur d’agence autorisé. Prérequis : connexion à la bonne URL d’entreprise comme propriétaire ou employé disposant du droit de provisionnement des installations pour cette agence ; MFA terminée lorsqu’elle est requise. Préparer l’agence, les employés affectés et les licences commerciales valides. Conserver un seul serveur actif par agence.
+Objectif : remettre un jeton temporaire à un seul serveur d’agence autorisé. Prérequis : connexion à la bonne URL d’entreprise comme propriétaire ou employé disposant du droit de provisionnement des installations pour cette agence ; MFA terminée lorsqu’elle est requise. Préparer l’agence, les employés affectés. Conserver un seul serveur actif par agence.
 
 1. Ouvrir **Configuration → Installations locales**, ou l’adresse `/configuration/installations/` précédée du préfixe de l’entreprise.
 2. Dans **Ajouter une installation**, choisir **Agence**, vérifier **Validité du code (minutes)** et **Autorisation hors ligne (heures)**, puis saisir **Votre mot de passe**.
@@ -42,27 +31,13 @@ Objectif : remettre un jeton temporaire à un seul serveur d’agence autorisé.
 
 Résultat : une approbation à durée limitée existe. Le jeton n’est plus affiché après avoir quitté sa page. **Appairée · initialisation requise** signifie que l’enrôlement a eu lieu, mais que le téléchargement initial reste nécessaire ; ce n’est pas l’état READY. Si un jeton expire ou est refusé, faire examiner son état par l’administrateur autorisé. Un caissier ne peut pas autoriser un serveur en empruntant le mot de passe d’un autre compte.
 
-## Vérifier le candidat bloqué sur son serveur Windows — exercice technique uniquement
+## Installer le logiciel universel et activer les modules
 
-Prérequis : machine d’essai interne autorisée, candidat pris en charge avec ses sommes de contrôle enregistrées, données synthétiques et droits Windows nécessaires à l’installation. Préserver les données privées existantes avant réparation ou remplacement ; ne pas installer un second serveur actif.
-
-1. Installer le candidat interne approuvé avec son installateur. Sur le serveur d’agence, ouvrir le raccourci de bureau **Brainstore** ou le menu Démarrer **BrainStore Agency → Open Brainstore**.
-2. Sur **Connecter votre agence**, lire l’avis. Le candidat non configuré actuel indique que l’adresse du service de l’entreprise manque et que l’activation est bloquée ; aucun formulaire de configuration n’est proposé.
-3. Conserver l’avis et la version comme preuves techniques. Demander une version configurée et qualifiée au responsable du déploiement. Ne pas modifier la configuration privée ni inventer une adresse distante pour contourner ce blocage.
-
-Résultat : le comportement d’installation et de configuration du candidat actuel peut être vérifié, mais celui-ci ne peut pas activer une entreprise. Les preuves d’installation et de reprise des services ne remplacent pas un véritable redémarrage Windows, une qualification LAN ou un parcours métier appairé.
-
-## Connecter une version configurée — procédure de qualification contrôlée
-
-Cette tâche concerne une future version remise par l’administrateur avec une origine HTTPS approuvée et vérifiée. Elle fournit les étapes de l’interface pour un essai contrôlé ; elle n’affirme pas que le candidat non configuré distribué peut être activé. Prérequis : approbation de l’agence, jeton complet non expiré, code de licence authentique de l’entreprise, accès internet initial, utilisateurs affectés et destination de sauvegarde protégée. Ouvrir la configuration sur le serveur lui-même ; l’accès distant par le LAN est refusé.
-
-1. Ouvrir **Connecter votre agence**. Si l’avis d’activation bloquée apparaît, arrêter et suivre la tâche précédente.
-2. Renseigner **Code de licence du logiciel** et le **Jeton de synchronisation** complet reçus en privé. Le formulaire local comporte deux champs de codes ; l’origine du service est fournie par la version configurée.
-3. Cliquer sur **Configurer l’agence** et garder la fenêtre ouverte pendant le téléchargement initial et les vérifications.
-4. Continuer uniquement après l’affichage de **Votre agence est prête**. Le service redémarre automatiquement ; cliquer sur **Ouvrir Brainstore** et se connecter avec un compte employé affecté.
-5. Vérifier l’entreprise, l’agence et les modules autorisés avant une opération synthétique permise. Vérifier son résultat et son rapprochement avant toute nouvelle tentative.
-
-Résultat : une initialisation réussie crée l’espace local limité à l’agence. L’écran READY ne prouve ni l’exhaustivité financière hors ligne ni la qualification de la version. En cas d’échec, suivre le message affiché et reprendre uniquement par le circuit de configuration pris en charge. Si l’approbation a été consommée, demander un code de renouvellement pour cette même installation ; ne pas créer un serveur doublon ni supprimer les opérations en attente. Résoudre les dépendances/fichiers manquants ou la licence invalide avant de travailler.
+1. Sur le serveur neuf, lancez le programme Windows universel avec les droits administrateur. Dans **BrainStore HTTPS uplink**, saisissez l’origine HTTPS fournie par votre organisation, sans chemin, par exemple `https://erp.example.com`.
+2. Terminez l’installation et ouvrez **Connecter votre agence**. Vérifiez l’adresse affichée, saisissez le **Code de licence du logiciel** et le **Jeton de synchronisation**, puis cliquez sur **Configurer l’agence**. L’initialisation nécessite une connexion et un employé affecté.
+3. Lorsque **Votre agence est prête** apparaît, ouvrez BrainStore. Administration est incluse. Les droits du compte employé continuent de déterminer les écrans accessibles.
+4. Pour activer un module, ouvrez le catalogue **Modules**, choisissez **Saisir la licence** et connectez-vous comme propriétaire de l’entreprise en ligne. Dans **Catalogue des modules**, vérifiez le nom de l’agence, sélectionnez le module et saisissez son code éditeur. Cliquez sur **Activer ou renouveler**. L’agence reçoit l’autorisation lors de la synchronisation.
+5. Pour une installation existante, conservez les données et utilisez la procédure de maintenance. Le nouvel installateur est réservé aux installations neuves.
 
 ## Respecter les limites financières locales
 

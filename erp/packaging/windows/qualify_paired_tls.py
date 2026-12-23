@@ -176,16 +176,25 @@ def serve(root):
         profile=Profile.objects.create(company=company,name='BOOKING employee');staff.profiles.add(profile)
         manifest=manifests.get('BOOKING');sync_catalog(manifest)
         licence=issue(company.code,'BOOKING',max_users=20,max_branches=3)
-        from apps.plateforme.services.bundled import activate_branch_module
-        activate_branch_module(company,branch,'BOOKING',licence,user=owner)
-        save_profile_tree(profile,booking_read_tree(grant_full(profile,['BOOKING'])),owner)
+        permissions=booking_read_tree(grant_full(profile,['BOOKING']))
+        sync_catalog(manifests.get('ADMIN'))
+        permissions['modules'].append('ADMIN')
+        permissions['functions']['ADMIN']=['modules']
+        permissions['privileges']['ADMIN/modules']=['read']
+        save_profile_tree(profile,permissions,owner)
+        from apps.core.crypto import encrypt
+        from apps.iam import mfa
+        from apps.iam.models import MfaDevice
+        recovery,hashes=mfa.new_recovery_codes()
+        MfaDevice.objects.create(user=owner,secret_enc=encrypt(mfa.new_secret()),
+                                 enabled_at=django_timezone.now(),recovery_hashes=hashes)
         from django.test import override_settings
         from apps.iam.mfa import requires_mfa
         with override_settings(REQUIRE_PRIVILEGED_MFA=True):
             if requires_mfa(staff):raise RuntimeError('Read-only employee fixture unexpectedly requires privileged MFA')
         company.settings.logo.save('tls-proof.txt',ContentFile(b'actual-tls-private-media-proof'),save=True)
         approval=issue_pairing(company,branch,owner,company_url=ORIGIN+'/tls-qualification/')
-        (root/'offer.json').write_text(json.dumps({'sync_token':approval.synchronization_token,'licence_code':issue(company.code,'ADMIN'),'company_id':str(company.pk),'branch_id':str(branch.pk)}))
+        (root/'offer.json').write_text(json.dumps({'booking_key':licence,'mfa_recovery':recovery[0],'sync_token':approval.synchronization_token,'licence_code':issue(company.code,'ADMIN'),'company_id':str(company.pk),'branch_id':str(branch.pk)}))
     # Observe the actual scoped cloud row; never create a cloud receipt by writing a Task.
     def observe_task_receipt():
         from django.db import connections
@@ -261,13 +270,13 @@ def http_evidence(label,status,url):
             'final_path':urlsplit(url).path[:200]}
 
 
-def http(opener,path,fields=None,headers=None,evidence=None):
+def http(opener,path,fields=None,headers=None,evidence=None,*,origin=LOCAL):
     data=None if fields is None else urlencode(fields).encode()
-    request=Request(LOCAL+path,data=data,headers={'Referer':LOCAL+path,**(headers or {})})
+    request=Request(origin+path,data=data,headers={'Referer':origin+path,**(headers or {})})
     try:
         with opener.open(request,timeout=300) as response:
             if evidence:print(json.dumps(http_evidence(evidence,response.status,response.geturl())),flush=True)
-            status=response.status if fields is not None or response.geturl()==LOCAL+path else 302
+            status=response.status if fields is not None or response.geturl()==origin+path else 302
             return status,response.read().decode('utf-8')
     except HTTPError as error:
         if evidence:print(json.dumps(http_evidence(evidence,error.code,error.geturl())),flush=True)
@@ -275,6 +284,28 @@ def http(opener,path,fields=None,headers=None,evidence=None):
     except (URLError,OSError):
         if evidence:print(json.dumps(http_evidence(evidence,0,'')),flush=True)
         return 0,''
+
+
+def activate_booking(offer,password):
+    """Use the designated company's owner login, MFA and CSRF-protected licence form."""
+    cloud=http_client()
+    prefix='/tls-qualification'
+    login=prefix+'/connexion/'
+    mfa_path=prefix+'/moi/securite/mfa/'
+    catalogue=prefix+'/configuration/licences/?'+urlencode({'agency':offer['branch_id'],'module':'BOOKING'})
+    status,page=http(cloud,login,origin=ORIGIN)
+    if status!=200:raise RuntimeError('Cloud login unavailable')
+    http(cloud,login,{'csrfmiddlewaretoken':csrf_token(page),'username':'admin',
+                      'password':password,'next':catalogue},origin=ORIGIN)
+    status,page=http(cloud,mfa_path,origin=ORIGIN)
+    if status!=200 or 'name="otp_code"' not in page:raise RuntimeError('Owner MFA challenge unavailable')
+    http(cloud,mfa_path,{'csrfmiddlewaretoken':csrf_token(page),'action':'verify',
+                         'otp_code':offer['mfa_recovery']},origin=ORIGIN)
+    status,page=http(cloud,catalogue,origin=ORIGIN)
+    if status!=200 or 'name="licence_code"' not in page:raise RuntimeError('Owner agency catalogue unavailable')
+    status,page=http(cloud,catalogue,{'csrfmiddlewaretoken':csrf_token(page),'action':'licence',
+                                     'module':'BOOKING','licence_code':offer['booking_key']},origin=ORIGIN)
+    if status!=200 or 'Licence enregistrée.' not in page:raise RuntimeError('Agency licence activation failed')
 
 
 def qualify(instance_root,report_path,installer):
@@ -303,7 +334,7 @@ def qualify(instance_root,report_path,installer):
             checked(['certutil.exe','-addstore','Root',str(root/'test-ca.cer')])
             password='Test-Only-'+secrets.token_urlsafe(24)+'@2026'
             (root/'password.txt').write_text(password)
-            configuration="from config.settings.base import *\nSAAS_ENABLED=True\nSAAS_ALLOW_SQLITE=True\nREQUIRE_PRIVILEGED_MFA=False\nEMAIL_BACKEND='django.core.mail.backends.dummy.EmailBackend'\nALLOWED_HOSTS=['localhost']\nSAAS_PUBLIC_ORIGIN="+repr(ORIGIN)+'\n'
+            configuration="from config.settings.base import *\nSAAS_ENABLED=True\nSAAS_ALLOW_SQLITE=True\nREQUIRE_PRIVILEGED_MFA=True\nEMAIL_BACKEND='django.core.mail.backends.dummy.EmailBackend'\nALLOWED_HOSTS=['localhost']\nSAAS_PUBLIC_ORIGIN="+repr(ORIGIN)+'\n'
             configuration+='DATABASES='+repr({'default':{'ENGINE':'django.db.backends.sqlite3','NAME':str(root/'control.sqlite3')}})+'\n'
             for key,directory in [('TENANT_CONFIG_ROOT','connections'),('TENANT_DATABASE_ROOT','databases'),('TENANT_KEY_ROOT','keys'),('TENANT_LOCK_ROOT','locks'),('MEDIA_ROOT','media'),('BACKUP_ROOT','backups'),('LOG_ROOT','logs')]:configuration+=key+'='+repr(str(root/directory))+'\n'
             configuration+='SECRET_KEY='+repr(secrets.token_urlsafe(48))+'\nLICENCE_SECRET='+repr(secrets.token_urlsafe(48))+'\n'
@@ -344,9 +375,13 @@ def qualify(instance_root,report_path,installer):
                 time.sleep(1)
             status,page=http(opener,'/connexion/',{'csrfmiddlewaretoken':csrf_token(page),'username':'local.employee','password':password},evidence='employee-login-post')
             if status>=500:print(json.dumps({'qualification':'installed-http-exception','metadata':safe_private_http_error(instance_root)}),flush=True)
-            status,page=http(opener,'/transport/',evidence='booking-read')
-            if status>=500:print(json.dumps({'qualification':'installed-http-exception','metadata':safe_private_http_error(instance_root)}),flush=True)
-            if status!=200:raise RuntimeError('Assigned employee BOOKING HTTP access failed')
+            phase('admin-only-employee-catalogue')
+            if http(opener,'/transport/')[0]!=403:raise RuntimeError('Booking accessible before activation')
+            status,page=http(opener,'/securite/modules/',evidence='administration-module-catalogue')
+            if status!=200 or 'Inclus avec le logiciel' not in page or 'Licence requise' not in page:
+                raise RuntimeError('Agency catalogue lacks Administration or inactive modules')
+            phase('owner-mfa-catalogue-activation')
+            activate_booking(offer,password)
             if http(opener,'/comptabilite/')[0]!=403:raise RuntimeError('Unlicensed ACCOUNTING was not denied')
             if http(opener,'/platform/')[0]!=404:raise RuntimeError('Cloud platform was exposed on agency')
             phase('background-tls-heartbeat-and-grant-refresh')
@@ -355,7 +390,8 @@ def qualify(instance_root,report_path,installer):
                 try:sync_status=json.loads((instance_root/'state'/'sync-status.json').read_text())
                 except (OSError,ValueError):sync_status={}
                 if (sync_status.get('state')=='CONNECTED' and sync_status.get('last_contact_at')
-                        and sync_status.get('reference_refresh_at') and sync_status.get('pending_count')==0):break
+                        and sync_status.get('reference_refresh_at') and sync_status.get('pending_count')==0
+                        and http(opener,'/transport/')[0]==200):break
                 if time.monotonic()>deadline:raise RuntimeError('Background scoped TLS heartbeat/synchronization did not confirm zero pending work')
                 time.sleep(2)
             if http(opener,'/transport/')[0]!=200:raise RuntimeError('BOOKING access failed after background verified grant refresh')
@@ -391,7 +427,7 @@ def qualify(instance_root,report_path,installer):
             if hashlib.sha256(installer.read_bytes()).hexdigest()!=original_digest:raise RuntimeError('Qualification changed the installer artifact')
             release=json.loads((Path(os.environ['ProgramFiles'])/'BrainStore'/'Agency'/'release.json').read_text())
             if release.get('uplink_base_url'):raise RuntimeError('Qualification must preserve an unconfigured installed release')
-            report={'installerSha256':original_digest,'actualWizardCsrfPost':True,'verifiedTlsPairing':True,'assignedEmployeeHttpLogin':True,'bookingHttpRead':True,'accountingHttpDenied':True,'platformHttpDenied':True,'initialPrivateMediaBytes':True,'backgroundTlsSyncConnected':True,'verifiedGrantRefreshPreservedBooking':True,'pendingCount':0,'employeeTaskHttpCreated':True,'employeeTaskCloudUuid':local['task_id'],'employeeTaskLocalChangeAcknowledged':True,'universalInstaller':True,'uplinkSuppliedAtInstallation':True,'actualReboot':'not-tested','browserVisual':'not-tested','LAN':'not-tested'}
+            report={'installerSha256':original_digest,'adminOnlyBootstrap':True,'bookingDeniedBeforeActivation':True,'agencyCatalogueAccessible':True,'ownerMfaAgencyLicencePost':True,'actualWizardCsrfPost':True,'verifiedTlsPairing':True,'assignedEmployeeHttpLogin':True,'bookingHttpRead':True,'accountingHttpDenied':True,'platformHttpDenied':True,'initialPrivateMediaBytes':True,'backgroundTlsSyncConnected':True,'verifiedGrantRefreshPreservedBooking':True,'pendingCount':0,'employeeTaskHttpCreated':True,'employeeTaskCloudUuid':local['task_id'],'employeeTaskLocalChangeAcknowledged':True,'universalInstaller':True,'uplinkSuppliedAtInstallation':True,'actualReboot':'not-tested','browserVisual':'not-tested','LAN':'not-tested'}
             report_path.write_text(json.dumps(report))
         finally:
             if worker is not None:

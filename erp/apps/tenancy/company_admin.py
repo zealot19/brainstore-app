@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from django import forms
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from urllib.parse import urlencode
@@ -145,6 +146,7 @@ def manage(request,pk):
     return render(request,'tenancy/company_manage.html',dict(page,tenant=tenant,agency_form=agency_form))
 
 
+@login_required(login_url="iam:login")
 def owner_licences(request):
     company=getattr(request,'company',None)
     if company is None or not is_company_owner(getattr(request,'user',None),company):

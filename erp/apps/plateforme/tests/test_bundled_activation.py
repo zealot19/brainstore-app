@@ -34,3 +34,24 @@ def test_invalid_activation_leaves_bundled_module_locked(agency, case):
     with pytest.raises(BusinessError):
         bundled.activate_branch_module(company, branch, 'BOOKING', key, owner)
     assert not InstalledModule.objects.filter(company=company, code='BOOKING').exists()
+
+
+def test_branch_grant_allows_admin_first_and_limits_key_to_one_agency(agency, tmp_path):
+    from django.test import override_settings
+    from apps.agency.tests.test_pairing import URL, identity, offer
+    from apps.agency.pairing import redeem_pairing
+    from apps.plateforme.services.agency_entitlements import issue_agency_grant, verify_agency_grant
+
+    company, branch, owner = agency
+    installation = redeem_pairing(URL, offer(agency).code, identity(),
+                                  software_key=licences.issue(company.code, 'ADMIN')).installation
+    other = Branch.objects.create(company=company, code='BUE', name='Buea', city='Buea')
+    key = licences.issue(company.code, 'BOOKING', max_branches=1)
+    with override_settings():
+        empty = issue_agency_grant(installation.peer)
+        assert verify_agency_grant(empty, company.pk, branch.pk, installation.pk, empty['public_key'])['modules'] == {}
+        bundled.activate_branch_module(company, branch, 'BOOKING', key, owner)
+        with pytest.raises(BusinessError, match='agences'):
+            bundled.activate_branch_module(company, other, 'BOOKING', key, owner)
+        grant = issue_agency_grant(installation.peer)
+        assert set(grant['payload']['modules']) == {'BOOKING'}

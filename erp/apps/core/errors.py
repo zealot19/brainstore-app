@@ -6,6 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 MESSAGES = {
     "CONTACT_PUBLIC_RIGHT": _("Seul un gestionnaire des contacts publics peut partager un contact avec toute l'entreprise."),
+    "LICENCE_BRANCH_LIMIT": _("Le nombre d’agences autorisé par cette licence est atteint."),
     "COMPANY_OWNER_TRANSFER": _("Utilisez le transfert d'administration avant de remplacer, rétrograder ou désactiver l'administrateur de l'entreprise."),
     "COMPANY_OWNER_AUDIT": _("Audit indisponible : aucun transfert d'administration effectué."),
     "BUNDLE_FORMAT": _("Archive portable invalide ou incomplète : vérifiez son manifeste et ses fichiers."),

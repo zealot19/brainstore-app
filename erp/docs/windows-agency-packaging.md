@@ -1,15 +1,9 @@
 # Windows agency internal packaging candidate
 
-[Windows run 51055635951](https://github.com/zealot19/brainstore-app/actions/runs/51055635951)
-passed in 11m10s on source `2e42361`. The installed node paired over verified HTTPS,
-authenticated the assigned employee, allowed Booking read and denied Accounting
-and platform access. The worker refreshed its grant. A personal Task created
-through the employee's CSRF-protected form reached the cloud with the same UUID;
-the local change was acknowledged and the pending count returned to zero.
-The service lifecycle, restart and data-preserving uninstall checks passed.
-The installer is unsigned and unconfigured. Customer activation requires an
-approved production HTTPS origin. Reboot, LAN and financial offline workflows
-remain outside this qualification.
+The universal internal installer prompts for the organization's HTTPS origin during
+elevated Windows setup. The local browser completes software licensing and one-use
+agency pairing. Build once for all agency origins; deployment requires a reachable
+BrainStore cloud service with a valid TLS certificate.
 
 ## Build inputs and provenance
 
@@ -83,9 +77,8 @@ manual service restart, reinstall refusal, and uninstall preserving private data
 Actual reboot, a clean customer machine, and real paired employee workflows
 remain untested.
 
-The desktop `Brainstore.url` opens `http://localhost:8790/`. Release builds
-require the approved HTTPS uplink from Actions variable `BRAINSTORE_UPLINK_URL`,
-bundled as public `release.json`; this is not an extra operator wizard field.
+The desktop `Brainstore.url` opens `http://localhost:8790/`. Silent installation accepts the public address via `/S /UPLINK=https://erp.example.com`.
+Provide the software licence and synchronization token in the local setup form.
 The runtime protects raw PostgreSQL storage in the sibling `AgencyDatabase`
 directory, outside the app-service-writable `Agency` instance root. Waitress
 starts on loopback until READY. On atomic instance changes, managed workers
@@ -101,16 +94,9 @@ a substitute for an exercised restore or a fenced upgrade backup.
 The qualified artifact contains the installer, `.sha256`, build manifest,
 dependency and tool versions, and `.windows-smoke.json`. Check the executable
 hash against both the sidecar and manifest before a disposable installation.
-For the source revision above the executable SHA256 is:
-
-```text
-6a58d399cd084dc42d551d77c7fd0aa02264088353e5e73f6c671f5e92762ff4
-```
-
-The manifest reports `installed-service-lifecycle-passed` only after native checks
-succeed. Its configuration remains `unconfigured-activation-blocked`. A later
-source commit requires its own build evidence; do not reuse this hash for a
-new executable. Production installation, upgrade/repair, full offline financial
+The universal manifest records `universal-install-time-uplink`. Use the
+source-labelled hash in the current [continuation record](../../CONTINUE-HERE.md).
+Production installation, upgrade/repair, full offline financial
 reconciliation, LAN/TLS provisioning and final independent review are still
 release gates. The runtime is bundled: operators do not install Python or Node
 manually or provide GitHub repository credentials in the activation wizard.

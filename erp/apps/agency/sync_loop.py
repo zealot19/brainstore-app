@@ -37,6 +37,21 @@ def _save(path, value):
             Path(temporary).unlink()
 
 
+def _changed_modules(receipt, versions):
+    """Module codes whose licence receipt differs from the last delivered one.
+
+    Installations bootstrapped before licence receipts stored a plain list of
+    delivered codes. Those modules already hold their data, so they count as
+    delivered at the current version; only genuinely new codes are refreshed.
+    """
+    previous = json.loads(receipt.read_bytes()) if receipt.exists() else {}
+    if isinstance(previous, list):
+        previous = {code: versions.get(code) for code in previous if isinstance(code, str)}
+    elif not isinstance(previous, dict):
+        raise ValueError("Unreadable module receipt")
+    return {code for code in versions if previous.get(code) != versions[code]}
+
+
 def _company(company_id):
     from apps.core.models import Company
     return Company.objects.get(pk=company_id)
@@ -104,8 +119,27 @@ def _synchronize(root, instance):
         raise ValueError("Cloud installation is not ready")
     pin = _read(root, "pinned-public-key.txt").strip()
     document = response["licence_grant"]
-    verify_agency_grant(document, instance["company_id"], instance["branch_id"], instance["installation_id"], pin)
+    grant = verify_agency_grant(document, instance["company_id"], instance["branch_id"], instance["installation_id"], pin)
     _disable_users(company, response.get("disabled_user_ids", []))
+    if 'module_versions' in response:
+        versions = response['module_versions']
+        if not isinstance(versions, dict) or set(versions) != set(grant['modules']):
+            raise ValueError('Inconsistent module entitlements')
+        receipt = root / "state" / "replicated-modules.json"
+        added = _changed_modules(receipt, versions)
+        if added:
+            from apps.agency.module_refresh import refresh
+            # Mixed removals and additions must not leave an old grant active on failure.
+            old_grant = root / "licence-grant.json"
+            if old_grant.exists():
+                os.replace(old_grant, root / "licence-grant.before-refresh.json")
+            # Deliver local edits before merging any existing cloud rows.
+            if pending:
+                sent = push(company)
+                if sent.status != 'SUCCESS' or _pending(company):
+                    raise ValueError('Pending local edits prevent module refresh')
+            refresh(instance, saved["credential"], pin, added, versions)
+        _save(receipt, versions)
     _save(root / "licence-grant.json", document)
     sent, received = push(company), pull(company)
     complete = all(batch.status == "SUCCESS" and not batch.ops_error for batch in (sent, received))

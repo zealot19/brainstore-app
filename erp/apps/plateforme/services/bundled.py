@@ -4,7 +4,7 @@ from django.core.exceptions import PermissionDenied
 from django.utils import timezone
 
 from apps.agency.models import BranchModuleLicence
-from apps.core.crypto import encrypt
+from apps.core.crypto import decrypt, encrypt
 from apps.core.errors import BusinessError
 from apps.core.models import Company
 from apps.core.module_names import module_label
@@ -71,6 +71,12 @@ def activate_branch_module(company, branch, code, key, user=None):
     if branch.company_id != company.pk or branch._state.db != company._state.db:
         raise PermissionDenied
     module, info = _prepare(company, code, key)
+    if info['max_branches']:
+        # Company lock in _prepare serializes concurrent allocation of this code.
+        other_keys = BranchModuleLicence.objects.filter(branch__company=company, code=code).exclude(
+            branch=branch).values_list('licence_key_enc', flat=True)
+        if sum(decrypt(value) == key.strip().upper() for value in other_keys) >= info['max_branches']:
+            raise BusinessError('LICENCE_BRANCH_LIMIT')
     from apps.audit.services import emit
     BranchModuleLicence.objects.update_or_create(branch=branch, code=code, defaults={
         'licence_key_enc': encrypt(key.strip().upper())})

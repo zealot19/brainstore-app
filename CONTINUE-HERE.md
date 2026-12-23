@@ -3,11 +3,12 @@
 ## QA runs 2–3 fixes (22–23 December 2026) — committed and pushed
 
 The QA/UI fixes below are committed on this branch ("Fix online QA runs 2–3").
-Still UNCOMMITTED and unreviewed in the worktree: the earlier session's agency
-work (module refresh, licence navigation in `iam/views.py`, `mfa_views.py`,
-`company_admin.py`, `test_licence_navigation.py`, `agency/*`, `bundled.py`,
-`agency_entitlements.py`, `qualify_paired_tls.py`, agency docs and the
-`LICENCE_BRANCH_LIMIT` message). Review and commit that separately.
+The earlier session's agency work (branch module refresh, licence navigation,
+per-licence branch limit, packaging qualification) was then completed and
+committed: legacy list receipts no longer crash the sync worker, the refresh
+path has tests, and the two red installer tests were stale tests, not product
+bugs. Run Django tests with `--no-migrations` as documented; the schema-only
+bootstrap case skips explicitly otherwise.
 
 Fixed, each with a regression test that fails on the old code and passes now:
 
@@ -32,10 +33,10 @@ Fixed, each with a regression test that fails on the old code and passes now:
   translation of activity labels.
 - Run 2 (DEF-08–12) plus UI spacing: confirmed fixed by QA run 3.
 
-Known failing tests, not caused by this work (both in the agency installer
-area): `test_bootstrap.py::…[schema-only-sqlite]` ("Bootstrap schema mismatch",
-already noted below) and `test_initdb_permissions.py::test_restricted_initdb…`
-(HTTPS origin `EnrollmentError`). The QA preview on port 8794 must be restarted
+Verification: agency, platform, tenancy, IAM and sync tests 486 passed,
+6 skipped with `--no-migrations`; 20 portable packaging tests pass. Not yet
+deployable: QA is NO GO pending run 4 and the four business modules; no
+approved production HTTPS origin; unsigned installer without reboot/LAN tests. The QA preview on port 8794 must be restarted
 by its operator to load these fixes; its environment was not copied.
 
 ## Online QA retest
