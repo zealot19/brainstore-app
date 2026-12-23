@@ -1,5 +1,26 @@
 # Continue the Brainstore session
 
+## General Administrator replacement (23 December 2026)
+
+At the user's explicit request, created a replacement General Administrator in
+the CURRENT QA control database identified by the export-preview locator below.
+Preserved the single designated PlatformAuthority, bound the replacement's
+existing operator grant, disabled the former control login, removed its operator
+grant and ended its active sessions in one transaction with a required audit.
+A native private control backup was taken first. The three READY companies and
+their administrators/employees were not changed. No application code changed.
+
+Access details are in a private, Git-ignored file under the ORIGINAL workspace's
+`erp/var/private/` (0600), not in Git or this handoff. Never publish its contents.
+The user must enroll their own authenticator and change the temporary password.
+The actual HTTP password submission reached first-time MFA setup (200); the test
+session then signed out without enrolling a factor on the user's behalf.
+Verified old authority denied, old account inactive, old sessions ended and all
+three companies still READY. Do not reuse the old General password/recovery
+fixture files: they belong to the former, disabled account. Normal MFA/password
+policy remains enabled. The replacement changes access to this local QA instance,
+not the original application or any separate hosted deployment.
+
 ## QA sign-in outage corrected (23 December 2026)
 
 The licence-feature QA web restart used the wrong, obsolete bootstrap launcher.
