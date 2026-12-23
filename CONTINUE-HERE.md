@@ -1,5 +1,27 @@
 # Continue the Brainstore session
 
+## Single-file local QA handoff (23 December 2026)
+
+[QA-LOCAL-PREHOSTING.md](QA-LOCAL-PREHOSTING.md) is the standalone file requested
+for testing the central SaaS locally before hosting. It contains 88 detailed
+unexecuted task cases across all modules, the current 211-entry navigation
+checklist, role/data/environment sheets, per-case result/retest fields, complete
+form/document/permissions protocols, reconciliation and company-week logs, defect
+and final-decision templates. No passwords or licence/token material is included.
+An identical shareable copy is in the original workspace root.
+
+All QA results start NOT_RUN. This file does not execute or certify the app.
+It separates local central-SaaS acceptance from later hosted/Windows/WAN/offline
+qualification, carries forward current financial-sync gaps, and defines the local
+sign-off as readiness for hosted staging tests only. The operator supplies the
+actual URL, isolated fixtures and private credentials. Current preview address
+is documented as provisional/loopback-only, not a promised LAN deployment.
+
+Documentation validation checked unique/resolvable case IDs, 88 blank case
+results, all 211 current registry entries, internal counts and standalone content
+(no dependency on the older multi-file QA packet). No application behavior or
+original database was changed for this documentation task.
+
 ## General Administrator licence issuance (23 December 2026)
 
 Committed and pushed in `dcdbf24` on the active branch: after company creation, **Agences et licences**
@@ -27,9 +49,12 @@ page with the same saved codes, and free Administration. Desktop form controls
 fit one row; 390px phone view has no horizontal overflow. No original database
 was used. Synthetic screenshots are local evidence, not customer credentials.
 
-Full project suite is RUNNING, not passed: session 70749; log
-`/private/tmp/saas-licence-full-suite.log`, planned XML
-`/private/tmp/saas-licence-full-suite.xml`. Do not infer whole-platform acceptance.
+The full working-tree project suite completed successfully (session 70749,
+exit 0): **1083 passed, 9 skipped, 2 subtests passed in 3073.77s**. Log:
+`/private/tmp/saas-licence-full-suite.log`; XML:
+`/private/tmp/saas-licence-full-suite.xml`. The XML total includes subtests;
+use the exact pytest summary above. These automated results do not complete the
+new manual QA campaign or certify hosted/offline whole-platform acceptance.
 Owned disposable preview: session 86155, port 62109 (in-memory data).
 
 Task guides: [English](erp/docs/saas/en/generate-module-licences.md) and
