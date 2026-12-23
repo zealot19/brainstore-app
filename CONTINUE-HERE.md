@@ -2,6 +2,15 @@
 
 ## QA runs 2–3 fixes (22–23 December 2026) — committed and pushed
 
+QA run 4 (23 Dec 03:54) retested an outdated server: port 8794 and its worker
+had been started before the fixes. Both were restarted at 04:00 through the
+preview's own launcher (`run.py` beside its private environment file), so they
+now run `3f18025`. The stuck MOGHAMO backup `cac990f6` then SUCCEEDED. Test
+licences for the four business modules of all three QA companies (signed with
+the preview's test secret, valid to 2027-12-31) are in the private file
+`qa-module-licences.txt` beside that launcher. QA must enter them to unblock
+Transvia, Mercantis, Talencia and Equilibra.
+
 The QA/UI fixes below are committed on this branch ("Fix online QA runs 2–3").
 The earlier session's agency work (branch module refresh, licence navigation,
 per-licence branch limit, packaging qualification) was then completed and
