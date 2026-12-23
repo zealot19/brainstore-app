@@ -2,7 +2,7 @@
 
 ## General Administrator licence issuance (23 December 2026)
 
-Implemented on the active branch: after company creation, **Agences et licences**
+Committed and pushed in `dcdbf24` on the active branch: after company creation, **Agences et licences**
 now lets the General Administrator select the company or one agency, generate
 and activate a business-module code with its own required expiration date and
 optional user/agency limits, then copy that code or all current codes. Codes
@@ -33,8 +33,11 @@ Full project suite is RUNNING, not passed: session 70749; log
 Owned disposable preview: session 86155, port 62109 (in-memory data).
 
 Task guides: [English](erp/docs/saas/en/generate-module-licences.md) and
-[français](erp/docs/saas/fr/generer-licences-modules.md). The feature is source-side;
-the previously running QA server/Windows installer has not been replaced by it.
+[français](erp/docs/saas/fr/generer-licences-modules.md). The isolated QA web
+preview on port 8794 was restarted through its existing private launcher and now
+loads `dcdbf24` (session 56035). Login and the new licence-copy script return
+HTTP 200. Its existing environment and worker were preserved; no migrations ran.
+The previously packaged Windows installer has not been rebuilt for this UI change.
 Existing production, offline-financial, reboot and LAN release gates below remain.
 
 ## QA run 6 fixes (23 December 2026)
