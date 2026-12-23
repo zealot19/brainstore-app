@@ -89,6 +89,7 @@ MESSAGES = {
     "TRIGGER_FUNCTIONS": _("Cochez au moins une fonction"),
     "TRIGGER_EXISTS": _("Un déclencheur existe déjà pour ce module et cette action"),
     "CONTACT_CHANNEL": _("Renseignez au moins un e-mail ou un téléphone"),
+    "MAIL_ATTACH_SIZE": _("Pièces jointes trop volumineuses : 10 Mo maximum au total."),
     "MAIL_RECIPIENT": _("Indiquez au moins un destinataire"),
     "MAIL_CONNECT": _("Connexion impossible : {detail}"),
     "TASK_TITLE": _("Le titre est requis"),

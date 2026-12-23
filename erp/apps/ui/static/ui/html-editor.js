@@ -31,7 +31,7 @@
     source.addEventListener('keydown',event=>{if(event.key==='Tab'){event.preventDefault();source.setRangeText('  ',source.selectionStart,source.selectionEnd,'end');schedule();}});
     root.querySelectorAll('[data-var]').forEach(button=>button.addEventListener('click',()=>{source.setRangeText(button.dataset.var,source.selectionStart,source.selectionEnd,'end');source.focus();schedule();}));
     root.querySelector('#tpl-rs').addEventListener('click',()=>{source.value=original;schedule();});
-    save.addEventListener('click',async()=>{if(save.disabled)return;save.disabled=true;error.hidden=true;try{const result=await window.BS.post(root.dataset.saveUrl,{source:source.value});if(result&&!result.ok&&result.error){error.textContent=result.error;error.hidden=false;}}catch(e){error.textContent='Enregistrement non confirmé. Vérifiez la version avant de réessayer.';error.hidden=false;}finally{if(root.isConnected)save.disabled=false;}});
+    save.addEventListener('click',async()=>{if(save.disabled)return;save.disabled=true;error.hidden=true;try{const result=await window.BS.post(root.dataset.saveUrl,{source:source.value,activate:(root.querySelector('[name=activate]')||{}).checked?'1':''});if(result&&!result.ok&&result.error){error.textContent=result.error;error.hidden=false;}}catch(e){error.textContent='Enregistrement non confirmé. Vérifiez la version avant de réessayer.';error.hidden=false;}finally{if(root.isConnected)save.disabled=false;}});
     if(window.ResizeObserver){const observer=new ResizeObserver(()=>{if(root.isConnected)fit();else observer.disconnect();});observer.observe(stage);}
     preview();
   };

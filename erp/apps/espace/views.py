@@ -119,7 +119,7 @@ def _message(user, mid):
         return {"id": mid, "internal": False, "subject": m.subject, "from": m.from_addr, "to": m.to_addrs,
                 "cc": m.cc_addrs, "bcc": m.bcc_addrs, "at": m.sent_at, "body": m.body or m.snippet,
                 "draft": m.folder == "DRAFTS", "account": str(m.account_id),
-                "attachments": [a.file_name for a in m.attachments.all()]}
+                "attachments": [{"name": a.file_name, "url": ""} for a in m.attachments.all()]}
     m = InternalMessage.objects.filter(pk=pk).filter(
         Q(sender=user) | Q(recipients__user=user, is_draft=False, recipients__deleted_at__isnull=True)).distinct().first()
     if m is None:
@@ -129,7 +129,8 @@ def _message(user, mid):
     return {"id": mid, "internal": True, "subject": m.subject, "from": m.sender.username,
             "to": ", ".join(r.user.username for r in rec if r.kind == "TO"),
             "cc": ", ".join(r.user.username for r in rec if r.kind == "CC"), "at": m.sent_at, "body": m.body,
-            "attachments": [a.file_name for a in m.attachments.all()], "draft": m.is_draft}
+            "attachments": [{"name": a.file_name, "url": reverse("espace:internal_attachment", args=[a.pk])}
+                            for a in m.attachments.all()], "draft": m.is_draft}
 
 
 @login_required
@@ -176,7 +177,8 @@ def mail_send(request):
     back = reverse("espace:mailbox")
     try:
         if internal:
-            sending.send_internal(u, p.get("to", ""), p.get("cc", ""), p.get("subject", ""), p.get("body", ""), draft=draft)
+            sending.send_internal(u, p.get("to", ""), p.get("cc", ""), p.get("subject", ""), p.get("body", ""), draft=draft,
+                                  files=request.FILES.getlist("files"), keep=_draft_attachments(u, p.get("draft_id", "")))
             folder = "DRAFTS" if draft else "INTERNAL"
             text = "Brouillon enregistré" if draft else "Message interne envoyé"
         else:
@@ -195,6 +197,31 @@ def mail_send(request):
         return fail(request, e.message, back)
     _drop_draft(u, p.get("draft_id", ""))
     return done(request, f"{back}?folder={folder}", text, "edit" if draft else "send")
+
+
+def _draft_attachments(user, mid):
+    """Attachments of the user's own internal draft that is being re-saved or sent."""
+    if not (mid or "").startswith("i"):
+        return []
+    draft = InternalMessage.objects.filter(pk=uid(mid[1:]), sender=user, is_draft=True).first()
+    return list(draft.attachments.all()) if draft else []
+
+
+@login_required
+def internal_attachment(request, pk):
+    """Only the sender and the (non-deleted) recipients of an internal message may open its files (QA DEF-24)."""
+    from django.http import FileResponse, Http404
+    from apps.core.models import Attachment
+    a = Attachment.objects.filter(pk=pk, company=request.company,
+                                  object_type=InternalMessage._meta.label_lower).first()
+    if a is None:
+        raise Http404
+    allowed = InternalMessage.objects.filter(pk=a.object_id, company=request.company).filter(
+        Q(sender=request.user) | Q(recipients__user=request.user, is_draft=False, recipients__deleted_at__isnull=True)
+    ).exists()
+    if not allowed:
+        raise Http404
+    return FileResponse(a.file.open("rb"), as_attachment=True, filename=a.file_name)
 
 
 def _drop_draft(user, mid):

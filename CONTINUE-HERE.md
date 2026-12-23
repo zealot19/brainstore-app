@@ -1,5 +1,17 @@
 # Continue the Brainstore session
 
+## QA run 6 fixes (23 December 2026)
+
+Run 6 confirmed DEF-01–11 and DEF-13–20 fixed. Fixed after run 6, each with a
+regression test: DEF-24 internal-message attachments are stored and only the
+sender/recipients can download them; DEF-22 an HTML layout starts inactive,
+starts from the standard document (`{{ contenu }}`), activates on save and can be
+deleted to return to the standard document; DEF-23 the import preview runs the
+import's own record validation; DEF-25 upload icon size, module names on
+Portabilité, "Actif" label; DEF-12 184 activity-history labels now have English;
+DEF-21 user list hides secondary columns and every list pins its actions column.
+QA still has not entered the module licences (see `qa-module-licences.txt`).
+
 ## QA runs 2–3 fixes (22–23 December 2026) — committed and pushed
 
 QA run 4 (23 Dec 03:54) retested an outdated server: port 8794 and its worker

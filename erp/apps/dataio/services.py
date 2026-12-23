@@ -198,6 +198,7 @@ def upload(routine, uploaded, user):
     try:
         headers, rows = read_table(data, job.file_name)
         records, errors, warnings = validate_rows(routine, headers, rows)
+        errors = _preview_errors(routine, records, errors, user)
     except BusinessError as e:
         job.status = ImportJob.FAILED
         job.preview = {"headers": headers, "rows": rows[:PREVIEW_ROWS], "errors": [{"line": 1, "field": "", "message": e.message}],
@@ -216,6 +217,14 @@ def upload(routine, uploaded, user):
 
 
 def _save_record(target, routine, rec, defaults, company):
+    obj = _build_record(target, routine, rec, defaults, company)
+    if target.model_label != "dataio.ImportRoutine":  # routines are saved while being built
+        obj.save()
+    return obj
+
+
+def _build_record(target, routine, rec, defaults, company):
+    """Build and fully validate the record an import row would save (shared by preview and import)."""
     model = django_apps.get_model(target.model_label)
     data = {k: v for k, v in rec.items() if k in target.fields}
     for k, v in defaults.items():
@@ -242,8 +251,34 @@ def _save_record(target, routine, rec, defaults, company):
     from apps.tenancy.phones import clean_model_phones
     clean_model_phones(obj, company)
     obj.full_clean(exclude=["company", "owner"])
-    obj.save()
     return obj
+
+
+def _preview_errors(routine, records, errors, user):
+    """Run the import's own record validation on each row during the preview (QA DEF-23). Nothing is saved."""
+    target = targets.get(routine.main_table)
+    if target is None or target.model_label == "dataio.ImportRoutine":
+        return errors
+    from django.core.exceptions import ValidationError
+    from apps.core import context
+    bad = {e["line"] for e in errors}
+    defaults = _defaults(routine, user, None)
+    out = list(errors)
+    with context.acting_as(user, routine.company):
+        for n, row, rec in records:
+            if n in bad:
+                continue
+            try:
+                _build_record(target, routine, rec, defaults, routine.company)
+            except ValidationError as error:
+                details = error.message_dict.items() if hasattr(error, "message_dict") else [("", error.messages)]
+                for name, reasons in details:
+                    column = next((m.source_column for m in mapping_for(routine)
+                                   if m.target_field.split(".")[-1] == name), name)
+                    out.append({"line": n, "field": column, "message": "; ".join(reasons)})
+            except BusinessError as error:
+                out.append({"line": n, "field": "", "message": error.message})
+    return out
 
 
 def run(job: ImportJob, mode, user, branch=None):

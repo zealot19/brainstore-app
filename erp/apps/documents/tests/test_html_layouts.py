@@ -172,3 +172,27 @@ def test_semantic_html_preserves_column_grouping():
     assert '<section><header>Client</header><p>A</p></section>' in html
     assert '<article class="columns">' in html and '<figcaption>Place 1</figcaption>' in html
     assert '<footer>Merci</footer>' in html
+
+
+def test_starting_an_html_layout_keeps_the_standard_document_until_saved(seeded, admin_client):
+    """QA DEF-22: opening the editor must not replace the standard document; there is a way back."""
+    from apps.documents.models import DocumentTemplate
+    from apps.documents.services import deletable
+    from apps.iam.models import User
+    from conftest import H
+    user = User.objects.get(username="samsam")
+    rights_url = f"/securite/utilisateurs/{user.pk}/droits/"
+    standard = admin_client.get(rights_url, **H).content.decode()
+    assert admin_client.post("/configuration/modeles/html/", {"code": "user_rights"}).status_code == 302
+    tpl = DocumentTemplate.objects.get(doc_type="HTML_USER_RIGHTS")
+    assert not tpl.is_active and "{{ contenu }}" in tpl.source and "Is superuser" not in tpl.source
+    assert admin_client.get(rights_url, **H).content.decode() == standard
+    admin_client.post("/configuration/modeles/html/", {"code": "user_rights"})
+    assert DocumentTemplate.objects.filter(doc_type="HTML_USER_RIGHTS").count() == 1
+    r = admin_client.post(f"/configuration/modeles/{tpl.pk}/fichier/", {"source": tpl.source, "activate": "1"}, **H)
+    assert r.status_code == 200
+    tpl.refresh_from_db()
+    assert tpl.is_active
+    customized = admin_client.get(rights_url, **H).content.decode()
+    assert customized != standard and "Droits effectifs" in customized
+    assert deletable(tpl) == (True, "")

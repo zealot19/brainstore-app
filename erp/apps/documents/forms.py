@@ -23,7 +23,7 @@ class TemplateForm(UiForm):
         fields = ["branch", "module_code", "doc_type", "label", "copied_from", "header_template", "footer_template",
                   "params", "width_px", "height_px", "users", "is_active"]
         widgets = {"params": forms.Textarea(attrs={"rows": 2})}
-        labels = {"params": "Paramètres (clé=valeur;…)", "width_px": "Largeur", "height_px": "Longueur"}
+        labels = {"params": "Paramètres (clé=valeur;…)", "width_px": "Largeur", "height_px": "Longueur", "is_active": "Actif"}
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)

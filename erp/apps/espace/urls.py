@@ -8,6 +8,7 @@ urlpatterns = [
     path("moi/messagerie/", views.mailbox, name="mailbox"),
     path("moi/messagerie/envoyer/", views.mail_send, name="mail_send"),
     path("moi/messagerie/relever/", views.mail_sync, name="mail_sync"),
+    path("moi/messagerie/piece/<uuid:pk>/", views.internal_attachment, name="internal_attachment"),
     path("moi/messagerie/<str:mid>/supprimer/", views.mail_delete, name="mail_delete"),
     path("moi/calendrier/", views.calendar, name="calendar"),
     path("moi/calendrier/nouvelle/", views.task_new, name="task_new"),

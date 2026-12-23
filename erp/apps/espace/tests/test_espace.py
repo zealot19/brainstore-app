@@ -52,3 +52,29 @@ def test_public_contact_needs_the_public_contacts_right(admin_client):
     assert agent.post("/moi/contacts/nouveau/", {"scope": "PRIVATE", "last_name": "Perso", "work_phone": "690000012"}, **H).status_code == 200
     assert admin_client.post("/moi/contacts/nouveau/", {"scope": "PUBLIC", "last_name": "Partage", "work_phone": "690000013"}, **H).status_code == 200
     assert Contact.objects.get(last_name="PARTAGE").scope == Contact.PUBLIC
+
+
+def test_internal_message_attachment_reaches_recipient_only(admin_client):
+    """QA DEF-24: an attached file is kept, the recipient can download it, others cannot."""
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    from django.test import Client
+    from apps.messagerie.models import InternalMessage
+    from conftest import login
+    note = SimpleUploadedFile("note.txt", b"contenu de test", content_type="text/plain")
+    r = admin_client.post("/moi/messagerie/envoyer/", {"internal": "on", "to": "samsam", "subject": "PJ",
+                                                       "body": "Voir fichier", "files": note}, **H)
+    assert r.status_code == 200
+    m = InternalMessage.objects.get(subject="PJ")
+    a = m.attachments.get()
+    assert a.file_name == "note.txt"
+    url = f"/moi/messagerie/piece/{a.pk}/"
+    recipient = Client(); assert login(recipient, "samsam").status_code == 302
+    page = recipient.get(f"/moi/messagerie/?folder=INTERNAL&m=i{m.pk}").content.decode()
+    assert url in page
+    assert b"".join(recipient.get(url).streaming_content) == b"contenu de test"
+    other = Client(); assert login(other, "bkhinale").status_code == 302
+    assert other.get(url).status_code == 404
+    big = SimpleUploadedFile("big.bin", b"0" * (10 * 1024 * 1024 + 1))
+    r = admin_client.post("/moi/messagerie/envoyer/", {"internal": "on", "to": "samsam", "subject": "Trop gros",
+                                                       "files": big}, **H)
+    assert r.status_code == 400 and not InternalMessage.objects.filter(subject="Trop gros").exists()

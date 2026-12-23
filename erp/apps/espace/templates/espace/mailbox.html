@@ -26,7 +26,7 @@
       <h2 class="sh-t" style="font-size:22px">{{ msg.subject }}</h2>
       <dl class="kv" style="margin:12px 0 18px"><dt>De</dt><dd>{{ msg.from }}</dd><dt>À</dt><dd>{{ msg.to|default:"—" }}</dd>{% if msg.cc %}<dt>Cc</dt><dd>{{ msg.cc }}</dd>{% endif %}<dt>Date</dt><dd>{{ msg.at|fdt }}</dd></dl>
       <div style="white-space:pre-wrap;line-height:1.6">{{ msg.body }}</div>
-      {% if msg.attachments %}<div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap">{% for p in msg.attachments %}<span class="chip">{% ic "clip" "" "width:12px;height:12px" %}{{ p }}</span>{% endfor %}</div>{% endif %}</div>
+      {% if msg.attachments %}<div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap">{% for p in msg.attachments %}{% if p.url %}<a class="chip" href="{{ p.url }}" download>{% ic "clip" "" "width:12px;height:12px" %}{{ p.name }}</a>{% else %}<span class="chip">{% ic "clip" "" "width:12px;height:12px" %}{{ p.name }}</span>{% endif %}{% endfor %}</div>{% endif %}</div>
   {% else %}<div class="empty"><b>Aucun message sélectionné</b></div>{% endif %}
   </section></div>
 {% endblock %}

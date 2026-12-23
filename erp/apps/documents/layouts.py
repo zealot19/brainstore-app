@@ -117,20 +117,23 @@ def extract_custom_html(fragment):
 
 
 def starter_html(code):
+    """Starter source: the standard document ({{ contenu }}) inside an editable frame.
+    The available properties are listed in a Jinja comment, which is never printed (QA DEF-22)."""
     spec=LAYOUTS[code]
-    out=['<style>\nbody { font-family: Arial, sans-serif; font-size: 12px; }\nh1 { font-size: 22px; }\n.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }\n.field strong { display: block; font-size: 10px; color: #555; }\ntable { width: 100%; border-collapse: collapse; margin-top: 16px; }\nth, td { padding: 6px; border-bottom: 1px solid #ddd; text-align: left; }\n</style>',
-         '<!-- HTML/CSS libre. Supprimez, déplacez ou formatez les propriétés ci-dessous. -->',
-         '<h1>{{ entreprise.nom }}</h1>', '<h2>'+escape(spec.label)+'</h2>', '<div class="fields">']
+    out=['<style>\nbody { font-family: Arial, sans-serif; font-size: 12px; }\nh1 { font-size: 22px; }\n</style>',
+         '<!-- HTML/CSS libre. La variable contenu reprend le document standard ; vous pouvez la remplacer par les propriétés listées en bas. -->',
+         '<h1>{{ entreprise.nom }}</h1>', '<h2>'+escape(spec.label)+'</h2>']
+    # Reports are built from their data, not from a standard body: keep their full table.
+    out.extend(['<h3>{{ report.title }}</h3>',REPORT_TABLE] if 'report' in code else ['{{ contenu }}'])
+    refs=[]
     for root,(_,names) in CONTRACTS[code].items():
-        for name in names.split():out.append('<div class="field"><strong>'+escape(name.replace('_',' ').capitalize())+'</strong>{{ '+root+'.'+name+' }}</div>')
-    out.append('</div>')
+        refs.extend('{{ '+root+'.'+name+' }}' for name in names.split())
     if code in ('ticket','baggage_label','baggage_ticket','parcel_receipt','parcel_label'):
-        root=next(iter(CONTRACTS[code]));out.append('<div>{{ '+root+'.qr }}</div>')
+        refs.append('{{ '+next(iter(CONTRACTS[code]))+'.qr }}')
     for root,(_,names) in COLLECTIONS.get(code,{}).items():
-        out.append('<h3>'+root+'</h3><table><thead><tr>'+''.join('<th>'+n.replace('_',' ')+'</th>' for n in names.split())+'</tr></thead><tbody>')
-        out.append('{% for item in '+root+' %}<tr>'+''.join('<td>{{ item.'+n+' }}</td>' for n in names.split())+'</tr>{% endfor %}</tbody></table>')
-    if 'report' in code:out.extend(['<h3>{{ report.title }}</h3>',REPORT_TABLE])
+        refs.append('{% for item in '+root+' %} '+' '.join('{{ item.'+n+' }}' for n in names.split())+' {% endfor %}')
     out.append('<p>{{ date }} {{ heure }}</p>')
+    out.append('{#\nPropriétés disponibles pour ce document :\n'+'\n'.join(refs).replace('#}','# }')+'\n#}')
     return '\n'.join(out)
 
 

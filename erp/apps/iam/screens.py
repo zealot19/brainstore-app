@@ -133,13 +133,13 @@ class UserScreen(CrudScreen):
     steps = [("Identité", ["title", "last_name", "first_name", "employee_no", "job_title", "birth_date", "birth_place"]),
              ("Contacts", ["work_email", "work_phone", "personal_email", "personal_phone", "address"]),
              ("Accès", ["is_superuser", "username", "new_password", "profiles", "default_branch", "branches"])]
-    columns = [Col("employee_no", "Matricule", "code", sort="employee_no"),
+    columns = [Col("employee_no", "Matricule", "code", sort="employee_no", optional=True),
                Col("full_name", "Nom et prénom", "user", sort="last_name",
                    sub=lambda o: {"text": o.job_title, "badge": "Super admin" if o.is_superuser else ""}),
                Col("username", "Identifiant", "code", sort="username"),
                Col("profiles", "Profils", "wrap", value=lambda o: ", ".join(p.name for p in o.profiles.all())),
-               Col("default_branch", "Agence", value=lambda o: o.default_branch.name if o.default_branch else "—"),
-               Col("last_login_at", "Dernière connexion", "datetime", sort="last_login_at"),
+               Col("default_branch", "Agence", value=lambda o: o.default_branch.name if o.default_branch else "—", optional=True),
+               Col("last_login_at", "Dernière connexion", "datetime", sort="last_login_at", optional=True),
                Col("status", "Statut", "status")]
     row_actions = [
         Action("droits", "Voir les droits effectifs", "key", "sheet", lambda s, o: reverse("sec-utilisateurs-rights", args=[o.pk])),

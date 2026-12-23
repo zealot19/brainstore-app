@@ -1126,3 +1126,7 @@ a.btn{text-decoration:none}
 .licence-catalogue .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 /* Sign-in cards without a .fg grid (activation, two-step setup) still space their fields. */
 .auth-card :not(.fg)>.f{margin-bottom:12px}
+/* Upload drop zone icon (import window) has no intrinsic size. */
+.file-drop svg{width:32px;height:32px}
+/* List row actions stay reachable when a wide table scrolls sideways (QA DEF-21). */
+section[data-list] .t th:last-child,section[data-list] .t td:has(>.ra){position:sticky;right:0;z-index:1;background:var(--surface);box-shadow:-1px 0 0 var(--line)}

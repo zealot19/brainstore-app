@@ -168,7 +168,8 @@ class Translator:
                 continue
             vals = [self(g, ctx) for g in m.groups()]
             if any(i not in quoted and v == g and (_prose(g, self.english) or
-                                                   (g[:1].islower() and g.split()[0].strip(",.;:") not in self.english))
+                                                   (g[:1].islower() and not _IDENTIFIER.fullmatch(g.strip())
+                                                    and g.split()[0].strip(",.;:") not in self.english))
                    for i, (g, v) in enumerate(zip(m.groups(), vals))):
                 continue  # traduction partielle : on préfère laisser la phrase entière en français
             return _SLOT.sub(lambda x: vals[int(x.group(1))] if int(x.group(1)) < len(vals) else x.group(0), tpl)

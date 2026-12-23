@@ -206,9 +206,11 @@ def render(company, doc_type, contenu="", branch=None, user=None, extra=None):
 
 
 @transaction.atomic
-def save_source(tpl, source, user):
+def save_source(tpl, source, user, activate=False):
     check_syntax(source)
     tpl.source = source
+    if activate:
+        tpl.is_active = True  # a new HTML layout becomes the document only once it is saved (QA DEF-22)
     tpl.current_version = (tpl.current_version or 0) + 1
     tpl.save()
     DocumentTemplateVersion.objects.create(template=tpl, version=tpl.current_version, source=source,
@@ -235,6 +237,9 @@ def doc_types_for(module_code):
 def deletable(tpl):
     if DocumentTemplate.objects.filter(Q(header_template=tpl) | Q(footer_template=tpl)).exclude(pk=tpl.pk).exists():
         return False, "Utilisé comme en-tête ou pied de page par d'autres modèles"
+    from apps.documents.layouts import layout_for_type
+    if layout_for_type(tpl.doc_type) is not None:
+        return True, ""  # deleting an HTML layout returns to the standard document (QA DEF-22)
     same = DocumentTemplate.objects.filter(company=tpl.company, doc_type=tpl.doc_type, is_active=True).exclude(pk=tpl.pk)
     if not same.exists() and tpl.doc_type in doc_types_for(tpl.module_code):
         from apps.plateforme.models import InstalledModule

@@ -96,7 +96,8 @@ class TemplateScreen(CrudScreen):
                     return JsonResponse({"error": getattr(e, "message", str(e))}, status=400)
                 return done(request, self.url("list", flash=t.pk), "Version restaurée", "undo")
             try:
-                tpl_svc.save_source(t, request.POST.get("source", ""), request.user)
+                tpl_svc.save_source(t, request.POST.get("source", ""), request.user,
+                                    activate=request.POST.get("activate") == "1")
             except BusinessError as e:
                 return JsonResponse({"error": e.message}, status=400)
             return done(request, self.url("list", flash=t.pk), f"Modèle enregistré · version {t.current_version}", "code")

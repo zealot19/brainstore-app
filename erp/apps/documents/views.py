@@ -86,6 +86,13 @@ def document(request, code, pk):
     return HttpResponse(printable_document(request,code,pk),content_type='text/html; charset=utf-8')
 
 
+def _layout_draft(request,spec):
+    """An inactive HTML layout already started for this document (reused instead of creating another)."""
+    from apps.documents.models import DocumentTemplate
+    return DocumentTemplate.objects.filter(company=request.company,module_code=spec.module,doc_type=spec.doc_type,
+        is_active=False,branch__isnull=True).order_by('-updated_at').first()
+
+
 @require_priv('ADMIN.modeles.read')
 def html_layouts(request):
     from django.core.exceptions import PermissionDenied
@@ -104,14 +111,15 @@ def html_layouts(request):
             from django.http import Http404
             raise Http404
         with transaction.atomic():
-            tpl=template_for(request,code,fallback=False)
+            tpl=template_for(request,code,fallback=False) or _layout_draft(request,spec)
             if tpl is None:
-                tpl=DocumentTemplate(company=request.company,module_code=spec.module,doc_type=spec.doc_type,
+                # Inactive until saved in the editor: opening the editor must not replace the standard document.
+                tpl=DocumentTemplate(company=request.company,module_code=spec.module,doc_type=spec.doc_type,is_active=False,
                     label=spec.label+' — HTML',source=starter_html(code),
                     params=f'largeur_mm={spec.width};hauteur_mm={spec.height};marges=4',
                     width_px=round(spec.width*96/25.4),height_px=round((spec.height or 297)*96/25.4))
                 save_template(tpl,True,request.user)
         return redirect(reverse('conf-modeles-source',args=[tpl.pk]))
-    cards=[{'spec':s,'template':template_for(request,s.key,fallback=False)} for s in specs]
+    cards=[{'spec':s,'template':template_for(request,s.key,fallback=False) or _layout_draft(request,s)} for s in specs]
     return render(request,'documents/html_layouts.html',{'cards':cards,'can_create':request.user.has_priv('ADMIN.modeles.create') and request.user.has_priv('ADMIN.modeles.edit_file'),
         'can_edit':request.user.has_priv('ADMIN.modeles.edit_file')})

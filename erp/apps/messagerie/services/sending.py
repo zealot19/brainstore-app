@@ -28,7 +28,7 @@ def send_mail(account: MailAccount, to, cc="", bcc="", subject="", body="", file
     if not to_l:
         raise BusinessError("MAIL_RECIPIENT", field="to")
     if sum(getattr(f, "size", 0) for f in files) > MAX_ATTACH:
-        raise BusinessError("MAIL_CONNECT", detail="pièces jointes > 10 Mo")
+        raise BusinessError("MAIL_ATTACH_SIZE", field="files")
     msg = EmailMessage(subject or "(sans objet)", body, account.email, to_l, bcc_l, cc=cc_l,
                        connection=_connection(account))
     for f in files:
@@ -51,8 +51,13 @@ def save_mail_draft(account, to, cc, subject, body):
 
 
 @transaction.atomic
-def send_internal(sender, to, cc="", subject="", body="", draft=False):
+@transaction.atomic
+def send_internal(sender, to, cc="", subject="", body="", draft=False, files=(), keep=()):
+    """files: uploaded files to attach; keep: attachments carried over from the draft being sent."""
     from apps.iam.models import User
+    files = [f for f in files if f]
+    if sum(getattr(f, "size", 0) for f in files) + sum(a.size for a in keep) > MAX_ATTACH:
+        raise BusinessError("MAIL_ATTACH_SIZE", field="files")
     names = split_addrs(to) + split_addrs(cc)
     if not names and not draft:
         raise BusinessError("MAIL_RECIPIENT", field="to")
@@ -67,6 +72,7 @@ def send_internal(sender, to, cc="", subject="", body="", draft=False):
                 users[u.pk] = (u, kind)
     m = InternalMessage.objects.create(company=sender.company, sender=sender, subject=subject or "(sans objet)",
                                        body=body, is_draft=draft)
+    _attach_internal(sender, m, files, keep)
     for u, kind in users.values():
         InternalRecipient.objects.create(message=m, user=u, kind=kind)
         if not draft:
@@ -74,6 +80,27 @@ def send_internal(sender, to, cc="", subject="", body="", draft=False):
             notify(sender.company, u, "NEW_MESSAGE", f"Message de {sender.username} : {m.subject}",
                    link=f"/moi/messagerie/?folder=INTERNAL&m=i{m.pk}")
     return m
+
+
+def _attach_internal(sender, message, files, keep):
+    """Store uploads as company attachments of the message (QA DEF-24); same quota as other uploads."""
+    import mimetypes
+    from apps.core.models import Attachment
+    from apps.plateforme.models import InstalledModule
+    label = InternalMessage._meta.label_lower
+    if files:
+        adm = InstalledModule.objects.filter(company=sender.company, code="ADMIN").first()
+        if adm and adm.quota_max_mb and adm.storage_used_bytes + sum(f.size for f in files) > adm.quota_max_mb * 1048576:
+            raise BusinessError("QUOTA_EXCEEDED", field="files")
+    for f in files:
+        a = Attachment(company=sender.company, object_type=label, object_id=message.pk, file_name=f.name[:200],
+                       size=f.size, mime=getattr(f, "content_type", "") or mimetypes.guess_type(f.name)[0] or "",
+                       uploaded_by=sender)
+        a.file.save(f.name, f, save=True)
+        message.attachments.add(a)
+    for a in keep:
+        Attachment.objects.filter(pk=a.pk).update(object_id=message.pk)
+        message.attachments.add(a)
 
 
 def send_system_mail(company, to, subject, body):

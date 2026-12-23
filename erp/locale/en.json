@@ -1,5 +1,109 @@
 {
 "exact": {
+"Absence validée": "Absence approved",
+"Activation approuvée de l'entreprise migrée": "Migrated company activation approved",
+"Activation de module pour une agence": "Module activation for a branch",
+"Agence fermée": "Branch closed",
+"Agence rouverte": "Branch reopened",
+"Allocation congé payée": "Leave allowance paid",
+"Archive importée pour contrôle": "Archive imported for inspection",
+"Arrêt invalidé": "Termination cancelled",
+"Brouillons vidés": "Drafts cleared",
+"Cache vidé": "Cache cleared",
+"Colis enregistré": "Parcel registered",
+"Compte réactivé": "Account reactivated",
+"Compte supprimé": "Account deleted",
+"Compte verrouillé": "Account locked",
+"Compte verrouillé automatiquement": "Account locked automatically",
+"Configuration de sauvegarde": "Backup configuration",
+"Configuration des documents et formats papier": "Document and paper size settings",
+"Configuration marchand MTN": "MTN merchant configuration",
+"Congé invalidé": "Leave cancelled",
+"Congé rejeté": "Leave rejected",
+"Contrat arrêté": "Contract terminated",
+"Contrat suspendu": "Contract suspended",
+"Copie isolée de migration vérifiée": "Isolated migration copy verified",
+"Correction de": "Correction of",
+"Demande classée": "Request closed",
+"Demande invalidée": "Request cancelled",
+"Devise supprimée": "Currency deleted",
+"Diplôme ajouté": "Diploma added",
+"Document joint": "Document attached",
+"Déclaré non-partant": "Declared no-show",
+"Enfant ajouté": "Child added",
+"Envoi SMS": "SMS sending",
+"Export des tentatives de stock": "Stock attempts export",
+"Export portable": "Portable export",
+"Expérience ajoutée": "Experience added",
+"Fichier du modèle modifié": "Template file changed",
+"Fin de l'assistance temporaire": "End of temporary support",
+"Formation terminée": "Training completed",
+"Fournisseur SMS": "SMS provider",
+"Frais de mission payés": "Mission expenses paid",
+"Génération des factures d'abonnement": "Subscription invoice generation",
+"Horaires modifiés": "Schedule changed",
+"Initialisation de la plateforme": "Platform initialization",
+"Installation d'agence": "Branch installation",
+"Logs techniques vidés": "Technical logs cleared",
+"Lot modifié": "Lot changed",
+"Marqué retardataire": "Marked as latecomer",
+"Mis hors service": "Taken out of service",
+"Mis à la corbeille": "Moved to trash",
+"Mise à pied levée": "Suspension lifted",
+"Mission validée": "Mission approved",
+"Mot de passe défini par lien": "Password set via link",
+"Mot de passe réinitialisé": "Password reset",
+"Mouvement invalidé : contrat restauré": "Movement cancelled: contract restored",
+"Opération invalidée": "Operation cancelled",
+"Opération validée": "Operation validated",
+"Paiement annulé": "Payment cancelled",
+"Paiement invalidé (écriture contre-passée)": "Payment cancelled (entry reversed)",
+"Paiement validé": "Payment validated",
+"Panne rouverte": "Breakdown reopened",
+"Panne traitée": "Breakdown resolved",
+"Paramétrage Talencia modifié": "Talencia settings changed",
+"Paramétrage Transvia modifié": "Transvia settings changed",
+"Paramétrage commercial modifié": "Commercial settings changed",
+"Paramétrage comptable modifié": "Accounting settings changed",
+"Paramétrage de l'entreprise modifié": "Company settings changed",
+"Pièce jointe ajoutée": "Attachment added",
+"Plages modifiées": "Time slots changed",
+"Plan redessiné": "Seat plan redrawn",
+"Points remis à zéro": "Points reset",
+"Profil désactivé": "Profile deactivated",
+"Profil réactivé": "Profile reactivated",
+"Profil supprimé": "Profile deleted",
+"Programmation": "Scheduling",
+"Prêt invalidé": "Loan cancelled",
+"Prêt rejeté": "Loan rejected",
+"Prêt soldé": "Loan repaid",
+"Prêt validé": "Loan approved",
+"Remis en attente": "Put back on hold",
+"Remis en service": "Back in service",
+"Requête d'assistance en lecture seule": "Read-only support request",
+"Restauré": "Restored",
+"Retour affecté": "Return allocated",
+"Règlement annulé": "Settlement cancelled",
+"Réactivé": "Reactivated",
+"Réceptionné": "Received",
+"Réconciliation de stock": "Stock reconciliation",
+"Récupération MFA": "MFA recovery",
+"Réponse enregistrée": "Answer saved",
+"Sauvegarde importée": "Backup imported",
+"Sauvegarde supprimée": "Backup deleted",
+"Sauvegarde téléchargée": "Backup downloaded",
+"Session clôturée": "Session closed",
+"Session rouverte": "Session reopened",
+"Siège libéré (réservation non payée)": "Seat released (unpaid reservation)",
+"Solde encaissé": "Balance collected",
+"Suspension levée": "Suspension lifted",
+"Transfert invalidé : contrat restauré": "Transfer cancelled: contract restored",
+"Téléchargement de l’archive de contrôle": "Inspection archive download",
+"Voyageur modifié": "Passenger changed",
+"Élément du dossier supprimé": "File item deleted",
+"état local conservé": "local state kept",
+"Activer ce modèle à l'enregistrement": "Activate this template when saving",
+"Pièces jointes trop volumineuses : 10 Mo maximum au total.": "Attachments too large: 10 MB maximum in total.",
 "Filigrane": "Watermark",
 "Encre": "Ink",
 "Bande": "Band",
@@ -5102,6 +5206,326 @@
 [
 "{0} est déjà utilisé par une autre fiche active. Modifiez ou supprimez cette fiche, puis recommencez. La fiche reste dans la corbeille.",
 "{0} is already used by another active record. Change or delete that record, then try again. This record stays in the trash."
+],
+[
+"Affectation du dépôt {0}",
+"Deposit allocation {0}"
+],
+[
+"Agence {0}",
+"Branch {0}"
+],
+[
+"Billetage {0} : compté {1} XAF",
+"Cash count {0}: counted {1} XAF"
+],
+[
+"Changé de {0} vers {1}",
+"Changed from {0} to {1}"
+],
+[
+"Clôture de {0} annulée",
+"Closing of {0} cancelled"
+],
+[
+"Compte {0} {1}",
+"Account {0} {1}"
+],
+[
+"Compte e-mail {0}",
+"E-mail account {0}"
+],
+[
+"Corrections de {0}",
+"Corrections of {0}"
+],
+[
+"Créneau {0}",
+"Time slot {0}"
+],
+[
+"Demande {0}",
+"Request {0}"
+],
+[
+"Devise {0}",
+"Currency {0}"
+],
+[
+"Déchargé de {0}",
+"Unloaded from {0}"
+],
+[
+"Déclaré {0}",
+"Declared {0}"
+],
+[
+"Déclencheur {0}",
+"Trigger {0}"
+],
+[
+"Déclencheur {0} : {1}",
+"Trigger {0}: {1}"
+],
+[
+"Entrée {0} × {1}",
+"Receipt {0} × {1}"
+],
+[
+"Exercice {0} annulé",
+"Fiscal year {0} cancelled"
+],
+[
+"Exercice {0} clôturé",
+"Fiscal year {0} closed"
+],
+[
+"Exercice {0} ouvert par la clôture {1}",
+"Fiscal year {0} opened by closing {1}"
+],
+[
+"Facture définitive {0}",
+"Final invoice {0}"
+],
+[
+"Gamme de prix {0} : {1} tranche(s)",
+"Price range {0}: {1} bracket(s)"
+],
+[
+"Import « {0} » : {1} ligne(s) importée(s), {2} rejetée(s)",
+"Import « {0} »: {1} row(s) imported, {2} rejected"
+],
+[
+"Institution {0} : {1}",
+"Institution {0}: {1}"
+],
+[
+"Inventaire physique {0}",
+"Physical count {0}"
+],
+[
+"Journal {0} {1}",
+"Journal {0} {1}"
+],
+[
+"Licence {0} renouvelée",
+"Licence {0} renewed"
+],
+[
+"Liste {0}",
+"List {0}"
+],
+[
+"Modèle SMS {0}",
+"SMS template {0}"
+],
+[
+"Modèle {0}",
+"Template {0}"
+],
+[
+"Modèle {0} {1}",
+"Template {0} {1}"
+],
+[
+"Offre commerciale enregistrée : {0}",
+"Commercial offer saved: {0}"
+],
+[
+"Opération {0}",
+"Operation {0}"
+],
+[
+"Panne {0}",
+"Breakdown {0}"
+],
+[
+"Partenaire {0}",
+"Partner {0}"
+],
+[
+"Personnel {0}",
+"Staff {0}"
+],
+[
+"Profil {0}",
+"Profile {0}"
+],
+[
+"Recharge SMS +{0}",
+"SMS top-up +{0}"
+],
+[
+"Restauration {0}",
+"Restore {0}"
+],
+[
+"Sauvegarde {0}",
+"Backup {0}"
+],
+[
+"Sauvegarde {0} échouée",
+"Backup {0} failed"
+],
+[
+"Serveur {0}",
+"Server {0}"
+],
+[
+"Sortie {0} × {1}",
+"Issue {0} × {1}"
+],
+[
+"Suppression du brouillon {0}",
+"Draft {0} deleted"
+],
+[
+"Série de {0} sous-compte(s) sous {1}",
+"Series of {0} sub-account(s) under {1}"
+],
+[
+"Tarif {0}",
+"Fare {0}"
+],
+[
+"Test de connexion au serveur central : {0}",
+"Central server connection test: {0}"
+],
+[
+"Test du compte {0}",
+"Account test {0}"
+],
+[
+"Test du serveur {0} : {1}",
+"Server test {0}: {1}"
+],
+[
+"Trajet {0}",
+"Route {0}"
+],
+[
+"Transaction {0} : {1} validée(s), {2} rejetée(s)",
+"Transaction {0}: {1} validated, {2} rejected"
+],
+[
+"Transaction {0} supprimée",
+"Transaction {0} deleted"
+],
+[
+"Transformation {0} : {1} → {2}",
+"Transformation {0}: {1} → {2}"
+],
+[
+"Trésorerie {0}",
+"Treasury {0}"
+],
+[
+"Type d'opération {0}",
+"Operation type {0}"
+],
+[
+"Vente comptoir {0}",
+"Counter sale {0}"
+],
+[
+"Voyage {0}",
+"Trip {0}"
+],
+[
+"Véhicule {0}",
+"Vehicle {0}"
+],
+[
+"{0} : {1}/{2} opération(s)",
+"{0}: {1}/{2} operation(s)"
+],
+[
+"{0} appliquée : {1}, {2} XAF",
+"{0} applied: {1}, {2} XAF"
+],
+[
+"{0} bulletin(s) invalidé(s)",
+"{0} payslip(s) cancelled"
+],
+[
+"{0} bulletin(s) simulé(s) supprimé(s)",
+"{0} simulated payslip(s) deleted"
+],
+[
+"{0} créée(s)",
+"{0} created"
+],
+[
+"{0} destinataire(s)",
+"{0} recipient(s)"
+],
+[
+"{0} du compte {1}",
+"{0} of account {1}"
+],
+[
+"{0} désinstallé (données archivées)",
+"{0} uninstalled (data archived)"
+],
+[
+"{0} enregistré(s), {1} retiré(s)",
+"{0} saved, {1} removed"
+],
+[
+"{0} h / semaine",
+"{0} h / week"
+],
+[
+"{0} mensualité(s) de {1}",
+"{0} instalment(s) of {1}"
+],
+[
+"{0} paiement(s) générés depuis la paie de {1}",
+"{0} payment(s) generated from the {1} payroll"
+],
+[
+"{0} sièges",
+"{0} seats"
+],
+[
+"{0} tranche(s)",
+"{0} bracket(s)"
+],
+[
+"{0} vers {1}",
+"{0} to {1}"
+],
+[
+"{0} écart(s) régularisé(s)",
+"{0} difference(s) adjusted"
+],
+[
+"compté {0}",
+"counted {0}"
+],
+[
+"pénalité {0}",
+"penalty {0}"
+],
+[
+"résultat {0} XAF",
+"result {0} XAF"
+],
+[
+"siège {0}",
+"seat {0}"
+],
+[
+"Éléments de paie {0}",
+"Payroll items {0}"
+],
+[
+"écart {0}",
+"difference {0}"
+],
+[
+"écart {0} XAF",
+"difference {0} XAF"
 ]
 ]
 }
