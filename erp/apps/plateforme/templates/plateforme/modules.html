@@ -1,6 +1,6 @@
 {% extends "ui/base.html" %}{% load ui %}
 {% block content %}
-<header class="ph"><div class="ph-txt"><h1 class="h1">{{ cur.title|default:"Modules" }}</h1><p class="sub">{% if agency_node %}Modules disponibles pour cette agence.{% else %}Modules disponibles pour cette entreprise.{% endif %}</p></div></header>
+<header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title|default:"Modules" }}</h1><p class="sub">{% if agency_node %}Modules disponibles pour cette agence.{% else %}Modules disponibles pour cette entreprise.{% endif %}</p></div></header>
 <div class="mod-grid">
 {% for card in cards %}
 <section class="card mod-card"><div class="card-b">

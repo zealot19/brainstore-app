@@ -40,6 +40,12 @@ def _route_module(path):
                  if path == prefix.rstrip('/') or path.startswith(prefix)), None)
 
 
+# Included online surfaces. Business self-service endpoints under /moi/ are
+# classified by _route_module before this list is considered.
+ADMIN_ROOTS = ('/administration/', '/configuration/', '/securite/', '/messagerie/',
+               '/surveillance/', '/moi/', '/ui/', '/assistance/', '/fichiers/')
+
+
 class BusinessLicenceMiddleware:
     """Tenant/module access requires authentic live vendor or pinned agency grants."""
     def __init__(self, get_response):
@@ -57,6 +63,13 @@ class BusinessLicenceMiddleware:
         content = render_to_string('tenancy/licence_locked.html', {
             'licence_owner': owner, 'request': request, 'csrf_token': get_token(request),
             'module_licence_required': module_only})
+        # A short-circuit response does not pass through LanguageMiddleware.
+        from apps.ui import i18n
+        lang = i18n.norm(getattr(getattr(request, "user", None), "language", "") or
+                         getattr(request, "session", {}).get("ui_lang", "fr"))
+        translator = i18n.catalog(lang)
+        if translator:
+            content = i18n.translate_html(content.replace('lang="fr"', f'lang="{lang}"', 1), translator, translator)
         response = HttpResponse(content, status=status)
         response['Cache-Control'] = 'no-store'
         return response
@@ -86,12 +99,11 @@ class BusinessLicenceMiddleware:
             return self._locked(request)
         from apps.tenancy.company_admin import is_company_owner
         owner = authenticated and is_company_owner(user, company)
-        if authenticated and path.startswith('/configuration/installations/'):
-            # Provisioning views enforce branch permission and require a fresh password for approvals.
+        if (authenticated and required is None and path != '/configuration/licences/'
+                and (path == '/' or path.startswith(ADMIN_ROOTS))):
+            # Each Administration view still checks its own permissions.
             return self.get_response(request)
-        if owner and (path == '/configuration/licences/' or path == '/securite/modules/'
-                      or path == '/securite/modules/installer/'
-                      or (path.startswith('/securite/modules/') and path.endswith('/licence/'))):
+        if owner and path == '/configuration/licences/':
             return self.get_response(request)
         from apps.plateforme.services.entitlements import valid_business_licence
         if not valid_business_licence(company):

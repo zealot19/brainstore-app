@@ -2,6 +2,7 @@
 {% block content %}
 <header class="ph"><div class="ph-txt"><div class="eyebrow">{{ cur_menu_label }}</div><h1 class="h1">{{ cur.title }}</h1><p class="sub">{{ cur.subtitle }}</p></div>
 <div class="ph-act" id="ph-act">{% for t in toolbar %}<button class="btn btn-s" {% if t.sheet %}data-sheet="{{ t.sheet }}"{% elif t.post %}data-post="{{ t.post }}"{% elif t.href %}data-href="{{ t.href }}"{% endif %}>{% ic t.icon %}{{ t.label }}</button>{% endfor %}{% if can_new %}<button class="btn btn-p" data-sheet="{{ screen.url_new }}">{% ic "plus" %}{{ screen.new_label }}</button>{% endif %}</div></header>
+{% if list_notice %}<p class="banner" role="status">{{ list_notice }}</p>{% endif %}
 <section class="card" aria-label="{{ cur.title }}" data-list data-bulk-url="{% url screen.id|add:'-bulk' %}" data-bulk='{{ bulk|jsonattr }}'>
   <form class="tb" method="get" data-soft-form>
     <label class="search">{% ic "search" %}<input name="q" id="q" placeholder="Rechercher" value="{{ q }}" aria-label="Rechercher" autocomplete="off"></label>

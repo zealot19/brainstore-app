@@ -9,17 +9,20 @@ from apps.ui.forms import NonNegative, UiForm
 class CurrencyForm(UiForm):
     rate = forms.DecimalField(label="Taux de change", max_digits=18, decimal_places=6, required=False,
                               help_text="Valeur d'une unité en devise locale.")
+    valid_from = forms.DateField(label="Date d'effet du taux", required=False,
+                                 widget=forms.DateInput(attrs={"type": "date"}),
+                                 help_text="Vide = aujourd'hui. Les taux précédents restent dans l'historique.")
     ui = {"name": {"span": 4}, "code": {"span": 2, "upper": True}, "rate": {"span": 3, "unit": "XAF", "req": True, "show_if": "is_local="},
-          "is_local": {"span": 3}}
+          "valid_from": {"span": 3, "show_if": "is_local="}, "is_local": {"span": 3}}
 
     class Meta:
         model = Currency
-        fields = ["name", "code", "rate", "is_local"]
+        fields = ["name", "code", "rate", "valid_from", "is_local"]
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         self.fields["rate"].required = False
-        if self.instance.pk and not self.is_bound:
+        if not self.instance._state.adding and not self.is_bound:
             self.initial["rate"] = self.instance.rate
         self.fields["code"].max_length = 3
 

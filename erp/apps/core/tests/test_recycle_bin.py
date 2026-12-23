@@ -63,6 +63,16 @@ class RecoveryTests(TestCase):
         ev = AuditEvent.objects.get(object_id=str(o.pk), function='restore')
         assert ev.user_id == self.admin.pk and ev.params['reason'] == 'Deleted by mistake'
 
+    def test_restore_reuse_of_code_names_the_value_not_the_constraint(self):
+        """QA DEF-16: restoring a currency whose code is used again explains the clash in plain words."""
+        o = self.deleted_currency()
+        Currency.objects.create(company=self.company, code='USD', name='Replacement')
+        with pytest.raises(BusinessError) as caught:
+            self.restore('conf-devises', o)
+        assert '« USD »' in caught.value.message and 'uniq_' not in caught.value.message
+        o.refresh_from_db()
+        assert o.is_deleted
+
     def test_permission_denied_and_read_does_not_grant_restore(self):
         from apps.core.services.recycle_bin import deleted_queryset
         o = self.deleted_currency()

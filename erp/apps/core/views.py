@@ -20,7 +20,7 @@ def settings_view(request):
         form = SettingsForm(request.POST, request.FILES, instance=s, company=request.company)
         if form.is_valid():
             try:
-                obj = save_settings(form, request.user)
+                obj = save_settings(form, request.user, expected_version=request.POST.get("_version"))
                 tok = form.cleaned_data.get("replication_token")
                 if tok:
                     obj.replication_secret_enc = encrypt(tok)
@@ -30,7 +30,8 @@ def settings_view(request):
             else:
                 messages.success(request, "Paramètres enregistrés", extra_tags="check")
                 return redirect("core:settings")
-        messages.error(request, "Vérifiez les champs signalés", extra_tags="x")
+        messages.error(request, form.non_field_errors()[0] if form.non_field_errors() else "Vérifiez les champs signalés",
+                       extra_tags="x")
     else:
         form = SettingsForm(instance=s, company=request.company)
     return render(request, "core/settings.html", {"form": form, "can_edit": can_edit, "settings_obj": s,

@@ -84,6 +84,28 @@ def test_saas_scheduler_and_job_runner_process_company_queues_without_control_ro
     assert current_scope() is None
 
 
+def test_saas_worker_alone_runs_a_queued_company_backup(companies, tmp_path):
+    """The single supervised SaaS worker must not leave company backups queued (QA DEF-20)."""
+    from apps.plateforme.models import BackgroundJob, Backup, InstalledModule
+    from apps.plateforme import manifests
+    from apps.plateforme.services.catalogue import sync_catalog
+    from apps.plateforme.services.jobs import enqueue_backup
+    scope, tenant = companies[0]
+    with tenant_scope(scope):
+        user = User.objects.get(username="manager")
+        manifest = manifests.get("ADMIN")
+        sync_catalog(manifest)
+        InstalledModule.objects.create(company=user.company, code="ADMIN", name=manifest["name"],
+                                       semver=manifest["version"], manifest=manifest, is_system=True)
+        enqueue_backup(user.company, "ADMIN", Backup.DATA, user=user)
+    with override_settings(BACKUP_ROOT=tmp_path/"backups", SAAS_ENABLED=True):
+        call_command("saas_worker", once=True, verbosity=0)
+    with tenant_scope(scope):
+        assert BackgroundJob.objects.get().status == BackgroundJob.SUCCEEDED
+        assert Backup.objects.get().status == Backup.DONE
+    assert current_scope() is None
+
+
 def test_clearing_one_company_cache_preserves_other_company_entries(companies):
     from apps.plateforme.services.maintenance import clear_cache
     a, b = (value[0] for value in companies)

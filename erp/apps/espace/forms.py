@@ -14,6 +14,13 @@ class ContactForm(UiForm):
         fields = ["scope", "last_name", "first_name", "personal_email", "personal_phone", "company_name", "job_title",
                   "work_email", "work_phone"]
 
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        user = getattr(getattr(self, "request", None), "user", None)
+        already_public = not self.instance._state.adding and self.instance.scope == Contact.PUBLIC
+        if user is not None and not user.has_priv("ADMIN.contacts.manage") and not already_public:
+            self.fields["scope"].choices = [(Contact.PRIVATE, "Privée")]
+
 
 class TaskForm(forms.ModelForm):
     template = forms.ModelChoiceField(label="Partir d'une tâche prédéfinie", queryset=Task.objects.none(), required=False,

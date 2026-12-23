@@ -23,7 +23,13 @@ def dashboard(request):
         from apps.ui.registry import home_for
         from django.shortcuts import redirect
         return redirect(home_for(request.user).url)
-    return render(request, "plateforme/dashboard.html", {"m": dash.metrics(request.company), "today": timezone.localdate()})
+    has = request.user.has_priv
+    can = {"users": has("ADMIN.utilisateurs.read"), "profiles": has("ADMIN.profils.read"),
+           "modules": has("ADMIN.modules.read"), "backups": has("ADMIN.sauvegardes.read"),
+           "history": has("ADMIN.historique.read"), "maintenance": has_any(request.user, "ADMIN.maintenance.")}
+    can["any"] = any(can.values())
+    metrics = dash.metrics(request.company) if can["any"] else {}
+    return render(request, "plateforme/dashboard.html", {"m": metrics, "can": can, "today": timezone.localdate()})
 
 
 @require_POST

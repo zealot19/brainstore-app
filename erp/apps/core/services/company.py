@@ -25,9 +25,13 @@ def local_currency_locked(company) -> bool:
 
 
 @transaction.atomic
-def save_settings(form, user):
+def save_settings(form, user, expected_version=None):
+    """expected_version: version the user's form was loaded from. A stale copy is refused
+    instead of silently overwriting another administrator's changes (QA DEF-17)."""
     s = form.instance
-    before = CompanySettings.objects.get(pk=s.pk)
+    before = CompanySettings.objects.select_for_update().get(pk=s.pk)
+    if expected_version not in (None, "") and str(expected_version) != str(before.version):
+        raise BusinessError("CONFLICT_VERSION")
     if form.cleaned_data.get("local_currency_code") != before.local_currency_code and local_currency_locked(s.company):
         raise BusinessError("LOCAL_CURRENCY_LOCKED", field="local_currency_code")
     s = form.save(commit=False)

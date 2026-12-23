@@ -42,7 +42,7 @@ class TemplateForm(UiForm):
         self.fields["users"].queryset = User.objects.filter(company=c)
         self.fields["users"].label_from_instance = lambda u: f"{u.full_name} · {u.username}"
         self.fields["users"].required = False
-        if self.instance.pk:
+        if not self.instance._state.adding:
             self.fields["copied_from"].disabled = True
 
     def clean(self):

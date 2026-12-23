@@ -113,3 +113,30 @@ def test_maintenance_and_dashboard(admin_client):
     assert r.status_code == 200
     r = admin_client.post("/administration/maintenance/brouillons/", **H)
     assert r.status_code == 200
+
+
+def test_dashboard_panels_follow_screen_rights(seeded, admin_client):
+    """A profile limited to Agences must not see company activity or account counts (QA DEF-18)."""
+    from apps.iam.models import Profile, User
+    from apps.iam.services import privileges
+    from django.test import Client
+    from conftest import login
+    client = Client()
+    admin = User.objects.get(username="admin")
+    limited = Profile.objects.create(company=admin.company, name="AGENT LIMITÉ")
+    privileges.save_profile_tree(limited, {"modules": ["ADMIN"], "functions": {"ADMIN": ["agences"]},
+                                           "privileges": {"ADMIN/agences": ["read"]}}, admin)
+    agent = User.objects.get(username="samsam")
+    agent.profiles.set([limited])
+    privileges.invalidate(agent.company_id)
+    full = admin_client.get("/administration/").content.decode()
+    assert "Activité récente" in full and "Comptes verrouillés" in full
+    assert login(client, "samsam").status_code == 302
+    page = client.get("/administration/")
+    body = page.content.decode()
+    assert page.status_code == 200
+    for hidden in ("Activité récente", "Activité des 14 derniers jours", "Comptes verrouillés", "Utilisateurs actifs",
+                   "Maintenance", "erreur(s) en 24 h", "Connexion · admin"):
+        assert hidden not in body, hidden
+    assert "Aucun indicateur pour votre profil" in body
+    assert client.get("/surveillance/historique/").status_code == 403

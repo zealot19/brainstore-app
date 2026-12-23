@@ -27,7 +27,7 @@ class CurrencyScreen(CrudScreen):
         if is_new:
             cur.company = request.company
         rate = 1 if form.cleaned_data.get("is_local") else form.cleaned_data.get("rate")
-        references.save_currency(cur, rate, request.user, is_new)
+        references.save_currency(cur, rate, request.user, is_new, valid_from=form.cleaned_data.get("valid_from"))
         from apps.audit.services import emit
         emit("ADMIN", "devises", "create" if is_new else "edit", obj=cur, label=f"Devise {cur.code}",
              params={"taux": str(rate)})

@@ -26,7 +26,7 @@ class RoutineForm(UiForm):
         if self.is_bound:
             self.lines = list(zip(self.data.getlist("map_col"), self.data.getlist("map_field"),
                                   self.data.getlist("map_tr") or [""] * len(self.data.getlist("map_col"))))
-        elif self.instance.pk:
+        elif not self.instance._state.adding:
             self.lines = [(f.source_column, f.target_field, f.transform) for f in self.instance.fields.all()]
         else:
             self.lines = []

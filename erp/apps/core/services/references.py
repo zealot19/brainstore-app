@@ -8,9 +8,10 @@ from apps.core.models import Branch, Currency, ExchangeRate
 
 # ─── Devises ────────────────────────────────────────────────────────────────
 @transaction.atomic
-def save_currency(cur: Currency, rate, user, is_new):
+def save_currency(cur: Currency, rate, user, is_new, valid_from=None):
     """Enregistre une devise. Une seule devise locale (taux forcé à 1) ; chaque
-    changement de taux insère un nouveau taux daté (historique pour la compta)."""
+    changement de taux insère un nouveau taux daté (historique pour la compta).
+    valid_from (date) : date d'effet saisie ; vide = maintenant."""
     cur.code = (cur.code or "").upper()
     if Currency.objects.filter(company=cur.company, code=cur.code).exclude(pk=cur.pk).exists():
         raise BusinessError("CURRENCY_EXISTS", field="code")
@@ -23,6 +24,11 @@ def save_currency(cur: Currency, rate, user, is_new):
         if rate is None or rate <= 0:
             raise BusinessError("RATE_POSITIVE", field="rate")
     cur.save()
+    if valid_from is not None and not cur.is_local:
+        from datetime import datetime, time
+        when = timezone.make_aware(datetime.combine(valid_from, time.min))
+        ExchangeRate.objects.update_or_create(currency=cur, valid_from=when, defaults={"rate": rate, "user": user})
+        return cur
     current = cur.rates.order_by("-valid_from").first()
     if current is None or current.rate != rate:
         ExchangeRate.objects.create(currency=cur, rate=rate, valid_from=timezone.now(), user=user)

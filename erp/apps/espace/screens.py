@@ -2,10 +2,13 @@
 from django.core.exceptions import PermissionDenied
 from django.urls import reverse
 
+from apps.core.errors import BusinessError
 from apps.espace.forms import ContactForm
 from apps.espace.models import Contact
 from apps.espace.services import can_edit_contact, check_contact, visible_contacts
 from apps.ui.crud import Action, Col, CrudScreen
+
+PUBLIC_RIGHT = "ADMIN.contacts.manage"
 
 
 class ContactScreen(CrudScreen):
@@ -51,12 +54,16 @@ class ContactScreen(CrudScreen):
     def initial(self, request, source=None):
         if source is not None:
             return super().initial(request, source)
-        return {"scope": Contact.PUBLIC}
+        return {"scope": Contact.PUBLIC if request.user.has_priv(PUBLIC_RIGHT) else Contact.PRIVATE}
 
     def perform_save(self, request, form, is_new):
+        was_public = not is_new and Contact.objects.filter(pk=form.instance.pk, scope=Contact.PUBLIC).exists()
         c = form.save(commit=False)
         if is_new:
             c.company, c.owner = request.company, request.user
+        # Sharing a contact with the whole company needs its own right (QA DEF-19).
+        if c.scope == Contact.PUBLIC and not was_public and not request.user.has_priv(PUBLIC_RIGHT):
+            raise BusinessError("CONTACT_PUBLIC_RIGHT", field="scope")
         check_contact(c)
         c.save()
         return c

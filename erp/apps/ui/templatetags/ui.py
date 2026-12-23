@@ -288,8 +288,8 @@ def field(bf, span=None):
         inp = format_html('<textarea class="{}{}" id="{}" name="{}" rows="{}" spellcheck="{}"{}>{}</textarea>', cls, ecls,
                           fid, bf.html_name, rows, "false" if kind == "code" else "true", data_req, _str(val))
     elif kind == "password":
-        inp = format_html('<input class="in{}" id="{}" name="{}" type="password" autocomplete="new-password" value="">',
-                          ecls, fid, bf.html_name)
+        inp = format_html('<input class="in{}" id="{}" name="{}" type="password" autocomplete="{}" value="">',
+                          ecls, fid, bf.html_name, bf.field.widget.attrs.get("autocomplete", "new-password"))
     elif kind == "file":
         inp = format_html('<input class="in" id="{}" name="{}" type="file" style="padding-top:9px"{}>', fid, bf.html_name,
                           mark_safe(f' accept="{hint["accept"]}"') if hint.get("accept") else "")

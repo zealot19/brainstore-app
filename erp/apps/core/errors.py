@@ -5,6 +5,7 @@ Affichés tels quels à l'utilisateur ; traduisibles via gettext.
 from django.utils.translation import gettext_lazy as _
 
 MESSAGES = {
+    "CONTACT_PUBLIC_RIGHT": _("Seul un gestionnaire des contacts publics peut partager un contact avec toute l'entreprise."),
     "COMPANY_OWNER_TRANSFER": _("Utilisez le transfert d'administration avant de remplacer, rétrograder ou désactiver l'administrateur de l'entreprise."),
     "COMPANY_OWNER_AUDIT": _("Audit indisponible : aucun transfert d'administration effectué."),
     "BUNDLE_FORMAT": _("Archive portable invalide ou incomplète : vérifiez son manifeste et ses fichiers."),
@@ -27,6 +28,7 @@ MESSAGES = {
     "RECYCLE_DEPENDENCY": _("Restaurez d'abord la fiche liée : {name}."),
     "RECYCLE_MODULE": _("Restaurez ce module depuis la gestion des modules et de ses licences."),
     "RECYCLE_LEGACY_USER": _("L'identité de cet ancien compte a été effacée. Récupérez-la depuis une sauvegarde vérifiée."),
+    "RECYCLE_CONFLICT_FIELDS": _("{fields} est déjà utilisé par une autre fiche active. Modifiez ou supprimez cette fiche, puis recommencez. La fiche reste dans la corbeille."),
     "RECYCLE_CONFLICT": _("Une référence unique est déjà utilisée. La fiche reste dans la corbeille."),
     "RECYCLE_FINANCIAL": _("Cette opération exige une vérification métier avant récupération. Contactez votre responsable."),
     "RECYCLE_INVALID": _("Restauration impossible : {detail}"),
@@ -45,6 +47,7 @@ MESSAGES = {
     "USERNAME_FORMAT": _("3 à 30 caractères : a-z, 0-9, . _ -"),
     "USERNAME_EXISTS": _("Cet identifiant existe déjà"),
     "EMAIL_EXISTS": _("Cette adresse e-mail est déjà utilisée"),
+    "PASSWORD_POLICY": _("{detail}"),
     "PASSWORD_TOO_SHORT": _("Au moins {n} caractères"),
     "PASSWORD_REUSED": _("Ce mot de passe a déjà été utilisé récemment"),
     "PASSWORD_CONFIRM": _("La confirmation ne correspond pas"),

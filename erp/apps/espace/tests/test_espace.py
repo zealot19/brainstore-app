@@ -32,3 +32,23 @@ def test_internal_message_and_task(admin_client, seeded):
     t.refresh_from_db()
     assert t.status == "DONE"
     assert admin_client.get("/moi/calendrier/?y=2026&m=11&day=2026-11-30").status_code == 200
+
+
+def test_public_contact_needs_the_public_contacts_right(admin_client):
+    """QA DEF-19: sharing a contact company-wide needs ADMIN.contacts.manage; private contacts stay open to all."""
+    from django.test import Client
+    from apps.espace.models import Contact
+    from apps.iam.models import User
+    from apps.iam.services.privileges import has_priv
+    from conftest import login
+    agent = Client()
+    assert login(agent, "samsam").status_code == 302
+    assert not has_priv(User.objects.get(username="samsam"), "ADMIN.contacts.manage")
+    form = agent.get("/moi/contacts/nouveau/", **H).content.decode()
+    assert 'data-v="PUBLIC"' not in form and 'data-v="PRIVATE"' in form
+    r = agent.post("/moi/contacts/nouveau/", {"scope": "PUBLIC", "last_name": "Fournisseur", "work_phone": "690000011"}, **H)
+    assert r.status_code == 422  # PUBLIC is not offered to this user; the server refuses a forged choice
+    assert not Contact.objects.filter(last_name="FOURNISSEUR").exists()
+    assert agent.post("/moi/contacts/nouveau/", {"scope": "PRIVATE", "last_name": "Perso", "work_phone": "690000012"}, **H).status_code == 200
+    assert admin_client.post("/moi/contacts/nouveau/", {"scope": "PUBLIC", "last_name": "Partage", "work_phone": "690000013"}, **H).status_code == 200
+    assert Contact.objects.get(last_name="PARTAGE").scope == Contact.PUBLIC

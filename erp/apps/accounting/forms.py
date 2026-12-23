@@ -140,7 +140,7 @@ class JournalForm(AccForm):
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
-        if not self.is_bound and self.instance.pk and self.company:
+        if not self.is_bound and not self.instance._state.adding and self.company:
             y = S.current_year(self.company)
             if y:
                 self.initial["last_number"] = S.journal_last_number(self.instance, y.year)

@@ -348,7 +348,9 @@
     const m = document.createElement("div"); m.className = "pop"; m.setAttribute("role", "menu"); m.innerHTML = html; body.appendChild(m);
     m._anchor = anchor;
     const r = anchor.getBoundingClientRect(); const w = m.offsetWidth, h = m.offsetHeight;
-    let left = Math.min(innerWidth - w - 8, Math.max(8, r.right - w)); let top = r.bottom + 6; if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 6);
+    // clientWidth/Height exclude classic (Windows) scrollbars, which innerWidth includes.
+    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    let left = Math.max(8, Math.min(vw - w - 8, r.right - w)); let top = r.bottom + 6; if (top + h > vh - 8) top = Math.max(8, r.top - h - 6);
     m.style.left = left + "px"; m.style.top = top + "px";
     m.addEventListener("click", () => setTimeout(() => m.remove(), 0));
     setTimeout(() => document.addEventListener("mousedown", function h(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener("mousedown", h); } }), 0);

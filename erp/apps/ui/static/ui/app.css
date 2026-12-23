@@ -1099,3 +1099,30 @@ a.btn{text-decoration:none}
 .recycle-page form>.btn{margin-top:12px}
 .recycle-page h2{font-size:16px;margin-bottom:12px}
 @media(max-width:600px){.recycle-filters .list{grid-template-columns:minmax(0,1fr)}.recycle-page .row{align-items:flex-start;flex-wrap:wrap}.recycle-page .row>span{min-width:0;overflow-wrap:anywhere}.recycle-page .row textarea.in{width:100%}}
+
+/* Keep the authenticator matrix and quiet zone on a light surface in both themes. */
+.mfa-enrollment-qr{box-sizing:border-box;background:#fff;padding:8px;width:240px;max-width:100%;margin:12px auto;color:#000}
+.mfa-enrollment-qr svg{display:block;width:100%;height:auto;fill:#000}
+.export-table{max-width:100%;min-width:0;overflow-x:auto}
+@media(max-width:600px){
+  .export-table table.t{min-width:0;width:100%;table-layout:fixed}
+  .export-table table.t td,.export-table table.t th{white-space:normal;overflow-wrap:anywhere}
+  .saas-top>*,.saas-top>div>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
+
+/* Icons placed directly in table cells (e.g. boolean "check" columns) have no intrinsic size. */
+.t td>svg{width:16px;height:16px;vertical-align:-3px}
+/* Long values such as a last-login date wrap instead of being cut off. */
+.kpi-v.kpi-text{white-space:normal;font-size:20px;line-height:1.25}
+@media(max-width:600px){
+  .prof{gap:14px}
+  .prof .avatar{width:56px;height:56px;font-size:20px}
+  .prof .ph-act{flex-basis:100%}
+  .kpi-v.kpi-text{font-size:17px}
+}
+/* Module licence catalogue (owner page and platform console). */
+.licence-scope{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.licence-scope .f{flex:1 1 220px;min-width:0;margin:0}
+.licence-catalogue .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* Sign-in cards without a .fg grid (activation, two-step setup) still space their fields. */
+.auth-card :not(.fg)>.f{margin-bottom:12px}

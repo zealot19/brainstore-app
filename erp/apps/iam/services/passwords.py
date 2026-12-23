@@ -4,6 +4,8 @@ import secrets
 from datetime import timedelta
 
 from django.contrib.auth.hashers import check_password
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
 from django.urls import reverse
 from django.utils import timezone
@@ -21,6 +23,10 @@ def validate_policy(user, password, field="password"):
     n = max(8, s.password_min_length or 8)
     if len(password or "") < n:
         raise BusinessError("PASSWORD_TOO_SHORT", field=field, n=n)
+    try:
+        validate_password(password, user)
+    except ValidationError as error:
+        raise BusinessError("PASSWORD_POLICY", field=field, detail=" ".join(error.messages)) from error
     for h in PasswordHistory.objects.filter(user=user)[:HISTORY]:
         if check_password(password, h.hash):
             raise BusinessError("PASSWORD_REUSED", field=field)

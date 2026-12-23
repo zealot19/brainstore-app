@@ -42,7 +42,7 @@ class UserForm(UiForm):
         self.fields["profiles"].required = False
         self.fields["branches"].required = False
         self.fields["username"].help_text = ""
-        if self.instance.pk:
+        if not self.instance._state.adding:  # UUID pk is set even before the first save
             self.fields["new_password"].help_text = "Laissé vide = inchangé."
         self.order_fields(["title", "last_name", "first_name", "employee_no", "job_title", "birth_date", "birth_place",
                            "work_email", "work_phone", "personal_email", "personal_phone", "address", "is_superuser",

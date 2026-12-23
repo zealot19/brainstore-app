@@ -1,1 +1,9 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Licence requise · BrainStore</title></head><body><main><h1>Licence commerciale requise</h1><p>{% if module_licence_required %}Une licence commerciale valide pour ce module est requise.{% else %}Aucun module métier ne dispose actuellement d’une licence valide.{% endif %} Contactez l’administrateur de votre entreprise.</p>{% if licence_owner %}<a href="{{ request.company_prefix }}configuration/licences/">Gérer les licences</a>{% endif %}<form method="post" action="{{ request.company_prefix }}deconnexion/">{% csrf_token %}<button>Se déconnecter</button></form></main></body></html>
+{% load static %}<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licence requise · Brainstore</title><link rel="stylesheet" href="{% static 'ui/app.css' %}"></head>
+<body><main class="auth"><section class="auth-card"><h1>Licence commerciale requise</h1>
+<p>Une licence commerciale valide pour ce module est requise.</p>
+{% if licence_owner %}<a class="btn btn-p" href="{{ request.company_prefix }}configuration/licences/">Gérer les licences</a>
+{% else %}<p>Contactez l’administrateur de votre entreprise.</p>{% endif %}
+<form method="post" action="{{ request.company_prefix }}deconnexion/">{% csrf_token %}<button class="btn btn-s">Se déconnecter</button></form>
+</section></main></body></html>

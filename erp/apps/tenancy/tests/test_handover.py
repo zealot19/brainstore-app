@@ -59,6 +59,12 @@ def test_owner_invitation_activates_only_local_owner_once():
         assert raw not in str(list(OwnerInvitation.objects.values()))
         with tenant_scope(scope):
             assert not owner.has_usable_password() and not owner.is_active
+            from apps.core.errors import BusinessError
+            for rejected in ("12345678", "password", "485709632154"):
+                with pytest.raises(BusinessError, match="."):
+                    accept_owner_invite(raw, rejected)
+                owner.refresh_from_db()
+                assert not owner.is_active and not owner.has_usable_password()
             accepted = accept_owner_invite(raw, PASSWORD)
             assert accepted.pk == owner.pk and accepted.is_active
             owner.refresh_from_db()

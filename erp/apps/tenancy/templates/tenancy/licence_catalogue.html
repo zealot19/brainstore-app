@@ -1,26 +1,26 @@
-<section class="group">
-  <h2>Catalogue des modules</h2>
-  <form method="get" class="saas-fields">
-    <label for="agency-scope">Afficher les licences pour</label>
-    <select id="agency-scope" name="agency" class="in">
-      <option value="">Entreprise (SaaS)</option>
-      {% for branch in agencies %}<option value="{{ branch.pk }}"{% if agency.pk == branch.pk %} selected{% endif %}>{{ branch.name }} · {{ branch.code }}</option>{% endfor %}
-    </select>
-    <button class="btn btn-s">Afficher</button>
-  </form>
-  <h3>{% if agency %}Agence · {{ agency.name }}{% else %}Entreprise (SaaS){% endif %}</h3>
-  <div class="list">
-    {% for row in catalogue %}
-      <div class="row"><b>{{ row.name }}</b><span>{% if row.code == 'ADMIN' %}Inclus{% elif row.active %}Actif{% else %}Licence requise{% endif %}</span></div>
-    {% endfor %}
+{% load ui %}<section class="card licence-catalogue">
+  <div class="card-h"><h2 class="card-t">Catalogue des modules</h2></div>
+  <div class="card-b">
+    <form method="get" class="licence-scope">
+      <div class="f"><label for="agency-scope">Afficher les licences pour</label>
+        <select id="agency-scope" name="agency" class="in">
+          <option value="">Entreprise (SaaS)</option>
+          {% for branch in agencies %}<option value="{{ branch.pk }}"{% if agency.pk == branch.pk %} selected{% endif %}>{{ branch.name }} · {{ branch.code }}</option>{% endfor %}
+        </select></div>
+      <button class="btn btn-s">Afficher</button>
+    </form>
+    <h3 class="eyebrow" style="margin:18px 0 6px">{% if agency %}Agence · {{ agency.name }}{% else %}Entreprise (SaaS){% endif %}</h3>
+    <div class="list">
+      {% for row in catalogue %}
+        <div class="row"><b>{{ row.name }}</b>{% if row.code == 'ADMIN' %}<span class="st st-solid">Inclus</span>{% elif row.active %}<span class="st st-out">Actif</span>{% else %}<span class="st st-mute">Licence requise</span>{% endif %}</div>
+      {% endfor %}
+    </div>
   </div>
-  <form method="post">
+  <form method="post" class="card-b" style="border-top:1px solid var(--line)">
     {% csrf_token %}
     <input type="hidden" name="action" value="licence">
-    <div class="saas-fields">
-      {{ licence_form.non_field_errors }}
-      {% for field in licence_form %}<div class="f">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
-    </div>
-    <button class="btn btn-p">Activer ou renouveler pour {% if agency %}{{ agency.name }}{% else %}l’entreprise{% endif %}</button>
+    {% if licence_form.non_field_errors %}<p class="banner" role="alert">{{ licence_form.non_field_errors|join:" " }}</p>{% endif %}
+    <div class="fg">{% for bf in licence_form %}{% field bf 3 %}{% endfor %}</div>
+    <button class="btn btn-p" style="margin-top:12px">Activer ou renouveler pour {% if agency %}{{ agency.name }}{% else %}l’entreprise{% endif %}</button>
   </form>
 </section>

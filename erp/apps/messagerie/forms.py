@@ -21,7 +21,7 @@ class ServerForm(UiForm):
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         if not self.is_bound:
-            self.initial["out_secure"] = "1" if (self.instance.out_secure if self.instance.pk else True) else "0"
+            self.initial["out_secure"] = "1" if (self.instance.out_secure if not self.instance._state.adding else True) else "0"
 
     def clean(self):
         d = super().clean()

@@ -75,7 +75,7 @@ def save_user(user: User, *, actor, password="", profiles=None, branches=None, i
     if is_new:
         check_user_licence(user.company)
     if password:
-        passwords.validate_policy(user, password, field="password")
+        passwords.validate_policy(user, password, field="new_password")  # the user form field
     if not user.employee_no:
         user.employee_no = next_number(
             user.company, "USER", exists=lambda c: User.all_objects.filter(company=user.company, employee_no=c).exists())

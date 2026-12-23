@@ -21,7 +21,9 @@ def owner_activate(request):
         try:
             owner = accept_owner_invite(form.cleaned_data["activation_token"], form.cleaned_data["password"])
         except (BusinessError, ValidationError) as error:
-            form.add_error(None, getattr(error, "message", None) or "; ".join(error.messages))
+            field = getattr(error, "field", None)
+            form.add_error(field if field in form.fields else None,
+                           getattr(error, "message", None) or "; ".join(error.messages))
         else:
             messages.success(request, f"Compte {owner.username} activé. Vous pouvez vous connecter.")
             response = redirect("iam:login")

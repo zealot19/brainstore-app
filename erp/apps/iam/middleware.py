@@ -64,7 +64,9 @@ class SessionSecurityMiddleware:
             s.save(update_fields=["last_seen_at", "updated_at"])
 
         from apps.iam.mfa import requires_mfa, assured
-        if not path.startswith(('/moi/securite/mfa/', '/deconnexion/', '/ui/langue/', '/ui/i18n/')) and requires_mfa(user) and not assured(request):
+        # The lock screen (unlock, lock state, sign-out) must work before the code step is done,
+        # otherwise a session locked at the MFA page can never be unlocked (QA DEF-13).
+        if not path.startswith(('/moi/securite/mfa/', '/ui/langue/', '/ui/i18n/') + _LOCK_ALLOWED) and requires_mfa(user) and not assured(request):
             if _is_ajax(request) or request.method != 'GET':
                 return JsonResponse({'code':'MFA_REQUIRED','redirect':reverse('iam:mfa')},status=403)
             return redirect('iam:mfa')

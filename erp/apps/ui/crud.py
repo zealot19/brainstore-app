@@ -363,6 +363,8 @@ class CrudScreen:
         pager = Paginator(qs, per)
         page = pager.get_page(request.GET.get("page", 1))
         rows = []
+        # The row pencil follows the same edit right as the "Modifier" menu entry (QA DEF-21).
+        can_edit_rows = self.can_edit and self.has(request, ".edit")
         for obj in page.object_list:
             cells = []
             for c in self.columns:
@@ -370,7 +372,7 @@ class CrudScreen:
                 cells.append({"col": c, "v": v, "sub": c.sub(obj) if c.sub else "",
                               "style": self.status_styles.get(self.status_of(obj), "out") if c.kind == "status" else ""})
             rows.append({"obj": obj, "cells": cells, "menu": self.row_menu(request, obj),
-                         "editable": self.can_edit and self.row_editable(obj)})
+                         "editable": can_edit_rows and self.row_editable(obj)})
         filters = [{"v": "", "label": "Tout", "n": None, "on": cur == ""}] + [
             {"v": str(v), "label": lab, "n": counts.get(str(v), 0), "on": cur == str(v)} for v, lab in fvals] if fkey else []
         params = {k: v for k, v in request.GET.items() if k not in ("page",)}

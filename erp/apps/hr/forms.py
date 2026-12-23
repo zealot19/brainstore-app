@@ -272,7 +272,7 @@ class RuleForm(HrForm):
 
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
-        if self.instance and self.instance.pk:
+        if self.instance and not self.instance._state.adding:  # UUID pk is set before the first save
             # Existing formulas/activation change only through effective-dated versions.
             for name in ('source','params','active'):self.fields.pop(name,None)
 

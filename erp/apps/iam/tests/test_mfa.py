@@ -38,6 +38,17 @@ class MfaTests(TestCase):
         assert response.status_code==302 and response.url=='/moi/securite/mfa/'
         assert self.client.get('/securite/profils/').url=='/moi/securite/mfa/'
 
+    def test_session_locked_at_code_step_can_be_unlocked_then_still_needs_code(self):
+        """QA DEF-13: a session that locks on the code page must accept the password to unlock."""
+        self.device()
+        assert self.login().url=='/moi/securite/mfa/'
+        from apps.iam.models import UserSession
+        UserSession.objects.filter(user=self.user,ended_at__isnull=True).update(locked_at=timezone.now())
+        assert self.client.get('/moi/session/etat/',HTTP_X_REQUESTED_WITH='fetch').json()=={'locked':True}
+        response=self.client.post('/moi/session/deverrouiller/',{'password':'Password@2026'},HTTP_X_REQUESTED_WITH='fetch')
+        assert response.status_code==200 and response.json()['ok']
+        assert self.client.get('/securite/profils/').url=='/moi/securite/mfa/'
+
     def test_totp_matches_rfc6238_six_digit_vector(self):
         from apps.iam.mfa import totp
         assert totp('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',1)=='287082'

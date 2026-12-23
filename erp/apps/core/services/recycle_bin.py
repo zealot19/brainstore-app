@@ -171,9 +171,29 @@ def _prepare(request,item,obj):
     _dependencies(obj)
     obj.is_deleted=False
     if hasattr(obj,'deleted_at'):obj.deleted_at=None
-    try:obj.full_clean()
+    try:obj.full_clean(validate_constraints=False)
     except ValidationError as exc:raise BusinessError('RECYCLE_INVALID',detail=' ; '.join(exc.messages)) from exc
+    clash=_constraint_clash(obj)
+    if clash:raise BusinessError('RECYCLE_CONFLICT_FIELDS',fields=clash)
     return obj
+
+
+def _constraint_clash(obj):
+    """Name the value an active record already uses, instead of the database constraint (QA DEF-16)."""
+    from django.db.models import UniqueConstraint
+    for constraint in obj._meta.constraints:
+        try:constraint.validate(type(obj),obj)
+        except ValidationError:
+            if not isinstance(constraint,UniqueConstraint) or not constraint.fields:return 'Une référence unique'
+            names=[name for name in constraint.fields if name!='company'] or list(constraint.fields)
+            parts=[]
+            for name in names:
+                field=obj._meta.get_field(name)
+                value=getattr(obj,field.attname if field.is_relation else name)
+                shown=str(getattr(obj,name)) if field.is_relation else str(value)
+                parts.append(f"{str(field.verbose_name).capitalize()} « {shown} »")
+            return ', '.join(parts)
+    return ''
 
 
 def blocker(request,key,obj):

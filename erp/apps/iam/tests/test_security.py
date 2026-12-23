@@ -111,6 +111,9 @@ def test_locking_user_kills_their_sessions(seeded, admin_client):
 
 
 def test_password_policy_history_and_change(admin_client):
+    for rejected in ("password", "12345678"):
+        response = admin_client.post("/mot-de-passe/changer/", {"old": PWD, "new": rejected, "confirm": rejected})
+        assert response.status_code == 200 and User.objects.get(username="admin").check_password(PWD)
     r = admin_client.post("/mot-de-passe/changer/", {"old": PWD, "new": "court", "confirm": "court"})
     assert "Au moins 8 caractères" in r.content.decode()
     r = admin_client.post("/mot-de-passe/changer/", {"old": PWD, "new": PWD, "confirm": PWD})
@@ -125,6 +128,9 @@ def test_reset_link_flow(seeded, client, mailoutbox):
     assert len(mailoutbox) == 1
     link = [l for l in mailoutbox[0].body.split() if "/mot-de-passe/lien/" in l][0]
     path = link[link.index("/mot-de-passe/"):]
+    for rejected in ("password", "12345678"):
+        response = client.post(path, {"new": rejected, "confirm": rejected})
+        assert response.status_code == 200 and not User.objects.get(username="samsam").check_password(rejected)
     r = client.post(path, {"new": "Guichet#2026", "confirm": "Guichet#2026"})
     assert r.status_code == 302
     assert client.post(path, {"new": "x", "confirm": "x"}).status_code == 200  # jeton à usage unique

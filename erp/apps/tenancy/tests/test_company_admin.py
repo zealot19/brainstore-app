@@ -61,6 +61,16 @@ def test_no_signed_business_license_locks_business_but_owner_recovery_survives(o
     with tenant_scope(scope):
         InstalledModule.objects.create(company=owner.company,code='BOOKING',name='Transport',semver='1',status='ACTIVE')
         request=RequestFactory().get('/billetterie/');request.user=owner;request.company=owner.company
+        from apps.ui.registry import ENTRIES
+        with override_settings(SAAS_ENABLED=True):
+            for entry in ENTRIES:
+                if entry.module == 'ADMIN' and not entry.needs_module and not entry.platform_only:
+                    request.path_info = entry.url
+                    assert middleware(request).status_code == 200, entry.url
+            for path in ('/transport/', '/comptabilite/', '/commerce/', '/moi/bulletins/', '/moi/conges/'):
+                request.path_info = path
+                assert middleware(request).status_code == 423, path
+        request.path_info='/billetterie/'
         with override_settings(SAAS_ENABLED=True):
             assert middleware(request).status_code==423
             request.path_info='/configuration/licences/'

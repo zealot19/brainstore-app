@@ -53,6 +53,7 @@ class BackupScreen(CrudScreen):
 
     def list_context(self, request):
         ctx = super().list_context(request)
+        ctx["list_notice"] = self.pending_notice(request)
         for r in ctx["rows"]:
             o = r["obj"]
             for c in r["cells"]:
@@ -61,6 +62,24 @@ class BackupScreen(CrudScreen):
                 if c["col"].key == "status":
                     c["style"] = self.status_styles.get(o.status_ui, "out")
         return ctx
+
+    def pending_notice(self, request):
+        """Requested backups only appear here once a worker starts them: say they are waiting (QA DEF-20)."""
+        from datetime import timedelta
+        from django.utils import timezone
+        from apps.plateforme.models import BackgroundJob
+        waiting = BackgroundJob.objects.filter(company=request.company, task_kind="BACKUP",
+                                               status__in=[BackgroundJob.QUEUED, BackgroundJob.RUNNING])
+        n = waiting.count()
+        if not n:
+            return ""
+        text = f"{n} sauvegarde(s) demandée(s) en attente d'exécution : suivez-les dans Tâches en arrière-plan."
+        stale = waiting.filter(status=BackgroundJob.QUEUED, attempts=0,
+                               created_at__lte=timezone.now() - timedelta(minutes=5)).exists()
+        if stale:
+            text += (" Aucune n'a démarré depuis plus de 5 minutes : le service de tâches n'est probablement pas"
+                     " lancé. Prévenez l'exploitant.")
+        return text
 
     def label(self, o):
         return f"{self._names.get(o.module_code, o.module_code) if hasattr(self, '_names') else o.module_code} · " \

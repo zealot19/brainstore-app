@@ -67,11 +67,15 @@ _UNITS = {"kg", "km", "min", "mm", "cm", "px", "ml", "mo", "go", "ko", "xaf", "e
 
 
 _STOP = {"de", "du", "des", "la", "le", "les", "et", "au", "aux", "en", "sur", "pour", "par", "un", "une", "dans", "avec"}
+# Un seul jeton contenant . _ ou @ : identifiant, adresse ou code (« qa.mog.agent », « a@b.cm »), jamais une phrase.
+_IDENTIFIER = re.compile(r"[\w.@+-]*[._@][\w.@+-]*")
 
 
 def _prose(v, english=frozenset()):
     """Phrase française : mot-outil, plusieurs mots en minuscules ou mot accentué (« bénéfice ») ; un identifiant
     isolé (« admin ») n'en est pas une, ni un texte déjà anglais (« 3 days, 2 hours » de Django)."""
+    if _IDENTIFIER.fullmatch(v.strip()):
+        return False
     words = [w for w in _FR_WORD.findall(v) if w not in _UNITS and (w not in english or w in _STOP)]
     return bool(words) and (len(words) >= 2 or any(w in _STOP for w in words) or any(not w.isascii() for w in words))
 

@@ -2,11 +2,9 @@
 
 .saas-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.saas-console h2{font-size:16px;margin:0 0 10px}.saas-console p{margin:8px 0 12px}@media(max-width:800px){.saas-admin-grid{grid-template-columns:1fr}}
 
-.export-table{max-width:100%;overflow-x:auto}
 .saas-wrap,.saas-console .group{min-width:0}
 .saas-top>div{flex-wrap:wrap}
 @media(max-width:600px){
   .saas-console .ph{flex-wrap:wrap}
-  .export-table .t{min-width:0;width:100%;table-layout:fixed}
-  .export-table td,.export-table th{white-space:normal;overflow-wrap:anywhere}
 }
+.saas-lang{height:32px;width:auto;padding:0 30px 0 10px;background-position:calc(100% - 16px) 13px,calc(100% - 11px) 13px}

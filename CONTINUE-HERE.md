@@ -1,5 +1,43 @@
 # Continue the Brainstore session
 
+## QA runs 2–3 fixes (22–23 December 2026) — committed and pushed
+
+The QA/UI fixes below are committed on this branch ("Fix online QA runs 2–3").
+Still UNCOMMITTED and unreviewed in the worktree: the earlier session's agency
+work (module refresh, licence navigation in `iam/views.py`, `mfa_views.py`,
+`company_admin.py`, `test_licence_navigation.py`, `agency/*`, `bundled.py`,
+`agency_entitlements.py`, `qualify_paired_tls.py`, agency docs and the
+`LICENCE_BRANCH_LIMIT` message). Review and commit that separately.
+
+Fixed, each with a regression test that fails on the old code and passes now:
+
+- DEF-20 backups never ran: `saas_worker` now also runs each company's
+  background jobs (one per company per pass); Sauvegardes shows waiting backups
+  and warns after 5 minutes without a start. Verified live in a disposable preview.
+- DEF-18 dashboard leak: each panel needs its screen's read right
+  (Historique, Utilisateurs, Profils, Modules, Sauvegardes, maintenance).
+- DEF-17 Paramétrage lost update: stale copies are refused (version check).
+- DEF-13 unlock at the MFA step: lock-screen paths bypass the MFA gate only for
+  unlock/state/sign-out; the code step is still required afterwards.
+- DEF-14 user form: password refusal shown on the field; "unchanged" hint only
+  for existing users. Same new-record bug (UUID pk set before save) fixed in HR
+  rules (formula fields were missing on creation), document templates,
+  mail servers, journals, imports, currencies.
+- DEF-15 dated currency rates: optional "Date d'effet du taux".
+- DEF-19 public contacts now need ADMIN.contacts.manage; default Privée.
+- DEF-16 restore clash names the value instead of the constraint.
+- DEF-21 row pencil follows the edit right; row menu clamped to the visible
+  area (Windows scrollbar). The 1342 px overflow was not reproduced locally.
+- DEF-12 more English strings; usernames like `qa.mog.agent` no longer block
+  translation of activity labels.
+- Run 2 (DEF-08–12) plus UI spacing: confirmed fixed by QA run 3.
+
+Known failing tests, not caused by this work (both in the agency installer
+area): `test_bootstrap.py::…[schema-only-sqlite]` ("Bootstrap schema mismatch",
+already noted below) and `test_initdb_permissions.py::test_restricted_initdb…`
+(HTTPS origin `EnrollmentError`). The QA preview on port 8794 must be restarted
+by its operator to load these fixes; its environment was not copied.
+
 ## Online QA retest
 
 Online QA fixes are pushed in `a048265`. The isolated Amour Mezam database was backed up and upgraded using the tenant schema migration command. The port-8794 preview and its separate saas_worker are running. The previously queued MOGHAMO company reached READY. Chrome retested the French login, MFA, assistance, export, agency and mobile-width paths. All 93 selected tests passed on the clean committed source. See the [eight-defect retest record](erp/docs/saas/qa/online-retest-2026-12-22.md). The original application database was not used. When resuming this QA environment, check both web and worker and the migration state of each READY company. Local preview uses runserver with static serving explicitly enabled.

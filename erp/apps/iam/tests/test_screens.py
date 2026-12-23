@@ -34,6 +34,23 @@ def test_duplicate_username_and_format(admin_client):
     assert r.status_code == 422 and "3 à 30 caractères" in r.content.decode()
 
 
+
+def test_new_user_weak_password_reason_is_shown_on_the_field(admin_client):
+    """QA DEF-14: the refusal reason sits on the password field; no "unchanged" hint for a new user."""
+    import re
+    siege = Branch.objects.get(code="SIEGE")
+    form = admin_client.get("/securite/utilisateurs/nouveau/", **H).content.decode()
+    assert "Laissé vide = inchangé" not in form and "Vide = lien d&#x27;activation envoyé." in form
+    r = admin_client.post("/securite/utilisateurs/nouveau/", {
+        "title": "MR", "last_name": "Weak", "work_email": "weak@transport-express.cm", "username": "weak.user",
+        "new_password": "12345678", "default_branch": siege.pk}, **H)
+    body = r.content.decode()
+    assert r.status_code == 422 and not User.objects.filter(username="weak.user").exists()
+    field = re.search(r'<div class="f[^"]*">\s*<label for="f-new_password">.*?</div>\s*</div>|<label for="f-new_password">.*?<div class="ferr">[^<]*</div>', body, re.S)
+    assert field and "trop courant" in field.group(0)
+    edit = admin_client.get(f"/securite/utilisateurs/{User.objects.get(username='samsam').pk}/modifier/", **H)
+    assert "Laissé vide = inchangé" in edit.content.decode()
+
 def test_stale_version_conflict(admin_client):
     u = User.objects.get(username="samsam")
     data = {"title": "MR", "last_name": "SAMBO", "work_email": u.work_email, "username": "samsam",
