@@ -114,6 +114,8 @@ def assign_code(company, key, obj, field, typed, exists, when=None, branch=None,
         setattr(obj, field, typed)
         return typed
     if typed and n.mode == "AUTO" and getattr(obj, field) == typed:
+        if exists(typed):
+            raise BusinessError("CODE_EXISTS" if field in ("code", "ref") else "NUMBER_EXISTS", field=field)
         return typed
     code = next_number(company, key, when, branch, direction, exists=exists)
     setattr(obj, field, code)

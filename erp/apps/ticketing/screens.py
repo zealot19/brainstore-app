@@ -9,7 +9,7 @@ from apps.core.errors import BusinessError
 from apps.ticketing import services as svc
 from apps.ticketing.models import Customer, Ticket
 from apps.transport.screens import BkScreen
-from apps.transport.scope import scope
+from apps.transport.scope import scope, ticket_scope
 from apps.transport.services import bk_emit
 from apps.trips.models import Trip
 from apps.ui.crud import Action, Col, Transition, done, fail, is_fetch, uid
@@ -48,7 +48,7 @@ class TicketScreen(BkScreen):
                Col("status", "Statut", "status", value=lambda o: "Retour ouvert" if o.is_open_return else o.get_status_display())]
     transitions = [
         Transition("pay", "Encaisser le solde", "cash", ["RESERVED"], lambda o, n, r: svc.pay_balance(o, r.user), ".pay",
-                   primary=True),
+                   primary=True, confirm="Encaisser le solde du billet en espèces dans la session ouverte de sa caisse ?"),
         Transition("board", "Embarquer", "check", ["PAID"], lambda o, n, r: svc.board(o, r.user), ".board"),
         Transition("noshow", "Déclarer non-partant", "clock", ["PAID", "RESERVED"], lambda o, n, r: svc.no_show(o, r.user),
                    ".noshow"),
@@ -69,7 +69,7 @@ class TicketScreen(BkScreen):
                ("CANCELLED", "Annulé"), ("REFUNDED", "Remboursé"), ("OPEN", "Retours ouverts")]
 
     def _base(self, request):
-        return scope(Ticket.objects.filter(company=request.company), request).select_related(
+        return ticket_scope(Ticket.objects.filter(company=request.company), request).select_related(
             "trip", "route", "to_station", "fare_class", "treasury")
 
     def get_queryset(self, request):

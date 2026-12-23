@@ -106,9 +106,14 @@ def deletable_reason(doc):
 
 
 def has_delivery_ancestor(doc):
+    """True when stock follows the delivery notes of the chain, not the invoice.
+
+    An order is delivered through its own delivery notes, so an invoice made
+    from an order (or from one of its deliveries) never moves stock itself.
+    """
     s = doc.source
     while s is not None:
-        if s.kind == "DELIVERY":
+        if s.kind in ("DELIVERY", "ORDER"):
             return True
         s = s.source
     return False
@@ -455,6 +460,9 @@ def conversion_check(doc, kind):
         raise BusinessError("ORDER_DELIVERED")
     if kind == "INVOICE" and doc.children.filter(kind="INVOICE", is_deleted=False).exclude(status="CANCELLED").exists():
         raise BusinessError("ALREADY_INVOICED", number=doc.number)
+    if (doc.kind == "RETURN" and kind == "CREDIT_NOTE"
+            and doc.children.filter(kind="CREDIT_NOTE", is_deleted=False).exclude(status="CANCELLED").exists()):
+        raise BusinessError("ALREADY_CREDITED", number=doc.number)
     if doc.kind == "DELIVERY" and kind == "RETURN" and doc.status != "DELIVERED":
         raise BusinessError("RETURN_NEEDS_DELIVERY")
     if doc.kind == "RETURN" and doc.status != "RETURNED":

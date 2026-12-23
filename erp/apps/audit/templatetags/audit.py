@@ -19,7 +19,16 @@ VERBS = {"login": "Connexion", "login_failed": "Échec de connexion", "logout": 
          "pay": "Paiement", "settle": "Solde", "apply": "Application", "deactivate": "Désactivation",
          "reactivate": "Réactivation", "download": "Téléchargement", "password_change": "Changement de mot de passe",
          "password_reset": "Réinitialisation du mot de passe", "privileges_change": "Modification des privilèges",
-         "privilege_change": "Modification des privilèges"}
+         "privilege_change": "Modification des privilèges", "mfa_enabled": "Vérification en deux étapes activée",
+         "mfa_verified": "Vérification en deux étapes réussie", "mfa_failed": "Échec de la vérification en deux étapes"}
+
+
+@register.filter
+def event_label(label):
+    """Libellé d'un événement ; les anciens « MFA · mfa_enabled » affichent leur verbe lisible."""
+    if label and label.startswith("MFA · ") and label[6:] in VERBS:
+        return VERBS[label[6:]]
+    return label
 
 
 @lru_cache(maxsize=1)

@@ -12,7 +12,7 @@ from apps.courier.models import Baggage, Parcel
 from apps.ticketing.models import Ticket
 from apps.transport.models import ParcelNature, ParcelType, Route, Station
 from apps.transport.screens import BkScreen
-from apps.transport.scope import arrival_scope, scope
+from apps.transport.scope import arrival_scope, baggage_scope, baggage_withdrawal_scope, scope
 from apps.treasury.models import Treasury
 from apps.treasury.services import user_desks, open_session, payment_choices, requires_payment
 from apps.trips.models import Trip
@@ -93,6 +93,13 @@ def _bag(fn):
     return lambda o, note, request: fn(o, note, request.user)
 
 
+def _withdraw(o, note, request):
+    # Only the destination branch hands baggage back to its traveller.
+    if not baggage_withdrawal_scope(Baggage.objects.filter(pk=o.pk), request).exists():
+        raise BusinessError("ARRIVAL_BRANCH_ONLY")
+    return svc.withdraw_baggage(o, note, request.user)
+
+
 class RegistrationScreen(BkScreen):
     form_template = "courier/registration_form.html"
     has_calc = True
@@ -162,7 +169,7 @@ class BaggageScreen(RegistrationScreen):
     transitions = [
         Transition("load", "Charger", "box", ["REGISTERED"], _bag(svc.load_baggage), ".load"),
         Transition("arrive", "Marquer arrivé", "check", ["LOADED"], _bag(svc.arrive_baggage), ".load"),
-        Transition("withdraw", "Remettre au voyageur", "user", ["ARRIVED"], _bag(svc.withdraw_baggage), ".withdraw",
+        Transition("withdraw", "Remettre au voyageur", "user", ["ARRIVED"], _withdraw, ".withdraw",
                    ask="N° de pièce de la personne qui retire"),
         Transition("cancel", "Annuler", "x", ["REGISTERED"], lambda o, n, r: svc.cancel_baggage(o, r.user), ".cancel",
                    confirm="Le bagage est annulé et son montant remboursé depuis votre session ouverte."),
@@ -170,7 +177,7 @@ class BaggageScreen(RegistrationScreen):
     row_actions = [Action("label", "Imprimer l'étiquette", "doc", "sheet", lambda s, o: reverse("bk-bagages-label", args=[o.pk]))]
 
     def get_queryset(self, request):
-        return scope(Baggage.objects.filter(company=request.company), request).select_related("trip", "type", "ticket")
+        return baggage_scope(Baggage.objects.filter(company=request.company), request).select_related("trip", "type", "ticket")
 
     def label(self, o):
         return f"{o.number} · {o.owner_name}"

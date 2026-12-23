@@ -226,9 +226,23 @@ class _Posted(dict):
         return ""
 
 
-def _move_ctx(c, mode, **kw):
+def operable_warehouses(request):
+    """Warehouses this user may move stock in: their branches, and the warehouses they keep or manage."""
+    from django.db.models import Q
+    from apps.transport.scope import all_branches
+    user = request.user
+    qs = M.Warehouse.objects.filter(company=request.company, active=True)
+    if not all_branches(user):
+        qs = qs.filter(Q(branch__in=user.branches.all()) | Q(branch__isnull=True))
+    if not user.is_superuser:
+        qs = qs.filter(Q(managers__isnull=True, keeper__isnull=True) | Q(managers=user) | Q(keeper=user)).distinct()
+    return qs
+
+
+def _move_ctx(request, mode, **kw):
+    c = request.company
     ctx = {"mode": mode, "items": _items(c, packaging=mode != "tr"), "item": "", "lot": None, "cost": "", "err": "", "post": {},
-           "warehouses": M.Warehouse.objects.filter(company=c, active=True), "location": settings_for(c).default_location}
+           "warehouses": operable_warehouses(request), "location": settings_for(c).default_location}
     ctx.update(kw)
     ctx["post"] = _Posted(ctx["post"].dict() if hasattr(ctx["post"], "dict") else ctx["post"])
     return ctx
@@ -250,7 +264,7 @@ def stock_in(request):
     if request.method == "POST":
         P = request.POST
         item = _item(c, P.get("item"))
-        wh = M.Warehouse.objects.filter(company=c, pk=uid(P.get("warehouse"))).first()
+        wh = operable_warehouses(request).filter(pk=uid(P.get("warehouse"))).first()
         try:
             if item is None or wh is None:
                 raise BusinessError("REQUIRED")
@@ -262,7 +276,7 @@ def stock_in(request):
         else:
             return done(request, reverse("biz-inventaire-list"), f"Entrée en stock · {D(P.get('qty')):g} × {item.ref}", "down")
     a = M.Article.objects.filter(company=c, pk=uid(request.GET.get("article"))).first()
-    return render(request, "business/stock_move.html", _move_ctx(c, "in", item=f"a:{a.pk}" if a else "",
+    return render(request, "business/stock_move.html", _move_ctx(request, "in", item=f"a:{a.pk}" if a else "",
                                                                  cost=a.purchase_price if a else "", err=err, post=request.POST),
                   status=422 if err else 200)
 
@@ -274,22 +288,26 @@ def stock_out(request):
     if r:
         return r
     err = ""
-    lot = M.StockLot.objects.filter(company=c, pk=uid(request.GET.get("lot") or request.POST.get("lot"))).select_related("warehouse").first()
+    allowed = operable_warehouses(request)
+    lot = M.StockLot.objects.filter(company=c, warehouse__in=allowed,
+                                    pk=uid(request.GET.get("lot") or request.POST.get("lot"))).select_related("warehouse").first()
     if request.method == "POST":
         P = request.POST
         item = lot.item if lot else _item(c, P.get("item"))
-        wh = M.Warehouse.objects.filter(company=c, pk=uid(P.get("warehouse"))).first()
+        wh = operable_warehouses(request).filter(pk=uid(P.get("warehouse"))).first()
         if lot and lot.state == "EXPIRED" and not request.user.has_priv("BUSINESS.inventaire.expired"):
             raise PermissionDenied
         try:
-            if item is None:
+            # Without a chosen warehouse the exit would draw from any warehouse, including other branches'.
+            if item is None or (lot is None and wh is None
+                                and allowed.count() != M.Warehouse.objects.filter(company=c, active=True).count()):
                 raise BusinessError("REQUIRED")
             STK.manual_exit(c, request.user, item, D(P.get("qty")), warehouse=wh, lot=lot, reason=P.get("reason", ""))
         except BusinessError as e:
             err = e.message
         else:
             return done(request, reverse("biz-inventaire-list"), f"Sortie de stock · {D(P.get('qty')):g} × {item.ref}", "up")
-    return render(request, "business/stock_move.html", _move_ctx(c, "out", lot=lot, err=err, post=request.POST),
+    return render(request, "business/stock_move.html", _move_ctx(request, "out", lot=lot, err=err, post=request.POST),
                   status=422 if err else 200)
 
 
@@ -303,7 +321,7 @@ def stock_transform(request):
     if request.method == "POST":
         P = request.POST
         a, b = _item(c, P.get("from_item")), _item(c, P.get("to_item"))
-        wh = M.Warehouse.objects.filter(company=c, pk=uid(P.get("warehouse"))).first()
+        wh = operable_warehouses(request).filter(pk=uid(P.get("warehouse"))).first()
         try:
             if not isinstance(a, M.Article) or not isinstance(b, M.Article) or wh is None:
                 raise BusinessError("TRANSFORM_SAME")
@@ -312,7 +330,7 @@ def stock_transform(request):
             err = e.message
         else:
             return done(request, reverse("biz-inventaire-list"), f"Transformation {t.reference} enregistrée", "refresh")
-    return render(request, "business/stock_move.html", _move_ctx(c, "tr", err=err, post=request.POST), status=422 if err else 200)
+    return render(request, "business/stock_move.html", _move_ctx(request, "tr", err=err, post=request.POST), status=422 if err else 200)
 
 
 @require_priv("BUSINESS.inventaire.count")
@@ -321,8 +339,9 @@ def stock_count(request):
     r = _sheet(request, request.get_full_path())
     if r:
         return r
-    wh = M.Warehouse.objects.filter(company=c, pk=uid(request.GET.get("magasin") or request.POST.get("warehouse"))).first()
-    lots = M.StockLot.objects.filter(company=c, qty_on_hand__gt=0).select_related("warehouse", "article", "packaging") \
+    allowed = operable_warehouses(request)
+    wh = allowed.filter(pk=uid(request.GET.get("magasin") or request.POST.get("warehouse"))).first()
+    lots = M.StockLot.objects.filter(company=c, qty_on_hand__gt=0, warehouse__in=allowed).select_related("warehouse", "article", "packaging") \
         .order_by("warehouse__code", "location")
     if wh:
         lots = lots.filter(warehouse=wh)
@@ -334,7 +353,7 @@ def stock_count(request):
             return fail(request, e.message, reverse("biz-inventaire-list"), status=422)
         return done(request, reverse("biz-inventaire-list"), f"{n} écart(s) régularisé(s) · {number}" if n else "Aucun écart", "check")
     return render(request, "business/stock_count.html", {"lots": lots, "wh": wh,
-                                                         "warehouses": M.Warehouse.objects.filter(company=c, active=True)})
+                                                         "warehouses": allowed})
 
 
 # ─── Statistiques ───────────────────────────────────────────────────────────

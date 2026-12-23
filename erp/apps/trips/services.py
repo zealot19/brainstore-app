@@ -136,6 +136,8 @@ def seed_road_fees(trip, user=None):
 def check_vehicle(trip, vehicle):
     if vehicle.status != vehicle.IN_SERVICE:
         raise BusinessError("VEHICLE_OUT_OF_SERVICE", field="vehicle")
+    if vehicle.has_open_breakdown():
+        raise BusinessError("VEHICLE_BROKEN_DOWN", field="vehicle", plaque=vehicle.plate)
     expired = vehicle.expired_documents(timezone.localtime(trip.departs_at).date())
     if expired:
         raise BusinessError("VEHICLE_DOC_EXPIRED", field="vehicle", documents=", ".join(d.get_kind_display() for d in expired))
@@ -264,6 +266,8 @@ def start_guards(trip):
         raise BusinessError("NO_VEHICLE")
     if trip.vehicle.status != trip.vehicle.IN_SERVICE:
         raise BusinessError("VEHICLE_OUT_OF_SERVICE")
+    if trip.vehicle.has_open_breakdown():
+        raise BusinessError("VEHICLE_BROKEN_DOWN", plaque=trip.vehicle.plate)
     if st.driver_required and not any(c.is_driver for c in trip.crew.filter(status="ACTIVE").select_related("crew_type")):
         raise BusinessError("NO_DRIVER")
     expired = trip.vehicle.expired_documents()

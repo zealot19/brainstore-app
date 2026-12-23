@@ -8,7 +8,7 @@ from apps.core.errors import BusinessError
 from apps.courier import services as svc
 from apps.courier.models import Baggage, Parcel
 from apps.iam.decorators import require_priv
-from apps.transport.scope import arrival_scope, scope
+from apps.transport.scope import arrival_scope, baggage_scope, baggage_withdrawal_scope, destination_scope, scope
 from apps.treasury.models import Treasury
 from apps.treasury.services import user_desks
 from apps.trips.models import Trip
@@ -28,7 +28,7 @@ def _q(qs, q, fields):
 @require_priv("BOOKING.bagages.read")
 def bag_lookup(request):
     q = request.GET.get("q", "")
-    qs = scope(Baggage.objects.filter(company=request.company), request).select_related("trip", "trip__route", "type")
+    qs = baggage_withdrawal_scope(Baggage.objects.filter(company=request.company), request).select_related("trip", "trip__route", "type")
     qs = _q(qs, q, ["number", "owner_name", "phone", "ticket__number"]) if q.strip() else qs.filter(status=Baggage.ARRIVED)
     return render(request, "courier/bag_lookup.html", {"rows": qs.order_by("-created_at")[:24], "q": q})
 
@@ -36,7 +36,7 @@ def bag_lookup(request):
 @require_POST
 @require_priv("BOOKING.bagages.withdraw")
 def bag_withdraw(request, pk):
-    b = get_object_or_404(scope(Baggage.objects.filter(company=request.company), request), pk=pk)
+    b = get_object_or_404(baggage_withdrawal_scope(Baggage.objects.filter(company=request.company), request), pk=pk)
     try:
         svc.withdraw_baggage(b, request.POST.get("id_number", ""), request.user)
     except BusinessError as e:
@@ -79,7 +79,7 @@ def ship(request):
 @require_priv("BOOKING.colis.receive")
 def receive(request):
     if request.method == "POST":
-        p = get_object_or_404(arrival_scope(Parcel.objects.filter(company=request.company), request), pk=uid(request.POST.get("parcel")))
+        p = get_object_or_404(destination_scope(Parcel.objects.filter(company=request.company), request), pk=uid(request.POST.get("parcel")))
         try:
             svc.receive(p, request.POST.get("received"), request.POST.get("lost"), request.POST.get("damaged"), request.user,
                         getattr(request, "branch", None))
@@ -87,7 +87,7 @@ def receive(request):
             return fail(request, e.message)
         return done(request, reverse("courier:receive"), f"Colis {p.number} réceptionné", "check")
     q = request.GET.get("q", "")
-    qs = arrival_scope(Parcel.objects.filter(company=request.company, status=Parcel.SHIPPED, trip__status=Trip.ARRIVED), request) \
+    qs = destination_scope(Parcel.objects.filter(svc.awaiting_receipt(), company=request.company, trip__status=Trip.ARRIVED), request) \
         .select_related("trip", "to_station")
     return render(request, "courier/receive.html", {"rows": list(_q(qs, q, ["number", "trip__number", "recipient_name"])[:100]),
                                                     "q": q})
@@ -96,9 +96,11 @@ def receive(request):
 @require_priv("BOOKING.colis.deliver")
 def deliver(request):
     if request.method == "POST":
-        p = get_object_or_404(arrival_scope(Parcel.objects.filter(company=request.company), request), pk=uid(request.POST.get("parcel")))
+        p = get_object_or_404(destination_scope(Parcel.objects.filter(company=request.company), request), pk=uid(request.POST.get("parcel")))
         desk = Treasury.objects.filter(company=request.company, pk=uid(request.POST.get("desk"))).first()
         home = request.POST.get("home") == "on"
+        if home and not request.POST.get("home_address", "").strip():
+            return fail(request, "Indiquez une adresse de livraison")
         try:
             svc.deliver(p, request.POST.get("id_number", ""), request.user, desk,
                         request.POST.get("home_address", "") if home else "",
@@ -107,7 +109,7 @@ def deliver(request):
             return fail(request, getattr(e, "message", "Montant invalide"))
         return done(request, reverse("courier:deliver"), f"Colis {p.number} remis", "check")
     q = request.GET.get("q", "")
-    qs = arrival_scope(Parcel.objects.filter(company=request.company), request).select_related("to_station")
+    qs = destination_scope(Parcel.objects.filter(company=request.company), request).select_related("to_station")
     qs = _q(qs, q, ["number", "recipient_name", "recipient_phone"]) if q.strip() else qs.filter(status=Parcel.RECEIVED)
     return render(request, "courier/deliver.html", {"rows": list(qs.prefetch_related("handovers").order_by("-created_at")[:24]), "q": q,
                                                     "desks": user_desks(request.user)})
@@ -118,7 +120,7 @@ def home_delivery(request):
     if request.method == 'POST' and request.POST.get('op') == 'schedule':
         from apps.tenancy import db as transaction
         with transaction.atomic():
-            p = get_object_or_404(arrival_scope(Parcel.objects.select_for_update().filter(company=request.company,
+            p = get_object_or_404(destination_scope(Parcel.objects.select_for_update().filter(company=request.company,
                 status=Parcel.RECEIVED), request), number=request.POST.get('number', '').strip())
             address = request.POST.get('address', '').strip()
             if not address:
@@ -127,7 +129,7 @@ def home_delivery(request):
             p.save(update_fields=['home_delivery_address'])
             svc.parcel_event(p, 'RECEIVED', 'Livraison à domicile planifiée · ' + address[:150], request.user)
         return done(request, reverse('courier:home_delivery'), 'Colis ajouté à la file de livraison')
-    rows = arrival_scope(Parcel.objects.filter(company=request.company), request).exclude(home_delivery_address='')
+    rows = destination_scope(Parcel.objects.filter(company=request.company), request).exclude(home_delivery_address='')
     delivered = request.GET.get('status') == 'delivered'
     rows = rows.filter(status=Parcel.DELIVERED if delivered else Parcel.RECEIVED)
     if request.method == 'POST':

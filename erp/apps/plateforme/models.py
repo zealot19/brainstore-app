@@ -240,3 +240,15 @@ class InstitutionCommercialProfile(models.Model):
     package = models.ForeignKey(CommercialPackage, null=True, blank=True, on_delete=models.PROTECT,
                                 related_name="institutions", verbose_name="Offre commerciale")
     updated_at = models.DateTimeField(auto_now=True)
+
+
+def strictest_licence_limit(company, field):
+    """(limit, module) of the tightest user/agency cap among the company's installed licences, or (None, None).
+
+    Every licensed module must stay within its own cap, so the company-wide
+    count is bounded by the smallest one.
+    """
+    rows = (InstalledModule.objects.filter(company=company, **{f"{field}__gt": 0})
+            .exclude(status=InstalledModule.UNINSTALLED).order_by(field))
+    first = rows.first()
+    return (getattr(first, field), first) if first else (None, None)

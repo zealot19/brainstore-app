@@ -33,14 +33,9 @@ def _ensure_superuser_remains(user):
         raise BusinessError("LAST_SUPERUSER")
 
 
-def _max_users(company):
-    from apps.plateforme.models import InstalledModule
-    m = InstalledModule.objects.filter(company=company, code="ADMIN").first()
-    return m.licence_max_users if m else None
-
-
 def check_user_licence(company, exclude=None):
-    limit = _max_users(company)
+    from apps.plateforme.models import strictest_licence_limit
+    limit, module = strictest_licence_limit(company, "licence_max_users")
     if limit:
         qs = User.objects.filter(company=company, status__in=[User.ACTIVE, User.LOCKED])
         from apps.tenancy.context import current_scope
@@ -50,7 +45,7 @@ def check_user_licence(company, exclude=None):
         if exclude is not None:
             qs = qs.exclude(pk=exclude.pk)
         if qs.count() >= limit:
-            raise BusinessError("LICENCE_LIMIT", n=limit)
+            raise BusinessError("LICENCE_MODULE_LIMIT", what="utilisateurs", n=limit, module=module.display_name)
 
 
 @transaction.atomic
@@ -74,6 +69,9 @@ def save_user(user: User, *, actor, password="", profiles=None, branches=None, i
         _ensure_superuser_remains(before)
     if is_new:
         check_user_licence(user.company)
+    if is_new and not password and not (user.work_email or "").strip():
+        # Without an address the activation link goes nowhere and the account can never sign in.
+        raise BusinessError("PASSWORD_OR_EMAIL", field="new_password")
     if password:
         passwords.validate_policy(user, password, field="new_password")  # the user form field
     if not user.employee_no:

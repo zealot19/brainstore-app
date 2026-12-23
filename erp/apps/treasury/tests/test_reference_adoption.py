@@ -72,6 +72,7 @@ def test_count_snapshot_survives_catalog_edit(seeded):
 def test_closed_session_keeps_configured_counting_snapshot(seeded, booking):
     from apps.treasury.models import Denomination
     denomination = Denomination.objects.create(company=seeded, code='CLOSED-SNAP', label='Old value', value=75)
+    Treasury.objects.filter(pk=booking['desk'].pk).update(opening_balance=150)
     session = S.open_cash_session(booking['desk'], booking['admin'], 150)
     S.close_cash_session(session, booking['admin'], {'CLOSED-SNAP': 2})
     denomination.value = 100

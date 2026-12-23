@@ -109,7 +109,9 @@ def report(request, key):
         printable = [{c[0]: _csv(r.get(c[0])) for c in cols} for r in rows]
         if total:
             printable.append({c[0]: ('Total' if i == 0 else total.get(c[0], '')) for i, c in enumerate(cols)})
-        response = HttpResponse(pdf_report(f'{REPORT_LABELS[key]} · {d1} / {d2}', cols, printable), content_type='application/pdf')
+        company = request.company.settings.name or request.company.name
+        response = HttpResponse(pdf_report(f'{company} · {REPORT_LABELS[key]} · {d1} / {d2}', cols, printable),
+                                content_type='application/pdf')
         response['Content-Disposition'] = f'attachment; filename="{key}-{d1}-{d2}.pdf"'
         return response
     if fmt == 'xlsx':

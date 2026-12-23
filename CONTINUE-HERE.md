@@ -1,5 +1,43 @@
 # Continue the Brainstore session
 
+## QA-LOCAL-20261223-A defect fixes (23 December 2026, evening)
+
+Fixed after attempt A of `QA-LOCAL-PREHOSTING.md`, each with a regression test
+(files named `test_*_qa_local.py`). QA must retest on the new commit; the
+original FAIL entries stay in the QA file.
+
+- S1: DEF-LOCAL-002 an invoice made from an order no longer moves stock (the
+  order's delivery notes do); 003 a till's expected cash counts transfers and
+  operations validated outside the session while it is open; 004/009 the
+  opening float must be 0 ≤ float ≤ the till's real balance; 005 destination
+  branches find arrived baggage and open-return legs; 011 one credit note per
+  return; 020 only the destination branch receives/hands over parcels and
+  baggage (origin keeps tracking); 021 an untreated breakdown blocks trip
+  assignment and departure, and the vehicle list shows "En panne".
+- S2: 006 SaaS control and company SQLite databases use immediate transactions
+  (simultaneous sales queue instead of "database is locked"; PostgreSQL
+  unaffected; read-only migration sources stay deferred); 007 a typed duplicate
+  article/warehouse code is a field error in AUTO numbering too; 008 parcels can
+  arrive in parts (remaining pieces stay expected) and the partial-handover
+  refusal names its setting; 010 refunds are paid from the refunder's own open
+  till, the amount shows before confirming, the Chef d'agence template can
+  cancel/refund; 012 delivery/return documents accept the warehouse keeper's
+  stock entry/exit right; 013 manual stock moves only in the user's branch
+  warehouses (and those they keep/manage); 014 no future birth date; 015 licence
+  and privilege answers are memoized per request (about 950 → 40 ms per page in
+  the preview), never across requests; 022 home delivery requires an address.
+- S3: 016 readable MFA history labels (old rows mapped); 017 business-module
+  licence user/agency caps are enforced (strictest installed licence, named in
+  the message); 018 a new user needs a password or a work e-mail; 019 balance
+  collection asks for confirmation, delivered parcels say so, report PDFs carry
+  the company name; 023 Transvia revenue/expense reports exclude Mercantis
+  operations, declared Mobile Money is listed but not totalled, refund search
+  labels Billet/Bagage/Colis with the person's name.
+
+Profile templates changed (Magasinier description, Chef d'agence refund rights):
+existing profiles get them by ticking « Compléter » in the profile templates sheet.
+Not changed: production PostgreSQL locking still needs its own concurrency run.
+
 ## General Administrator replacement (23 December 2026)
 
 At the user's explicit request, created a replacement General Administrator in

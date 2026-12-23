@@ -3470,7 +3470,22 @@
 "Droits manquants": "Missing rights",
 "Privilèges à ajouter": "Privileges to add",
 "Créer / compléter les profils cochés": "Create / complete selected profiles",
-"Ces profils existent déjà et sont à jour": "These profiles already exist and are up to date"
+"Ces profils existent déjà et sont à jour": "These profiles already exist and are up to date",
+"Le fond de caisse ne peut pas être négatif.": "The opening float cannot be negative.",
+"Ce colis a déjà été remis au destinataire.": "This parcel has already been handed over to the recipient.",
+"Seule l'agence de destination peut effectuer cette remise.": "Only the destination branch can hand this over.",
+"Saisissez un mot de passe, ou l'e-mail professionnel auquel envoyer le lien d'activation.": "Enter a password, or the work e-mail to send the activation link to.",
+"La date de naissance ne peut pas être dans le futur.": "The date of birth cannot be in the future.",
+"Indiquez une adresse de livraison": "Enter a delivery address",
+"En panne": "Broken down",
+"Vérification en deux étapes activée": "Two-step verification enabled",
+"Vérification en deux étapes réussie": "Two-step verification succeeded",
+"Échec de la vérification en deux étapes": "Two-step verification failed",
+"Encaisser le solde du billet en espèces dans la session ouverte de sa caisse ?": "Collect the ticket balance in cash in the open session of its till?",
+"Montant remboursé selon la politique :": "Amount refunded under the policy:",
+"Entrées, sorties, transformations et inventaires du stock ; réceptionne les commandes fournisseurs et livre les commandes clients (bons de livraison et retours).": "Stock entries, exits, transformations and counts; receives supplier orders and delivers customer orders (delivery notes and returns).",
+"Supervise l'agence : voyages, contrôle, documents des véhicules, équipages, sessions et statistiques ; approuve les annulations et rembourse depuis sa propre caisse. Portée : son agence.": "Supervises the branch: trips, checks, vehicle documents, crews, sessions and statistics; approves cancellations and refunds from their own till. Scope: their branch.",
+"· depuis la caisse de vente": "· from the selling till"
 },
 "patterns": [
 ["Panier enregistré sur le serveur · {0}", "Cart saved on the server · {0}"],
@@ -5526,6 +5541,58 @@
 [
 "écart {0} XAF",
 "difference {0} XAF"
+],
+[
+"Le fond de caisse dépasse le solde de la caisse {0} ({1} XAF). Approvisionnez-la d'abord par un transfert.",
+"The opening float exceeds the balance of till {0} ({1} XAF). Fund it with a transfer first."
+],
+[
+"Indiquez entre 1 et {0} pièce(s) reçue(s), perdue(s) ou endommagée(s) ; les autres restent attendues.",
+"Enter between 1 and {0} piece(s) received, lost or damaged; the others remain expected."
+],
+[
+"Indiquez entre 1 et {0} pièce(s) à remettre.",
+"Enter between 1 and {0} piece(s) to hand over."
+],
+[
+"Le retrait partiel est désactivé (Trésorerie › Règles de caisse et retrait) : remettez les {0} pièce(s).",
+"Partial withdrawal is disabled (Treasury › Till and withdrawal rules): hand over all {0} piece(s)."
+],
+[
+"Le véhicule {0} a une panne non traitée : traitez-la dans Configuration › Pannes.",
+"Vehicle {0} has an untreated breakdown: resolve it in Configuration › Breakdowns."
+],
+[
+"Un avoir existe déjà pour le retour {0}.",
+"A credit note already exists for return {0}."
+],
+[
+"La licence {0} autorise {1} agences au maximum : limite atteinte.",
+"The {0} licence allows at most {1} branches: limit reached."
+],
+[
+"La licence {0} autorise {1} utilisateurs au maximum : limite atteinte.",
+"The {0} licence allows at most {1} users: limit reached."
+],
+[
+"{0} · déclaré, non confirmé par le prestataire",
+"{0} · declared, not confirmed by the provider"
+],
+[
+"· depuis votre caisse {0}",
+"· from your till {0}"
+],
+[
+" · {0} encore attendue(s)",
+" · {0} still expected"
+],
+[
+" · transferts −{0} / +{1}",
+" · transfers −{0} / +{1}"
+],
+[
+"{0} pièce(s) encore attendue(s)",
+"{0} piece(s) still expected"
 ]
 ]
 }

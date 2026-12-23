@@ -25,3 +25,55 @@ def arrival_scope(qs, request):
     ids = list(user.branches.values_list("pk", flat=True))
     from django.db.models import Q
     return qs.filter(Q(branch__in=ids) | Q(branch__isnull=True) | Q(to_station__branch__in=ids))
+
+
+def _ids(user):
+    return list(user.branches.values_list("pk", flat=True))
+
+
+def destination_scope(qs, request, station="to_station", origin="branch"):
+    """Arrival work (receive, hand over, withdraw) belongs to the destination branch.
+
+    A destination station without a branch falls back to the origin rules so
+    unassigned networks keep working.
+    """
+    user = request.user
+    if all_branches(user):
+        return qs
+    ids = _ids(user)
+    from django.db.models import Q
+    unassigned = Q(**{f"{station}__branch__isnull": True}) & (Q(**{f"{origin}__in": ids}) | Q(**{f"{origin}__isnull": True}))
+    return qs.filter(Q(**{f"{station}__branch__in": ids}) | unassigned)
+
+
+def baggage_scope(qs, request):
+    """Baggage is visible from its origin branch and from its destination branch."""
+    user = request.user
+    if all_branches(user):
+        return qs
+    ids = _ids(user)
+    from django.db.models import Q
+    return qs.filter(Q(branch__in=ids) | Q(branch__isnull=True) | Q(ticket__to_station__branch__in=ids)
+                     | Q(ticket__isnull=True, trip__route__to_station__branch__in=ids))
+
+
+def baggage_withdrawal_scope(qs, request):
+    user = request.user
+    if all_branches(user):
+        return qs
+    ids = _ids(user)
+    from django.db.models import Q
+    destination = Q(ticket__to_station__branch__in=ids) | Q(ticket__isnull=True, trip__route__to_station__branch__in=ids)
+    unassigned = (Q(ticket__to_station__branch__isnull=True, ticket__isnull=False)
+                  | Q(ticket__isnull=True, trip__route__to_station__branch__isnull=True))
+    return qs.filter(destination | (unassigned & (Q(branch__in=ids) | Q(branch__isnull=True))))
+
+
+def ticket_scope(qs, request):
+    """Tickets of the user's branches, plus open-return legs leaving from them."""
+    user = request.user
+    if all_branches(user):
+        return qs
+    ids = _ids(user)
+    from django.db.models import Q
+    return qs.filter(Q(branch__in=ids) | Q(branch__isnull=True) | Q(is_return_leg=True, from_station__branch__in=ids))

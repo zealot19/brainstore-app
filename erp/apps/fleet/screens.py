@@ -122,12 +122,16 @@ class VehicleScreen(BkScreen):
     columns = [Col("plate", "Immatriculation", "code", sort="plate"), Col("name", "Désignation", sort="name"),
                Col("brand", "Marque"), Col("seat_map", "Plan", value=lambda o: o.seat_map.code),
                Col("partner", "Partenaire", value=lambda o: o.partner.code),
-               Col("docs", "Documents", value=lambda o: _doc_summary(o)), Col("status", "Statut", "status")]
+               Col("docs", "Documents", value=lambda o: _doc_summary(o)),
+               Col("status", "Statut", "status", value=lambda o: "En panne" if o.has_open_breakdown() else o.get_status_display())]
     transitions = [Transition("out", "Mettre hors service", "x", ["IN_SERVICE"], _out, ".edit", ask="Motif"),
                    Transition("in", "Remettre en service", "check", ["OUT_OF_SERVICE"], _in, ".edit")]
 
     def get_queryset(self, request):
         return Vehicle.objects.filter(company=request.company).select_related("partner", "seat_map").order_by("plate")
+
+    def status_label(self, obj):
+        return "En panne" if obj.has_open_breakdown() else obj.get_status_display()
 
     def perform_save(self, request, form, is_new):
         o = form.save(commit=False)

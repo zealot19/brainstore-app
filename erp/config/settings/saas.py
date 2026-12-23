@@ -15,7 +15,7 @@ BACKUP_ROOT = SAAS_DATA_ROOT / "backups"
 LOG_ROOT = SAAS_DATA_ROOT / "logs"
 SAAS_ALLOW_SQLITE = env_bool("BRAINSTORE_SAAS_SQLITE", False)
 if SAAS_ALLOW_SQLITE:
-    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": SAAS_DATA_ROOT / "control.sqlite3", "OPTIONS": {"timeout": 20}}}
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": SAAS_DATA_ROOT / "control.sqlite3", "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"}}}
 else:
     if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
         raise ImproperlyConfigured("Production SaaS requires a dedicated PostgreSQL control database")

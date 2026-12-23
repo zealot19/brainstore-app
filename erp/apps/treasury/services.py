@@ -99,19 +99,39 @@ def record_payment(company, source, obj, amount, mode, treasury, user, session=N
 
 
 # ─── Totaux d'une session ───────────────────────────────────────────────────
+def _session_operations(s: CashSession):
+    """Validated operations that moved this till's cash while the session was open.
+
+    Operations recorded from the session carry it; operations validated from
+    elsewhere (a manager transferring out of the till, an expense) do not, but
+    they still change the cash the cashier must hand over at closing.
+    """
+    window = Q(session__isnull=True, validated_at__gte=s.opened_at)
+    if s.closed_at is not None:
+        window &= Q(validated_at__lte=s.closed_at)
+    till = Q(treasury=s.treasury) | Q(counter_treasury=s.treasury)
+    scope = Q(session=s) | (window & till) if s.opened_at else Q(session=s)
+    return Operation.objects.filter(scope, company=s.company, status=Operation.VALIDATED).exclude(
+        source__in=["CASH_GAP", "SESSION_TRANSFER", "REVERSAL"])
+
+
 def totals(s: CashSession):
     pays = Payment.objects.filter(session=s)
     cash = pays.filter(mode__in=CASH_MODES)
-    ops = Operation.objects.filter(session=s, status=Operation.VALIDATED).exclude(source__in=["CASH_GAP", "SESSION_TRANSFER", "REVERSAL"])
+    ops = _session_operations(s)
+    own = ops.filter(treasury=s.treasury)
     t = {
         "tickets": _sum(cash.filter(source="TICKET")), "baggage": _sum(cash.filter(source="BAGGAGE")),
         "parcels": _sum(cash.filter(source__in=["PARCEL", "DELIVERY"])),
         "non_cash": _sum(pays.exclude(mode__in=CASH_MODES)),
-        "expenses": _sum(ops.filter(kind=Operation.EXPENSE)), "receipts": _sum(ops.filter(kind=Operation.RECEIPT)),
+        "expenses": _sum(own.filter(kind=Operation.EXPENSE)), "receipts": _sum(own.filter(kind=Operation.RECEIPT)),
+        "transfers_out": _sum(own.filter(kind=Operation.TRANSFER)),
+        "transfers_in": _sum(ops.filter(kind=Operation.TRANSFER, counter_treasury=s.treasury)),
         "n_tickets": pays.filter(source="TICKET").values("ticket").distinct().count(),
     }
     t["sales"] = t["tickets"] + t["baggage"] + t["parcels"]
-    t["theoretical"] = s.opening_float + t["sales"] + t["receipts"] - t["expenses"]
+    t["theoretical"] = (s.opening_float + t["sales"] + t["receipts"] - t["expenses"]
+                        + t["transfers_in"] - t["transfers_out"])
     return t
 
 
@@ -135,8 +155,15 @@ def open_cash_session(t: Treasury, user, opening_float=None, cashier=None, title
     pending = ExplanationRequest.objects.filter(treasury=t, status=ExplanationRequest.PENDING).count()
     if pending >= st.max_pending_explanations:
         raise BusinessError("DESK_BLOCKED", n=pending, max=st.max_pending_explanations)
+    available = max(0, balance(t))
     if opening_float is None:
-        opening_float = max(0, balance(t))
+        opening_float = available
+    if opening_float < 0:
+        raise BusinessError("FLOAT_NEGATIVE", field="float")
+    if opening_float > available:
+        # The float is cash already in the till; it cannot appear from nowhere.
+        raise BusinessError("FLOAT_ABOVE_BALANCE", field="float", caisse=t.code,
+                            solde=f"{available:,}".replace(",", " "))
     from datetime import timedelta
     from apps.treasury.models import TreasurySettings
     config = TreasurySettings.objects.filter(company=t.company).first()

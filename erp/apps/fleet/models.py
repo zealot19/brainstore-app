@@ -114,6 +114,9 @@ class Vehicle(ScopedFleetModel):
             return value
         return self.retention_rate if self.retention_rate is not None else self.partner.retention_rate
 
+    def has_open_breakdown(self):
+        return self.breakdowns.filter(status="OPEN").exists()
+
     def expired_documents(self, on=None):
         on = on or timezone.localdate()
         mandatory = Q(document_type__mandatory=True) | Q(document_type__isnull=True, kind__in=VehicleDocument.MANDATORY)

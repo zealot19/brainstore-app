@@ -266,7 +266,8 @@ def register_legacy_source(configuration_file):
         if not filename.is_file():
             raise ValidationError("Legacy SQLite source must already exist")
         definition["NAME"] = filename.as_uri()+"?mode=ro"
-        definition["OPTIONS"] = dict(definition.get("OPTIONS", {}), uri=True)
+        # A read-only source cannot take the write lock of an immediate transaction.
+        definition["OPTIONS"] = dict(definition.get("OPTIONS", {}), uri=True, transaction_mode="DEFERRED")
     elif definition.get("ENGINE") != "django.db.backends.postgresql":
         raise ValidationError("Unsupported legacy source engine")
     alias = "legacy_"+uuid.uuid4().hex

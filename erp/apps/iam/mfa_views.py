@@ -15,9 +15,12 @@ from apps.iam.models import MfaDevice
 from apps.iam.services import auth
 
 
+MFA_LABELS={'mfa_verified':'Vérification en deux étapes réussie','mfa_enabled':'Vérification en deux étapes activée'}
+
+
 def _audit(request,verb):
     from apps.audit.services import emit
-    emit('ADMIN','authentification',verb,obj=request.user,user=request.user,security=True,label='MFA · '+verb)
+    emit('ADMIN','authentification',verb,obj=request.user,user=request.user,security=True,label=MFA_LABELS.get(verb,verb))
 
 
 def _failure(request):

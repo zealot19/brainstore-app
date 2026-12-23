@@ -36,6 +36,10 @@ def connection_defaults(definition):
               "USER": "", "PASSWORD": "", "HOST": "", "PORT": "",
               "TEST": {"CHARSET": None, "COLLATION": None, "MIGRATE": True, "MIRROR": None, "NAME": None}}
     result.update(deepcopy(definition))
+    if result["ENGINE"] == "django.db.backends.sqlite3":
+        # Two deferred writers deadlock on the lock upgrade and one fails at once
+        # ("database is locked"); immediate transactions queue on the busy timeout.
+        result["OPTIONS"] = {"timeout": 20, "transaction_mode": "IMMEDIATE", **result["OPTIONS"]}
     return result
 
 

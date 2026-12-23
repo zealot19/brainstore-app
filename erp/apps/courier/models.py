@@ -104,6 +104,11 @@ class Parcel(BaseModel):
     def __str__(self):
         return self.number
 
+    @property
+    def expected_pieces(self):
+        """Pieces still expected at the destination."""
+        return max(0, self.count - self.received_count - self.lost_count - self.damaged_count)
+
 
 class ParcelEvent(models.Model):
     KINDS = [("REGISTERED", "Enregistré"), ("SHIPPED", "Expédié"), ("UNLOADED", "Déchargé"), ("TRANSFERRED", "Transbordé"),

@@ -22,8 +22,8 @@ def till(request):
                 if not request.user.has_priv("BOOKING.macaisse.open"):
                     return fail(request, "Vous n'avez pas le droit d'ouvrir une session")
                 t = Treasury.objects.get(company=request.company, pk=uid(request.POST.get("desk")))
-                raw = request.POST.get("float", "").replace(" ", "")
-                s = svc.open_cash_session(t, request.user, int(raw) if raw.isdigit() else None, title=request.POST.get("title", "")[:120])
+                raw = request.POST.get("float", "").replace(" ", "").replace("\u202f", "")
+                s = svc.open_cash_session(t, request.user, int(raw) if raw else None, title=request.POST.get("title", "")[:120])
                 return done(request, reverse("treasury:till"), f"Session {s.number} ouverte · {t.code}", "unlock")
             if op == "close" and mine:
                 if not request.user.has_priv("BOOKING.macaisse.close"):
@@ -103,6 +103,8 @@ def refund_lookup(request):
         if not request.user.has_priv(f'BOOKING.{function}.{privilege}'):
             return fail(request, 'Remboursement non autorisé')
         obj = get_object_or_404(scope(model.objects.filter(company=request.company), request), pk=uid(request.POST.get('object')))
+        # The refund is paid from the refunder's own open till; without one, from the selling till.
+        desk = _refund_desk(request.user)
         try:
             with transaction.atomic():
                 if category == 'TICKET':
@@ -110,11 +112,11 @@ def refund_lookup(request):
                         if not request.user.has_priv('BOOKING.billets.cancel'):
                             return fail(request, "Annulation préalable requise")
                         tickets.cancel(obj, request.POST.get('reason', ''), request.user)
-                    tickets.refund(obj, request.user)
+                    tickets.refund(obj, request.user, desk)
                 elif category == 'BAGGAGE':
-                    courier.cancel_baggage(obj, request.user)
+                    courier.cancel_baggage(obj, request.user, treasury=desk)
                 else:
-                    courier.cancel_parcel(obj, request.POST.get('reason', ''), request.user)
+                    courier.cancel_parcel(obj, request.POST.get('reason', ''), request.user, treasury=desk)
         except BusinessError as e:
             # A missing collection session is a state conflict. Keep this outside
             # the atomic block so cancellation and any linked changes roll back.
@@ -125,6 +127,33 @@ def refund_lookup(request):
     if q:
         for category, (model, function) in classes.items():
             if request.user.has_priv(f'BOOKING.{function}.read'):
-                rows += [{'category': category, 'kind': function, 'obj': obj} for obj in
+                rows += [{'category': category, 'kind': REFUND_KINDS[category], 'obj': obj, 'who': _refund_party(category, obj),
+                          'amount': refundable(category, obj)} for obj in
                     scope(model.objects.filter(company=request.company, number__icontains=q), request)[:20]]
-    return render(request, 'treasury/refunds.html', {'q': q, 'rows': rows})
+    return render(request, 'treasury/refunds.html', {'q': q, 'rows': rows, 'desk': _refund_desk(request.user)})
+
+
+REFUND_KINDS = {'TICKET': 'Billet', 'BAGGAGE': 'Bagage', 'PARCEL': 'Colis'}
+
+
+def _refund_desk(user):
+    session = CashSession.objects.filter(cashier=user, status=CashSession.OPEN).select_related('treasury').first()
+    return session.treasury if session else None
+
+
+def _refund_party(category, obj):
+    return obj.passenger_name if category == 'TICKET' else obj.owner_name if category == 'BAGGAGE' else obj.recipient_name
+
+
+def refundable(category, obj):
+    """Amount the refund policy would pay back now, shown before the clerk confirms."""
+    from apps.ticketing.services import penalty_for
+    if category == 'TICKET':
+        if obj.status == 'CANCELLED':
+            return max(0, obj.paid_amount - obj.penalty_amount - obj.refunded_amount)
+        if obj.status not in ('RESERVED', 'PAID', 'NO_SHOW'):
+            return 0
+        return max(0, obj.paid_amount - penalty_for(obj, 'Demande du voyageur') - obj.refunded_amount)
+    if obj.status != 'REGISTERED' or not obj.price or (category == 'PARCEL' and obj.payment_mode == 'ON_ARRIVAL'):
+        return 0
+    return svc.policy_amount(obj.company, category, obj.price)

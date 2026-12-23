@@ -118,6 +118,24 @@ class DocumentScreen(BizScreen):
     def partner_label(self):
         return "Client" if self.direction == "SALE" else "Fournisseur"
 
+    # Goods movements: the warehouse keeper receives, delivers and takes back goods with
+    # their stock right, without the buyer's or seller's commercial rights.
+    GOODS_KINDS = ("DELIVERY", "RETURN")
+    GOODS_PRIVS = (".read", ".create", ".validate", ".print")
+
+    def stock_right(self, kind):
+        entering = (self.direction == "PURCHASE") == (kind == "DELIVERY")
+        return "BUSINESS.inventaire." + ("entry" if entering else "exit")
+
+    def has(self, request, priv):
+        if priv.startswith(".convert:"):
+            target = priv.split(":", 1)[1]
+            return super().has(request, ".convert") or (
+                target in self.GOODS_KINDS and request.user.has_priv(self.stock_right(target)))
+        if super().has(request, priv):
+            return True
+        return self.kind in self.GOODS_KINDS and priv in self.GOODS_PRIVS and request.user.has_priv(self.stock_right(self.kind))
+
     def filter_spec(self):
         return "status", M.STATUSES[self.kind]
 
@@ -172,7 +190,7 @@ class DocumentScreen(BizScreen):
         acts = [Action("print", "Imprimer", "doc", "link", lambda s, x: reverse(f"{self.id}-print", args=[x.pk]), priv=".print")]
         for nxt in DOC.NEXT.get(self.kind, []):
             acts.append(Action(f"to-{nxt}", DOC.CONVERT_LABEL[nxt], "right", "post",
-                               lambda s, x, n=nxt: reverse(f"{self.id}-convert", args=[x.pk, n]), priv=".convert",
+                               lambda s, x, n=nxt: reverse(f"{self.id}-convert", args=[x.pk, n]), priv=f".convert:{nxt}",
                                visible=lambda x, u: x.status != "CANCELLED"))
         if self.kind in ("INVOICE", "CREDIT_NOTE"):
             acts.append(Action("pay", "Enregistrer un règlement" if self.kind == "INVOICE" else "Rembourser / compenser", "cash", "sheet",
@@ -377,13 +395,13 @@ class DocumentScreen(BizScreen):
                 "attachments": Attachment.objects.filter(object_type="business.document", object_id=obj.pk),
                 "trace_links": document_links(request, obj), "chain": DOC.chain(obj), "payments": payments, "events": obj.events.all() if obj.kind == "CONTRACT" else [],
                 "convert": [(n, DOC.CONVERT_LABEL[n], reverse(f"{self.id}-convert", args=[obj.pk, n])) for n in DOC.NEXT.get(obj.kind, [])
-                            if obj.status != "CANCELLED" and self.has(request, ".convert")],
+                            if obj.status != "CANCELLED" and self.has(request, f".convert:{n}")],
                 "can_attach": self.has(request, ".attach"), "company": request.company}
 
     def convert_view(self, request, pk, to):
         if request.method != "POST":
             raise Http404
-        self.need(request, ".convert")
+        self.need(request, f".convert:{to}")
         doc = self.get_object(request, pk)
         if to not in DOC.NEXT.get(doc.kind, []):
             raise Http404

@@ -15,8 +15,9 @@ from .models import Tenant
 
 @contextmanager
 def request_scope(scope, prefix):
+    from apps.iam.services.privileges import request_memo
     previous = get_script_prefix()
-    with tenant_scope(scope), company_operation():
+    with tenant_scope(scope), company_operation(), request_memo():
         set_script_prefix(prefix)
         try:
             yield

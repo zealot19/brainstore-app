@@ -73,7 +73,7 @@ def withdraw_baggage(b, id_number, user=None):
 
 
 @transaction.atomic
-def cancel_baggage(b, user, refund_now=True):
+def cancel_baggage(b, user, refund_now=True, treasury=None):
     from apps.treasury.services import refund, policy_amount
     b.refresh_from_db(from_queryset=Baggage.objects.select_for_update())
     if b.status != Baggage.REGISTERED:
@@ -81,7 +81,7 @@ def cancel_baggage(b, user, refund_now=True):
     b.status = Baggage.CANCELLED
     b.save(update_fields=["status"])
     if refund_now and b.price:
-        refund(b.company, treasury=b.treasury, user=user, amount=policy_amount(b.company, "BAGGAGE", b.price), label=f"Remboursement bagage {b.number}",
+        refund(b.company, treasury=treasury or b.treasury, user=user, amount=policy_amount(b.company, "BAGGAGE", b.price), label=f"Remboursement bagage {b.number}",
                source_ref=b.number, code="REMBBAG", trip=b.trip)
     bk_emit("bagages", "cancel", obj=b, label="Annulé")
 
@@ -161,31 +161,59 @@ def unship(p, user):
     bk_emit("colis", "update", obj=p, label=f"Déchargé de {trip.number}")
 
 
+def pending_pieces(p):
+    """Pieces of a shipped parcel not yet received, lost or found damaged."""
+    return max(0, p.count - p.received_count - p.lost_count - p.damaged_count)
+
+
+def awaiting_receipt():
+    """Parcels with pieces still expected at the destination."""
+    from django.db.models import F, Q
+    return Q(status=Parcel.SHIPPED) | Q(status=Parcel.RECEIVED,
+                                        count__gt=F("received_count") + F("lost_count") + F("damaged_count"))
+
+
 @transaction.atomic
 def receive(p, received, lost, damaged, user, branch=None):
     p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
-    if p.status != Parcel.SHIPPED:
+    if p.status == Parcel.SHIPPED and (p.received_count or p.lost_count or p.damaged_count):
+        pass  # A part already arrived as lost or damaged; the rest is still expected.
+    elif p.status == Parcel.SHIPPED:
+        p.received_count = p.lost_count = p.damaged_count = 0
+    elif p.status != Parcel.RECEIVED or not pending_pieces(p):
         raise BusinessError("STATUS_INCOMPATIBLE")
     if not p.trip or p.trip.status != Trip.ARRIVED:
         raise BusinessError("PARCEL_NOT_READY")
+    expected = pending_pieces(p)
     try:
         received, lost, damaged = int(received or 0), int(lost or 0), int(damaged or 0)
     except (ValueError, TypeError, OverflowError):
-        raise BusinessError("RECEIVE_COUNTS", n=p.count)
-    if received + lost + damaged != p.count or min(received, lost, damaged) < 0:
-        raise BusinessError("RECEIVE_COUNTS", n=p.count)
-    p.received_count, p.lost_count, p.damaged_count = received, lost, damaged
-    if lost == p.count:
+        raise BusinessError("RECEIVE_PARTIAL", n=expected)
+    # The remaining pieces stay expected until a later receipt accounts for them.
+    if min(received, lost, damaged) < 0 or not 0 < received + lost + damaged <= expected:
+        raise BusinessError("RECEIVE_PARTIAL", n=expected)
+    first = p.status == Parcel.SHIPPED and not p.received_count
+    p.received_count += received
+    p.lost_count += lost
+    p.damaged_count += damaged
+    if pending_pieces(p):
+        p.status = Parcel.RECEIVED if p.received_count else Parcel.SHIPPED
+    elif p.lost_count == p.count:
         p.status = Parcel.LOST
-    elif received == 0 and damaged:
+    elif p.received_count == 0:
         p.status = Parcel.DAMAGED
+    elif p.delivered_count and p.delivered_count == p.received_count:
+        p.status = Parcel.DELIVERED
+        p.delivered_at = timezone.now()
     else:
         p.status = Parcel.RECEIVED
-    p.received_at = timezone.now()
-    p.save(update_fields=["received_count", "lost_count", "damaged_count", "status", "received_at"])
-    parcel_event(p, "RECEIVED", f"{received} reçu(s), {lost} perdu(s), {damaged} endommagé(s)", user, branch=branch)
+    p.received_at = p.received_at or timezone.now()
+    p.save(update_fields=["received_count", "lost_count", "damaged_count", "status", "received_at", "delivered_at"])
+    rest = pending_pieces(p)
+    parcel_event(p, "RECEIVED", f"{received} reçu(s), {lost} perdu(s), {damaged} endommagé(s)"
+                 + (f" · {rest} pièce(s) encore attendue(s)" if rest else ""), user, branch=branch)
     bk_emit("colis", "update", obj=p, label=f"Réceptionné · {received}/{lost}/{damaged}")
-    if p.status == Parcel.RECEIVED:
+    if p.status == Parcel.RECEIVED and first and received:
         from apps.sms.services import queue_event
         queue_event(p.company, "PARCEL_RECEIVED", p.recipient_name, p.recipient_phone,
                     {"ticket": p.number, "destinataire": p.recipient_name, "destination": p.to_station.short,
@@ -196,6 +224,8 @@ def receive(p, received, lost, damaged, user, branch=None):
 def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name="", quantity=None):
     from apps.treasury.services import record_payment, require_session
     p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
+    if p.status == Parcel.DELIVERED:
+        raise BusinessError("PARCEL_DELIVERED")
     if p.status != Parcel.RECEIVED:
         raise BusinessError("PARCEL_NOT_READY")
     if user.company_id != p.company_id:
@@ -211,14 +241,19 @@ def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name
     except (ValueError, TypeError, OverflowError):
         raise BusinessError('RECEIVE_COUNTS', n=remaining)
     config = TreasurySettings.objects.filter(company=p.company).first()
-    if quantity <= 0 or quantity > remaining or (quantity != remaining and not (config and config.partial_withdrawal)):
-        raise BusinessError('RECEIVE_COUNTS', n=remaining)
+    if quantity <= 0 or quantity > remaining:
+        raise BusinessError('DELIVER_COUNT', n=remaining)
+    if quantity != remaining and not (config and config.partial_withdrawal):
+        raise BusinessError('PARTIAL_WITHDRAWAL_OFF', n=remaining)
     try:
         home_fee = int(home_fee or 0)
     except (ValueError, TypeError, OverflowError):
         raise BusinessError("AMOUNT_POSITIVE")
     if home_fee < 0:
         raise BusinessError("AMOUNT_POSITIVE")
+    home_address = (home_address or "").strip()
+    if home_fee and not home_address:
+        raise BusinessError("HOME_ADDRESS_REQUIRED")
     if p.payment_mode == "ON_ARRIVAL" or home_fee:
         session = require_session(user, treasury)
         if p.payment_mode == "ON_ARRIVAL" and p.price and p.delivered_count == 0:
@@ -228,7 +263,8 @@ def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name
             Payment.objects.create(company=p.company, source="DELIVERY", parcel=p, session=session, treasury=treasury,
                                    amount=home_fee, mode="CASH", user=user)
     p.delivered_count += quantity
-    p.status = Parcel.DELIVERED if p.delivered_count == p.received_count else Parcel.RECEIVED
+    complete = p.delivered_count == p.received_count and not pending_pieces(p)
+    p.status = Parcel.DELIVERED if complete else Parcel.RECEIVED
     p.delivered_at = timezone.now() if p.status == Parcel.DELIVERED else None
     ParcelHandover.objects.create(parcel=p, quantity=quantity, recipient_name=(name or p.recipient_name).upper(),
         id_number=id_number.strip(), home_address=home_address, home_fee=home_fee, user=user)
@@ -243,7 +279,7 @@ def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name
 
 
 @transaction.atomic
-def cancel_parcel(p, note, user):
+def cancel_parcel(p, note, user, treasury=None):
     from apps.treasury.services import refund, policy_amount
     p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
     if p.status != Parcel.REGISTERED:
@@ -251,7 +287,7 @@ def cancel_parcel(p, note, user):
     p.status = Parcel.CANCELLED
     p.save(update_fields=["status"])
     if p.price and p.payment_mode != "ON_ARRIVAL":
-        refund(p.company, treasury=p.treasury, user=user, amount=policy_amount(p.company, "PARCEL", p.price), label=f"Remboursement colis {p.number}",
+        refund(p.company, treasury=treasury or p.treasury, user=user, amount=policy_amount(p.company, "PARCEL", p.price), label=f"Remboursement colis {p.number}",
                source_ref=p.number, code="REMBCOL")
     parcel_event(p, "CANCELLED", note, user)
     bk_emit("colis", "cancel", obj=p, label="Annulé")

@@ -4,6 +4,9 @@ effective(user) = TOUT si super administrateur, sinon l'union, sur ses profils
 ACTIFS, des privilèges dont la fonction ET le module sont aussi accordés.
 Un module en lecture seule (licence expirée) n'accorde que les privilèges de lecture.
 """
+from contextlib import contextmanager
+from contextvars import ContextVar
+
 from django.core.cache import cache
 from apps.tenancy import db as transaction
 
@@ -18,8 +21,35 @@ def _gen(company_id):
     return cache.get_or_set(f"iam:privgen:{company_id}", 1, None)
 
 
+# Licence and privilege answers computed once per request. They are never kept
+# across requests (a revoked licence must take effect on the next one), but a
+# single page asks the same question for every menu entry.
+_request_memo = ContextVar("iam_request_memo", default=None)
+
+
+@contextmanager
+def request_memo():
+    token = _request_memo.set({})
+    try:
+        yield
+    finally:
+        _request_memo.reset(token)
+
+
+def _memoized(key, compute):
+    memo = _request_memo.get()
+    if memo is None:
+        return compute()
+    if key not in memo:
+        memo[key] = compute()
+    return memo[key]
+
+
 def invalidate(company_id=None):
     """Invalide le cache des droits (changement de droits, de profils, de licence…)."""
+    memo = _request_memo.get()
+    if memo is not None:
+        memo.clear()
     key = f"iam:privgen:{company_id}"
     try:
         cache.incr(key)
@@ -28,6 +58,13 @@ def invalidate(company_id=None):
 
 
 def _module_status(company_id):
+    from apps.tenancy.context import current_scope
+    scope = current_scope()
+    return dict(_memoized(("status", company_id, getattr(scope, "database", None)),
+                          lambda: _compute_module_status(company_id)))
+
+
+def _compute_module_status(company_id):
     from apps.plateforme.models import InstalledModule
     from django.conf import settings
     modules = InstalledModule.objects.filter(company_id=company_id)
@@ -89,6 +126,11 @@ def compute_effective(user) -> set:
 
 
 def effective(user) -> set:
+    return set(_effective(user))
+
+
+def _effective(user):
+    """Effective codes, possibly shared within the request: callers must not mutate them."""
     if not getattr(user, "is_authenticated", False):
         return set()
     from apps.tenancy.support import support_for
@@ -101,7 +143,7 @@ def effective(user) -> set:
             or (getattr(settings, "SAAS_ENABLED", False) and scope is not None and scope.mode == "tenant")):
         # No privilege cache may outlive a device grant or a vendor licence,
         # even while a different business module keeps the global gate open.
-        return compute_effective(user)
+        return _memoized(("effective", user.pk, getattr(scope, "database", None)), lambda: compute_effective(user))
     key = f"iam:priv:{user.company_id}:{_gen(user.company_id)}:{user.pk}"
     codes = cache.get(key)
     if codes is None:
@@ -111,11 +153,11 @@ def effective(user) -> set:
 
 
 def has_priv(user, code) -> bool:
-    return code in effective(user)
+    return code in _effective(user)
 
 
 def has_any(user, prefix) -> bool:
-    return any(c.startswith(prefix) for c in effective(user))
+    return any(c.startswith(prefix) for c in _effective(user))
 
 
 # ─── Arborescence des droits d'un profil (forme exacte utilisée par l'éditeur) ─

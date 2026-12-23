@@ -42,20 +42,15 @@ def delete_currency(cur: Currency):
 
 
 # ─── Agences ────────────────────────────────────────────────────────────────
-def _branch_limit(company):
-    from apps.plateforme.models import InstalledModule
-    m = InstalledModule.objects.filter(company=company, code="ADMIN").first()
-    return m.licence_max_branches if m else None
-
-
 def check_branch_licence(company, exclude=None):
-    limit = _branch_limit(company)
+    from apps.plateforme.models import strictest_licence_limit
+    limit, module = strictest_licence_limit(company, "licence_max_branches")
     if limit:
         qs = Branch.objects.filter(company=company, status=Branch.ACTIVE)
         if exclude is not None:
             qs = qs.exclude(pk=exclude.pk)
         if qs.count() >= limit:
-            raise BusinessError("LICENCE_LIMIT", n=limit)
+            raise BusinessError("LICENCE_MODULE_LIMIT", what="agences", n=limit, module=module.display_name)
 
 
 @transaction.atomic

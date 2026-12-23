@@ -86,17 +86,24 @@ def _payments(rq, d1, d2):
 
 
 def _ops(rq, d1, d2):
+    # Mercantis collections share the treasuries but are not transport revenue or expenses.
     return scope(Operation.objects.filter(company=rq.company, date__range=(d1, d2), status="VALIDATED"), rq, "treasury__branch") \
-        .exclude(source__in=["REVERSAL", "SESSION_TRANSFER"])
+        .exclude(source__in=["REVERSAL", "SESSION_TRANSFER", "BUSINESS"])
+
+
+UNCONFIRMED_MODES = ("MOMO",)
 
 
 def recettes(rq, d1, d2):
-    rows = [{"origine": dict(Payment.SOURCES)[r["source"]], "mode": r["mode"], "n": r["n"], "montant": r["m"]}
+    rows = [{"origine": dict(Payment.SOURCES)[r["source"]],
+             "mode": r["mode"] + (" · déclaré, non confirmé par le prestataire" if r["mode"] in UNCONFIRMED_MODES else ""),
+             "n": r["n"], "montant": r["m"], "_pending": r["mode"] in UNCONFIRMED_MODES}
             for r in _payments(rq, d1, d2).values("source", "mode").annotate(n=Count("pk"), m=Sum("amount")).order_by("source")]
     rows += [{"origine": f"Recette · {r['type__label'] or r['label'] or 'diverse'}", "mode": "—", "n": r["n"], "montant": r["m"]}
              for r in _ops(rq, d1, d2).filter(kind="RECEIPT").values("type__label", "label").annotate(n=Count("pk"), m=Sum("amount"))]
+    # Declared Mobile Money stays listed but is not counted as collected until the provider confirms it.
     return [("origine", "Origine", T), ("mode", "Mode", T), ("n", "Nombre", N), ("montant", "Montant", M)], rows, \
-        _tot(rows, ["n", "montant"])
+        _tot([r for r in rows if not r.get("_pending")], ["n", "montant"])
 
 
 def depenses(rq, d1, d2):

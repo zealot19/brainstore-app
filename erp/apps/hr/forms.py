@@ -328,6 +328,14 @@ class PersonForm(HrForm):
             self.fields["matricule"].required = True
             self.fields["matricule"].help_text = "Mode manuel : saisie obligatoire."
 
+    def clean_birth_date(self):
+        from django.utils import timezone
+        from apps.core.errors import msg
+        value = self.cleaned_data.get("birth_date")
+        if value and value > timezone.localdate():
+            raise forms.ValidationError(msg("BIRTH_DATE_FUTURE"))
+        return value
+
 
 class ContractForm(HrForm):
     scoped = {"category": {}, "extra_deductions": {"attribution": "MANUAL", "active": True}}

@@ -32,10 +32,11 @@ TEMPLATES = [
                   "controle": ["read", "check"], "planification": ["read", "create", "edit", "generate"],
                   "vehicules": READ, "documents": READ, "personnels": READ, "trajets": READ, "portee": ALL}}),
     ("CHEF D'AGENCE", "Chef d'agence",
-     "Supervise l'agence : voyages, contrôle, documents des véhicules, équipages, sessions et statistiques. "
-     "Portée : son agence.",
+     "Supervise l'agence : voyages, contrôle, documents des véhicules, équipages, sessions et statistiques ; "
+     "approuve les annulations et rembourse depuis sa propre caisse. Portée : son agence.",
      {"BOOKING": {"voyages": ALL, "controle": ALL, "vehicules": ["read", "edit"], "documents": ALL, "personnels": ALL,
-                  "pannes": ALL, "billets": READ, "colis": READ, "bagages": READ, "sessions": READ,
+                  "pannes": ALL, "billets": ["read", "cancel", "refund"], "colis": ["read", "cancel"],
+                  "bagages": ["read", "cancel"], "sessions": READ, "macaisse": ALL,
                   "demandes": ALL, "statistique": ALL}}),
     ("COMMERCIAL", "Commercial / vendeur boutique",
      "Clients, devis et factures de vente, point de vente, encaissements clients.",
@@ -50,7 +51,8 @@ TEMPLATES = [
                    "articles": ["read", "purchase_prices"], "magasins": READ,
                    "achats": ["read", "create", "edit", "print", "validate", "convert", "attach"]}}),
     ("MAGASINIER", "Magasinier",
-     "Entrées, sorties, transformations et inventaires du stock.",
+     "Entrées, sorties, transformations et inventaires du stock ; réceptionne les commandes fournisseurs et "
+     "livre les commandes clients (bons de livraison et retours).",
      {"BUSINESS": {"articles": READ, "magasins": READ, "inventaire": ALL, "achats": READ, "ventes": READ}}),
     ("RESPONSABLE RH", "Responsable RH",
      "Dossiers du personnel, contrats, congés, absences, missions et préparation de la paie (simulation). "
