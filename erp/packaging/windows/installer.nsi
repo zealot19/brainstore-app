@@ -10,8 +10,8 @@ Var UplinkField
 !ifndef PAYLOAD
 !error "PAYLOAD required"
 !endif
-Name "BrainStore Agency (unsigned internal test)"
-OutFile "BrainStore-Agency-Setup-${VERSION}-win64-unsigned-internal-universal.exe"
+Name "BrainStore Agency"
+OutFile "BrainStore-Agency-Setup-${VERSION}-win64.exe"
 InstallDir "$PROGRAMFILES64\BrainStore\Agency"
 RequestExecutionLevel admin
 !insertmacro MUI_PAGE_WELCOME

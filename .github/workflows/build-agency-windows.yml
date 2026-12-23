@@ -51,7 +51,7 @@ jobs:
         run: |
           choco install nsis.install --version=3.12.0 --yes --no-progress
           if ($LASTEXITCODE) { throw 'NSIS compiler installation failed' }
-      - name: Freeze and build unsigned internal installer
+      - name: Freeze and build installer
         shell: pwsh
         env:
           CANDIDATE_VERSION: ${{ inputs.version || '0.1.0' }}
@@ -62,14 +62,14 @@ jobs:
       - name: Qualify fresh installation and service lifecycle on disposable Windows runner
         shell: pwsh
         run: |
-          $installer = @(Get-ChildItem erp/packaging/windows/BrainStore-Agency-Setup-*-win64-unsigned-internal*.exe)
+          $installer = @(Get-ChildItem erp/packaging/windows/BrainStore-Agency-Setup-*-win64.exe)
           if ($installer.Count -ne 1) { throw 'Expected exactly one candidate installer' }
           & erp/packaging/windows/smoke.ps1 -Installer $installer[0].FullName
       - name: Retain internal candidate and qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: agency-win64-unsigned-internal
-          path: erp/packaging/windows/BrainStore-Agency-Setup-*-win64-unsigned-internal*.exe*
+          name: agency-win64
+          path: erp/packaging/windows/BrainStore-Agency-Setup-*-win64.exe*
           if-no-files-found: warn
           retention-days: 14

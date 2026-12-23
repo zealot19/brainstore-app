@@ -33,7 +33,7 @@ try {
     if ($LASTEXITCODE) { throw 'Payload rejected' }
     & makensis "/DVERSION=$Version" "/DPAYLOAD=$erp\dist\BrainStoreAgency" packaging/windows/installer.nsi
     if ($LASTEXITCODE) { throw 'NSIS failed' }
-    $artifact = "packaging/windows/BrainStore-Agency-Setup-$Version-win64-unsigned-internal-universal.exe"
+    $artifact = "packaging/windows/BrainStore-Agency-Setup-$Version-win64.exe"
     python -m pip freeze --all | Set-Content "$artifact.dependencies.txt"
     python --version | Set-Content "$artifact.python.txt"
     & makensis /VERSION | Set-Content "$artifact.nsis.txt"
