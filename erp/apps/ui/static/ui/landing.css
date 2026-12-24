@@ -85,7 +85,7 @@
 .lp-stage:hover .lp-frame{transform:rotateY(-4deg) rotateX(2deg)}
 .lp-frame-bar{display:flex;gap:6px;padding:4px 6px 10px}
 .lp-frame-bar i{width:10px;height:10px;border-radius:50%;background:#c9ccd4}
-.lp-back{position:absolute;width:62%;right:-6%;bottom:-14%;padding:8px;border-radius:20px;transform:rotateY(-10deg) translateZ(-60px);animation:lpFloat 8s ease-in-out infinite alternate}
+.lp-back{position:absolute;width:44%;right:-9%;bottom:-20%;padding:8px;border-radius:20px;transform:rotateY(-10deg) translateZ(-60px);animation:lpFloat 8s ease-in-out infinite alternate}
 .lp-chip{position:absolute;padding:12px 16px;border-radius:18px;display:flex;align-items:center;gap:12px;animation:lpFloat 7s ease-in-out infinite alternate;z-index:2}
 .lp-chip b{display:block;font-size:15px;letter-spacing:-.01em}
 .lp-chip span{display:block;font-size:12px;color:var(--fg2)}
