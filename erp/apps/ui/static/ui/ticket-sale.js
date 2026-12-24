@@ -14,6 +14,9 @@
   function options(select,rows,selected,empty){select.replaceChildren();if(!rows.length)select.add(new Option(empty,''));for(const row of rows){const o=new Option(row.label,row.id);o.disabled=!!row.disabled;select.add(o);}select.value=selected||'';}
   function show(){options(input('dest'),data.destinations,data.destination,'Aucune destination');options(input('trip'),data.trips,data.trip,'Aucun départ disponible');
     options(input('seat'),[{id:'',label:'Choisir un siège'},...data.seats.map(n=>({id:String(n),label:'Siège '+n}))],'','Aucun siège disponible');
+    // Automatic attribution: the next free seat is taken in order and cannot be changed here.
+    const seat=input('seat');seat.disabled=!!data.auto;
+    if(data.auto&&data.seats.length){seat.value=String(data.seats[0]);setTimeout(hold,0);}
     document.getElementById('sale-session').textContent=data.session?'Session '+data.session:'Aucune session ouverte : ouvrez la caisse.';
     error.textContent=data.error||(!data.trip?'Aucun départ disponible pour ces critères.':'');ready=false;status.textContent='';payment();}
   async function release(){if(!held)return;const old=held;held=null;try{const body=new FormData();body.set('seat',old.seat);body.set('release','1');await fetch(old.url,{method:'POST',body,headers:{'X-CSRFToken':input('csrfmiddlewaretoken').value}});}catch(_){/* expires automatically */}}

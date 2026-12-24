@@ -117,6 +117,11 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
     trip = Trip.objects.select_for_update().get(pk=trip.pk)
     if trip.status != Trip.SCHEDULED or trip.departs_at < timezone.now() - timedelta(minutes=st.late_tolerance_minutes):
         raise BusinessError("TRIP_NOT_OPEN", statut=trip.display_status_label.lower())
+    if not seat and trip.seat_assignment == "AUTO":
+        from apps.trips.services import next_seat
+        seat = next_seat(trip, user)
+        if seat is None:
+            raise BusinessError("TRIP_FULL")
     if not seat:
         raise BusinessError("SEAT_REQUIRED")
     seat = int(seat)

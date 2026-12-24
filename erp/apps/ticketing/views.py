@@ -96,6 +96,7 @@ def sale(request):
             'destinations':[{'id':str(s.pk),'label':s.short} for s in dests],
             'destination':str(dest.pk),'seats':free_seats(trip,request.user)[:max(0,remaining_on_sale(trip))] if trip else [],
             'price':price,'error':fare_error,'session':session.number if session else '',
+            'auto':bool(trip and trip.seat_assignment == 'AUTO'),
             'hold_url':reverse('ticketing:hold',args=[trip.pk]) if trip else ''}
     ctx['sale_data'] = data
     if g.get('format') == 'json':

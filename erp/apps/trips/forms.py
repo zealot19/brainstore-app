@@ -51,14 +51,17 @@ class TripForm(UiForm):
     dep_time = forms.TimeField(label="Heure de départ", widget=forms.TimeInput(attrs={"type": "time"}))
     arr_date = forms.DateField(label="Date d'arrivée", required=False, widget=forms.DateInput(attrs={"type": "date"}))
     arr_time = forms.TimeField(label="Heure d'arrivée", required=False, widget=forms.TimeInput(attrs={"type": "time"}))
-    blocked = forms.CharField(label="Sièges bloqués", required=False, help_text="Numéros séparés par des virgules.")
+    blocked = forms.CharField(label="Sièges bloqués", required=False,
+                              help_text="Ex. 1, 2, 14 : non vendus tant qu’ils restent ici. Retirez un numéro pour le débloquer.")
     ui = {"route": {"span": 3}, "fare_class": {"span": 3}, "seat_map": {"span": 3}, "vehicle": {"span": 3, "empty": "À affecter"},
           "dep_date": {"span": 3}, "dep_time": {"span": 3}, "arr_date": {"span": 3, "help": "Vide = calculée selon la distance."},
           "arr_time": {"span": 3}, "code": {"span": 2, "help": "Auto : 07H00YDE181126"},
           "retention_rate": {"span": 2, "unit": "%"}, "status_mode": {"span": 2, "kind": "seg"},
           "road_fee_mode": {"span": 3, "kind": "seg"}, "road_fee_treasury": {"span": 3, "show_if": "road_fee_mode=AUTO", "req_if": True},
           "seats_on_sale": {"span": 2, "help": "Vide = toutes les places du plan."}, "reservations_allowed": {"span": 2},
-          "blocked": {"span": 2}, "seat_assignment": {"span": 6, "kind": "seg"}, "crew": {"span": 6}}
+          "blocked": {"span": 2}, "seat_assignment": {"span": 6, "kind": "seg",
+                                                       "help": "Automatique : 1, 2, 3… jusqu’au dernier siège. Manuel : le guichet choisit le siège."},
+          "crew": {"span": 6}}
 
     class Meta:
         model = Trip

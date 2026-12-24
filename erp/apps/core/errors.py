@@ -136,6 +136,7 @@ MESSAGES = {
     "SEAT_TAKEN": _("Le siège {n} vient d'être vendu. Choisissez-en un autre."),
     "SEAT_HELD": _("Le siège {n} est en cours de vente à un autre guichet."),
     "SEAT_REQUIRED": _("Choisissez un siège sur le plan."),
+    "SEAT_BLOCK_SOLD": _("Siège(s) déjà vendu(s) ou réservé(s), impossible de les bloquer : {sieges}"),
     "SEAT_INVALID": _("Le siège {n} n'est pas disponible sur ce voyage."),
     "TRIP_FULL": _("Plus de place en vente sur ce départ"),
     "RESERVATION_QUOTA": _("Le nombre de réservations sans paiement autorisées sur ce départ ({n}) est atteint."),

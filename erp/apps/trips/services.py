@@ -49,6 +49,12 @@ def free_seats(trip, user=None):
     return [n for n, s in seat_states(trip, user).items() if s["state"] == "free"]
 
 
+def next_seat(trip, user=None):
+    """Automatic attribution: the lowest free seat, in ascending order."""
+    free = free_seats(trip, user)
+    return free[0] if free else None
+
+
 def sold_count(trip):
     return live_tickets(trip).count()
 
@@ -177,8 +183,16 @@ def save_trip(trip: Trip, is_new, user=None, crew=None, branch=None):
             raise BusinessError("SEATS_BELOW_SOLD", field="seat_map", n=sold)
         trip.seat_layout, trip.seats_count = trip.seat_map.layout, trip.seat_map.seats_count
     blk = {int(x) for x in trip.blocked_seats or [] if str(x).isdigit() and 0 < int(x) <= trip.seats_count}
+    taken = sorted(blk & {t.seat_number for t in live_tickets(trip) if t.seat_number}) if not is_new else []
+    if taken:
+        raise BusinessError("SEAT_BLOCK_SOLD", field="blocked", sieges=", ".join(map(str, taken)))
     trip.blocked_seats = sorted(blk)
     cap = trip.seats_count - len(blk)
+    if not is_new:
+        before = Trip.objects.filter(pk=trip.pk).values("seats_on_sale", "seats_count", "blocked_seats").first()
+        # A trip selling all its places keeps doing so when seats are blocked or unblocked.
+        if before and trip.seats_on_sale == before["seats_on_sale"] == before["seats_count"] - len(before["blocked_seats"] or []):
+            trip.seats_on_sale = cap
     if not trip.seats_on_sale:
         trip.seats_on_sale = cap
     if trip.seats_on_sale > cap:
