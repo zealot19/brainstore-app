@@ -63,6 +63,6 @@ Dépannage : si l’application locale est inaccessible, faire vérifier l’ali
 
 Si des opérations en attente portent le statut **BLOCKED**, elles restent non synchronisées et doivent être examinées par un opérateur autorisé. Préserver la file et ses UUID sources ; ne pas la vider ni ressaisir les opérations. Un ancien ensemble financier non pris en charge ou son mouvement de caisse associé met tous les envois du nœud en quarantaine pour examen. La file entière est conservée sans accusé de réception ; les autres nouveaux envois attendent également cet examen. Ce travail ne constitue pas une qualification métier sur Windows.
 
-Acceptation et preuves : [dossier QA](../qa/README.md). Parcours métier détaillés et séparation des rôles : [plan QA](../../qa-handoff/TEST-PLAN.md). Export, migration et assistance disposent de guides distincts.
+Export, migration et assistance disposent de guides distincts.
 
 Sources d’interface vérifiées le 22 décembre 2026 : `apps/agency/setup_views.py`, `apps/agency/templates/agency/{setup,installations,pairing_offer,installation_action}.html`, `apps/agency/{forms,views,enrollment}.py` et les raccourcis de l’installateur Windows. Revalider ce guide technique sur la version configurée exacte avant remise aux opérateurs.

@@ -30,4 +30,3 @@ Each tenant's `*.agency-delegation.pem` private signer is **platform authorizati
 
 The General Administrator/platform operator must preserve the private signer separately in protected platform backups. A restarted cloud with that same key must retain the same public key. Restoring a company onto a cloud without its matching signer must not silently rotate a node's pinned public key or accept the replacement public key from an incoming document. Use controlled re-enrollment, fence the previous writer and preserve/reconcile pending local work before replacement. A missing signer is not authority to bypass pin validation.
 
-Acceptance: [QA supplement](qa/README.md), including signer restart and missing-signer recovery cases in [cases.csv](qa/cases.csv).

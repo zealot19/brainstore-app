@@ -1,9 +1,8 @@
 # BrainStore ERP (Django)
 
 Application Django rendue côté serveur : Administration, Transport, RH/Paie,
-Comptabilité et Gestion commerciale. Les références de construction sont dans
-les dossiers voisins `*-Build-Reference/`; l'architecture de synchronisation est
-décrite dans `../architecture-and-sync.md`.
+Comptabilité et Gestion commerciale. Le déploiement Docker est décrit dans
+[`../DEPLOY-DOCKER.md`](../DEPLOY-DOCKER.md).
 
 L'interface reprend le prototype à l'identique (`app.css` + balisage du moteur
 `engine.js`), rendue par des gabarits Django. Seule différence visuelle : le thème
@@ -25,9 +24,8 @@ administrateur. Le jeu de démonstration de la référence sert uniquement aux t
 automatisés (`tests_support/`).
 Tests SQLite : `.venv/bin/python -m pytest`.
 Tests PostgreSQL : installer `requirements-postgres.txt`, puis utiliser
-`--ds=config.settings.test_postgres` avec un serveur de test dédié. Voir
-[`docs/app-improvements.md`](docs/app-improvements.md) pour les variables et les
-vérifications. Le dossier `erp/` est un dépôt Git local indépendant; aucun commit
+`--ds=config.settings.test_postgres` avec un serveur de test dédié (variables
+`BRAINSTORE_TEST_PG_*` dans `config/settings/test_postgres.py`). Le dossier `erp/` est un dépôt Git local indépendant; aucun commit
 ni envoi distant n'est effectué automatiquement.
 
 ## Nouveaux outils de gestion

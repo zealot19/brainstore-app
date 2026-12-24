@@ -384,8 +384,7 @@ local HTTP setup page, desktop shortcut, service restart, silent reinstall refus
 without identity changes, and uninstall preserving private data all passed.
 The result remains an unsigned internal unconfigured candidate: production HTTPS
 configuration, actual reboot and paired business journeys are still pending.
-See [the measured QA report](essential-verification-2026-12-22.md) for the full
-results and remaining offline acceptance gates. No production cutover or original
+No production cutover or original
 database change was performed.
 
 

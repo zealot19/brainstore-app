@@ -10,6 +10,16 @@ commit and only still serves the running local QA servers. The screenshot
 `licence-generation-20261223.png` shows real licence codes and stays local
 (git-ignored).
 
+## Documentation clean-up (24 December 2026)
+
+At the user's request, old QA reports and evidence, the generated model
+reference, the original *-Build-Reference specs and planning/session notes
+(including SESSION-HANDOFF-SAAS-2026-12-22.md and QA-LOCAL-PREHOSTING.md) were
+deleted from `main`. Older sections below may still name them; recover any of
+them from git history (`git log --all -- <path>`, then `git show <commit>^:<path>`).
+Kept: README, DEPLOY-DOCKER.md, user manuals, feature/operations guides and
+the SaaS procedures in erp/docs/saas.
+
 ## Docker deployment kit (24 December 2026)
 
 Repository root: `docker-compose.yml` (db PostgreSQL 17, one-shot init,

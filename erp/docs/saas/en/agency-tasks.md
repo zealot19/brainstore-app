@@ -63,6 +63,6 @@ Troubleshooting: if the local app is unavailable, check server power, LAN and se
 
 If pending work has status **BLOCKED**, it remains unsynchronized and must be reviewed by an authorized operator. Preserve the queue and its source IDs; do not clear it or re-enter the transactions. A pending legacy unsupported financial aggregate or related financial cash movement quarantines the node’s entire outbound queue for review. All queued records are retained without acknowledgement; unrelated new uploads also wait until that review. This work does not constitute native Windows business qualification.
 
-Acceptance and evidence: [QA packet](../qa/README.md). Detailed business role journeys: [full QA plan](../../qa-handoff/TEST-PLAN.md). Export, migration and support have separate manuals.
+Export, migration and support have separate manuals.
 
 UI sources checked 22 December 2026: `apps/agency/setup_views.py`, `apps/agency/templates/agency/{setup,installations,pairing_offer,installation_action}.html`, `apps/agency/{forms,views,enrollment}.py`, and the Windows installer shortcuts. Recheck this technical guide against the exact configured release before operator handover.

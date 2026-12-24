@@ -4,7 +4,6 @@ on:
     branches: [codex/saas-agency-installer-20261221]
     paths-ignore:
       - CONTINUE-HERE.md
-      - SESSION-HANDOFF-SAAS-2026-12-22.md
       - AGENTS.md
       - docs/**
       - erp/docs/**
