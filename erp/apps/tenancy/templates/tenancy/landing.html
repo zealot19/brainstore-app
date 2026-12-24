@@ -1,23 +1,27 @@
 {% load static %}<!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eceef2">
 <title>Brainstore · L’ERP des transporteurs et commerçants</title>
 <meta name="description" content="Billetterie, bagages, colis, caisses, comptabilité, paie et stock dans une seule plateforme, en ligne et dans vos agences, même hors connexion.">
 <link rel="icon" href="{% static 'ui/brand.png' %}">
-<script>try{var t=localStorage.getItem("hrp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="{% static 'ui/app.css' %}">
 <link rel="stylesheet" href="{% static 'ui/landing.css' %}">
+<script>document.documentElement.classList.add('lp-js');</script>
 </head>
 <body class="lp">
+<div class="lp-bg" aria-hidden="true"><span class="lp-blob b1"></span><span class="lp-blob b2"></span><span class="lp-blob b3"></span><span class="lp-grain"></span></div>
 <a class="lp-skip" href="#acces" data-en="Skip to sign in">Aller à la connexion</a>
 
-<header class="lp-nav">
-  <div class="lp-wrap lp-nav-in">
+<header class="lp-nav" data-nav>
+  <div class="lp-wrap"><div class="lp-nav-in lp-glass">
     <a class="lp-brand" href="/" aria-label="Brainstore"><img src="{% static 'ui/brand.png' %}" alt=""><span><b>Brainstore</b><small>Post Modern ERP</small></span></a>
     <nav class="lp-links" aria-label="Sections">
       <a href="#modules" data-en="Modules">Modules</a>
+      <a href="#visite" data-en="Tour">Visite</a>
       <a href="#atouts" data-en="Why Brainstore">Atouts</a>
       <a href="#agences" data-en="Branches">Agences</a>
     </nav>
@@ -25,111 +29,146 @@
       <button type="button" class="lp-lang" data-lang-toggle aria-label="Langue / Language">EN</button>
       <a class="lp-btn lp-btn-p lp-btn-sm" href="#acces" data-en="Sign in">Se connecter</a>
     </div>
-  </div>
+  </div></div>
 </header>
 
 <main>
   <section class="lp-hero">
     <div class="lp-wrap lp-hero-in">
       <div class="lp-hero-txt">
-        <p class="lp-eyebrow" data-en="Transport · Commerce · Finance · People">Transport · Commerce · Finance · Personnel</p>
-        <h1 class="lp-h1" data-en="One ERP for every counter, every branch, every franc.">Un seul ERP pour chaque guichet, chaque agence, chaque franc.</h1>
-        <p class="lp-lead" data-en="Tickets, luggage, parcels, cash desks, accounting, payroll and stock on a single secure platform — online, and in your branches even without a connection.">Billets, bagages, colis, caisses, comptabilité, paie et stock sur une seule plateforme sécurisée — en ligne, et dans vos agences même sans connexion.</p>
-        <div class="lp-cta">
+        <p class="lp-eyebrow lp-pill lp-glass lp-reveal"><i></i><span data-en="Transport · Commerce · Finance · People">Transport · Commerce · Finance · Personnel</span></p>
+        <h1 class="lp-h1 lp-reveal" style="--d:.08s"><span data-en="One ERP for every counter,">Un seul ERP pour chaque guichet,</span> <span class="lp-grad" data-en="every branch, every franc.">chaque agence, chaque franc.</span></h1>
+        <p class="lp-lead lp-reveal" style="--d:.16s" data-en="Tickets, luggage, parcels, cash desks, accounting, payroll and stock on a single secure platform — online, and in your branches even without a connection.">Billets, bagages, colis, caisses, comptabilité, paie et stock sur une seule plateforme sécurisée — en ligne, et dans vos agences même sans connexion.</p>
+        <div class="lp-cta lp-reveal" style="--d:.24s">
           <a class="lp-btn lp-btn-p" href="#acces" data-en="Sign in to my company">Accéder à mon entreprise</a>
-          <a class="lp-btn lp-btn-s" href="#modules" data-en="Explore the modules">Découvrir les modules</a>
+          <a class="lp-btn lp-btn-s" href="#visite" data-en="Take the tour">Faire la visite</a>
         </div>
-        <ul class="lp-proof">
-          <li data-en="One private database per company">Une base privée par entreprise</li>
-          <li data-en="French · English">Français · English</li>
-          <li data-en="Mobile Money ready">Mobile Money intégré</li>
+        <ul class="lp-proof lp-reveal" style="--d:.32s">
+          <li class="lp-glass" data-en="One private database per company">Une base privée par entreprise</li>
+          <li class="lp-glass">Français · English</li>
+          <li class="lp-glass" data-en="Mobile Money ready">Mobile Money intégré</li>
         </ul>
       </div>
 
-      <div class="lp-mock" aria-hidden="true">
-        <div class="lp-mock-card">
-          <div class="lp-mock-h"><span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span><b data-en="New ticket">Nouveau billet</b></div>
-          <div class="lp-mock-b">
-            <div class="lp-mock-row"><div class="lp-field"><i data-en="Departure">Départ</i><span>Douala</span></div><div class="lp-field"><i>Destination</i><span>Bamenda</span></div></div>
-            <div class="lp-mock-row"><div class="lp-field"><i data-en="Trip">Voyage</i><span>07:00 · DLA-BDA · VIP</span></div><div class="lp-field"><i data-en="Seat">Siège</i><span>14</span></div></div>
-            <div class="lp-seats">{% for n in "123456789012345678901234567890" %}<span class="{% cycle '' 'sold' '' '' 'sold' '' 'blk' '' '' 'sold' '' '' 'sel' '' 'sold' %}"></span>{% endfor %}</div>
-            <div class="lp-mock-total"><span data-en="Total to pay">Total à payer</span><b>8 500 XAF</b></div>
-            <div class="lp-mock-btn" data-en="Collect &amp; print">Encaisser &amp; imprimer</div>
-          </div>
+      <div class="lp-stage lp-reveal" style="--d:.2s" data-tilt>
+        <div class="lp-frame lp-glass">
+          <div class="lp-frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img class="lp-shot" src="{% static 'ui/landing/sale.jpg' %}" alt="Écran de vente de billets : départ verrouillé sur l’agence, destination, voyage et siège" data-en-alt="Ticket sale screen: departure locked to the branch, destination, trip and seat" width="1210" height="605" fetchpriority="high">
         </div>
-        <div class="lp-chip lp-chip-a"><b>+1 240</b><span data-en="loyalty points">points fidélité</span></div>
-        <div class="lp-chip lp-chip-b"><b data-en="Synced">Synchronisé</b><span data-en="Bamenda branch · 2 s ago">Agence Bamenda · il y a 2 s</span></div>
+        <div class="lp-back lp-glass" aria-hidden="true"><img class="lp-shot" src="{% static 'ui/landing/trips.jpg' %}" alt="" width="1400" height="700" loading="lazy"></div>
+        <div class="lp-chip lp-chip-b lp-glass"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></span><div><b data-en="Synced">Synchronisé</b><span data-en="Bamenda branch · 2 s ago">Agence Bamenda · il y a 2 s</span></div></div>
+        <div class="lp-chip lp-chip-a lp-glass"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b data-en="Gift available">Cadeau disponible</b><span>NGONO MARIE · 120 points</span></div></div>
+        <div class="lp-chip lp-chip-c lp-glass"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM7 12h.01M17 12h.01M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></span><div><b>8 500 XAF</b><span data-en="Collected · receipt printed">Encaissé · reçu imprimé</span></div></div>
       </div>
     </div>
   </section>
 
+  <div class="lp-marquee" aria-hidden="true"><div class="lp-track">
+    {% for i in "12" %}<span class="lp-glass">Transvia <em data-en="Transport">Transport</em></span><span class="lp-glass">Mercantis <em data-en="Commerce &amp; stock">Commerce &amp; stock</em></span><span class="lp-glass">Equilibra <em data-en="Accounting">Comptabilité</em></span><span class="lp-glass">Talencia <em data-en="HR &amp; payroll">RH &amp; paie</em></span><span class="lp-glass">Pilotis <em>Administration</em></span><span class="lp-glass">Mobile Money</span><span class="lp-glass" data-en="Offline branches">Agences hors ligne</span><span class="lp-glass" data-en="Loyalty">Fidélité</span>{% endfor %}
+  </div></div>
+
   <section class="lp-sec" id="modules">
     <div class="lp-wrap">
-      <p class="lp-eyebrow" data-en="Modules">Modules</p>
-      <h2 class="lp-h2" data-en="Switch on what you need. Each module is licensed on its own.">Activez ce dont vous avez besoin. Chaque module a sa propre licence.</h2>
+      <div class="lp-head lp-reveal">
+        <p class="lp-eyebrow" data-en="Modules">Modules</p>
+        <h2 class="lp-h2" data-en="Switch on what you need. Each module is licensed on its own.">Activez ce dont vous avez besoin. Chaque module a sa propre licence.</h2>
+      </div>
       <div class="lp-grid lp-grid-5">
-        <article class="lp-mod lp-mod-wide">
+        <article class="lp-mod lp-mod-wide lp-reveal">
           <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M4 17V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10M4 13h16M7 20v-3M17 20v-3M8 9h8"/></svg></span>
           <h3>Transvia <small data-en="Transport">Transport</small></h3>
           <p data-en="Trips and seat maps, ticket sales with dated or open returns, luggage, parcels with receipt and label printing, cash desks and road fees.">Voyages et plans de salle, vente de billets avec retours datés ou ouverts, bagages, colis avec reçu et étiquette, caisses et frais de route.</p>
+          <img class="lp-shot" src="{% static 'ui/landing/dashboard.jpg' %}" alt="Tableau de bord Transvia" data-en-alt="Transvia dashboard" width="1400" height="700" loading="lazy">
         </article>
-        <article class="lp-mod">
+        <article class="lp-mod lp-glass lp-reveal" style="--d:.06s">
           <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>
           <h3>Mercantis <small data-en="Commerce &amp; stock">Commerce &amp; stock</small></h3>
           <p data-en="Quotes, invoices, point of sale, purchases and stock by warehouse.">Devis, factures, point de vente, achats et stock par magasin.</p>
         </article>
-        <article class="lp-mod">
+        <article class="lp-mod lp-glass lp-reveal" style="--d:.12s">
           <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M10 16V5M14 16v-6M18 16V7"/></svg></span>
           <h3>Equilibra <small data-en="Accounting">Comptabilité</small></h3>
           <p data-en="OHADA chart of accounts, journals, imports from every module, closing and statements.">Plan OHADA, journaux, imports depuis chaque module, clôtures et états.</p>
         </article>
-        <article class="lp-mod">
+        <article class="lp-mod lp-glass lp-reveal" style="--d:.18s">
           <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0M4 20a8 8 0 0 1 16 0M12 7v4"/></svg></span>
           <h3>Talencia <small data-en="HR &amp; payroll">RH &amp; paie</small></h3>
           <p data-en="Employee records, leave, careers and Cameroonian payroll with payslips.">Dossiers du personnel, congés, carrières et paie camerounaise avec bulletins.</p>
         </article>
-        <article class="lp-mod">
+        <article class="lp-mod lp-glass lp-reveal" style="--d:.24s">
           <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4"/></svg></span>
           <h3>Pilotis <small data-en="Administration">Administration</small></h3>
           <p data-en="Users, profiles and rights, branches, backups, audit trail and documents. Included.">Utilisateurs, profils et droits, agences, sauvegardes, piste d’audit et documents. Inclus.</p>
         </article>
       </div>
+      <div class="lp-figures">
+        <div class="lp-fig lp-glass lp-reveal"><b data-count="5">5</b><span data-en="modules on one platform">modules sur une plateforme</span></div>
+        <div class="lp-fig lp-glass lp-reveal" style="--d:.06s"><b data-count="1">1</b><span data-en="private database per company">base privée par entreprise</span></div>
+        <div class="lp-fig lp-glass lp-reveal" style="--d:.12s"><b data-count="8">8</b><span data-en="report filters, exported in 3 formats">filtres de rapport, exportés en 3 formats</span></div>
+        <div class="lp-fig lp-glass lp-reveal" style="--d:.18s"><b data-count="2">2</b><span data-en="languages, per user">langues, par utilisateur</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="lp-sec lp-sec-alt" id="atouts">
+  <section class="lp-sec" id="visite">
     <div class="lp-wrap">
-      <p class="lp-eyebrow" data-en="Why Brainstore">Atouts</p>
-      <h2 class="lp-h2" data-en="Built for the counter, trusted by the accountant.">Pensé pour le guichet, approuvé par le comptable.</h2>
+      <div class="lp-head lp-reveal">
+        <p class="lp-eyebrow" data-en="Tour">Visite</p>
+        <h2 class="lp-h2" data-en="The real screens your teams use every day.">Les vrais écrans que vos équipes utilisent chaque jour.</h2>
+      </div>
+      <div class="lp-tour">
+        <div class="lp-tabs" role="tablist" aria-label="Écrans">
+          <button class="lp-tab" role="tab" aria-selected="true" data-shot="0"><b data-en="Ticket sale">Vente de billets</b><span data-en="Departure locked to the branch, past clients found as you type, seats numbered automatically or chosen.">Départ verrouillé sur l’agence, clients retrouvés dès la saisie, sièges numérotés automatiquement ou choisis.</span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-shot="1"><b data-en="Parcels">Colis</b><span data-en="One page to register, collect and print the receipt and label to the right printers.">Une page pour enregistrer, encaisser et imprimer reçu et étiquette sur les bonnes imprimantes.</span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-shot="2"><b data-en="Returns">Retours</b><span data-en="Open or dated returns, scheduled, changed with a fee, or expired — like an airline.">Retours ouverts ou datés, planifiés, changés avec frais, ou expirés — comme une compagnie aérienne.</span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-shot="3"><b data-en="Reports">Rapports</b><span data-en="Filter by branch, route, fare class, vehicle or cashier, then export.">Filtrez par agence, trajet, catégorie, véhicule ou caissier, puis exportez.</span></button>
+        </div>
+        <div class="lp-viewer lp-glass lp-reveal" aria-live="polite">
+          <img class="on" src="{% static 'ui/landing/sale.jpg' %}" alt="Vente de billets" data-en-alt="Ticket sale" loading="lazy">
+          <img src="{% static 'ui/landing/parcel.jpg' %}" alt="Nouveau colis" data-en-alt="New parcel" loading="lazy">
+          <img src="{% static 'ui/landing/returns.jpg' %}" alt="Retours" data-en-alt="Returns" loading="lazy">
+          <img src="{% static 'ui/landing/reports.jpg' %}" alt="Rapports filtrés" data-en-alt="Filtered reports" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="atouts">
+    <div class="lp-wrap">
+      <div class="lp-head lp-reveal">
+        <p class="lp-eyebrow" data-en="Why Brainstore">Atouts</p>
+        <h2 class="lp-h2" data-en="Built for the counter, trusted by the accountant.">Pensé pour le guichet, approuvé par le comptable.</h2>
+      </div>
       <div class="lp-grid lp-grid-3">
-        <div class="lp-feat"><h3 data-en="Every franc traced">Chaque franc tracé</h3><p data-en="Each cashier opens a session; every ticket, parcel and refund is tied to it, with gap explanations at closing.">Chaque caissier ouvre une session ; billets, colis et remboursements y sont rattachés, avec explication des écarts à la fermeture.</p></div>
-        <div class="lp-feat"><h3 data-en="Your own database">Votre propre base</h3><p data-en="Each company runs on its own private database, encrypted backups and its own address.">Chaque entreprise a sa base de données privée, ses sauvegardes chiffrées et sa propre adresse.</p></div>
-        <div class="lp-feat"><h3 data-en="Loyal customers">Clients fidèles</h3><p data-en="Find past travellers as you type, earn points on every trip and grant free tickets automatically.">Retrouvez les voyageurs dès la saisie, cumulez des points à chaque voyage et offrez des billets gratuits.</p></div>
-        <div class="lp-feat"><h3 data-en="Mobile Money">Mobile Money</h3><p data-en="Declared at the counter, confirmed by the provider, and only then counted as collected.">Déclaré au guichet, confirmé par l’opérateur, et seulement alors compté comme encaissé.</p></div>
-        <div class="lp-feat"><h3 data-en="Reports that answer">Des rapports qui répondent</h3><p data-en="Filter by branch, route, fare class, vehicle or cashier, then export to PDF, Excel or CSV.">Filtrez par agence, trajet, catégorie, véhicule ou caissier, puis exportez en PDF, Excel ou CSV.</p></div>
-        <div class="lp-feat"><h3 data-en="Bilingual">Bilingue</h3><p data-en="Each user works in French or English; printed tickets and receipts follow your documents’ language.">Chaque utilisateur travaille en français ou en anglais ; billets et reçus suivent la langue de vos documents.</p></div>
+        <div class="lp-feat lp-glass lp-reveal"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></span><h3 data-en="Every franc traced">Chaque franc tracé</h3><p data-en="Each cashier opens a session; every ticket, parcel and refund is tied to it, with gap explanations at closing.">Chaque caissier ouvre une session ; billets, colis et remboursements y sont rattachés, avec explication des écarts à la fermeture.</p></div>
+        <div class="lp-feat lp-glass lp-reveal" style="--d:.06s"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3 data-en="Your own database">Votre propre base</h3><p data-en="Each company runs on its own private database, encrypted backups and its own address.">Chaque entreprise a sa base de données privée, ses sauvegardes chiffrées et sa propre adresse.</p></div>
+        <div class="lp-feat lp-glass lp-reveal" style="--d:.12s"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7"/></svg></span><h3 data-en="Loyal customers">Clients fidèles</h3><p data-en="Find past travellers as you type, earn points on every trip and grant free tickets automatically.">Retrouvez les voyageurs dès la saisie, cumulez des points à chaque voyage et offrez des billets gratuits.</p></div>
+        <div class="lp-feat lp-glass lp-reveal"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2"/></svg></span><h3>Mobile Money</h3><p data-en="Declared at the counter, confirmed by the provider, and only then counted as collected.">Déclaré au guichet, confirmé par l’opérateur, et seulement alors compté comme encaissé.</p></div>
+        <div class="lp-feat lp-glass lp-reveal" style="--d:.06s"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M10 16V5M14 16v-6M18 16V7"/></svg></span><h3 data-en="Reports that answer">Des rapports qui répondent</h3><p data-en="Filter by branch, route, fare class, vehicle or cashier, then export to PDF, Excel or CSV.">Filtrez par agence, trajet, catégorie, véhicule ou caissier, puis exportez en PDF, Excel ou CSV.</p></div>
+        <div class="lp-feat lp-glass lp-reveal" style="--d:.12s"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M3 5h12M9 3v2M5 5c1 4 4 7 8 8M13 5c-1 4-4 7-8 8M13 21l4-10 4 10M14.5 18h5"/></svg></span><h3 data-en="Bilingual">Bilingue</h3><p data-en="Each user works in French or English; printed tickets and receipts follow your documents’ language.">Chaque utilisateur travaille en français ou en anglais ; billets et reçus suivent la langue de vos documents.</p></div>
       </div>
     </div>
   </section>
 
   <section class="lp-sec" id="agences">
     <div class="lp-wrap lp-split">
-      <div>
+      <div class="lp-reveal">
         <p class="lp-eyebrow" data-en="Branches">Agences</p>
         <h2 class="lp-h2" data-en="Your branches keep selling when the network drops.">Vos agences continuent de vendre quand le réseau tombe.</h2>
         <p class="lp-lead" data-en="Install Brainstore on a branch computer, pair it once, and it works with its own local copy. Sales, luggage and parcels synchronise automatically as soon as the connection returns.">Installez Brainstore sur le poste d’une agence, appairez-le une fois : il travaille sur sa copie locale. Ventes, bagages et colis se synchronisent dès le retour de la connexion.</p>
+        <div class="lp-sync lp-glass"><span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></span><div class="lp-sync-bar"><i></i></div><small data-en="Sending 12 sales…">Envoi de 12 ventes…</small></div>
       </div>
       <ol class="lp-steps">
-        <li><b data-en="Create the company">Créez l’entreprise</b><span data-en="Its private space and address are ready in seconds.">Son espace privé et son adresse sont prêts en quelques secondes.</span></li>
-        <li><b data-en="Choose the modules">Choisissez les modules</b><span data-en="Licences per module, with users and branch limits.">Une licence par module, avec limites d’utilisateurs et d’agences.</span></li>
-        <li><b data-en="Open your branches">Ouvrez vos agences</b><span data-en="Online in the browser, or installed for offline work.">En ligne dans le navigateur, ou installées pour travailler hors connexion.</span></li>
+        <li class="lp-glass lp-reveal"><b data-en="Create the company">Créez l’entreprise</b><span data-en="Its private space and address are ready in seconds.">Son espace privé et son adresse sont prêts en quelques secondes.</span></li>
+        <li class="lp-glass lp-reveal" style="--d:.1s"><b data-en="Choose the modules">Choisissez les modules</b><span data-en="Licences per module, with users and branch limits.">Une licence par module, avec limites d’utilisateurs et d’agences.</span></li>
+        <li class="lp-glass lp-reveal" style="--d:.2s"><b data-en="Open your branches">Ouvrez vos agences</b><span data-en="Online in the browser, or installed for offline work.">En ligne dans le navigateur, ou installées pour travailler hors connexion.</span></li>
       </ol>
     </div>
   </section>
 
   <section class="lp-sec lp-access" id="acces">
     <div class="lp-wrap">
-      <div class="lp-access-card">
+      <div class="lp-access-card lp-glass lp-reveal">
         <div>
           <p class="lp-eyebrow" data-en="Sign in">Connexion</p>
           <h2 class="lp-h2" data-en="Go to your company’s space">Accédez à l’espace de votre entreprise</h2>
@@ -147,34 +186,66 @@
 </main>
 
 <footer class="lp-foot">
-  <div class="lp-wrap lp-foot-in">
+  <div class="lp-wrap"><div class="lp-foot-in lp-glass">
     <div class="lp-brand lp-brand-sm"><img src="{% static 'ui/brand.png' %}" alt=""><span><b>Brainstore</b><small>© {{ year }}</small></span></div>
     <p class="lp-muted" data-en="Made for transport and trading companies in Cameroon and Central Africa.">Conçu pour les entreprises de transport et de commerce du Cameroun et d’Afrique centrale.</p>
     <a class="lp-btn lp-btn-s lp-btn-sm lp-portal" href="/platform/connexion/" data-en="Portal">Portail</a>
-  </div>
+  </div></div>
 </footer>
 
 <script>
 (function(){
   'use strict';
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Language: French by default, English on request or for English browsers; remembered on this device.
   var KEY='brainstore-landing-lang',lang='fr';
   try{lang=localStorage.getItem(KEY)||((navigator.language||'fr').slice(0,2)==='en'?'en':'fr');}catch(e){}
-  var nodes=document.querySelectorAll('[data-en]'),holders=document.querySelectorAll('[data-en-placeholder]');
+  var nodes=document.querySelectorAll('[data-en]'),holders=document.querySelectorAll('[data-en-placeholder]'),alts=document.querySelectorAll('[data-en-alt]');
   nodes.forEach(function(n){n.dataset.fr=n.innerHTML;});
   holders.forEach(function(n){n.dataset.frPlaceholder=n.placeholder;});
+  alts.forEach(function(n){n.dataset.frAlt=n.alt;});
   var toggle=document.querySelector('[data-lang-toggle]');
   function apply(next){lang=next;document.documentElement.lang=lang;
     nodes.forEach(function(n){n.innerHTML=lang==='en'?n.dataset.en:n.dataset.fr;});
     holders.forEach(function(n){n.placeholder=lang==='en'?n.dataset.enPlaceholder:n.dataset.frPlaceholder;});
+    alts.forEach(function(n){n.alt=lang==='en'?n.dataset.enAlt:n.dataset.frAlt;});
     toggle.textContent=lang==='en'?'FR':'EN';
     try{localStorage.setItem(KEY,lang);}catch(e){}}
   toggle.addEventListener('click',function(){apply(lang==='en'?'fr':'en');});
   apply(lang);
+
+  // Sections fade in as they come into view; figures count up once.
+  function count(el){var to=+el.dataset.count,t0=null;if(reduce||!to)return;
+    function step(t){t0=t0||t;var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+    el.textContent='0';requestAnimationFrame(step);}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;
+      e.target.classList.add('is-in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target);});},{threshold:.15,rootMargin:'0px 0px -40px'});
+    document.querySelectorAll('.lp-reveal').forEach(function(el){io.observe(el);});
+  }else{document.querySelectorAll('.lp-reveal').forEach(function(el){el.classList.add('is-in');});}
+
+  // Navigation tightens once the page scrolls.
+  var nav=document.querySelector('[data-nav]');
+  addEventListener('scroll',function(){nav.classList.toggle('is-scrolled',scrollY>20);},{passive:true});
+
+  // The hero screen follows the pointer slightly.
+  var stage=document.querySelector('[data-tilt]'),frame=stage&&stage.querySelector('.lp-frame');
+  if(stage&&!reduce&&matchMedia('(pointer:fine)').matches){
+    stage.addEventListener('mousemove',function(e){var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      frame.style.transform='rotateY('+(x*10-4)+'deg) rotateX('+(-y*8+2)+'deg)';});
+    stage.addEventListener('mouseleave',function(){frame.style.transform='';});
+  }
+
+  // Product tour: tabs switch the screenshot; it cycles on its own until a tab is chosen.
+  var tabs=[].slice.call(document.querySelectorAll('.lp-tab')),shots=[].slice.call(document.querySelectorAll('.lp-viewer img')),cur=0,timer=null;
+  function show(i){cur=i;tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false');});shots.forEach(function(s,k){s.classList.toggle('on',k===i);});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){clearInterval(timer);show(i);});});
+  if(!reduce)timer=setInterval(function(){show((cur+1)%tabs.length);},5000);
+
   // The company address is this host followed by its identifier.
   document.querySelectorAll('[data-host]').forEach(function(n){n.textContent=location.host+'/';});
   var form=document.querySelector('[data-company-login]'),input=form.querySelector('input'),error=form.querySelector('[data-error]');
-  if(error.textContent.trim()){document.getElementById('acces').scrollIntoView();input.focus();input.select();}
+  if(error.textContent.trim()){var card=document.querySelector('#acces .lp-reveal');if(card)card.classList.add('is-in');document.getElementById('acces').scrollIntoView();input.focus();input.select();}
   form.addEventListener('submit',function(e){
     var slug=input.value.trim().toLowerCase().replace(/^\/+|\/+$/g,'');
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>80){e.preventDefault();
