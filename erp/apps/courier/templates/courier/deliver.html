@@ -4,9 +4,24 @@
 <form method="get" class="search lk-s" style="margin-bottom:20px">{% ic "search" %}<input name="q" value="{{ q }}" placeholder="N° colis, nom ou téléphone du destinataire" autofocus aria-label="Rechercher"></form>
 <div class="lk-grid">{% for p in rows %}<section class="card"><div class="card-b"><div class="eyebrow">{{ p.number }} · {{ p.get_status_display }}</div><div class="lk-t">{{ p.recipient_name }}</div><p class="tiny">{{ p.recipient_phone }} · de {{ p.sender_name }} · {{ p.delivered_count }}/{{ p.received_count }} pièce(s) remises · {{ p.description }}{% if p.payment_mode == "ON_ARRIVAL" %} · <b>à encaisser {{ p.price|money }} XAF</b>{% endif %}</p>
 {% if p.status == "RECEIVED" and request.user|has:"BOOKING.colis.deliver" %}<form method="post" data-ajax novalidate style="margin-top:12px">{% csrf_token %}<input type="hidden" name="parcel" value="{{ p.pk }}"><div class="fg">
-<div class="f s3"><label for="name-{{ p.pk }}">Retiré par</label><input class="in" id="name-{{ p.pk }}" name="name" value="{{ p.recipient_name }}" style="text-transform:uppercase"></div><div class="f s3"><label for="id-number-{{ p.pk }}">N° pièce <span class="req">*</span></label><input class="in" id="id-number-{{ p.pk }}" name="id_number" value="{{ p.recipient_id_number }}"></div>
+<div class="f s6"><label>Qui retire le colis ?</label><div class="seg" style="height:42px;align-items:center;padding:3px" data-seg="collector"><button type="button" style="flex:1;height:100%" class="on" data-v="RECIPIENT">Le destinataire</button><button type="button" style="flex:1;height:100%" data-v="MANDATED">Un mandataire</button></div><input type="hidden" name="collector" value="RECIPIENT"></div>
+<div class="f s6" data-show-if="collector=RECIPIENT"><p class="fh"><b>{{ p.recipient_name }}</b>{% if p.recipient_phone %} · {{ p.recipient_phone }}{% endif %}<br>Vérifiez sa pièce d’identité, puis validez.</p></div>
+<div class="f s3" data-show-if="collector=MANDATED"><label for="name-{{ p.pk }}">Nom du mandataire <span class="req">*</span></label><input class="in" id="name-{{ p.pk }}" name="name" style="text-transform:uppercase"></div>
+<div class="f s3" data-show-if="collector=MANDATED"><label for="phone-{{ p.pk }}">Téléphone du mandataire <span class="req">*</span></label><input class="in" id="phone-{{ p.pk }}" name="phone" type="tel"></div>
+<div class="f s3" data-show-if="collector=MANDATED"><label for="id-type-{{ p.pk }}">Type de pièce</label><select class="in" id="id-type-{{ p.pk }}" name="id_type">{% for value,label in id_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></div>
+<div class="f s3" data-show-if="collector=MANDATED"><label for="relationship-{{ p.pk }}">Lien avec le destinataire</label><input class="in" id="relationship-{{ p.pk }}" name="relationship" placeholder="Frère, collègue, chauffeur…"></div>
+<div class="f s6"><label for="id-number-{{ p.pk }}"><span data-show-if="collector=RECIPIENT">N° pièce du destinataire</span><span data-show-if="collector=MANDATED">N° pièce du mandataire</span> <span class="req">*</span></label><input class="in" id="id-number-{{ p.pk }}" name="id_number" value="{{ p.recipient_id_number }}" data-recipient-id="{{ p.recipient_id_number }}"></div>
 <div class="f s6"><label>Quantité à remettre (vide = solde)</label><input class="in" type="number" name="quantity" min="1"></div><div class="f s6"><label class="tg"><span>Livraison à domicile (payante)</span><input type="checkbox" class="sw" name="home"></label></div>
 <div class="f s4" data-show-if="home=on"><label for="home-address-{{ p.pk }}">Adresse</label><input class="in" id="home-address-{{ p.pk }}" name="home_address"></div><div class="f s2" data-show-if="home=on"><label for="home-fee-{{ p.pk }}">Frais</label><input class="in num" id="home-fee-{{ p.pk }}" name="home_fee" inputmode="numeric"></div>
 {% if desks %}<div class="f s6"><label for="desk-{{ p.pk }}">Caisse</label><select class="in" id="desk-{{ p.pk }}" name="desk">{% for d in desks %}<option value="{{ d.pk }}">{{ d.code }} · {{ d.label }}</option>{% empty %}<option value="">Aucune caisse</option>{% endfor %}</select></div>{% endif %}
 </div><button class="btn btn-p" style="width:100%;margin-top:10px">{% ic "check" %}Remettre le colis</button></form>{% endif %}{% include "courier/_handovers.html" %}</div></section>{% empty %}<div class="empty"><b>{% if q %}Aucun colis trouvé{% else %}Aucun colis à remettre{% endif %}</b>Recherchez par numéro, nom ou téléphone.</div>{% endfor %}</div>
 {% endblock %}
+{% block scripts %}<script>
+document.addEventListener('change',e=>{
+  if(e.target.name!=='collector')return;
+  const form=e.target.form,id=form&&form.elements.id_number;if(!id)return;
+  // The recipient's ID is prefilled; a mandated person shows their own.
+  id.value=e.target.value==='MANDATED'?'':(id.dataset.recipientId||'');
+  if(e.target.value==='MANDATED'&&form.elements.name)form.elements.name.focus();
+});
+</script>{% endblock %}

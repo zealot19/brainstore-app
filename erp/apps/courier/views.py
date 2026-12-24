@@ -104,15 +104,18 @@ def deliver(request):
         try:
             svc.deliver(p, request.POST.get("id_number", ""), request.user, desk,
                         request.POST.get("home_address", "") if home else "",
-                        (request.POST.get("home_fee") or 0) if home else 0, request.POST.get("name", ""), quantity=request.POST.get("quantity") or None)
+                        (request.POST.get("home_fee") or 0) if home else 0, request.POST.get("name", ""), quantity=request.POST.get("quantity") or None,
+                        collector=request.POST.get("collector", "RECIPIENT"), phone=request.POST.get("phone", ""),
+                        id_type=request.POST.get("id_type", ""), relationship=request.POST.get("relationship", ""))
         except (BusinessError, ValueError) as e:
             return fail(request, getattr(e, "message", "Montant invalide"))
         return done(request, reverse("courier:deliver"), f"Colis {p.number} remis", "check")
     q = request.GET.get("q", "")
     qs = destination_scope(Parcel.objects.filter(company=request.company), request).select_related("to_station")
     qs = _q(qs, q, ["number", "recipient_name", "recipient_phone"]) if q.strip() else qs.filter(status=Parcel.RECEIVED)
+    from apps.ticketing.models import ID_TYPES
     return render(request, "courier/deliver.html", {"rows": list(qs.prefetch_related("handovers").order_by("-created_at")[:24]), "q": q,
-                                                    "desks": user_desks(request.user)})
+                                                    "desks": user_desks(request.user), "id_types": ID_TYPES})
 
 
 @require_priv('BOOKING.colis.deliver')

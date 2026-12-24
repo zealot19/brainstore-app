@@ -41,6 +41,8 @@ MESSAGES = {
 
     'PAY_REQUEST_REUSED': "Cette demande a déjà été utilisée avec d'autres informations. Vérifiez les règlements avant de réessayer.",
     "REQUIRED": _("Ce champ est requis"),
+    "MANDATE_NAME": _("Indiquez le nom du mandataire qui retire le colis"),
+    "MANDATE_PHONE": _("Indiquez le téléphone du mandataire qui retire le colis"),
     "CODE_EXISTS": _("Ce code existe déjà"),
     "CURRENCY_EXISTS": _("Cette devise existe déjà"),
     "BRANCH_EXISTS": _("Ce sigle existe déjà"),

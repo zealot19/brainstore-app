@@ -128,11 +128,17 @@ class ParcelEvent(models.Model):
 
 
 class ParcelHandover(models.Model):
+    RECIPIENT, MANDATED = 'RECIPIENT', 'MANDATED'
+    COLLECTORS = [(RECIPIENT, 'Destinataire'), (MANDATED, 'Mandataire')]
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     parcel = models.ForeignKey(Parcel, on_delete=models.PROTECT, related_name='handovers')
     quantity = models.PositiveSmallIntegerField()
+    collector = models.CharField('Retiré par', max_length=10, choices=COLLECTORS, default=RECIPIENT)
     recipient_name = models.CharField(max_length=160)
+    phone = models.CharField('Téléphone', max_length=20, blank=True)
+    id_type = models.CharField('Type de pièce', max_length=12, blank=True, default='')
     id_number = models.CharField(max_length=40)
+    relationship = models.CharField('Lien avec le destinataire', max_length=80, blank=True)
     home_address = models.CharField(max_length=200, blank=True)
     home_fee = models.PositiveIntegerField(default=0)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)

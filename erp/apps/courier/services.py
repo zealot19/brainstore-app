@@ -245,7 +245,8 @@ def receive(p, received, lost, damaged, user, branch=None):
 
 
 @transaction.atomic
-def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name="", quantity=None):
+def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name="", quantity=None, collector="RECIPIENT",
+            phone="", id_type="", relationship=""):
     from apps.treasury.services import record_payment, require_session
     p.refresh_from_db(from_queryset=Parcel.objects.select_for_update())
     if p.status == Parcel.DELIVERED:
@@ -256,6 +257,16 @@ def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name
         raise BusinessError('FORBIDDEN')
     if not (id_number or "").strip():
         raise BusinessError("ID_REQUIRED")
+    mandated = collector == ParcelHandover.MANDATED
+    name = " ".join((name or "").split())
+    if mandated:
+        # Someone sent by the recipient: their own identity is recorded before the handover.
+        if not name:
+            raise BusinessError("MANDATE_NAME", field="name")
+        if not (phone or "").strip():
+            raise BusinessError("MANDATE_PHONE", field="phone")
+    else:
+        name = p.recipient_name
     from apps.treasury.models import TreasurySettings
     if p.received_count == 0:
         p.received_count = p.count - p.lost_count - p.damaged_count
@@ -290,15 +301,18 @@ def deliver(p, id_number, user, treasury=None, home_address="", home_fee=0, name
     complete = p.delivered_count == p.received_count and not pending_pieces(p)
     p.status = Parcel.DELIVERED if complete else Parcel.RECEIVED
     p.delivered_at = timezone.now() if p.status == Parcel.DELIVERED else None
-    ParcelHandover.objects.create(parcel=p, quantity=quantity, recipient_name=(name or p.recipient_name).upper(),
-        id_number=id_number.strip(), home_address=home_address, home_fee=home_fee, user=user)
-    p.delivered_to_id_number, p.delivered_to_name = id_number.strip(), (name or p.recipient_name).upper()
+    ParcelHandover.objects.create(parcel=p, quantity=quantity, collector=ParcelHandover.MANDATED if mandated else ParcelHandover.RECIPIENT,
+        recipient_name=name.upper(), phone=(phone or "").strip()[:20] if mandated else p.recipient_phone,
+        id_type=(id_type or "")[:12], id_number=id_number.strip(), relationship=(relationship or "").strip()[:80] if mandated else "",
+        home_address=home_address, home_fee=home_fee, user=user)
+    p.delivered_to_id_number, p.delivered_to_name = id_number.strip(), name.upper()
     p.home_delivery_address = home_address or p.home_delivery_address
     p.home_delivery_fee += home_fee
     p.save(update_fields=["received_count", "delivered_count", "status", "delivered_at", "delivered_to_id_number", "delivered_to_name",
                           "home_delivery_address", "home_delivery_fee"])
-    parcel_event(p, "DELIVERED", (f"{quantity} pièce(s) · " + ("Livré à domicile · " + home_address if home_address else "Remis")) + f" · pièce {id_number}",
-                 user)
+    who = f" · mandataire {name.upper()} ({phone}" + (f", {relationship}" if relationship else "") + ")" if mandated else ""
+    parcel_event(p, "DELIVERED", (f"{quantity} pièce(s) · " + ("Livré à domicile · " + home_address if home_address else "Remis"))
+                 + who + f" · pièce {id_number}", user)
     bk_emit("colis", "deliver", obj=p, label=f"Livré · pièce {id_number}")
 
 
