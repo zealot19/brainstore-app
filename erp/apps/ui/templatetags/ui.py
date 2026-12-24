@@ -304,6 +304,9 @@ def field(bf, span=None):
             extra += ' style="text-transform:uppercase"'
         if hint.get("placeholder"):
             extra += f' placeholder="{conditional_escape(hint["placeholder"])}"'
+        for key, value in bf.field.widget.attrs.items():
+            if key.startswith("data-") or key == "autocomplete":
+                extra += f' {key}="{conditional_escape(value)}"'
         i = format_html('<input class="in{}{}" id="{}" name="{}" type="{}" value="{}"{}{}>', ecls,
                         " num" if kind == "number" else "", fid, bf.html_name, typ, _str(val), mark_safe(extra), data_req)
         inp = format_html('<div class="unit">{}<em>{}</em></div>', i, hint["unit"]) if hint.get("unit") else i

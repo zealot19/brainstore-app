@@ -48,7 +48,7 @@
       <button class="icon-btn show-m" id="b-pal2" aria-label="Rechercher">{% ic "search" %}</button>
       {% if lock_seconds %}<button class="lock-btn" id="b-lock" title="Verrouiller l'écran maintenant">{% ic "lock" %}<span>--:--</span></button>{% endif %}
       <button class="icon-btn notif-btn" id="b-notif" data-notif="{% url 'ui:notifications' %}" title="Notifications" aria-label="Notifications">{% ic "bell" %}{% if unread_notifications %}<em>{{ unread_notifications }}</em>{% endif %}</button>
-      <form method="post" action="{% url 'ui:set_language' %}" class="lang-f">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><select name="lang" class="lang-sel" aria-label="Langue de l'interface" title="Langue de l'interface" onchange="this.form.submit()">{% for code, label in ui_langs %}<option value="{{ code }}" {% if code == ui_lang %}selected{% endif %}>{{ code|upper }} · {{ label }}</option>{% endfor %}</select></form>
+      <form method="post" action="{% url 'ui:set_language' %}" class="lang-f">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><select name="lang" class="lang-sel" data-no-search aria-label="Langue de l'interface" title="Langue de l'interface" onchange="this.form.submit()">{% for code, label in ui_langs %}<option value="{{ code }}" {% if code == ui_lang %}selected{% endif %}>{{ code|upper }} · {{ label }}</option>{% endfor %}</select></form>
       <button class="icon-btn" id="b-theme" title="Thème" aria-label="Changer de thème">{% ic "moon" %}</button>
     </div></header>
     <main class="main" id="main" data-ctx="{% block i18n_ctx %}{% endblock %}"><div class="page">
@@ -64,6 +64,7 @@
 {% if ui_lang != "fr" %}<script src="{% url 'ui:i18n_js' ui_lang %}?v={{ i18n_v }}"></script>{% endif %}
 <script src="{% static 'ui/html-editor.js' %}?v={% asset_v 'ui/html-editor.js' %}"></script>
 <script src="{% static 'ui/ui.js' %}?v={% asset_v 'ui/ui.js' %}"></script>
+<script src="{% static 'ui/select-search.js' %}?v={% asset_v 'ui/select-search.js' %}"></script>
 <script src="{% static 'ui/printing.js' %}?v={% asset_v 'ui/printing.js' %}" data-print-company="{{ request.company.pk }}" data-print-config="{% url 'documents:print_config' %}"></script>
 <script src="{% static 'ui/courier-entry.js' %}?v={% asset_v 'ui/courier-entry.js' %}"></script>
 {% block scripts %}{% endblock %}

@@ -528,7 +528,7 @@
       else { p.value = ""; p.classList.add("err"); $("#lk-m").textContent = j.message || "Mot de passe incorrect"; }
     };
   }
-  E.showLock = showLock; E.lockScreen = lockScreen;
+  E.showLock = showLock; E.lockScreen = lockScreen; E.T = T;
 
   /* ---------------- page ---------------- */
   function initPage(root = document) {

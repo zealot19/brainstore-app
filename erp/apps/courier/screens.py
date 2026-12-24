@@ -68,6 +68,8 @@ class BaggageForm(UiForm):
         if not self.instance._state.adding:
             for f in ("trip", "ticket", "type", "count", "weight_kg", "price", "payment_mode", "treasury"):
                 self.fields.pop(f, None)
+        else:
+            client_search(self, {"name": "owner_name", "phone": "phone"})
 
     def clean(self):
         data = super().clean()
@@ -87,6 +89,15 @@ class BaggageForm(UiForm):
         if v is not None and v < 1:
             raise forms.ValidationError("Au moins 1 pièce")
         return v
+
+
+def client_search(form, fill):
+    """Recherche de clients existants sur les champs nom et téléphone (saisie seulement)."""
+    import json
+    url = reverse("ticketing:customer_search")
+    for name in (fill.get("name"), fill.get("phone")):
+        if name in form.fields:
+            form.fields[name].widget.attrs.update({"data-client-search": url, "data-client-fill": json.dumps(fill), "autocomplete": "off"})
 
 
 def _bag(fn):
@@ -257,6 +268,10 @@ class ParcelForm(UiForm):
             for f in ("route", "to_station", "type", "count", "price", "payment_mode", "treasury", "weight", "weight_unit",
                       "declared_value"):
                 self.fields.pop(f, None)
+        else:
+            client_search(self, {"name": "sender_name", "phone": "sender_phone", "id_type": "sender_id_type",
+                                 "id_number": "sender_id_number"})
+            client_search(self, {"name": "recipient_name", "phone": "recipient_phone", "id_number": "recipient_id_number"})
 
     def clean_count(self):
         v = self.cleaned_data.get("count")

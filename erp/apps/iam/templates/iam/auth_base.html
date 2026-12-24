@@ -6,7 +6,7 @@
 <div class="auth"><div class="auth-card">
   <div class="auth-brand"><img src="{% static 'ui/brand.png' %}" alt=""><div><b>Brainstore</b><small>Post Modern ERP · Administration</small></div></div>
   {% block card %}{% endblock %}
-  <form method="post" action="{% url 'ui:set_language' %}" class="lang-f" style="margin-top:18px;text-align:center">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><select name="lang" class="lang-sel" aria-label="Langue de l'interface" onchange="this.form.submit()">{% for code, label in ui_langs %}<option value="{{ code }}" {% if code == ui_lang %}selected{% endif %}>{{ code|upper }} · {{ label }}</option>{% endfor %}</select></form>
+  <form method="post" action="{% url 'ui:set_language' %}" class="lang-f" style="margin-top:18px;text-align:center">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><select name="lang" class="lang-sel" data-no-search aria-label="Langue de l'interface" onchange="this.form.submit()">{% for code, label in ui_langs %}<option value="{{ code }}" {% if code == ui_lang %}selected{% endif %}>{{ code|upper }} · {{ label }}</option>{% endfor %}</select></form>
 </div></div>
 {% if ui_lang != "fr" %}<script src="{% url 'ui:i18n_js' ui_lang %}?v={{ i18n_v }}"></script>{% endif %}
-<script src="{% static 'ui/ui.js' %}?v={% asset_v 'ui/ui.js' %}"></script></body></html>
+<script src="{% static 'ui/ui.js' %}?v={% asset_v 'ui/ui.js' %}"></script><script src="{% static 'ui/select-search.js' %}?v={% asset_v 'ui/select-search.js' %}"></script></body></html>

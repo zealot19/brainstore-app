@@ -157,6 +157,50 @@ def hold(request, trip_id):
     return JsonResponse({"ok": True, "expires": h.expires_at.isoformat()})
 
 
+@require_priv("BOOKING.vente.sell", "BOOKING.bagages.create", "BOOKING.colis.create", any_of=True)
+def customer_search(request):
+    """Clients existants pour la saisie : fiches clients (points de fidélité), puis
+    voyageurs, expéditeurs et destinataires déjà enregistrés dans le périmètre."""
+    import re
+    from django.db.models import Q
+    from apps.courier.models import Baggage, Parcel
+    from apps.ticketing.models import Customer
+    from apps.transport.scope import arrival_scope, baggage_scope
+    q = " ".join(request.GET.get("q", "").split())[:60]
+    digits = re.sub(r"\D", "", q)
+    if len(q.replace(" ", "")) < 2:
+        return JsonResponse({"results": []})
+    limit, rows, seen = 8, [], set()
+
+    def match(name, phone):
+        cond = Q(**{f"{name}__icontains": q})
+        return cond | Q(**{f"{phone}__contains": digits}) if len(digits) >= 3 else cond
+
+    def add(name, phone, **extra):
+        key = re.sub(r"\D", "", phone or "")[-9:] or name.upper()
+        if not name or key in seen or len(rows) >= limit:
+            return
+        seen.add(key)
+        rows.append({"name": name, "phone": phone or "", "id_type": "", "id_number": "", "code": "", "points": None,
+                     "gift": False, **extra})
+
+    st = settings_for(request.company)
+    from apps.transport.services import loyalty_for
+    gift_at = loyalty_for(request.company).points_for_gift if st.loyalty_enabled else None
+    for c in Customer.objects.filter(company=request.company).filter(match("name", "phone")).order_by("name")[:limit]:
+        add(c.name, c.phone, id_type=c.id_type, id_number=c.id_number, code=c.code,
+            points=c.points if st.loyalty_enabled else None, gift=bool(gift_at and c.points >= gift_at))
+    parcels = arrival_scope(Parcel.objects.filter(company=request.company), request).order_by("-created_at")
+    for p in parcels.filter(match("sender_name", "sender_phone")).values("sender_name", "sender_phone", "sender_id_type", "sender_id_number")[:20]:
+        add(p["sender_name"], p["sender_phone"], id_type=p["sender_id_type"], id_number=p["sender_id_number"])
+    for p in parcels.filter(match("recipient_name", "recipient_phone")).values("recipient_name", "recipient_phone", "recipient_id_number")[:20]:
+        add(p["recipient_name"], p["recipient_phone"], id_number=p["recipient_id_number"])
+    bags = baggage_scope(Baggage.objects.filter(company=request.company), request).order_by("-created_at")
+    for b in bags.filter(match("owner_name", "phone")).values("owner_name", "phone")[:20]:
+        add(b["owner_name"], b["phone"])
+    return JsonResponse({"results": rows})
+
+
 @require_priv("BOOKING.vente.sell")
 def customer_lookup(request):
     cu = svc.lookup_customer(request.company, request.GET.get("phone", ""))
