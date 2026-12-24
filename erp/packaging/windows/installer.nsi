@@ -4,6 +4,8 @@ Unicode True
 !include "FileFunc.nsh"
 Var Uplink
 Var UplinkField
+Var Lan
+Var LanField
 !ifndef VERSION
 !error "VERSION required"
 !endif
@@ -16,6 +18,7 @@ InstallDir "$PROGRAMFILES64\BrainStore\Agency"
 RequestExecutionLevel admin
 !insertmacro MUI_PAGE_WELCOME
 Page custom UplinkPage UplinkPageLeave
+Page custom LanPage LanPageLeave
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_TEXT "Open agency setup and enter the software licence and synchronization token"
@@ -41,6 +44,24 @@ Function UplinkPageLeave
     MessageBox MB_ICONEXCLAMATION|MB_OK "Enter the HTTPS origin supplied by your organization."
     Abort
 FunctionEnd
+Function LanPage
+  !insertmacro MUI_HEADER_TEXT "Branch server" "Let the other computers of this branch use BrainStore through this one."
+  nsDialogs::Create 1018
+  Pop $0
+  ${NSD_CreateLabel} 0 0 100% 36u "When checked, the paired agency listens on the local network (port 8790) and Windows Firewall allows it on private and domain networks only. Other computers then open http://<this computer>:8790/ in a browser."
+  Pop $0
+  ${NSD_CreateCheckbox} 0 44u 100% 12u "Serve the other computers of this branch (local network)"
+  Pop $LanField
+  StrCmp $Lan "0" +2
+    ${NSD_Check} $LanField
+  nsDialogs::Show
+FunctionEnd
+Function LanPageLeave
+  ${NSD_GetState} $LanField $0
+  StrCpy $Lan "0"
+  StrCmp $0 ${BST_CHECKED} 0 +2
+    StrCpy $Lan "1"
+FunctionEnd
 Function OpenAgencySetup
   ExecShell "open" "http://localhost:8790/setup/"
 FunctionEnd
@@ -49,6 +70,12 @@ Function .onInit
   ; GetOptions uses the first character as its delimiter. HTTPS contains slashes.
   StrCpy $0 " $0"
   ${GetOptions} $0 " /UPLINK=" $Uplink
+  ; Branch server by default; /LOCAL_ONLY keeps the agency on this computer only.
+  StrCpy $Lan "1"
+  ClearErrors
+  ${GetOptions} $0 " /LOCAL_ONLY" $1
+  IfErrors +2
+    StrCpy $Lan "0"
   StrCpy $INSTDIR "$PROGRAMFILES64\BrainStore\Agency"
 FunctionEnd
 !macro FailSetup MESSAGE
@@ -76,6 +103,7 @@ Section "Agency"
   StrCmp $1 0 0 +3
     SetErrorLevel 1
     Quit
+  System::Call 'kernel32::SetEnvironmentVariableW(w "BRAINSTORE_LAN", w "$Lan")i.r1'
   SetShellVarContext all
   SetOutPath "$INSTDIR"
   File /r "${PAYLOAD}\*"

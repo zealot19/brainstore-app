@@ -58,7 +58,7 @@ def restart_web(root):
 def maybe_restart_web(root, initial, *, restart=None):
     from .enrollment import enrollment_lock, EnrollmentError
     keys = ('state', 'company_id', 'branch_id', 'company_slug', 'company_url',
-            'bind_host', 'port', 'allowed_hosts', 'csrf_trusted_origins', 'cache_epoch')
+            'bind_host', 'lan', 'port', 'allowed_hosts', 'csrf_trusted_origins', 'cache_epoch')
     def changed(current):
         return current['state'] == 'READY' and any(current.get(key) != initial.get(key) for key in keys)
     if not changed(load_instance(root)): return False
@@ -91,7 +91,11 @@ def web(root):
             return response
         return app(environ, start_response)
 
-    host = instance.get('bind_host', '127.0.0.1') if instance['state'] == 'READY' else '127.0.0.1'
+    # Pairing and setup stay on this computer; a paired branch server listens on the LAN.
+    if instance['state'] != 'READY':
+        host = '127.0.0.1'
+    else:
+        host = '0.0.0.0' if instance.get('lan') else instance.get('bind_host', '127.0.0.1')
     server = create_server(application, host=host, port=int(instance.get('port', 8790)), threads=8,
                            clear_untrusted_proxy_headers=True)
     initial = instance

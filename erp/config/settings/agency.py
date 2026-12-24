@@ -35,6 +35,13 @@ PUBLISHER_PUBLIC_KEY_FILE = str(AGENCY_DATA_DIR / 'publisher' / 'public.pem')
 STATIC_ROOT = Path(getattr(sys, '_MEIPASS', BASE_DIR)) / 'staticfiles'
 ROOT_URLCONF = 'config.urls' if SYNC_ENABLED else 'apps.agency.setup_urls'
 ALLOWED_HOSTS = AGENCY_INSTANCE.get('allowed_hosts', ['localhost', '127.0.0.1', '[::1]'])
+# Branch server: the other computers of the branch open it over the local network.
+AGENCY_LAN = bool(AGENCY_INSTANCE.get('lan')) and AGENCY_INSTANCE['state'] == 'READY'
+if AGENCY_LAN:
+    ALLOWED_HOSTS = ['*']  # narrowed by LanHostMiddleware to this machine's names and private addresses
+    MIDDLEWARE = ['apps.agency.lan.LanHostMiddleware', *MIDDLEWARE]  # noqa: F405
+    TEMPLATES[0]['OPTIONS']['context_processors'] = [*TEMPLATES[0]['OPTIONS']['context_processors'],  # noqa: F405
+                                                     'apps.agency.lan.context']
 CSRF_TRUSTED_ORIGINS = AGENCY_INSTANCE.get('csrf_trusted_origins', [])
 EMAIL_BACKEND = 'django.core.mail.backends.dummy.EmailBackend'
 

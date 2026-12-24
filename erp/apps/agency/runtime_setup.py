@@ -27,6 +27,8 @@ def new_instance():
             'company_id': None, 'branch_id': None, 'company_slug': None, 'company_url': None,
             'uplink_base_url': os.environ.get('BRAINSTORE_UPLINK_URL', release.get('uplink_base_url', '')),
             'bind_host': '127.0.0.1', 'port': 8790, 'setup_complete': False,
+            # Branch server by default: once paired it serves the branch's other computers.
+            'lan': os.environ.get('BRAINSTORE_LAN', '1') != '0',
             'local_licence_validation_secret': secrets.token_urlsafe(64),
             'django_secret_key': secrets.token_urlsafe(64)}
 

@@ -11,4 +11,5 @@
 <button class="btn btn-p" type="submit">Se connecter{% ic "arrow" %}</button>
 </form>
 <div class="auth-foot"><a class="btn-l" href="{% url 'iam:reset_request' %}">Mot de passe oublié ?</a><span class="tiny">Session sécurisée</span></div>
+{% if agency_lan_urls %}<p class="tiny" style="margin-top:14px;text-align:center">Serveur de l’agence · les autres postes ouvrent {% for u in agency_lan_urls %}<b class="mono">{{ u }}</b>{% if not forloop.last %} ou {% endif %}{% endfor %}</p>{% endif %}
 {% endblock %}

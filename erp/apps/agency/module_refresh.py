@@ -8,7 +8,7 @@ from pathlib import Path
 from django.apps import apps
 from django.core import serializers
 from django.core.exceptions import ValidationError
-from django.db import connections
+from django.db import IntegrityError, connections
 
 from apps.agency.enrollment import request_bytes, request_json, scoped_file_url
 from apps.agency.replication_policy import module_for
@@ -62,7 +62,12 @@ def refresh(instance, credential, pin, added, versions):
                 if isinstance(f, FileField) and row['fields'].get(f.name):
                     files.add(row['fields'][f.name])
             relations.append((entry.object, dict(entry.m2m_data or {})))
-            entry.save(using='default', save_m2m=False)
+            try:
+                with db.atomic():
+                    entry.save(using='default', save_m2m=False)
+            except IntegrityError:
+                # Name the table only (never row values) so a failing refresh says where it clashed.
+                raise ValidationError(f'Module refresh conflict on {label}') from None
         for obj, fields in relations:
             for name, values in fields.items():
                 getattr(obj, name).set(values)

@@ -8,7 +8,9 @@ function Invoke-Sc([string[]]$Arguments) {
     & sc.exe @Arguments
     if ($LASTEXITCODE -ne 0) { throw 'Windows service operation failed' }
 }
+$firewallRule = 'BrainStore Agency (local network)'
 if ($Action -eq 'Remove') {
+    Get-NetFirewallRule -DisplayName $firewallRule -ErrorAction SilentlyContinue | Remove-NetFirewallRule
     foreach ($name in ($names + @('BrainStoreDatabase'))) {
         if (Get-Service $name -ErrorAction SilentlyContinue) {
             Stop-Service $name -Force
@@ -26,6 +28,13 @@ if (-not (Test-Path "$data\instance.json")) {
 $instance = Get-Content -Raw "$data\instance.json" | ConvertFrom-Json
 if ($instance.format -ne 'brainstore-agency-instance/1' -or -not $instance.setup_complete) {
     throw 'Agency host provisioning is incomplete; services cannot activate.'
+}
+# Branch server: the other computers of the branch reach it on private/domain networks only.
+if ($instance.lan) {
+    Get-NetFirewallRule -DisplayName $firewallRule -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+    $port = if ($instance.port) { [int]$instance.port } else { 8790 }
+    New-NetFirewallRule -DisplayName $firewallRule -Direction Inbound -Action Allow -Protocol TCP -LocalPort $port `
+        -Profile Private,Domain | Out-Null
 }
 $stagingAccount = ([System.Security.Principal.SecurityIdentifier]'S-1-5-19').Translate([System.Security.Principal.NTAccount]).Value
 foreach ($mode in @('web','sync')) {
