@@ -37,6 +37,18 @@ def _natural_twin(model, obj):
     return None
 
 
+def _clash_detail(model, obj):
+    twin = _natural_twin(model, obj)
+    if twin is None:
+        return ' (no unique twin)'
+    fields = [f.name for f in model._meta.concrete_fields if f.unique and not f.primary_key
+              and getattr(twin, f.attname) == getattr(obj, f.attname)]
+    flags = ''
+    if hasattr(twin, 'is_replica_reference'):
+        flags = f' local_ref={twin.is_replica_reference} cloud_ref={obj.is_replica_reference}'
+    return f" ({','.join(fields) or 'constraint'}{flags})"
+
+
 def _adopt_cloud_row(model, label, entry, instance):
     """The cloud re-created a pure link row (e.g. a profile's function) under a new key.
 
@@ -100,8 +112,8 @@ def refresh(instance, credential, pin, added, versions):
                     entry.save(using='default', save_m2m=False)
             except IntegrityError:
                 if not _adopt_cloud_row(model, label, entry, instance):
-                    # Name the table only (never row values) so a failing refresh says where it clashed.
-                    raise ValidationError(f'Module refresh conflict on {label}') from None
+                    # Name the table and clashing field only (never row values) so a failing refresh says where it clashed.
+                    raise ValidationError(f'Module refresh conflict on {label}{_clash_detail(model, entry.object)}') from None
         for obj, fields in relations:
             for name, values in fields.items():
                 getattr(obj, name).set(values)
