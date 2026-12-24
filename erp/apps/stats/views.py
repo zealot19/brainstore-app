@@ -97,6 +97,8 @@ def report(request, key):
         raise Http404
     d1, d2 = _period(request)
     cols, rows, total = fn(request, d1, d2)
+    from apps.stats import filters as F
+    applied = F.describe(request, key)
     fmt = request.GET.get('fmt', 'html')
     if fmt not in ('html', 'csv', 'xlsx', 'pdf'):
         raise Http404
@@ -110,7 +112,8 @@ def report(request, key):
         if total:
             printable.append({c[0]: ('Total' if i == 0 else total.get(c[0], '')) for i, c in enumerate(cols)})
         company = request.company.settings.name or request.company.name
-        response = HttpResponse(pdf_report(f'{company} · {REPORT_LABELS[key]} · {d1} / {d2}', cols, printable),
+        title = f'{company} · {REPORT_LABELS[key]} · {d1} / {d2}' + (' · ' + ' · '.join(applied) if applied else '')
+        response = HttpResponse(pdf_report(title, cols, printable),
                                 content_type='application/pdf')
         response['Content-Disposition'] = f'attachment; filename="{key}-{d1}-{d2}.pdf"'
         return response
@@ -120,14 +123,18 @@ def report(request, key):
         from openpyxl.styles import Font
         from openpyxl.utils import get_column_letter
         book = Workbook(); sheet = book.active; sheet.title = 'Rapport'
+        if applied:
+            sheet.append(['Filtres', ' · '.join(applied)]); sheet.append([])
         sheet.append([c[1] for c in cols])
-        for cell in sheet[1]:
+        for cell in sheet[3 if applied else 1]:
             cell.font = Font(bold=True)
         for r in rows:
             sheet.append([safe_cell(_csv(r.get(c[0]))) for c in cols])
         if total:
             sheet.append(['Total'] + [total.get(c[0], '') for c in cols[1:]])
-        sheet.freeze_panes = 'A2'; sheet.auto_filter.ref = sheet.dimensions
+        sheet.freeze_panes = 'A4' if applied else 'A2'
+        if not applied:
+            sheet.auto_filter.ref = sheet.dimensions
         for i, c in enumerate(cols, 1):
             sheet.column_dimensions[get_column_letter(i)].width = max(16, min(40, len(c[1])+4))
         output = BytesIO(); book.save(output)
@@ -143,15 +150,21 @@ def report(request, key):
         resp["Content-Disposition"] = f'attachment; filename="{key}-{d1}-{d2}.csv"'
         resp.write("﻿")
         w = csv.writer(resp, delimiter=";")
+        if applied:
+            w.writerow(["Filtres", " · ".join(applied)])
         w.writerow([c[1] for c in cols])
         for r in rows:
             w.writerow([safe_cell(_csv(r.get(c[0]))) for c in cols])
         if total:
             w.writerow(["Total"] + [total.get(c[0], "") for c in cols[1:]])
         return resp
+    options = F.choices(request)
+    labels = dict(F.FILTERS)
     return render(request, "stats/report.html", {"key": key, "cols": cols, "rows": rows, "total": total, "d1": d1, "d2": d2,
                                                  "axes": RECAP_AXES if key == "recap" else None,
-                                                 "axe": request.GET.get("axe", "jour")})
+                                                 "axe": request.GET.get("axe", "jour"), "applied": applied,
+                                                 "filters": [{"name": n, "label": labels[n], "options": options[n],
+                                                              "value": request.GET.get(n, "")} for n in F.report_filters(key)]})
 
 
 def _csv(v):
@@ -164,7 +177,11 @@ def _csv(v):
 
 @require_priv('BOOKING.statistique.read')
 def launcher(request):
-    return render(request, 'stats/launcher.html', {'reports': REPORT_LABELS, 'today': timezone.localdate()})
+    from apps.stats import filters as F
+    options = F.choices(request)
+    return render(request, 'stats/launcher.html', {
+        'reports': [(key, label, ','.join(F.report_filters(key))) for key, label in REPORT_LABELS.items()],
+        'filters': [{'name': n, 'label': l, 'options': options[n]} for n, l in F.FILTERS], 'today': timezone.localdate()})
 
 
 @require_priv('BOOKING.statistique.read')

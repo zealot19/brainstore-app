@@ -11,6 +11,7 @@ from django.utils import timezone
 
 from apps.courier.models import Baggage, Parcel
 from apps.ticketing.models import Ticket
+from apps.stats.filters import apply
 from apps.transport.scope import scope
 from apps.treasury.models import CashSession, Operation, Payment, Treasury
 from apps.treasury.services import CASH_MODES, balance
@@ -25,7 +26,7 @@ def _tot(rows, keys):
 
 
 def voyages(rq, d1, d2):
-    qs = scope(Trip.objects.filter(company=rq.company, departs_at__date__range=(d1, d2)), rq) \
+    qs = apply(scope(Trip.objects.filter(company=rq.company, departs_at__date__range=(d1, d2)), rq), "trip", rq) \
         .select_related("route", "vehicle", "fare_class").order_by("departs_at")
     rows = []
     for t in qs:
@@ -41,7 +42,7 @@ def voyages(rq, d1, d2):
 
 
 def billets(rq, d1, d2):
-    qs = scope(Ticket.objects.filter(company=rq.company, sold_at__date__range=(d1, d2)), rq)
+    qs = apply(scope(Ticket.objects.filter(company=rq.company, sold_at__date__range=(d1, d2)), rq), "ticket", rq)
     rows = [{"trajet": r["route__code"], "caisse": r["treasury__code"] or "—", "mode": r["payment_mode"], "n": r["n"],
              "montant": r["m"] or 0, "paye": r["p"] or 0, "rembourse": r["rf"] or 0}
             for r in qs.values("route__code", "treasury__code", "payment_mode")
@@ -53,7 +54,7 @@ def billets(rq, d1, d2):
 
 
 def bagages(rq, d1, d2):
-    qs = scope(Baggage.objects.filter(company=rq.company, created_at__date__range=(d1, d2)), rq)
+    qs = apply(scope(Baggage.objects.filter(company=rq.company, created_at__date__range=(d1, d2)), rq), "baggage", rq)
     rows = [{"trajet": r["trip__route__code"], "type": r["type__label"], "statut": dict(Baggage.STATUS)[r["status"]],
              "n": r["n"], "pieces": r["c"] or 0, "montant": r["m"] or 0}
             for r in qs.values("trip__route__code", "type__label", "status").annotate(n=Count("pk"), c=Sum("count"), m=Sum("price"))
@@ -64,7 +65,7 @@ def bagages(rq, d1, d2):
 
 
 def colis(rq, d1, d2):
-    qs = scope(Parcel.objects.filter(company=rq.company, created_at__date__range=(d1, d2)), rq)
+    qs = apply(scope(Parcel.objects.filter(company=rq.company, created_at__date__range=(d1, d2)), rq), "parcel", rq)
     by = defaultdict(lambda: {"n": 0, "montant": 0, "delai": [], "livres": 0})
     for p in qs.select_related("to_station"):
         k = (p.to_station.short, p.get_status_display())
@@ -82,13 +83,13 @@ def colis(rq, d1, d2):
 
 
 def _payments(rq, d1, d2):
-    return scope(Payment.objects.filter(company=rq.company, at__date__range=(d1, d2)), rq, "treasury__branch")
+    return apply(scope(Payment.objects.filter(company=rq.company, at__date__range=(d1, d2)), rq, "treasury__branch"), "payment", rq)
 
 
 def _ops(rq, d1, d2):
     # Mercantis collections share the treasuries but are not transport revenue or expenses.
-    return scope(Operation.objects.filter(company=rq.company, date__range=(d1, d2), status="VALIDATED"), rq, "treasury__branch") \
-        .exclude(source__in=["REVERSAL", "SESSION_TRANSFER", "BUSINESS"])
+    return apply(scope(Operation.objects.filter(company=rq.company, date__range=(d1, d2), status="VALIDATED"), rq, "treasury__branch"),
+                 "operation", rq).exclude(source__in=["REVERSAL", "SESSION_TRANSFER", "BUSINESS"])
 
 
 UNCONFIRMED_MODES = ("MOMO",)
@@ -120,7 +121,7 @@ def flux(rq, d1, d2):
     pays = _payments(rq, d1, d2)
     ops = scope(Operation.objects.filter(company=rq.company, date__range=(d1, d2), status="VALIDATED"), rq, "treasury__branch") \
         .exclude(source="REVERSAL")
-    for t in scope(Treasury.objects.filter(company=rq.company), rq):
+    for t in apply(scope(Treasury.objects.filter(company=rq.company), rq), "treasury", rq):
         # comme le solde : une caisse ne compte que les espèces ; le Mobile Money déclaré au guichet est montré à part
         mine = pays.filter(treasury=t)
         declared = 0
@@ -140,8 +141,8 @@ def flux(rq, d1, d2):
 
 
 def sessions(rq, d1, d2):
-    qs = scope(CashSession.objects.filter(company=rq.company, opened_at__date__range=(d1, d2)), rq, "treasury__branch") \
-        .select_related("treasury", "cashier")
+    qs = apply(scope(CashSession.objects.filter(company=rq.company, opened_at__date__range=(d1, d2)), rq, "treasury__branch"),
+               "session", rq).select_related("treasury", "cashier")
     from apps.treasury.services import totals
     rows = []
     for s in qs:
@@ -185,7 +186,7 @@ def recap(rq, d1, d2):
 
 def analyse(rq, d1, d2):
     by = defaultdict(lambda: {"voyages": 0, "recette": 0, "frais": 0, "commission": 0, "net": 0})
-    qs = scope(Trip.objects.filter(company=rq.company, status=Trip.ARRIVED, departs_at__date__range=(d1, d2)), rq) \
+    qs = apply(scope(Trip.objects.filter(company=rq.company, status=Trip.ARRIVED, departs_at__date__range=(d1, d2)), rq), "trip", rq) \
         .select_related("vehicle", "vehicle__partner")
     for t in qs:
         L = ledger(t)
