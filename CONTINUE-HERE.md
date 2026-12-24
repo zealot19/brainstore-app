@@ -1,5 +1,16 @@
 # Continue the Brainstore session
 
+## Windows agency installer fixed, LAN branch server (24 December 2026)
+
+Windows paired qualification passes again (run 51590277597, artifact
+17770931133, expires 7 January 2027; older artifacts deleted). Causes fixed:
+module refresh clashed on cloud-recreated profile links (now adopted when
+nothing references them) and actor-reference users lacked updated_at (raw
+load NOT NULL). The qualification unlocks idle employee sessions (423) and
+prints worker sync state on timeout. A paired agency now serves the branch LAN
+(apps/agency/lan.py, host guard, firewall rule, /LOCAL_ONLY); the build runs on
+pushes to main.
+
 ## Single source of truth (24 December 2026)
 
 `/Users/zealot/Desktop/brainstore-app` on branch `main` is the one working
