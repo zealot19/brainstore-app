@@ -1,5 +1,14 @@
 # Continue the Brainstore session
 
+## Docker deployment kit (24 December 2026)
+
+`erp/deploy/docker/` holds the Dockerfile, docker-compose.yml (caddy, web,
+worker, scheduler, transvia, PostgreSQL 17), Caddyfile, the role init script,
+env examples and HANDBOOK.md. Verified without Docker (not installed on the
+Mac): role script, saas_init, company provisioning, backups and gunicorn on a
+throwaway PostgreSQL. The image build itself has not been run yet. Web runs one
+gunicorn process with threads because privileges are cached in LocMemCache.
+
 ## Merged into main (24 December 2026)
 
 At the user's explicit request, `main` was fast-forwarded to `c3df781`

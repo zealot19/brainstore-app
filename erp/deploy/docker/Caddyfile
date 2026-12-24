@@ -1,0 +1,24 @@
+{
+	email {$ACME_EMAIL}
+}
+
+# Caddy obtains and renews the HTTPS certificate, redirects HTTP to HTTPS and
+# sends X-Forwarded-Proto, which the application requires.
+{$BRAINSTORE_DOMAIN} {
+	encode zstd gzip
+
+	handle_path /static/* {
+		root * /srv/static
+		file_server
+		header Cache-Control "public, max-age=86400"
+	}
+
+	# Company files are private and served by the application after checks.
+	handle {
+		reverse_proxy web:8000
+	}
+
+	request_body {
+		max_size 50MB
+	}
+}

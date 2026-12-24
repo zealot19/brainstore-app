@@ -1,0 +1,104 @@
+# Brainstore SaaS stack. Run every command from this folder (erp/deploy/docker).
+# Values come from .env (domain, database passwords) and app.env (app secrets).
+name: brainstore
+
+x-app: &app
+  image: brainstore:${BRAINSTORE_VERSION:-latest}
+  build:
+    context: ../..
+    dockerfile: deploy/docker/Dockerfile
+  restart: unless-stopped
+  env_file: app.env
+  environment: &app-env
+    DJANGO_SETTINGS_MODULE: config.settings.saas
+    DJANGO_ALLOWED_HOSTS: ${BRAINSTORE_DOMAIN:?set BRAINSTORE_DOMAIN in .env}
+    DJANGO_CSRF_TRUSTED_ORIGINS: https://${BRAINSTORE_DOMAIN}
+    BRAINSTORE_SAAS_DATA: /data
+    POSTGRES_HOST: db
+    POSTGRES_PORT: "5432"
+    POSTGRES_DB: brainstore_control
+    POSTGRES_USER: brainstore_control
+    POSTGRES_PASSWORD: ${CONTROL_DB_PASSWORD:?set CONTROL_DB_PASSWORD in .env}
+    # Traffic to PostgreSQL stays on the private Docker network.
+    POSTGRES_SSLMODE: disable
+    PUBLISHER_PUBLIC_KEY_FILE: /app/var/publisher/public.pem
+  volumes:
+    - data:/data
+    - ./publisher:/app/var/publisher:ro
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_SUPERUSER_PASSWORD:?set PG_SUPERUSER_PASSWORD in .env}
+      CONTROL_DB_PASSWORD: ${CONTROL_DB_PASSWORD}
+      PROVISION_DB_PASSWORD: ${PROVISION_DB_PASSWORD:?set PROVISION_DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    <<: *app
+    volumes:
+      - data:/data
+      - static:/app/var/static
+      - ./publisher:/app/var/publisher:ro
+
+  # Creates company databases, runs exports and each company's backup jobs.
+  # Only this service holds the privileged provisioning credentials.
+  worker:
+    <<: *app
+    command: ["python", "manage.py", "saas_worker", "--poll", "5"]
+    environment:
+      <<: *app-env
+      PROVISION_POSTGRES_USER: brainstore_provisioner
+      PROVISION_POSTGRES_PASSWORD: ${PROVISION_DB_PASSWORD}
+      PROVISION_POSTGRES_DB: postgres
+      PROVISION_POSTGRES_HOST: db
+      PROVISION_POSTGRES_PORT: "5432"
+      PROVISION_POSTGRES_SSLMODE: disable
+
+  # Queues each company's due backups every minute.
+  scheduler:
+    <<: *app
+    command: ["sh", "-c", "while true; do python manage.py schedule_due_backups; sleep 60; done"]
+
+  # Transvia automations (trip status, reminders) for every company.
+  transvia:
+    <<: *app
+    command: ["python", "manage.py", "booking_tick", "--loop", "--every", "60"]
+
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    environment:
+      BRAINSTORE_DOMAIN: ${BRAINSTORE_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - static:/srv/static:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  data:
+  static:
+  caddy_data:
+  caddy_config:
