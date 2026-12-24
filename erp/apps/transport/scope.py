@@ -88,3 +88,38 @@ def trip_scope(qs, request):
     ids = _ids(user)
     from django.db.models import Q
     return qs.filter(Q(branch__in=ids) | Q(branch__isnull=True) | Q(route__from_station__branch__in=ids))
+
+
+def departure_stations(request):
+    """Stations from which this user may sell: their own agencies' route origins.
+
+    An agency only sells the routes that leave from its own station; users with the
+    all-branches privilege may pick any route origin."""
+    from apps.transport.models import Route, Station
+    qs = Station.objects.filter(company=request.company, active=True,
+                                pk__in=Route.objects.filter(company=request.company, active=True).values("from_station"))
+    if not all_branches(request.user):
+        qs = qs.filter(branch__in=_ids(request.user))
+    stations = list(qs.order_by("label"))
+    current = getattr(request, "branch", None)
+    # The agency the user is working in comes first, so it is the default departure.
+    stations.sort(key=lambda s: 0 if current is not None and s.branch_id == current.pk else 1)
+    return stations
+
+
+def routes_from(request, departure):
+    from apps.transport.models import Route
+    if departure is None:
+        return []
+    return list(Route.objects.filter(company=request.company, active=True, from_station=departure)
+                .select_related("from_station", "to_station").order_by("code"))
+
+
+def destinations_from(routes):
+    seen, out = set(), []
+    for route in routes:
+        for station in route.destinations():
+            if station.pk not in seen:
+                seen.add(station.pk)
+                out.append(station)
+    return out

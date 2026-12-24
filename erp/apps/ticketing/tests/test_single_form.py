@@ -55,7 +55,7 @@ def test_successful_single_form_sale_returns_to_selected_trip_criteria(admin_cli
     data = response.json()
     query = parse_qs(urlparse(data['redirect']).query)
     assert query['date'] == [b['trip'].local_departure.date().isoformat()]
-    assert query['route'] == [str(b['route'].pk)]
+    assert query['dep'] == [str(b['route'].from_station_id)] and 'route' not in query
     assert query['cls'] == [str(b['cls'].pk)]
     assert query['dest'] == [str(b['stations']['YDE'].pk)]
     assert query['change'] == ['1000']

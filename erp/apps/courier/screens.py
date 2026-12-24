@@ -265,10 +265,12 @@ class BaggageScreen(RegistrationScreen):
 
 
 class ParcelForm(UiForm):
+    departure = forms.ModelChoiceField(label="Départ", queryset=Station.objects.none(),
+                                       help_text="Votre agence : seuls ses trajets peuvent être vendus.")
     payment_mode = forms.ChoiceField(label="Mode de paiement")
     price = forms.IntegerField(label="Montant", required=False, min_value=0,
                                help_text="Vide = prix proposé selon le type, le poids, la valeur et la distance.")
-    ui = {"route": {"span": 3}, "to_station": {"span": 3}, "type": {"span": 6},
+    ui = {"departure": {"span": 3}, "to_station": {"span": 3}, "type": {"span": 6},
           "sender_phone": {"span": 3}, "sender_name": {"span": 3, "upper": True}, "sender_id_type": {"span": 3}, "sender_id_number": {"span": 3},
           "recipient_phone": {"span": 3}, "recipient_name": {"span": 3, "upper": True}, "recipient_id_number": {"span": 6},
           "count": {"span": 2}, "declared_value": {"span": 2, "unit": "XAF"}, "weight": {"span": 1}, "weight_unit": {"span": 1},
@@ -278,22 +280,32 @@ class ParcelForm(UiForm):
 
     class Meta:
         model = Parcel
-        fields = ["route", "to_station", "type", "sender_phone", "sender_name", "sender_id_type", "sender_id_number", "recipient_phone",
+        fields = ["to_station", "type", "sender_phone", "sender_name", "sender_id_type", "sender_id_number", "recipient_phone",
                   "recipient_name", "recipient_id_number", "count", "declared_value", "weight", "weight_unit", "description",
                   "content", "payment_mode", "treasury"]
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         c = self.company
-        self.fields["route"].queryset = Route.objects.filter(company=c, active=True)
-        self.fields["to_station"].queryset = Station.objects.filter(company=c, active=True)
+        from apps.transport.scope import departure_stations, destinations_from, routes_from
+        departures = departure_stations(self.request) if self.request else []
+        self.fields["departure"].queryset = Station.objects.filter(pk__in=[s.pk for s in departures])
+        self.fields["departure"].empty_label = None
+        if departures:
+            self.fields["departure"].initial = departures[0].pk
+        if len(departures) == 1:
+            self.fields["departure"].disabled = True  # locked to the user's agency
+        self._routes = {s.pk: routes_from(self.request, s) for s in departures}
+        reachable = destinations_from([r for routes in self._routes.values() for r in routes])
+        self.fields["to_station"].queryset = Station.objects.filter(pk__in=[s.pk for s in reachable]).order_by("label")
+        self.fields["to_station"].label = "Destination"
         self.fields["type"].queryset = ParcelType.objects.filter(company=c, active=True, applies_to__in=["ALL", "PARCEL"])
         self.fields["payment_mode"].choices = payment_choices(c, include_arrival=True)
         self.fields["treasury"].queryset = user_desks(self.request.user) if self.request else Treasury.objects.none()
         self.fields["treasury"].required = False
-        self.order_fields(list(self.Meta.fields[:-2]) + ["price", "payment_mode", "treasury"])
+        self.order_fields(["departure"] + list(self.Meta.fields[:-2]) + ["price", "payment_mode", "treasury"])
         if not self.instance._state.adding:
-            for f in ("route", "to_station", "type", "count", "price", "payment_mode", "treasury", "weight", "weight_unit",
+            for f in ("departure", "to_station", "type", "count", "price", "payment_mode", "treasury", "weight", "weight_unit",
                       "declared_value"):
                 self.fields.pop(f, None)
         else:
@@ -307,6 +319,20 @@ class ParcelForm(UiForm):
             raise forms.ValidationError("Au moins 1 pièce")
         return v
 
+    def clean(self):
+        data = super().clean()
+        if not self.instance._state.adding:
+            return data
+        departure, destination = data.get("departure"), data.get("to_station")
+        if departure and destination:
+            # The route is found from the agency's departure: no other agency's route can be sold.
+            route = next((r for r in self._routes.get(departure.pk, []) if r.serves(destination)), None)
+            if route is None:
+                self.add_error("to_station", f"Aucun trajet ne relie {departure.short} à {destination.short}")
+            else:
+                data["route"] = self.instance.route = route
+        return data
+
     def clean_weight(self):
         v = self.cleaned_data.get("weight")
         if v is not None and v <= 0:
@@ -315,7 +341,7 @@ class ParcelForm(UiForm):
 
 
 class ParcelScreen(RegistrationScreen):
-    entry_sections = [("Envoi", ["route", "to_station"]),
+    entry_sections = [("Envoi", ["departure", "to_station"]),
                       ("Expéditeur", ["sender_phone", "sender_name", "sender_id_type", "sender_id_number"]),
                       ("Destinataire", ["recipient_phone", "recipient_name", "recipient_id_number"]),
                       ("Colis", ["type", "count", "declared_value", "weight", "weight_unit", "description", "content"]),

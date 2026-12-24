@@ -664,6 +664,12 @@
 "Aucun modèle (vierge)": "No template (blank)",
 "Aucun paiement": "No payment",
 "Aucun résultat": "No results",
+"Destination": "Destination",
+"Votre agence : seuls ses trajets peuvent être vendus.": "Your agency: only its routes can be sold.",
+"Aucun départ depuis votre agence": "No departure from your agency",
+"Rattachez une station à votre agence et créez un trajet qui en part.": "Link a station to your agency and create a route leaving from it.",
+"Ce voyage part d'une autre agence : vendez-le depuis l'agence de départ": "This trip leaves from another agency: sell it from the departure agency",
+"Aucun trajet ne part de votre agence": "No route leaves from your agency",
 "Vérifiez sa pièce d’identité, puis validez.": "Check their ID, then confirm.",
 "Indiquez le nom du mandataire qui retire le colis": "Enter the name of the mandated person collecting the parcel",
 "Indiquez le téléphone du mandataire qui retire le colis": "Enter the phone of the mandated person collecting the parcel",
@@ -3774,6 +3780,8 @@
 "Commissions": "Commissions"
 },
 "patterns": [
+["Aucun trajet ne relie {0} à {1}", "No route links {0} to {1}"],
+["{0} enregistré.", "{0} saved."],
 ["Panier enregistré sur le serveur · {0}", "Cart saved on the server · {0}"],
 ["Vente {0} enregistrée.", "Sale {0} recorded."],
 ["Une correction existe déjà ({0}).", "A correction already exists ({0})."],

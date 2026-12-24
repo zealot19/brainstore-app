@@ -29,9 +29,14 @@ DAYS = ["Aujourd'hui", "Demain", "Après-demain"]
 def sale(request):
     c, g = request.company, request.GET
     st = settings_for(c)
-    routes = list(Route.objects.filter(company=c, active=True).select_related("from_station", "to_station"))
+    from apps.transport.scope import departure_stations, destinations_from, routes_from
+    departures = departure_stations(request)
+    asked = next((r for r in Route.objects.filter(company=c, active=True, pk=uid(g.get("route")))), None) if g.get("route") else None
+    departure = next((s for s in departures if str(s.pk) == g.get("dep")), None) or \
+        next((s for s in departures if asked and s.pk == asked.from_station_id), None) or (departures[0] if departures else None)
+    routes = routes_from(request, departure)
     classes = list(FareClass.objects.filter(company=c, active=True))
-    route = next((r for r in routes if str(r.pk) == g.get("route")), routes[0] if routes else None)
+    route = routes[0] if routes else None
     cls = next((x for x in classes if str(x.pk) == g.get("cls")), classes[0] if classes else None)
     tt = g.get("tt", "ONE_WAY") if g.get("tt") in ("ONE_WAY", "RETURN") else "ONE_WAY"
     day = int(g.get("day", 0)) if g.get("day", "0").isdigit() and int(g.get("day", 0)) < 3 else 0
@@ -44,6 +49,7 @@ def sale(request):
         next((d for d in desks if open_session(d) and open_session(d).cashier_id == request.user.pk), None) or \
         (desks[0] if desks else None)
     ctx = {"routes": routes, "classes": classes, "route": route, "cls": cls, "tt": tt, "day": day, "days": DAYS,
+           "departures": departures, "departure": departure,
            "desks": desks, "desk": desk, "id_types": ID_TYPES, "settings": st}
     from apps.treasury.services import payment_choices, payment_method, requires_payment
     ctx['payment_methods'] = [{'code':code,'label':label,'required':requires_payment(c,code),
@@ -51,17 +57,22 @@ def sale(request):
     ctx['date'] = travel_date
     if route is None or cls is None:
         if g.get('format') == 'json':
-            return JsonResponse({'trip':'','trips':[],'seats':[],'destinations':[],'price':0,'error':'Configuration incomplète'})
+            return JsonResponse({'trip':'','trips':[],'seats':[],'destinations':[],'price':0,
+                                 'error':'Aucun trajet ne part de votre agence' if departure is None or route is None else 'Configuration incomplète'})
         return render(request, "ticketing/sale.html", ctx)
-    dests = route.destinations()
-    dest = next((s for s in dests if str(s.pk) == g.get("dest")), route.to_station)
+    dests = destinations_from(routes)
+    dest = next((s for s in dests if str(s.pk) == g.get("dest")), None) or \
+        (asked.to_station if asked and any(s.pk == asked.to_station_id for s in dests) else dests[0])
+    serving = [r for r in routes if r.serves(dest)]
     date = travel_date
-    trips = list(trip_scope(Trip.objects.filter(company=c, route=route, fare_class=cls, departs_at__date=date), request)
-                 .select_related("vehicle").order_by("departs_at"))
+    trips = list(trip_scope(Trip.objects.filter(company=c, route__in=serving, fare_class=cls, departs_at__date=date), request)
+                 .select_related("vehicle", "route").order_by("departs_at"))
     for t in trips:
         t.free_n = min(len(free_seats(t, request.user)), remaining_on_sale(t))
         t.sellable = t.status == Trip.SCHEDULED and t.free_n > 0
     trip = next((t for t in trips if str(t.pk) == g.get("trip")), None) or next((t for t in trips if t.sellable), None)
+    route = trip.route if trip else (serving[0] if serving else route)
+    ctx["route"] = route
     fare, price, transit, fare_error = None, 0, 0, ""
     try:
         fare = resolve_fare(route, dest, cls, tt, on=date)
@@ -80,7 +91,7 @@ def sale(request):
     from apps.documents.models import PrintSettings
     ctx['appearance'] = PrintSettings.objects.filter(company=c).first()
     data = {'trip':str(trip.pk) if trip else '',
-            'trips':[{'id':str(t.pk),'label':f'{t.hour} · {t.vehicle.plate if t.vehicle_id else "Véhicule à affecter"} · {t.number} · {t.free_n} places',
+            'trips':[{'id':str(t.pk),'label':f'{t.hour} · {t.route.code} · {t.vehicle.plate if t.vehicle_id else "Véhicule à affecter"} · {t.number} · {t.free_n} places',
                       'disabled':not t.sellable} for t in trips],
             'destinations':[{'id':str(s.pk),'label':s.short} for s in dests],
             'destination':str(dest.pk),'seats':free_seats(trip,request.user)[:max(0,remaining_on_sale(trip))] if trip else [],
@@ -109,6 +120,9 @@ def sell(request):
         return parsed
     if reserve and not request.user.has_priv("BOOKING.vente.reserve"):
         return fail(request, "Vous n'avez pas le droit de réserver sans paiement")
+    from apps.transport.scope import departure_stations
+    if trip.route.from_station_id not in {s.pk for s in departure_stations(request)}:
+        return fail(request, "Ce voyage part d'une autre agence : vendez-le depuis l'agence de départ", status=403)
     try:
         t, change = svc.sell(user=request.user, trip=trip, seat=p.get("seat"), to_station=dest, trip_type=p.get("tt", "ONE_WAY"),
                              passenger={"name": p.get("name", ""), "phone": p.get("phone", ""), "id_type": p.get("id_type", "CNI"),
@@ -127,7 +141,8 @@ def sell(request):
     from urllib.parse import urlencode, urlparse, parse_qsl, urlunparse
     u = urlparse(back)
     q = dict(parse_qsl(u.query))
-    q.update(trip=str(trip.pk), desk=str(desk.pk) if desk else "", route=str(trip.route_id),
+    q.pop("route", None)
+    q.update(trip=str(trip.pk), desk=str(desk.pk) if desk else "", dep=str(trip.route.from_station_id),
              cls=str(trip.fare_class_id), dest=str(t.to_station_id), tt=t.trip_type,
              date=trip.local_departure.date().isoformat())
     q.pop("change", None)

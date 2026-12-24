@@ -242,8 +242,8 @@ def field(bf, span=None):
         for v, lab in bf.field.choices:
             sel = " selected" if _str(v) == _str(val) else ""
             opts.append(format_html('<option value="{}"{}>{}</option>', _str(v), sel, lab))
-        inp = format_html('<select class="in{}" id="{}" name="{}"{}>{}</select>', ecls, fid, bf.html_name, data_req,
-                          mark_safe("".join(opts)))
+        inp = format_html('<select class="in{}" id="{}" name="{}"{}{}>{}</select>', ecls, fid, bf.html_name, data_req,
+                          mark_safe(" disabled" if bf.field.disabled else ""), mark_safe("".join(opts)))
     elif kind == "seg":
         btns = [format_html('<button type="button" style="flex:1;height:100%" class="{}" data-v="{}">{}</button>',
                             "on" if _str(v) == _str(val) else "", _str(v), lab)

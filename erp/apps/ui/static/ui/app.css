@@ -1154,3 +1154,4 @@ button.ss-btn:disabled{opacity:.55;cursor:default}
 .entry-page{max-width:980px}
 .entry-printed{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--fill);font-size:13.5px}
 .entry-printed svg{width:16px;height:16px}
+.in.locked{display:flex;align-items:center;cursor:default;color:var(--fg2)}
