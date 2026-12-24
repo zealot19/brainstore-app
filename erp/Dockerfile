@@ -1,5 +1,5 @@
 # Brainstore SaaS image. Build from the erp/ directory:
-#   docker build -f deploy/docker/Dockerfile -t brainstore .
+#   docker build -t brainstore .
 FROM python:3.14-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

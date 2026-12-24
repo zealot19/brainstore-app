@@ -5,3 +5,8 @@
 # Local implementation notes and shared virtual environment
 .superpowers/
 erp/.venv
+
+# Docker deployment secrets and local backups
+.env
+docker/publisher/*.pem
+backups/

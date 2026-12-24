@@ -16,6 +16,3 @@ test-results*.xml
 *.sqlite3-*
 node_modules/
 .superpowers/
-deploy/docker/app.env
-deploy/docker/publisher/*.pem
-deploy/docker/backups/

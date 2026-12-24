@@ -2,12 +2,15 @@
 
 ## Docker deployment kit (24 December 2026)
 
-`erp/deploy/docker/` holds the Dockerfile, docker-compose.yml (caddy, web,
-worker, scheduler, transvia, PostgreSQL 17), Caddyfile, the role init script,
-env examples and HANDBOOK.md. Verified without Docker (not installed on the
-Mac): role script, saas_init, company provisioning, backups and gunicorn on a
-throwaway PostgreSQL. The image build itself has not been run yet. Web runs one
-gunicorn process with threads because privileges are cached in LocMemCache.
+Repository root: `docker-compose.yml` (db PostgreSQL 17, one-shot init,
+web, worker, scheduler, transvia, caddy), `.env.example` (single settings
+file) and `DEPLOY-DOCKER.md` (handbook). `erp/Dockerfile`; support files in
+`docker/` (Caddyfile, initdb role script, init.sh, publisher/). Verified
+without Docker (not installed on the Mac): role script, init.sh first start
+and restart, saas_init, company provisioning, backups and gunicorn on a
+throwaway PostgreSQL. The image build itself has not been run yet. Web runs
+one gunicorn process with threads because privileges are cached in
+LocMemCache.
 
 ## Merged into main (24 December 2026)
 

@@ -1,33 +1,45 @@
-# Brainstore SaaS stack. Run every command from this folder (erp/deploy/docker).
-# Values come from .env (domain, database passwords) and app.env (app secrets).
+# Brainstore SaaS — the whole platform on one server.
+#
+#   cp .env.example .env     # fill it in (see DEPLOY-DOCKER.md)
+#   docker compose up -d --build
+#
+# PostgreSQL runs here too: one database for the platform and one private
+# database per company, all created automatically. Nothing else to install.
 name: brainstore
 
 x-app: &app
   image: brainstore:${BRAINSTORE_VERSION:-latest}
   build:
-    context: ../..
-    dockerfile: deploy/docker/Dockerfile
+    context: ./erp
   restart: unless-stopped
-  env_file: app.env
   environment: &app-env
     DJANGO_SETTINGS_MODULE: config.settings.saas
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
+    LICENCE_SECRET: ${LICENCE_SECRET:?set LICENCE_SECRET in .env}
+    FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?set FIELD_ENCRYPTION_KEY in .env}
+    BACKUP_ENCRYPTION_KEY: ${BACKUP_ENCRYPTION_KEY:?set BACKUP_ENCRYPTION_KEY in .env}
     DJANGO_ALLOWED_HOSTS: ${BRAINSTORE_DOMAIN:?set BRAINSTORE_DOMAIN in .env}
     DJANGO_CSRF_TRUSTED_ORIGINS: https://${BRAINSTORE_DOMAIN}
+    DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-no-reply@localhost}
+    LOG_LEVEL: ${LOG_LEVEL:-WARNING}
+    WEB_THREADS: ${WEB_THREADS:-8}
     BRAINSTORE_SAAS_DATA: /data
     POSTGRES_HOST: db
     POSTGRES_PORT: "5432"
     POSTGRES_DB: brainstore_control
     POSTGRES_USER: brainstore_control
     POSTGRES_PASSWORD: ${CONTROL_DB_PASSWORD:?set CONTROL_DB_PASSWORD in .env}
-    # Traffic to PostgreSQL stays on the private Docker network.
+    # PostgreSQL is only reachable on the private Docker network.
     POSTGRES_SSLMODE: disable
     PUBLISHER_PUBLIC_KEY_FILE: /app/var/publisher/public.pem
   volumes:
     - data:/data
-    - ./publisher:/app/var/publisher:ro
+    - ./docker/publisher:/app/var/publisher:ro
   depends_on:
     db:
       condition: service_healthy
+    init:
+      condition: service_completed_successfully
 
 services:
   db:
@@ -40,22 +52,42 @@ services:
       PROVISION_DB_PASSWORD: ${PROVISION_DB_PASSWORD:?set PROVISION_DB_PASSWORD in .env}
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./initdb:/docker-entrypoint-initdb.d:ro
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      # Over TCP: during first-start setup PostgreSQL only listens on its
+      # local socket, so this stays unhealthy until the roles exist.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d brainstore_control"]
       interval: 5s
       timeout: 5s
-      retries: 20
+      retries: 30
+
+  # Runs once at each start, before the application: creates the platform
+  # and the General Administrator the first time, then exits.
+  init:
+    <<: *app
+    restart: "no"
+    command: ["sh", "/init.sh"]
+    environment:
+      <<: *app-env
+      BRAINSTORE_ADMIN_USERNAME: ${BRAINSTORE_ADMIN_USERNAME:-}
+      BRAINSTORE_ADMIN_EMAIL: ${BRAINSTORE_ADMIN_EMAIL:-}
+      BRAINSTORE_ADMIN_PASSWORD: ${BRAINSTORE_ADMIN_PASSWORD:-}
+    volumes:
+      - data:/data
+      - ./docker/init.sh:/init.sh:ro
+    depends_on:
+      db:
+        condition: service_healthy
 
   web:
     <<: *app
     volumes:
       - data:/data
       - static:/app/var/static
-      - ./publisher:/app/var/publisher:ro
+      - ./docker/publisher:/app/var/publisher:ro
 
-  # Creates company databases, runs exports and each company's backup jobs.
-  # Only this service holds the privileged provisioning credentials.
+  # Creates company databases, runs exports and each company's backups.
+  # Only this service holds the database-creation password.
   worker:
     <<: *app
     command: ["python", "manage.py", "saas_worker", "--poll", "5"]
@@ -73,11 +105,12 @@ services:
     <<: *app
     command: ["sh", "-c", "while true; do python manage.py schedule_due_backups; sleep 60; done"]
 
-  # Transvia automations (trip status, reminders) for every company.
+  # Transvia automations for every company, every minute.
   transvia:
     <<: *app
     command: ["python", "manage.py", "booking_tick", "--loop", "--every", "60"]
 
+  # Public entry point: automatic HTTPS certificate, HTTP→HTTPS redirect, /static/.
   caddy:
     image: caddy:2.10
     restart: unless-stopped
@@ -89,7 +122,7 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
       - static:/srv/static:ro
       - caddy_data:/data
       - caddy_config:/config

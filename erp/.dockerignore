@@ -10,7 +10,5 @@ docs/
 *.sqlite3-*
 *.log
 *.bsk
-deploy/docker/.env
-deploy/docker/app.env
-deploy/docker/backups/
-deploy/docker/publisher/
+Dockerfile
+.dockerignore
