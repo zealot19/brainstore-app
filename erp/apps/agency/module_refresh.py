@@ -21,6 +21,39 @@ from apps.tenancy.native import json_bytes
 from apps.tenancy.storage import media_root, private_path
 
 
+def _natural_twin(model, obj):
+    """A local row holding the same unique key as `obj` under another primary key."""
+    manager = model._base_manager
+    keys = [(f.attname,) for f in model._meta.concrete_fields if f.unique and not f.primary_key]
+    keys += [tuple(model._meta.get_field(n).attname for n in group) for group in model._meta.unique_together]
+    keys += [tuple(model._meta.get_field(n).attname for n in c.fields) for c in model._meta.total_unique_constraints]
+    for names in keys:
+        values = {name: getattr(obj, name) for name in names}
+        if any(v is None for v in values.values()):
+            continue
+        twin = manager.filter(**values).exclude(pk=obj.pk).first()
+        if twin is not None:
+            return twin
+    return None
+
+
+def _adopt_cloud_row(model, label, entry, instance):
+    """The cloud re-created a pure link row (e.g. a profile's function) under a new key.
+
+    The local twin is replaced by the cloud row, but only when nothing points at it
+    and it carries no local change waiting for upload; otherwise reconciliation stops."""
+    twin = _natural_twin(model, entry.object)
+    if twin is None or model._meta.related_objects:
+        return False
+    if ChangeLog.objects.filter(entity=label, object_id=str(twin.pk), synced_at__isnull=True,
+                                origin_node=instance['installation_id']).exists():
+        raise ValidationError('Upload local changes before module reconciliation')
+    with db.atomic():
+        model._base_manager.filter(pk=twin.pk).delete()
+        entry.save(using='default', save_m2m=False)
+    return True
+
+
 def refresh(instance, credential, pin, added, versions):
     from apps.agency.bootstrap import _permitted_model
     schema = schema_fingerprint()
@@ -66,8 +99,9 @@ def refresh(instance, credential, pin, added, versions):
                 with db.atomic():
                     entry.save(using='default', save_m2m=False)
             except IntegrityError:
-                # Name the table only (never row values) so a failing refresh says where it clashed.
-                raise ValidationError(f'Module refresh conflict on {label}') from None
+                if not _adopt_cloud_row(model, label, entry, instance):
+                    # Name the table only (never row values) so a failing refresh says where it clashed.
+                    raise ValidationError(f'Module refresh conflict on {label}') from None
         for obj, fields in relations:
             for name, values in fields.items():
                 getattr(obj, name).set(values)
