@@ -164,7 +164,7 @@ def cycle(data_dir):
         status = {"state": "RETRY", "error": type(error).__name__[:80]}
         from django.core.exceptions import ValidationError
         if isinstance(error, ValidationError) and str(getattr(error, "message", "")).startswith("Module refresh conflict"):
-            status["error"] = str(error.message)[:160]
+            status["error"] = str(error.message)[:220]
     finally:
         connections.close_all()
     state_root = root / "state"

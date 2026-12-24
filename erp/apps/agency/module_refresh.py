@@ -110,10 +110,12 @@ def refresh(instance, credential, pin, added, versions):
             try:
                 with db.atomic():
                     entry.save(using='default', save_m2m=False)
-            except IntegrityError:
+            except IntegrityError as error:
                 if not _adopt_cloud_row(model, label, entry, instance):
-                    # Name the table and clashing field only (never row values) so a failing refresh says where it clashed.
-                    raise ValidationError(f'Module refresh conflict on {label}{_clash_detail(model, entry.object)}') from None
+                    # Schema names only (table, constraint, field), never row values.
+                    diag = getattr(getattr(error, '__cause__', None), 'diag', None)
+                    where = f" [{getattr(diag, 'table_name', '') or '?'}.{getattr(diag, 'constraint_name', '') or '?'}]" if diag else ''
+                    raise ValidationError(f'Module refresh conflict on {label}{_clash_detail(model, entry.object)}{where}') from None
         for obj, fields in relations:
             for name, values in fields.items():
                 getattr(obj, name).set(values)
