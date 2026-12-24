@@ -135,10 +135,10 @@
           <h2 class="lp-h2" data-en="Go to your company’s space">Accédez à l’espace de votre entreprise</h2>
           <p class="lp-muted" data-en="Enter the identifier your administrator gave you. It is part of your company’s address.">Saisissez l’identifiant donné par votre administrateur. Il fait partie de l’adresse de votre entreprise.</p>
         </div>
-        <form class="lp-login" method="get" action="/" data-company-login novalidate>
+        <form class="lp-login" method="get" action="/#acces" data-company-login novalidate>
           <label for="lp-company" data-en="Company identifier">Identifiant de l’entreprise</label>
           <div class="lp-addr"><span class="lp-host" data-host></span><input id="lp-company" name="entreprise" value="{{ value }}" placeholder="amour-mezam" data-en-placeholder="my-company" autocomplete="organization" autocapitalize="none" spellcheck="false" required inputmode="url"></div>
-          <p class="lp-err" role="alert" data-error>{{ error }}</p>
+          <p class="lp-err" role="alert" data-error{% if error_en %} data-en="{{ error_en }}"{% endif %}>{{ error }}</p>
           <button class="lp-btn lp-btn-p lp-btn-full" data-en="Continue to sign in">Continuer vers la connexion</button>
         </form>
       </div>
@@ -174,11 +174,13 @@
   // The company address is this host followed by its identifier.
   document.querySelectorAll('[data-host]').forEach(function(n){n.textContent=location.host+'/';});
   var form=document.querySelector('[data-company-login]'),input=form.querySelector('input'),error=form.querySelector('[data-error]');
+  if(error.textContent.trim()){document.getElementById('acces').scrollIntoView();input.focus();input.select();}
   form.addEventListener('submit',function(e){
     var slug=input.value.trim().toLowerCase().replace(/^\/+|\/+$/g,'');
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>80){e.preventDefault();
       error.textContent=lang==='en'?'Invalid identifier: lowercase letters, digits and dashes, e.g. amour-mezam.':'Identifiant invalide : lettres minuscules, chiffres et tirets, par exemple amour-mezam.';input.focus();return;}
-    e.preventDefault();location.href='/'+slug+'/connexion/';
+    // The server checks that the company exists before opening its login page.
+    input.value=slug;
   });
 })();
 </script>
