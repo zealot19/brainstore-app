@@ -1,0 +1,186 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brainstore · L’ERP des transporteurs et commerçants</title>
+<meta name="description" content="Billetterie, bagages, colis, caisses, comptabilité, paie et stock dans une seule plateforme, en ligne et dans vos agences, même hors connexion.">
+<link rel="icon" href="{% static 'ui/brand.png' %}">
+<script>try{var t=localStorage.getItem("hrp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="{% static 'ui/app.css' %}">
+<link rel="stylesheet" href="{% static 'ui/landing.css' %}">
+</head>
+<body class="lp">
+<a class="lp-skip" href="#acces" data-en="Skip to sign in">Aller à la connexion</a>
+
+<header class="lp-nav">
+  <div class="lp-wrap lp-nav-in">
+    <a class="lp-brand" href="/" aria-label="Brainstore"><img src="{% static 'ui/brand.png' %}" alt=""><span><b>Brainstore</b><small>Post Modern ERP</small></span></a>
+    <nav class="lp-links" aria-label="Sections">
+      <a href="#modules" data-en="Modules">Modules</a>
+      <a href="#atouts" data-en="Why Brainstore">Atouts</a>
+      <a href="#agences" data-en="Branches">Agences</a>
+    </nav>
+    <div class="lp-nav-act">
+      <button type="button" class="lp-lang" data-lang-toggle aria-label="Langue / Language">EN</button>
+      <a class="lp-btn lp-btn-p lp-btn-sm" href="#acces" data-en="Sign in">Se connecter</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="lp-hero">
+    <div class="lp-wrap lp-hero-in">
+      <div class="lp-hero-txt">
+        <p class="lp-eyebrow" data-en="Transport · Commerce · Finance · People">Transport · Commerce · Finance · Personnel</p>
+        <h1 class="lp-h1" data-en="One ERP for every counter, every branch, every franc.">Un seul ERP pour chaque guichet, chaque agence, chaque franc.</h1>
+        <p class="lp-lead" data-en="Tickets, luggage, parcels, cash desks, accounting, payroll and stock on a single secure platform — online, and in your branches even without a connection.">Billets, bagages, colis, caisses, comptabilité, paie et stock sur une seule plateforme sécurisée — en ligne, et dans vos agences même sans connexion.</p>
+        <div class="lp-cta">
+          <a class="lp-btn lp-btn-p" href="#acces" data-en="Sign in to my company">Accéder à mon entreprise</a>
+          <a class="lp-btn lp-btn-s" href="#modules" data-en="Explore the modules">Découvrir les modules</a>
+        </div>
+        <ul class="lp-proof">
+          <li data-en="One private database per company">Une base privée par entreprise</li>
+          <li data-en="French · English">Français · English</li>
+          <li data-en="Mobile Money ready">Mobile Money intégré</li>
+        </ul>
+      </div>
+
+      <div class="lp-mock" aria-hidden="true">
+        <div class="lp-mock-card">
+          <div class="lp-mock-h"><span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span><b data-en="New ticket">Nouveau billet</b></div>
+          <div class="lp-mock-b">
+            <div class="lp-mock-row"><div class="lp-field"><i data-en="Departure">Départ</i><span>Douala</span></div><div class="lp-field"><i>Destination</i><span>Bamenda</span></div></div>
+            <div class="lp-mock-row"><div class="lp-field"><i data-en="Trip">Voyage</i><span>07:00 · DLA-BDA · VIP</span></div><div class="lp-field"><i data-en="Seat">Siège</i><span>14</span></div></div>
+            <div class="lp-seats">{% for n in "123456789012345678901234567890" %}<span class="{% cycle '' 'sold' '' '' 'sold' '' 'blk' '' '' 'sold' '' '' 'sel' '' 'sold' %}"></span>{% endfor %}</div>
+            <div class="lp-mock-total"><span data-en="Total to pay">Total à payer</span><b>8 500 XAF</b></div>
+            <div class="lp-mock-btn" data-en="Collect &amp; print">Encaisser &amp; imprimer</div>
+          </div>
+        </div>
+        <div class="lp-chip lp-chip-a"><b>+1 240</b><span data-en="loyalty points">points fidélité</span></div>
+        <div class="lp-chip lp-chip-b"><b data-en="Synced">Synchronisé</b><span data-en="Bamenda branch · 2 s ago">Agence Bamenda · il y a 2 s</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="modules">
+    <div class="lp-wrap">
+      <p class="lp-eyebrow" data-en="Modules">Modules</p>
+      <h2 class="lp-h2" data-en="Switch on what you need. Each module is licensed on its own.">Activez ce dont vous avez besoin. Chaque module a sa propre licence.</h2>
+      <div class="lp-grid lp-grid-5">
+        <article class="lp-mod lp-mod-wide">
+          <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M4 17V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10M4 13h16M7 20v-3M17 20v-3M8 9h8"/></svg></span>
+          <h3>Transvia <small data-en="Transport">Transport</small></h3>
+          <p data-en="Trips and seat maps, ticket sales with dated or open returns, luggage, parcels with receipt and label printing, cash desks and road fees.">Voyages et plans de salle, vente de billets avec retours datés ou ouverts, bagages, colis avec reçu et étiquette, caisses et frais de route.</p>
+        </article>
+        <article class="lp-mod">
+          <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>
+          <h3>Mercantis <small data-en="Commerce &amp; stock">Commerce &amp; stock</small></h3>
+          <p data-en="Quotes, invoices, point of sale, purchases and stock by warehouse.">Devis, factures, point de vente, achats et stock par magasin.</p>
+        </article>
+        <article class="lp-mod">
+          <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M10 16V5M14 16v-6M18 16V7"/></svg></span>
+          <h3>Equilibra <small data-en="Accounting">Comptabilité</small></h3>
+          <p data-en="OHADA chart of accounts, journals, imports from every module, closing and statements.">Plan OHADA, journaux, imports depuis chaque module, clôtures et états.</p>
+        </article>
+        <article class="lp-mod">
+          <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0M4 20a8 8 0 0 1 16 0M12 7v4"/></svg></span>
+          <h3>Talencia <small data-en="HR &amp; payroll">RH &amp; paie</small></h3>
+          <p data-en="Employee records, leave, careers and Cameroonian payroll with payslips.">Dossiers du personnel, congés, carrières et paie camerounaise avec bulletins.</p>
+        </article>
+        <article class="lp-mod">
+          <span class="lp-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4"/></svg></span>
+          <h3>Pilotis <small data-en="Administration">Administration</small></h3>
+          <p data-en="Users, profiles and rights, branches, backups, audit trail and documents. Included.">Utilisateurs, profils et droits, agences, sauvegardes, piste d’audit et documents. Inclus.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-sec-alt" id="atouts">
+    <div class="lp-wrap">
+      <p class="lp-eyebrow" data-en="Why Brainstore">Atouts</p>
+      <h2 class="lp-h2" data-en="Built for the counter, trusted by the accountant.">Pensé pour le guichet, approuvé par le comptable.</h2>
+      <div class="lp-grid lp-grid-3">
+        <div class="lp-feat"><h3 data-en="Every franc traced">Chaque franc tracé</h3><p data-en="Each cashier opens a session; every ticket, parcel and refund is tied to it, with gap explanations at closing.">Chaque caissier ouvre une session ; billets, colis et remboursements y sont rattachés, avec explication des écarts à la fermeture.</p></div>
+        <div class="lp-feat"><h3 data-en="Your own database">Votre propre base</h3><p data-en="Each company runs on its own private database, encrypted backups and its own address.">Chaque entreprise a sa base de données privée, ses sauvegardes chiffrées et sa propre adresse.</p></div>
+        <div class="lp-feat"><h3 data-en="Loyal customers">Clients fidèles</h3><p data-en="Find past travellers as you type, earn points on every trip and grant free tickets automatically.">Retrouvez les voyageurs dès la saisie, cumulez des points à chaque voyage et offrez des billets gratuits.</p></div>
+        <div class="lp-feat"><h3 data-en="Mobile Money">Mobile Money</h3><p data-en="Declared at the counter, confirmed by the provider, and only then counted as collected.">Déclaré au guichet, confirmé par l’opérateur, et seulement alors compté comme encaissé.</p></div>
+        <div class="lp-feat"><h3 data-en="Reports that answer">Des rapports qui répondent</h3><p data-en="Filter by branch, route, fare class, vehicle or cashier, then export to PDF, Excel or CSV.">Filtrez par agence, trajet, catégorie, véhicule ou caissier, puis exportez en PDF, Excel ou CSV.</p></div>
+        <div class="lp-feat"><h3 data-en="Bilingual">Bilingue</h3><p data-en="Each user works in French or English; printed tickets and receipts follow your documents’ language.">Chaque utilisateur travaille en français ou en anglais ; billets et reçus suivent la langue de vos documents.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="agences">
+    <div class="lp-wrap lp-split">
+      <div>
+        <p class="lp-eyebrow" data-en="Branches">Agences</p>
+        <h2 class="lp-h2" data-en="Your branches keep selling when the network drops.">Vos agences continuent de vendre quand le réseau tombe.</h2>
+        <p class="lp-lead" data-en="Install Brainstore on a branch computer, pair it once, and it works with its own local copy. Sales, luggage and parcels synchronise automatically as soon as the connection returns.">Installez Brainstore sur le poste d’une agence, appairez-le une fois : il travaille sur sa copie locale. Ventes, bagages et colis se synchronisent dès le retour de la connexion.</p>
+      </div>
+      <ol class="lp-steps">
+        <li><b data-en="Create the company">Créez l’entreprise</b><span data-en="Its private space and address are ready in seconds.">Son espace privé et son adresse sont prêts en quelques secondes.</span></li>
+        <li><b data-en="Choose the modules">Choisissez les modules</b><span data-en="Licences per module, with users and branch limits.">Une licence par module, avec limites d’utilisateurs et d’agences.</span></li>
+        <li><b data-en="Open your branches">Ouvrez vos agences</b><span data-en="Online in the browser, or installed for offline work.">En ligne dans le navigateur, ou installées pour travailler hors connexion.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-access" id="acces">
+    <div class="lp-wrap">
+      <div class="lp-access-card">
+        <div>
+          <p class="lp-eyebrow" data-en="Sign in">Connexion</p>
+          <h2 class="lp-h2" data-en="Go to your company’s space">Accédez à l’espace de votre entreprise</h2>
+          <p class="lp-muted" data-en="Enter the identifier your administrator gave you. It is part of your company’s address.">Saisissez l’identifiant donné par votre administrateur. Il fait partie de l’adresse de votre entreprise.</p>
+        </div>
+        <form class="lp-login" method="get" action="/" data-company-login novalidate>
+          <label for="lp-company" data-en="Company identifier">Identifiant de l’entreprise</label>
+          <div class="lp-addr"><span class="lp-host" data-host></span><input id="lp-company" name="entreprise" value="{{ value }}" placeholder="amour-mezam" data-en-placeholder="my-company" autocomplete="organization" autocapitalize="none" spellcheck="false" required inputmode="url"><span class="lp-host">/</span></div>
+          <p class="lp-err" role="alert" data-error>{{ error }}</p>
+          <button class="lp-btn lp-btn-p lp-btn-full" data-en="Continue to sign in">Continuer vers la connexion</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="lp-foot">
+  <div class="lp-wrap lp-foot-in">
+    <div class="lp-brand lp-brand-sm"><img src="{% static 'ui/brand.png' %}" alt=""><span><b>Brainstore</b><small>© {{ year }}</small></span></div>
+    <p class="lp-muted" data-en="Made for transport and trading companies in Cameroon and Central Africa.">Conçu pour les entreprises de transport et de commerce du Cameroun et d’Afrique centrale.</p>
+    <a class="lp-btn lp-btn-s lp-btn-sm lp-portal" href="/platform/connexion/" data-en="Portal">Portail</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  // Language: French by default, English on request or for English browsers; remembered on this device.
+  var KEY='brainstore-landing-lang',lang='fr';
+  try{lang=localStorage.getItem(KEY)||((navigator.language||'fr').slice(0,2)==='en'?'en':'fr');}catch(e){}
+  var nodes=document.querySelectorAll('[data-en]'),holders=document.querySelectorAll('[data-en-placeholder]');
+  nodes.forEach(function(n){n.dataset.fr=n.innerHTML;});
+  holders.forEach(function(n){n.dataset.frPlaceholder=n.placeholder;});
+  var toggle=document.querySelector('[data-lang-toggle]');
+  function apply(next){lang=next;document.documentElement.lang=lang;
+    nodes.forEach(function(n){n.innerHTML=lang==='en'?n.dataset.en:n.dataset.fr;});
+    holders.forEach(function(n){n.placeholder=lang==='en'?n.dataset.enPlaceholder:n.dataset.frPlaceholder;});
+    toggle.textContent=lang==='en'?'FR':'EN';
+    try{localStorage.setItem(KEY,lang);}catch(e){}}
+  toggle.addEventListener('click',function(){apply(lang==='en'?'fr':'en');});
+  apply(lang);
+  // The company address is this host followed by its identifier.
+  document.querySelectorAll('[data-host]').forEach(function(n){n.textContent=location.host+'/';});
+  var form=document.querySelector('[data-company-login]'),input=form.querySelector('input'),error=form.querySelector('[data-error]');
+  form.addEventListener('submit',function(e){
+    var slug=input.value.trim().toLowerCase().replace(/^\/+|\/+$/g,'');
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>80){e.preventDefault();
+      error.textContent=lang==='en'?'Invalid identifier: lowercase letters, digits and dashes, e.g. amour-mezam.':'Identifiant invalide : lettres minuscules, chiffres et tirets, par exemple amour-mezam.';input.focus();return;}
+    e.preventDefault();location.href='/'+slug+'/connexion/';
+  });
+})();
+</script>
+</body>
+</html>

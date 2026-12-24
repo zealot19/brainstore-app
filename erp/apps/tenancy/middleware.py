@@ -60,7 +60,8 @@ class TenantMiddleware:
             return self.get_response(request)
         segment, separator, remainder = request.path_info.lstrip("/").partition("/")
         if not segment:
-            return HttpResponseRedirect("/platform/")
+            from .landing import landing
+            return landing(request)
         if segment == "platform":
             scope = TenantScope.control()
             request.urlconf = "apps.tenancy.control_urls"
