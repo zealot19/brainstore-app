@@ -53,6 +53,9 @@ def _reference(source,company,branch):
     target=User(id=source.pk,company=company,username="actor."+source.pk.hex[:24],
         work_email="actor+"+source.pk.hex+"@reference.invalid",last_name=source.full_name[:60],
         status=User.INACTIVE,is_superuser=False,is_replica_reference=True,default_branch=branch)
+    # Never saved here: auto_now would leave updated_at empty in the raw-loaded snapshot.
+    target.created_at=source.created_at or timezone.now()
+    target.updated_at=source.updated_at or timezone.now()
     target.set_unusable_password()
     return target
 

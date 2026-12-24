@@ -38,3 +38,14 @@ def test_local_twin_with_pending_upload_stops_reconciliation(link):
     with pytest.raises(ValidationError):
         _adopt_cloud_row(model, 'iam.profilefunction', entry, {'installation_id': node})
     assert model.objects.filter(pk=local.pk).exists()
+
+
+def test_actor_reference_carries_timestamps_for_raw_loading(seeded):
+    from apps.agency.bootstrap import _reference
+    from apps.core.models import Branch
+    from apps.iam.models import User
+    source = User.objects.filter(company=seeded).first()
+    ref = _reference(source, seeded, Branch.objects.filter(company=seeded).first())
+    assert ref.updated_at == source.updated_at and ref.created_at == source.created_at
+    required = [f.name for f in User._meta.concrete_fields if not f.null and not f.primary_key and getattr(ref, f.attname) is None]
+    assert required == []
