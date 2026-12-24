@@ -55,3 +55,18 @@ def test_branch_grant_allows_admin_first_and_limits_key_to_one_agency(agency, tm
             bundled.activate_branch_module(company, other, 'BOOKING', key, owner)
         grant = issue_agency_grant(installation.peer)
         assert set(grant['payload']['modules']) == {'BOOKING'}
+
+
+def test_first_activation_seeds_module_reference_data(agency):
+    """QA-LOCAL-20261223-B · DEF-LOCAL-B-008 : une société créée en ligne reçoit les données de référence
+    de chaque module à son activation (correspondances d'import, journaux, types système, barèmes)."""
+    from apps.accounting.models import ImportSource, Journal
+    from apps.hr.models import SalaryCategory
+    from apps.transport.models import OperationType
+    company, branch, owner = agency
+    for code in ('BOOKING', 'HRPAYROLL', 'ACCOUNTING', 'BUSINESS'):
+        bundled.activate_company_module(company, code, licences.issue(company.code, code), owner)
+    assert ImportSource.objects.filter(company=company, source_code='BOOKING.TICKETS').exists()
+    assert Journal.objects.filter(company=company, code='BKG').exists()
+    assert OperationType.objects.filter(company=company, code='REMBRES', is_system=True).exists()
+    assert SalaryCategory.objects.filter(company=company).exists()

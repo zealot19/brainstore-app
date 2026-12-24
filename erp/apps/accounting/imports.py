@@ -92,7 +92,9 @@ class Plan:
 
     def __init__(self, company):
         self.company = company
-        self.sources = dict(ImportSource.objects.filter(company=company).values_list("source_code", "account"))
+        # correspondances par défaut si la table n'a pas encore été initialisée (société créée en ligne)
+        self.sources = {code: acc for _m, code, _l, acc in DEFAULT_SOURCES}
+        self.sources.update(ImportSource.objects.filter(company=company).values_list("source_code", "account"))
         self.entries = OrderedDict()
         self.missing = OrderedDict()
         self.warnings = []
@@ -155,6 +157,13 @@ def _payment_account(plan, p):
     return plan.account(t.gl_account if t else "", "BOOKING.CASH")
 
 
+def booking_accounts(company):
+    """Comptes de recette portés par le Paramétrage Transvia (prioritaires sur la correspondance)."""
+    from apps.transport.services import settings_for as bk_settings
+    st = bk_settings(company)
+    return {"TICKET": st.gl_ticket, "BAGGAGE": st.gl_baggage, "PARCEL": st.gl_parcel, "DELIVERY": st.gl_parcel}
+
+
 def booking_sales(plan, d1, d2, branch, kind, head_branch, month_label):
     from apps.transport.services import settings_for as bk_settings
     from apps.treasury.models import Payment
@@ -167,6 +176,7 @@ def booking_sales(plan, d1, d2, branch, kind, head_branch, month_label):
     title = "Recettes billetterie" if kind == "TICKETS" else "Recettes messagerie"
     revenue_code = {"TICKET": "BOOKING.TICKETS", "BAGGAGE": "BOOKING.BAGGAGE", "PARCEL": "BOOKING.PARCELS",
                     "DELIVERY": "BOOKING.DELIVERY"}
+    revenue_acc = booking_accounts(plan.company)
     vat_acc = None
     for p in qs:
         br = p.treasury.branch if p.treasury and p.treasury.branch_id else head_branch
@@ -174,7 +184,7 @@ def booking_sales(plan, d1, d2, branch, kind, head_branch, month_label):
         head = {"date": d2, "branch": br, "label": f"{title} {_branch_label(br)} · {month_label}",
                 "source_ref": f"{kind}:{_branch_label(br)}:{d1:%Y%m%d}-{d2:%Y%m%d}"}
         cash = _payment_account(plan, p)
-        rev = plan.account("", revenue_code[p.source])
+        rev = plan.account(revenue_acc.get(p.source, ""), revenue_code[p.source])
         rate = Decimal(p.ticket.vat_rate or 0) if p.ticket_id else courier_vat if p.source in ("PARCEL", "DELIVERY") else Decimal(0)
         ht = int((Decimal(p.amount) / (1 + rate / 100)).quantize(Decimal(1))) if rate else p.amount
         mode = {"CASH": "Espèces", "MOMO": "Mobile Money", "TRANSFER": "Virements"}.get(p.mode, p.mode)

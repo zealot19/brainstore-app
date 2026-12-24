@@ -13,7 +13,7 @@ from apps.courier.models import Baggage, Parcel
 from apps.ticketing.models import Ticket
 from apps.transport.scope import scope
 from apps.treasury.models import CashSession, Operation, Payment, Treasury
-from apps.treasury.services import balance
+from apps.treasury.services import CASH_MODES, balance
 from apps.trips.models import Trip
 from apps.trips.services import ledger, sold_count
 
@@ -121,14 +121,22 @@ def flux(rq, d1, d2):
     ops = scope(Operation.objects.filter(company=rq.company, date__range=(d1, d2), status="VALIDATED"), rq, "treasury__branch") \
         .exclude(source="REVERSAL")
     for t in scope(Treasury.objects.filter(company=rq.company), rq):
-        ins = (pays.filter(treasury=t).aggregate(s=Sum("amount"))["s"] or 0) + \
+        # comme le solde : une caisse ne compte que les espèces ; le Mobile Money déclaré au guichet est montré à part
+        mine = pays.filter(treasury=t)
+        declared = 0
+        if t.kind == Treasury.CASH:
+            declared = mine.exclude(mode__in=CASH_MODES).aggregate(s=Sum("amount"))["s"] or 0
+            mine = mine.filter(mode__in=CASH_MODES)
+        ins = (mine.aggregate(s=Sum("amount"))["s"] or 0) + \
               (ops.filter(treasury=t, kind="RECEIPT").aggregate(s=Sum("amount"))["s"] or 0) + \
               (ops.filter(counter_treasury=t, kind="TRANSFER").aggregate(s=Sum("amount"))["s"] or 0)
         outs = (ops.filter(treasury=t, kind__in=["EXPENSE", "TRANSFER"]).aggregate(s=Sum("amount"))["s"] or 0)
         rows.append({"tresorerie": f"{t.code} · {t.label}", "type": t.get_kind_display(), "entrees": ins, "sorties": outs,
-                     "net": ins - outs, "solde": balance(t)})
+                     "net": ins - outs, "solde": balance(t), "declare": declared})
     return [("tresorerie", "Trésorerie", T), ("type", "Type", T), ("entrees", "Entrées", M), ("sorties", "Sorties", M),
-            ("net", "Flux net", M), ("solde", "Solde actuel", M)], rows, _tot(rows, ["entrees", "sorties", "net", "solde"])
+            ("net", "Flux net", M), ("solde", "Solde actuel", M),
+            ("declare", "Mobile Money déclaré, non confirmé (hors flux)", M)], rows, \
+        _tot(rows, ["entrees", "sorties", "net", "solde", "declare"])
 
 
 def sessions(rq, d1, d2):
@@ -152,7 +160,7 @@ RECAP_AXES = {"jour": "Jour", "trajet": "Trajet", "vehicule": "Véhicule", "cate
 
 def recap(rq, d1, d2):
     axis = rq.GET.get("axe", "jour") if rq.GET.get("axe") in RECAP_AXES else "jour"
-    by = defaultdict(lambda: {"billets": 0, "bagages": 0, "colis": 0, "pax": 0})
+    by = defaultdict(lambda: {"billets": 0, "bagages": 0, "colis": 0, "pax": 0, "declare": 0})
     for p in _payments(rq, d1, d2).select_related("ticket__trip__vehicle", "ticket__route", "ticket__fare_class", "treasury",
                                                    "baggage__trip__vehicle", "baggage__trip__route", "parcel__route"):
         obj = p.ticket or p.baggage or p.parcel
@@ -163,12 +171,16 @@ def recap(rq, d1, d2):
                "categorie": lambda: p.ticket.fare_class.code if p.ticket else "—",
                "caisse": lambda: p.treasury.code if p.treasury_id else "—"}[axis]()
         b = by[key]
+        if p.mode in UNCONFIRMED_MODES:  # déclaré au guichet : montré, mais pas compté comme encaissé
+            b["declare"] += p.amount
+            continue
         b[{"TICKET": "billets", "BAGGAGE": "bagages"}.get(p.source, "colis")] += p.amount
         if p.source == "TICKET":
             b["pax"] += 1
     rows = [{"axe": k, **v, "total": v["billets"] + v["bagages"] + v["colis"]} for k, v in sorted(by.items())]
     return [("axe", RECAP_AXES[axis], T), ("pax", "Encaissements billets", N), ("billets", "Billets", M), ("bagages", "Bagages", M),
-            ("colis", "Colis", M), ("total", "Total", M)], rows, _tot(rows, ["pax", "billets", "bagages", "colis", "total"])
+            ("colis", "Colis", M), ("total", "Total", M), ("declare", "Mobile Money déclaré, non confirmé (hors total)", M)], \
+        rows, _tot(rows, ["pax", "billets", "bagages", "colis", "total", "declare"])
 
 
 def analyse(rq, d1, d2):

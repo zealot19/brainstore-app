@@ -148,6 +148,9 @@ MESSAGES = {
     "AMOUNT_RECEIVED_LOW": _("Le montant reçu est inférieur au prix."),
     "CHANGE_NOT_ALLOWED": _("Un billet ne peut être changé qu'avant le départ."),
     "NO_TARGET_TRIP": _("Aucun voyage ne correspond (même trajet, en attente, places libres)."),
+    "VEHICLE_ELSEWHERE": _("Ce véhicule arrive à {gare} à {heure} (voyage {numero}) : le même jour, il ne peut partir "
+                           "que de cette gare."),
+    "RETURN_BEFORE_OUTBOUND": _("Le retour doit partir après l'arrivée prévue de l'aller ({date})."),
     "NOT_ENOUGH_SEATS": _("Seulement {n} place(s) libre(s)"),
     "GIFT_NOT_REACHED": _("{nom} a {points} point(s) sur {requis} requis."),
     "GIFT_NEEDS_CUSTOMER": _("Un billet gratuit exige un client fidèle ayant atteint le seuil de points"),
@@ -272,7 +275,8 @@ MESSAGES = {
     "TEMPLATE_BALANCE_LINES": _("Une seule ligne d'équilibre par modèle."),
     "TEMPLATE_PREFIX": _("Comptes autorisés inconnus ou vides : {list}"),
     "DUPLICATE_IMPORT": _("Cette source a déjà été importée (transaction {n})."),
-    "IMPORT_MAPPING": _("Comptes non paramétrés pour : {codes}"),
+    "IMPORT_MAPPING": _("Comptes non paramétrés pour : {codes}. Créez ces comptes dans le plan comptable ou "
+                        "corrigez-les dans Configurations > Correspondances d'import."),
     "IMPORT_EMPTY": _("Aucune opération à importer pour cette source et cette période."),
     "IMPORT_MODULE": _("Le module {m} n'est pas installé : rien à importer."),
     # ── G-Business (annexe B)

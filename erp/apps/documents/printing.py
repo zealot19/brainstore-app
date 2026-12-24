@@ -122,7 +122,7 @@ def wrap_document(company, code, content):
 
 def printable_document(request, code, pk):
     """Return only authorized document HTML. Never accept an arbitrary server URL or file path."""
-    from apps.transport.scope import scope, arrival_scope
+    from apps.transport.scope import scope, arrival_scope, trip_scope
     from apps.transport.services import settings_for
     from apps.ticketing.models import Ticket
     from apps.courier.models import Baggage, Parcel
@@ -152,7 +152,7 @@ def printable_document(request, code, pk):
                    'parcel_manifest':'BOOKING.colis.read'}[code]
         if not request.user.has_priv(privilege):
             raise PermissionDenied
-        obj=get_object_or_404(scope(Trip.objects.filter(company=request.company),request),pk=pk)
+        obj=get_object_or_404(trip_scope(Trip.objects.filter(company=request.company),request),pk=pk)
         if code=='trip_manifest':
             template='trips/manifest.html'
             ctx={'t':obj,'pax':trips.live_tickets(obj).order_by('seat_number').select_related('to_station')}

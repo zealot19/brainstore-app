@@ -123,6 +123,21 @@ class AccountForm(AccForm):
         return d
 
 
+class MappingForm(AccForm):
+    ui = {"account": {"span": 3, "help": "Préfixe ou compte final du plan comptable (le premier sous-compte ouvert est utilisé).",
+                      "placeholder": "ex. 7061"}}
+
+    class Meta:
+        model = M.ImportSource
+        fields = ["account"]
+
+    def clean_account(self):
+        acc = (self.cleaned_data.get("account") or "").strip()
+        if not S.resolve_account(self.company, acc):
+            raise forms.ValidationError("Aucun compte imputable ouvert ne correspond dans le plan comptable")
+        return acc
+
+
 # ─── Journaux et modèles ────────────────────────────────────────────────────
 class JournalForm(AccForm):
     last_number = forms.IntegerField(label="Dernier numéro", min_value=0, required=False,

@@ -12,7 +12,7 @@ from apps.courier.models import Baggage, Parcel
 from apps.ticketing.models import Ticket
 from apps.transport.models import ParcelNature, ParcelType, Route, Station
 from apps.transport.screens import BkScreen
-from apps.transport.scope import arrival_scope, baggage_scope, baggage_withdrawal_scope, scope
+from apps.transport.scope import arrival_scope, baggage_scope, baggage_withdrawal_scope, scope, trip_scope
 from apps.treasury.models import Treasury
 from apps.treasury.services import user_desks, open_session, payment_choices, requires_payment
 from apps.trips.models import Trip
@@ -211,7 +211,7 @@ class BaggageScreen(RegistrationScreen):
 
     def choices_view(self, request):
         self.need(request, ".create")
-        trips = scope(Trip.objects.filter(company=request.company, status=Trip.SCHEDULED), request)
+        trips = trip_scope(Trip.objects.filter(company=request.company, status=Trip.SCHEDULED), request)
         tickets = Ticket.objects.filter(company=request.company, trip__in=trips,
                                        trip_id=uid(request.GET.get("trip")), status__in=["PAID", "RESERVED", "BOARDED"])
         return JsonResponse({"tickets": [{"id": str(t.pk), "label": f"{t.number} · {t.passenger_name} · siège {t.seat_number}",

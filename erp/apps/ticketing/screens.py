@@ -9,7 +9,7 @@ from apps.core.errors import BusinessError
 from apps.ticketing import services as svc
 from apps.ticketing.models import Customer, Ticket
 from apps.transport.screens import BkScreen
-from apps.transport.scope import scope, ticket_scope
+from apps.transport.scope import scope, ticket_scope, trip_scope
 from apps.transport.services import bk_emit
 from apps.trips.models import Trip
 from apps.ui.crud import Action, Col, Transition, done, fail, is_fetch, uid
@@ -117,7 +117,7 @@ class TicketScreen(BkScreen):
     def change_view(self, request, pk):
         self.need(request, ".change")
         t = self.get_object(request, pk)
-        allowed = scope(Trip.objects.filter(company=t.company), request)
+        allowed = trip_scope(Trip.objects.filter(company=t.company), request)
         allowed_ids = set(allowed.values_list("pk", flat=True))
         targets = [target for target in (svc.return_targets(t) if t.is_open_return else svc.change_targets(t))
                    if target.pk in allowed_ids]

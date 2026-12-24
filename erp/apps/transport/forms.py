@@ -241,7 +241,28 @@ class SettingsForm(NonNegative, forms.ModelForm):
                   "explanation_format"):
             if d.get(k) and "%n" not in d[k]:
                 self.add_error(k, "Le format doit contenir %n")
+        self._check_accounts(d)
         return d
+
+    GL_FIELDS = ("gl_ticket", "gl_baggage", "gl_parcel", "gl_third_party", "gl_commission", "gl_retention", "gl_surplus",
+                 "gl_shortage")
+
+    def _check_accounts(self, d):
+        """Un compte saisi doit être un numéro, et exister dans le plan comptable quand Equilibra est installé
+        (seuls les comptes modifiés sont contrôlés : une valeur par défaut inchangée ne bloque pas l'enregistrement)."""
+        from apps.iam.services.privileges import _module_status
+        company = self.instance.company
+        with_chart = _module_status(company.pk).get("ACCOUNTING") not in (None, "UNINSTALLED")
+        if with_chart:
+            from apps.accounting.services import resolve_account
+        for k in self.GL_FIELDS:
+            v = (d.get(k) or "").strip()
+            if not v or k not in self.changed_data:
+                continue
+            if not v.isdigit():
+                self.add_error(k, "Numéro de compte : chiffres uniquement")
+            elif with_chart and resolve_account(company, v) is None:
+                self.add_error(k, "Compte introuvable dans le plan comptable")
 
     def sections(self):
         return [{"title": t, "foot": d, "rows": [self[f] for f in fs]} for t, d, fs in SETTINGS_SECTIONS]

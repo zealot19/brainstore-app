@@ -137,8 +137,7 @@ REFUND_KINDS = {'TICKET': 'Billet', 'BAGGAGE': 'Bagage', 'PARCEL': 'Colis'}
 
 
 def _refund_desk(user):
-    session = CashSession.objects.filter(cashier=user, status=CashSession.OPEN).select_related('treasury').first()
-    return session.treasury if session else None
+    return svc.own_open_till(user)
 
 
 def _refund_party(category, obj):
@@ -154,6 +153,9 @@ def refundable(category, obj):
         if obj.status not in ('RESERVED', 'PAID', 'NO_SHOW'):
             return 0
         return max(0, obj.paid_amount - penalty_for(obj, 'Demande du voyageur') - obj.refunded_amount)
+    if category == 'BAGGAGE':
+        from apps.courier.services import baggage_refund_due
+        return baggage_refund_due(obj)
     if obj.status != 'REGISTERED' or not obj.price or (category == 'PARCEL' and obj.payment_mode == 'ON_ARRIVAL'):
         return 0
     return svc.policy_amount(obj.company, category, obj.price)

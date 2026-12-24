@@ -77,3 +77,14 @@ def ticket_scope(qs, request):
     ids = _ids(user)
     from django.db.models import Q
     return qs.filter(Q(branch__in=ids) | Q(branch__isnull=True) | Q(is_return_leg=True, from_station__branch__in=ids))
+
+
+def trip_scope(qs, request):
+    """Trips of the user's branches, plus trips leaving from one of their stations (planned by another
+    branch's dispatcher, e.g. head office)."""
+    user = request.user
+    if all_branches(user):
+        return qs
+    ids = _ids(user)
+    from django.db.models import Q
+    return qs.filter(Q(branch__in=ids) | Q(branch__isnull=True) | Q(route__from_station__branch__in=ids))

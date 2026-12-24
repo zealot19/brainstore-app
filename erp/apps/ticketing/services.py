@@ -217,11 +217,13 @@ def _need(t, *states):
 
 @transaction.atomic
 def pay_balance(t, user, treasury=None, mode="CASH"):
-    from apps.treasury.services import record_payment, require_session
+    from apps.treasury.services import own_open_till, record_payment, require_session
     t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
     _need(t, Ticket.RESERVED)
     require_valid_ticket(t)
-    treasury = treasury or t.treasury
+    # le solde est encaissé sur la caisse ouverte de l'agent qui encaisse (réservation prise sans caisse,
+    # ou par un collègue), à défaut sur celle de la réservation
+    treasury = treasury or own_open_till(user) or t.treasury
     session = require_session(user, treasury)
     due = t.amount - t.paid_amount
     if due > 0:
@@ -303,6 +305,12 @@ def refund(t, user, treasury=None):
     t.status = Ticket.REFUNDED
     t.save(update_fields=["refunded_amount", "status"])
     bk_emit("billets", "update", obj=t, label=f"Remboursé · {amount}")
+    # les bagages annulés avec le billet sont remboursés en même temps, depuis la même caisse
+    from apps.courier.models import Baggage
+    from apps.courier.services import baggage_refund_due, cancel_baggage
+    for b in Baggage.objects.filter(ticket=t, status=Baggage.CANCELLED):
+        if baggage_refund_due(b):
+            amount += cancel_baggage(b, user, treasury=treasury)
     return amount
 
 
@@ -351,6 +359,9 @@ def assign_return(t, target, user, seat=None):
             or target.route.from_station_id != t.from_station_id
             or not target.route.serves(t.to_station) or target.departs_at <= timezone.now()):
         raise BusinessError("NO_TARGET_TRIP")
+    earliest = _return_earliest(t)
+    if earliest and target.departs_at < earliest:
+        raise BusinessError("RETURN_BEFORE_OUTBOUND", date=timezone.localtime(earliest).strftime("%d/%m/%Y %H:%M"))
     free = free_seats(target, user)
     if target.status != Trip.SCHEDULED or not free or remaining_on_sale(target) <= 0:
         raise BusinessError("NO_TARGET_TRIP")
@@ -361,9 +372,18 @@ def assign_return(t, target, user, seat=None):
     return t
 
 
+def _return_earliest(t):
+    """Un retour part au plus tôt à l'arrivée prévue de l'aller."""
+    out = t.return_of if t.return_of_id else None
+    return out.trip.arrives_at if out is not None and out.trip_id else None
+
+
 def return_targets(t):
-    """Voyages du trajet retour (départ = destination de l'aller)."""
+    """Voyages du trajet retour (départ = destination de l'aller), après l'arrivée de l'aller."""
     from apps.trips.services import free_seats, remaining_on_sale
     qs = Trip.objects.filter(company=t.company, status=Trip.SCHEDULED, departs_at__gt=timezone.now(),
                              route__from_station=t.from_station, fare_class=t.fare_class).order_by("departs_at")
+    earliest = _return_earliest(t)
+    if earliest:
+        qs = qs.filter(departs_at__gte=earliest)
     return [x for x in qs[:60] if x.route.serves(t.to_station) and remaining_on_sale(x) > 0 and free_seats(x)]

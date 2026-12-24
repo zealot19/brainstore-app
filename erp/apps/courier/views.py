@@ -8,7 +8,7 @@ from apps.core.errors import BusinessError
 from apps.courier import services as svc
 from apps.courier.models import Baggage, Parcel
 from apps.iam.decorators import require_priv
-from apps.transport.scope import arrival_scope, baggage_scope, baggage_withdrawal_scope, destination_scope, scope
+from apps.transport.scope import arrival_scope, baggage_scope, baggage_withdrawal_scope, destination_scope, scope, trip_scope
 from apps.treasury.models import Treasury
 from apps.treasury.services import user_desks
 from apps.trips.models import Trip
@@ -46,7 +46,7 @@ def bag_withdraw(request, pk):
 
 @require_priv("BOOKING.colis.ship")
 def ship(request):
-    trips = list(scope(Trip.objects.filter(company=request.company, status=Trip.SCHEDULED), request)
+    trips = list(trip_scope(Trip.objects.filter(company=request.company, status=Trip.SCHEDULED), request)
                  .select_related("route").order_by("departs_at")[:60])
     trip = next((t for t in trips if str(t.pk) == request.GET.get("trip")), trips[0] if trips else None)
     if request.method == "POST" and trip is not None:
@@ -120,8 +120,11 @@ def home_delivery(request):
     if request.method == 'POST' and request.POST.get('op') == 'schedule':
         from apps.tenancy import db as transaction
         with transaction.atomic():
-            p = get_object_or_404(destination_scope(Parcel.objects.select_for_update().filter(company=request.company,
-                status=Parcel.RECEIVED), request), number=request.POST.get('number', '').strip())
+            number = request.POST.get('number', '').strip()
+            p = destination_scope(Parcel.objects.select_for_update().filter(company=request.company,
+                status=Parcel.RECEIVED), request).filter(number=number).first()
+            if p is None:
+                return fail(request, f"Aucun colis reçu dans votre agence ne porte le numéro {number or '—'}")
             address = request.POST.get('address', '').strip()
             if not address:
                 return fail(request, 'Indiquez une adresse de livraison')

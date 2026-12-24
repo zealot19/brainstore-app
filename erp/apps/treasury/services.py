@@ -58,6 +58,12 @@ def open_session(t: Treasury):
 
 
 @transaction.atomic
+def own_open_till(user):
+    """La caisse sur laquelle l'utilisateur a une session ouverte (None sinon)."""
+    s = CashSession.objects.filter(cashier=user, status=CashSession.OPEN).select_related("treasury").first()
+    return s.treasury if s else None
+
+
 def require_session(user, t: Treasury):
     """Session ouverte sur la caisse choisie (l'utilisateur doit en être gestionnaire)."""
     if t is None:

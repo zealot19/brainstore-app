@@ -145,6 +145,14 @@ def check_vehicle(trip, vehicle):
         status__in=[Trip.CANCELLED, Trip.ARRIVED]).exclude(pk=trip.pk).first()
     if clash:
         raise BusinessError("VEHICLE_OVERLAP", field="vehicle", numero=clash.number, heure=clash.hour)
+    # le même jour, le car part de la gare où son voyage précédent l'a amené
+    day = timezone.localtime(trip.departs_at).date()
+    before = Trip.objects.filter(vehicle=vehicle, arrives_at__lte=trip.departs_at).exclude(status=Trip.CANCELLED) \
+        .exclude(pk=trip.pk).select_related("route__to_station").order_by("-arrives_at").first()
+    if (before is not None and timezone.localtime(before.arrives_at).date() == day
+            and before.route.to_station_id != trip.route.from_station_id):
+        raise BusinessError("VEHICLE_ELSEWHERE", field="vehicle", numero=before.number, gare=before.route.to_station.label,
+                            heure=timezone.localtime(before.arrives_at).strftime("%H:%M"))
 
 
 def default_arrival(route, departs_at):
@@ -465,7 +473,13 @@ def transfer(src, tgt, ticket_ids, move_bags, user):
     free = free_seats(tgt)[:max(0, remaining_on_sale(tgt))]
     if len(tickets) > len(free):
         raise BusinessError("NOT_ENOUGH_SEATS", n=len(free))
-    for t, seat in zip(tickets, free):
+    # chaque passager garde son siège s'il est libre sur le voyage cible ; les autres prennent les sièges restants
+    keep = {t.pk: t.seat_number for t in tickets if t.seat_number in free}
+    if len(set(keep.values())) != len(keep):
+        keep = {}
+    rest = [x for x in free if x not in keep.values()]
+    seats = [keep[t.pk] if t.pk in keep else rest.pop(0) for t in tickets]
+    for t, seat in zip(tickets, seats):
         note = f"Transbordé de {src.number} (siège {t.seat_number}) vers {tgt.number} (siège {seat})"
         t.trip, t.seat_number = tgt, seat
         if t.status == "BOARDED":

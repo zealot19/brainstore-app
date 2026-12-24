@@ -38,6 +38,17 @@ def catalogue(company, branch=None):
              'active': code == 'ADMIN' or code in active} for code in ('ADMIN', *BUSINESS_MODULES)]
 
 
+# Données de référence de chaque module (types système, plan comptable, correspondances…), idempotentes
+MODULE_SEEDS = {'BOOKING': 'apps.transport.seeds', 'BUSINESS': 'apps.business.seeds', 'HRPAYROLL': 'apps.hr.seeds',
+                'ACCOUNTING': 'apps.accounting.seeds'}
+
+
+def seed_reference(company, code):
+    from importlib import import_module
+    if code in MODULE_SEEDS:
+        import_module(MODULE_SEEDS[code]).seed_company(company)
+
+
 def _prepare(company, code, key):
     if getattr(settings, 'AGENCY_MODE', False):
         raise PermissionDenied
@@ -55,6 +66,7 @@ def _prepare(company, code, key):
     if created or module.status == InstalledModule.UNINSTALLED:
         sync_catalog(manifest)
         modules._seed_from_manifest(company, manifest)
+        seed_reference(company, code)
         module.status = InstalledModule.ACTIVE
         module.save(update_fields=['status'])
     return module, info

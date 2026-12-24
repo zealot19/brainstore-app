@@ -14,7 +14,7 @@ from apps.ticketing import services as svc
 from apps.ticketing.models import ID_TYPES, Ticket
 from apps.transport.models import FareClass, Route, Station
 from apps.transport.services import fare_amount, resolve_fare, settings_for
-from apps.transport.scope import scope
+from apps.transport.scope import scope, trip_scope
 from apps.treasury.models import Treasury
 from apps.treasury.services import open_session, totals, user_desks
 from apps.trips.models import Trip
@@ -56,7 +56,7 @@ def sale(request):
     dests = route.destinations()
     dest = next((s for s in dests if str(s.pk) == g.get("dest")), route.to_station)
     date = travel_date
-    trips = list(scope(Trip.objects.filter(company=c, route=route, fare_class=cls, departs_at__date=date), request)
+    trips = list(trip_scope(Trip.objects.filter(company=c, route=route, fare_class=cls, departs_at__date=date), request)
                  .select_related("vehicle").order_by("departs_at"))
     for t in trips:
         t.free_n = min(len(free_seats(t, request.user)), remaining_on_sale(t))
@@ -96,7 +96,7 @@ def sale(request):
 @require_priv("BOOKING.vente.sell")
 def sell(request):
     c, p = request.company, request.POST
-    trip = get_object_or_404(scope(Trip.objects.filter(company=c), request), pk=uid(p.get("trip")))
+    trip = get_object_or_404(trip_scope(Trip.objects.filter(company=c), request), pk=uid(p.get("trip")))
     dest = get_object_or_404(Station, company=c, pk=uid(p.get("dest")))
     desk = Treasury.objects.filter(company=c, pk=uid(p.get("desk"))).first()
     reserve = p.get("reserve") == "1"
@@ -145,7 +145,7 @@ def sell(request):
 @require_POST
 @require_priv("BOOKING.vente.sell")
 def hold(request, trip_id):
-    trip = get_object_or_404(scope(Trip.objects.filter(company=request.company), request), pk=trip_id)
+    trip = get_object_or_404(trip_scope(Trip.objects.filter(company=request.company), request), pk=trip_id)
     seat = request.POST.get("seat")
     try:
         if request.POST.get("release"):

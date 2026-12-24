@@ -1,5 +1,31 @@
 # Continue the Brainstore session
 
+## QA-LOCAL-20261223-B Transvia defect fixes (23 December 2026, night)
+
+Fixed after the Transvia interim results of attempt B (tests `test_*_qa_local_b.py`):
+
+- S1 B-008: Transvia imports into Equilibra no longer need the mapping table to
+  exist: default mappings apply, the Transvia account settings (tickets,
+  baggage, parcels) take precedence, and the error names the missing accounts
+  and where to fix them. New screen Equilibra › Configurations ›
+  « Correspondances d'import » (initialises and validates the table). Root
+  cause: in SaaS, activating a module never ran its reference seeds; first
+  activation now does (`bundled.seed_reference`). Companies already activated
+  (the QA company) still lack those seeds: their chart has no 553/4431, so the
+  import will name those accounts until QA creates them.
+- S2: B-001 a ticket refund also refunds its cancelled baggage once (a bag
+  cancelled with its ticket stays refundable on its own); B-002 trips leaving
+  a branch's station are visible/sellable there even when planned elsewhere;
+  B-011 a return can't leave before the outbound's planned arrival; B-015 recap
+  and cash-flow reports show declared Mobile Money in a separate column, outside
+  totals (cash flow now matches till balances).
+- S3: B-012 a balance is collected on the collector's own open till; B-016
+  ~260 Transvia texts/messages translated (SMS template bodies deliberately left:
+  they are customer-facing French data); same-day vehicle location rule
+  (VEHICLE_ELSEWHERE); transfers keep free seat numbers; unknown parcel in home
+  delivery gives a message; Transvia account settings must exist in the chart
+  when Equilibra is installed (changed fields only).
+
 ## QA-LOCAL-20261223-A defect fixes (23 December 2026, evening)
 
 Fixed after attempt A of `QA-LOCAL-PREHOSTING.md`, each with a regression test

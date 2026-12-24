@@ -72,6 +72,7 @@ def test_ticket_sale_cannot_bypass_branch_scope(bk):
     from apps.core.models import Branch
     other = Branch.objects.create(company=bk['trip'].company, code='OTHER', name='Other branch')
     trip = bk['trip']; trip.branch = other; trip.save(update_fields=['branch'])
+    start = trip.route.from_station; start.branch = other; start.save(update_fields=['branch'])  # departure belongs to OTHER too
     rq = RequestFactory().post('/unused', {'trip': trip.pk, 'dest': bk['stations']['YDE'].pk, 'seat': '1', 'name': 'X', 'reserve': '1'})
     rq.company, rq.branch, rq.user = trip.company, bk['branch'], bk['admin']
     rq.user.is_superuser = False

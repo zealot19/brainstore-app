@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from apps.core.errors import BusinessError
 from apps.transport.screens import BkScreen
-from apps.transport.scope import scope
+from apps.transport.scope import scope, trip_scope
 from apps.transport.services import bk_emit
 from apps.trips import services as svc
 from apps.trips.forms import GenerateForm, ScheduleForm, TripForm
@@ -135,7 +135,7 @@ class TripScreen(BkScreen):
                ("SUSPENDED", "Suspendu"), ("CANCELLED", "Annulé")]
 
     def _base(self, request):
-        return scope(Trip.objects.filter(company=request.company), request).select_related(
+        return trip_scope(Trip.objects.filter(company=request.company), request).select_related(
             "route", "route__to_station", "fare_class", "vehicle", "vehicle__partner", "seat_map")
 
     def get_queryset(self, request):

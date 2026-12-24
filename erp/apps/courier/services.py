@@ -73,17 +73,41 @@ def withdraw_baggage(b, id_number, user=None):
 
 
 @transaction.atomic
+def baggage_refunded(b):
+    from apps.treasury.models import Operation
+    return Operation.objects.filter(company=b.company, source="REFUND", source_ref=b.number,
+                                    status=Operation.VALIDATED).exists()
+
+
+def baggage_refund_due(b):
+    """Frais à rendre : bagage payé, annulé (ou à annuler) et pas encore remboursé."""
+    from apps.treasury.services import policy_amount
+    if b.status not in (Baggage.REGISTERED, Baggage.CANCELLED) or not b.price or b.payment_mode == "ON_ARRIVAL":
+        return 0
+    if b.status == Baggage.CANCELLED and baggage_refunded(b):
+        return 0
+    return policy_amount(b.company, "BAGGAGE", b.price)
+
+
 def cancel_baggage(b, user, refund_now=True, treasury=None):
-    from apps.treasury.services import refund, policy_amount
+    """Annule le bagage et rend ses frais. Un bagage déjà annulé avec son billet (sans remboursement)
+    peut encore être remboursé une fois."""
+    from apps.treasury.services import refund
     b.refresh_from_db(from_queryset=Baggage.objects.select_for_update())
-    if b.status != Baggage.REGISTERED:
+    if b.status == Baggage.CANCELLED:
+        if not refund_now or not baggage_refund_due(b):
+            raise BusinessError("STATUS_INCOMPATIBLE")
+    elif b.status != Baggage.REGISTERED:
         raise BusinessError("STATUS_INCOMPATIBLE")
-    b.status = Baggage.CANCELLED
-    b.save(update_fields=["status"])
-    if refund_now and b.price:
-        refund(b.company, treasury=treasury or b.treasury, user=user, amount=policy_amount(b.company, "BAGGAGE", b.price), label=f"Remboursement bagage {b.number}",
+    else:
+        b.status = Baggage.CANCELLED
+        b.save(update_fields=["status"])
+        bk_emit("bagages", "cancel", obj=b, label="Annulé")
+    amount = baggage_refund_due(b) if refund_now else 0
+    if amount:
+        refund(b.company, treasury=treasury or b.treasury, user=user, amount=amount, label=f"Remboursement bagage {b.number}",
                source_ref=b.number, code="REMBBAG", trip=b.trip)
-    bk_emit("bagages", "cancel", obj=b, label="Annulé")
+    return amount
 
 
 # ─── Colis ──────────────────────────────────────────────────────────────────

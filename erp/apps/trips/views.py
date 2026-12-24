@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from apps.core.errors import BusinessError
 from apps.iam.decorators import require_priv
-from apps.transport.scope import scope
+from apps.transport.scope import scope, trip_scope
 from apps.trips import services as svc
 from apps.trips.models import Trip
 from apps.ui.crud import done, fail
@@ -21,7 +21,7 @@ def control(request):
             day = date.fromisoformat(request.GET["date"])
         except ValueError:
             pass
-    trips = list(scope(Trip.objects.filter(company=request.company, departs_at__date=day), request)
+    trips = list(trip_scope(Trip.objects.filter(company=request.company, departs_at__date=day), request)
                  .exclude(status=Trip.CANCELLED).select_related("route", "route__to_station", "vehicle").order_by("departs_at"))
     trip = next((t for t in trips if str(t.pk) == request.GET.get("trip")), None) or \
         next((t for t in trips if t.status == Trip.SCHEDULED), None) or (trips[0] if trips else None)

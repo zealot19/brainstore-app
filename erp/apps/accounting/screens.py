@@ -322,6 +322,30 @@ def _jstatus(o, status):
     S.acc_emit("journaux", "lock" if status == "CLOSED" else "unlock", obj=o, label=f"Journal {o.code} {'fermé' if status == 'CLOSED' else 'ouvert'}")
 
 
+# ─── Correspondances d'import ───────────────────────────────────────────────
+class MappingScreen(AccScreen):
+    id, menu, title, base, function = ("acc-correspondances", "acc-conf", "Correspondances d'import",
+                                       "comptabilite/configurations/correspondances", "parametrage")
+    model, form_class = M.ImportSource, F.MappingForm
+    search_fields = ["source_code", "label", "account"]
+    filter_field = "module"
+    can_create = False
+    can_duplicate = False
+    columns = [Col("module", "Module", "chip"), Col("source_code", "Code source", "code", sort="source_code"),
+               Col("label", "Libellé", "wrap"), Col("account", "Compte", "code", sort="account"),
+               Col("ok", "Dans le plan", value=lambda o: "Oui" if S.resolve_account(o.company, o.account) else "Compte introuvable")]
+
+    def get_queryset(self, request):
+        I.seed_sources(request.company)  # sociétés créées en ligne : la table est initialisée à la première ouverture
+        return M.ImportSource.objects.filter(company=request.company).order_by("module", "source_code")
+
+    def label(self, o):
+        return o.source_code
+
+    def can_delete(self, o):
+        return False, "Correspondance système"
+
+
 # ─── Modèles de saisie ──────────────────────────────────────────────────────
 class TemplateScreen(AccScreen):
     id, menu, title, base, function = "acc-modeles", "acc-conf", "Modèles de saisie", "comptabilite/configurations/modeles", "modeles"
@@ -770,4 +794,5 @@ class BatchScreen(AccScreen):
         return render(request, "accounting/import.html", ctx)
 
 
-SCREENS = [FiscalYearScreen(), AccountScreen(), JournalScreen(), TemplateScreen(), EntryScreen(), BatchScreen()]
+SCREENS = [FiscalYearScreen(), AccountScreen(), JournalScreen(), MappingScreen(), TemplateScreen(), EntryScreen(),
+           BatchScreen()]
