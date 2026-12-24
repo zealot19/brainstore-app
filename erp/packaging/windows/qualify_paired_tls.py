@@ -270,7 +270,18 @@ def http_evidence(label,status,url):
             'final_path':urlsplit(url).path[:200]}
 
 
-def http(opener,path,fields=None,headers=None,evidence=None,*,origin=LOCAL):
+def unlock_session(opener,origin):
+    """An idle employee session locks (HTTP 423); unlock it with the password, as the lock screen does."""
+    jar=next((h.cookiejar for h in opener.handlers if isinstance(h,HTTPCookieProcessor)),None)
+    token=next((c.value for c in (jar or []) if c.name=='csrftoken'),'')
+    request=Request(origin+'/moi/session/deverrouiller/',data=urlencode({'password':opener.unlock_password}).encode(),
+                    headers={'Referer':origin+'/','X-CSRFToken':token,'X-Requested-With':'fetch'})
+    try:
+        with opener.open(request,timeout=60) as response:return response.status==200
+    except (HTTPError,URLError,OSError):return False
+
+
+def http(opener,path,fields=None,headers=None,evidence=None,*,origin=LOCAL,_unlocked=False):
     data=None if fields is None else urlencode(fields).encode()
     request=Request(origin+path,data=data,headers={'Referer':origin+path,**(headers or {})})
     try:
@@ -279,6 +290,8 @@ def http(opener,path,fields=None,headers=None,evidence=None,*,origin=LOCAL):
             status=response.status if fields is not None or response.geturl()==origin+path else 302
             return status,response.read().decode('utf-8')
     except HTTPError as error:
+        if error.code==423 and not _unlocked and getattr(opener,'unlock_password',None) and unlock_session(opener,origin):
+            return http(opener,path,fields,headers,evidence,origin=origin,_unlocked=True)
         if evidence:print(json.dumps(http_evidence(evidence,error.code,error.geturl())),flush=True)
         return error.code,error.read().decode('utf-8')
     except (URLError,OSError):
@@ -374,6 +387,7 @@ def qualify(instance_root,report_path,installer):
                 if time.monotonic()>deadline:raise RuntimeError('Login unavailable after verified READY restart')
                 time.sleep(1)
             status,page=http(opener,'/connexion/',{'csrfmiddlewaretoken':csrf_token(page),'username':'local.employee','password':password},evidence='employee-login-post')
+            opener.unlock_password=password  # the session locks while the slow runner waits
             if status>=500:print(json.dumps({'qualification':'installed-http-exception','metadata':safe_private_http_error(instance_root)}),flush=True)
             phase('admin-only-employee-catalogue')
             if http(opener,'/transport/')[0]!=403:raise RuntimeError('Booking accessible before activation')
