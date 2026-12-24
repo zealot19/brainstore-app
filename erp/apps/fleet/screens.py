@@ -91,7 +91,9 @@ class VehicleForm(FleetForm):
 
     class Meta:
         model = Vehicle
-        fields = ["plate", "name", "brand", "kind", "fuel", "tank_litres", "partner", "seat_map", "retention_rate", "odometer_km", "code", "color", "vin", "manufacture_year", "registration_date", "brand_catalog", "vehicle_model", "category", "fuel_type", "transmission", "traction", "doors", "horsepower", "payload_kg", "parking", "tags", "catalog_value", "purchase_value", "residual_value", "fiscal_horsepower", "ticket_retention_rate", "parcel_retention_rate", "baggage_retention_rate"]
+        fields = ["plate", "code", "name", "brand", "kind", "fuel", "tank_litres", "partner", "seat_map", "color", "vin",
+                  "manufacture_year", "registration_date", "odometer_km", "retention_rate", "ticket_retention_rate",
+                  "parcel_retention_rate", "baggage_retention_rate"]
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)

@@ -10,7 +10,7 @@ from apps.core.errors import BusinessError
 from apps.courier import services as svc
 from apps.courier.models import Baggage, Parcel
 from apps.ticketing.models import Ticket
-from apps.transport.models import ParcelNature, ParcelType, Route, Station
+from apps.transport.models import ParcelType, Route, Station
 from apps.transport.screens import BkScreen
 from apps.transport.scope import arrival_scope, baggage_scope, baggage_withdrawal_scope, scope, trip_scope
 from apps.treasury.models import Treasury
@@ -36,7 +36,7 @@ class BaggageForm(UiForm):
                                help_text="Vide = calculé (franchise avec billet, puis prix par pièce).")
     ui = {"trip": {"span": 3}, "ticket": {"span": 3, "empty": "Sans billet"}, "owner_name": {"span": 3, "upper": True},
           "phone": {"span": 3}, "type": {"span": 2}, "weight_kg": {"span": 2}, "count": {"span": 1}, "declared_value": {"span": 1},
-          "price": {"span": 2, "unit": "XAF"}, "description": {"span": 6}, "payment_mode": {"span": 3},
+          "price": {"span": 2, "unit": "XAF"}, "description": {"span": 6, "kind": "textarea", "rows": 3}, "payment_mode": {"span": 3},
           "treasury": {"span": 3}}
 
     class Meta:
@@ -240,16 +240,17 @@ class ParcelForm(UiForm):
     payment_mode = forms.ChoiceField(label="Mode de paiement")
     price = forms.IntegerField(label="Montant", required=False, min_value=0,
                                help_text="Vide = prix proposé selon le type, le poids, la valeur et la distance.")
-    ui = {"route": {"span": 3}, "to_station": {"span": 3}, "type": {"span": 3}, "nature": {"span": 3},
+    ui = {"route": {"span": 3}, "to_station": {"span": 3}, "type": {"span": 6},
           "sender_phone": {"span": 3}, "sender_name": {"span": 3, "upper": True}, "sender_id_type": {"span": 3}, "sender_id_number": {"span": 3},
           "recipient_phone": {"span": 3}, "recipient_name": {"span": 3, "upper": True}, "recipient_id_number": {"span": 6},
           "count": {"span": 2}, "declared_value": {"span": 2, "unit": "XAF"}, "weight": {"span": 1}, "weight_unit": {"span": 1},
-          "description": {"span": 3}, "content": {"span": 3}, "price": {"span": 2, "unit": "XAF"}, "payment_mode": {"span": 2},
+          "description": {"span": 6, "kind": "textarea", "rows": 3}, "content": {"span": 6, "kind": "textarea", "rows": 3},
+          "price": {"span": 2, "unit": "XAF"}, "payment_mode": {"span": 2},
           "treasury": {"span": 2}}
 
     class Meta:
         model = Parcel
-        fields = ["route", "to_station", "type", "nature", "sender_phone", "sender_name", "sender_id_type", "sender_id_number", "recipient_phone",
+        fields = ["route", "to_station", "type", "sender_phone", "sender_name", "sender_id_type", "sender_id_number", "recipient_phone",
                   "recipient_name", "recipient_id_number", "count", "declared_value", "weight", "weight_unit", "description",
                   "content", "payment_mode", "treasury"]
 
@@ -259,7 +260,6 @@ class ParcelForm(UiForm):
         self.fields["route"].queryset = Route.objects.filter(company=c, active=True)
         self.fields["to_station"].queryset = Station.objects.filter(company=c, active=True)
         self.fields["type"].queryset = ParcelType.objects.filter(company=c, active=True, applies_to__in=["ALL", "PARCEL"])
-        self.fields["nature"].queryset = ParcelNature.objects.filter(company=c, active=True)
         self.fields["payment_mode"].choices = payment_choices(c, include_arrival=True)
         self.fields["treasury"].queryset = user_desks(self.request.user) if self.request else Treasury.objects.none()
         self.fields["treasury"].required = False
@@ -290,7 +290,7 @@ class ParcelScreen(RegistrationScreen):
     entry_sections = [("Envoi", ["route", "to_station"]),
                       ("Expéditeur", ["sender_phone", "sender_name", "sender_id_type", "sender_id_number"]),
                       ("Destinataire", ["recipient_phone", "recipient_name", "recipient_id_number"]),
-                      ("Colis", ["type", "nature", "count", "declared_value", "weight", "weight_unit", "description", "content"]),
+                      ("Colis", ["type", "count", "declared_value", "weight", "weight_unit", "description", "content"]),
                       ("Paiement", ["payment_mode", "price", "treasury"])]
     i18n_ctx = "parcel"  # « Reçu » = statut (Received), pas un reçu de paiement
     id, menu, title, base, function = "bk-colis", "col", "Colis", "transport/colisage/colis", "colis"

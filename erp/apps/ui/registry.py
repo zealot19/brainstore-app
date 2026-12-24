@@ -176,8 +176,6 @@ ENTRIES += [
           "Chauffeurs, convoyeurs et coursiers affectés aux voyages.", T + "personnels.read"),
     Entry("bk-categories", "t-conf", "Catégories tarifaires", "bk-categories-list",
           "Les classes de service : Classique, VIP…", T + "categories.read"),
-    Entry("bk-natures", "t-conf", "Natures des colis", "bk-natures-list",
-          "La nature du contenu déclaré à l'expédition.", T + "natures.read"),
     Entry("bk-types", "t-conf", "Types de colis et bagages", "bk-types-list",
           "Les catégories de colis et de bagages, avec leur fourchette de prix.", T + "typescolis.read"),
     Entry("bk-trajets", "t-conf", "Trajets", "bk-trajets-list", "Les lignes : station de départ, d'arrivée et escales.",
@@ -412,7 +410,11 @@ ENTRIES += [Entry(f"biz-stat-{k}", "biz-stat", t, "business:report", d, B + f"st
 
 # The adopted editors use the same scoped screens/privileges as their direct URLs.
 from apps.fleet.catalog_screens import SCREENS as _FLEET_CATALOGS
-ENTRIES += [Entry(s.id,'t-conf',s.title,s.id+'-list','Référentiel de la flotte.',T+s.function+'.read') for s in _FLEET_CATALOGS]
+# Only the references still used by documents and crews stay in the Transvia menu; the other
+# fleet catalogues keep their data and direct URLs but are no longer offered.
+_FLEET_MENU = {'bk-flotte-types-documents', 'bk-flotte-types-personnels'}
+ENTRIES += [Entry(s.id,'t-conf',s.title,s.id+'-list','Référentiel de la flotte.',T+s.function+'.read') for s in _FLEET_CATALOGS
+            if s.id in _FLEET_MENU]
 ENTRIES += [
     Entry('conf-imprimantes','conf','Imprimantes de ce poste','documents:workstation','Routage local par document.','ADMIN.modeles.read'),
     Entry('conf-impression','conf','Configuration des documents','documents:appearance','Présentation, papier et signatures.','ADMIN.modeles.read'),

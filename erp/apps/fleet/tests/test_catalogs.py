@@ -30,18 +30,15 @@ def test_model_specifications_cannot_reference_other_company():
         model.full_clean()
 
 
-def test_vehicle_form_has_richer_fields_and_scopes_all_catalog_choices():
-    a, b = Company.objects.create(code='A'), Company.objects.create(code='B')
+def test_vehicle_form_offers_only_operational_fields():
+    a = Company.objects.create(code='A')
     form = VehicleForm(request=SimpleNamespace(company=a))
-    assert 'vehicle_model' in form.fields, 'Vehicle specifications editor is missing'
-    own = M.VehicleBrand.objects.create(company=a, code='A', label='Own')
-    other = M.VehicleBrand.objects.create(company=b, code='B', label='Other')
-    assert list(form.fields['brand_catalog'].queryset) == [own]
-    assert other not in form.fields['brand_catalog'].queryset
-    for name in ['code', 'color', 'manufacture_year', 'registration_date', 'catalog_value', 'purchase_value',
-                 'residual_value', 'fiscal_horsepower', 'ticket_retention_rate', 'parcel_retention_rate',
-                 'baggage_retention_rate', 'tags', 'parking']:
+    for name in ['plate', 'code', 'name', 'brand', 'partner', 'seat_map', 'color', 'manufacture_year', 'registration_date',
+                 'ticket_retention_rate', 'parcel_retention_rate', 'baggage_retention_rate']:
         assert name in form.fields
+    for name in ['vehicle_model', 'brand_catalog', 'category', 'fuel_type', 'transmission', 'traction', 'parking', 'tags',
+                 'catalog_value', 'purchase_value', 'residual_value', 'fiscal_horsepower', 'doors', 'horsepower', 'payload_kg']:
+        assert name not in form.fields
 
 
 def test_custom_driver_type_preserves_legacy_driver_guards():
@@ -94,13 +91,6 @@ def test_catalog_editors_expose_every_configuration():
     names = {s.model.__name__ for s in catalog_screens.SCREENS}
     assert names >= {'VehicleBrand', 'VehicleModel', 'VehicleCategory', 'FuelType', 'TransmissionType',
                      'TractionType', 'VehicleTag', 'DocumentType', 'InterventionType', 'ParkingLocation', 'CrewType', 'FleetSettings', 'Intervention'}
-
-
-def test_inactive_catalogs_cannot_be_chosen_for_new_vehicle():
-    a = Company.objects.create(code='A')
-    inactive = M.VehicleBrand.objects.create(company=a, code='OLD', label='Old', active=False)
-    form = VehicleForm(request=SimpleNamespace(company=a))
-    assert not form.fields['brand_catalog'].queryset.filter(pk=inactive.pk).exists()
 
 
 def test_vehicle_defaults_rates_and_mandatory_documents():

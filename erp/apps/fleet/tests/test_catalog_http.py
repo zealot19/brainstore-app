@@ -55,25 +55,21 @@ def test_warning_settings_singleton_is_validated_in_editor(admin_client, seeded)
     assert FleetSettings.objects.get(company=seeded).document_warning_days == 60
 
 
-def test_vehicle_editor_persists_model_defaults_values_tags_and_rates(admin_client, seeded):
-    from apps.fleet.models import Partner, Vehicle, VehicleTag
+def test_vehicle_editor_keeps_only_operational_fields_and_rates(admin_client, seeded):
+    from apps.fleet.models import Partner, Vehicle
     from apps.transport.models import SeatMap
     partner = Partner.objects.create(company=seeded, code='FLEET', label='Owner')
     seats = SeatMap.objects.create(company=seeded, code='F20', label='20 seats')
-    brand = VehicleBrand.objects.create(company=seeded, code='TEST', label='Test brand')
-    model = VehicleModel.objects.create(company=seeded, code='BUS', label='Bus', brand=brand, doors=2, horsepower=200)
-    tag = VehicleTag.objects.create(company=seeded, code='LUXURY', label='Luxury')
-    data = {'plate': ' aa-123 ', 'code': ' bus-1 ', 'name': 'Bus', 'kind': 'VIP', 'fuel': 'DIESEL',
-            'partner': partner.pk, 'seat_map': seats.pk, 'vehicle_model': model.pk, 'tags': [tag.pk],
-            'manufacture_year': 2024, 'catalog_value': '50000000', 'purchase_value': '45000000',
-            'residual_value': '10000000', 'fiscal_horsepower': '12', 'ticket_retention_rate': '0',
+    data = {'plate': ' aa-123 ', 'code': ' bus-1 ', 'name': 'Bus', 'brand': 'Test brand', 'kind': 'VIP', 'fuel': 'DIESEL',
+            'partner': partner.pk, 'seat_map': seats.pk, 'manufacture_year': 2024, 'ticket_retention_rate': '0',
             'parcel_retention_rate': '25', 'baggage_retention_rate': '15', 'color': 'Blue'}
+    html = admin_client.get(reverse('bk-vehicules-new'), **H).content.decode()
+    for removed in ('vehicle_model', 'brand_catalog', 'transmission', 'traction', 'parking', 'tags', 'catalog_value'):
+        assert f'name="{removed}"' not in html
     response = admin_client.post(reverse('bk-vehicules-new'), data, **H)
     assert response.status_code == 200, response.content
     vehicle = Vehicle.objects.get(company=seeded, code='BUS-1')
     assert vehicle.plate == 'AA-123' and vehicle.brand == 'Test brand'
-    assert (vehicle.doors, vehicle.horsepower, vehicle.catalog_value) == (2, 200, 50000000)
-    assert list(vehicle.tags.all()) == [tag]
     assert vehicle.ticket_retention_rate == 0 and vehicle.parcel_retention_rate == 25
     data['manufacture_year'] = 1800
     response = admin_client.post(reverse('bk-vehicules-edit', args=[vehicle.pk]), data, **H)
