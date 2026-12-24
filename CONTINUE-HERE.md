@@ -1,5 +1,12 @@
 # Continue the Brainstore session
 
+## Merged into main (24 December 2026)
+
+At the user's explicit request, `main` was fast-forwarded to `c3df781`
+(Fix QA-LOCAL-20261223-B Transvia defects) and pushed to origin. Full suite
+on that commit: 1129 passed, 9 skipped. The user is deploying from `main`.
+No public release was tagged and no original-data cutover was performed.
+
 ## QA-LOCAL-20261223-B Transvia defect fixes (23 December 2026, night)
 
 Fixed after the Transvia interim results of attempt B (tests `test_*_qa_local_b.py`):
