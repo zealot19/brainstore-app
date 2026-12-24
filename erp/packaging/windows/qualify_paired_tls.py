@@ -392,7 +392,12 @@ def qualify(instance_root,report_path,installer):
                 if (sync_status.get('state')=='CONNECTED' and sync_status.get('last_contact_at')
                         and sync_status.get('reference_refresh_at') and sync_status.get('pending_count')==0
                         and http(opener,'/transport/')[0]==200):break
-                if time.monotonic()>deadline:raise RuntimeError('Background scoped TLS heartbeat/synchronization did not confirm zero pending work')
+                if time.monotonic()>deadline:
+                    # Non-secret worker state, so a failed run says why it never confirmed.
+                    print(json.dumps({'qualification':'sync-status-at-timeout','status':{k:sync_status.get(k) for k in
+                        ('state','error','pending_count','blocked_count','last_contact_at','reference_refresh_at')},
+                        'transport':http(opener,'/transport/')[0]}),flush=True)
+                    raise RuntimeError('Background scoped TLS heartbeat/synchronization did not confirm zero pending work')
                 time.sleep(2)
             if http(opener,'/transport/')[0]!=200:raise RuntimeError('BOOKING access failed after background verified grant refresh')
             phase('employee-task-csrf-create')

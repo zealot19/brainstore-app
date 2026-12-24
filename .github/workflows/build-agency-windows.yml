@@ -1,7 +1,7 @@
 name: Agency Windows internal candidate
 on:
   push:
-    branches: [codex/saas-agency-installer-20261221]
+    branches: [main, codex/saas-agency-installer-20261221]
     paths-ignore:
       - CONTINUE-HERE.md
       - AGENTS.md
