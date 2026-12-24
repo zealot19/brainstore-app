@@ -34,7 +34,7 @@
 .lp-nav-in{display:flex;align-items:center;gap:24px;height:58px;padding:0 10px 0 16px;border-radius:999px}
 .lp-nav.is-scrolled{padding:6px 0}
 .lp-brand{display:flex;align-items:center;gap:10px}
-.lp-brand img{width:30px;height:30px;border-radius:8px}
+.lp-brand img{width:30px;height:30px;border-radius:8px;filter:grayscale(1) brightness(0)}  /* black mark, as in the app */
 .lp-brand span{display:flex;flex-direction:column;line-height:1.1}
 .lp-brand b{font-family:var(--font-d);font-size:16px;letter-spacing:-.02em}
 .lp-brand small{font-size:11px;color:var(--fg3)}
