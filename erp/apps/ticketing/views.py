@@ -79,6 +79,19 @@ def sale(request):
         price, transit = fare_amount(fare, route, dest)
     except BusinessError as e:
         fare_error = e.message
+    # Return chosen now (dated) or later (open return, valid N days in Transvia settings).
+    rmode = "DATED" if g.get("rmode") == "DATED" else "OPEN"
+    try:
+        rdate = Date.fromisoformat(g.get("rdate", ""))
+    except ValueError:
+        rdate = date
+    return_trips, return_trip = [], None
+    if tt == "RETURN" and rmode == "DATED" and trip:
+        back = trip_scope(Trip.objects.filter(company=c, status=Trip.SCHEDULED, fare_class=cls, departs_at__date=rdate,
+                                              departs_at__gte=trip.arrives_at, route__from_station=dest), request)
+        return_trips = [x for x in back.select_related("vehicle", "route").order_by("departs_at")
+                        if x.route.serves(trip.route.from_station) and remaining_on_sale(x) > 0 and free_seats(x, request.user)]
+        return_trip = next((x for x in return_trips if str(x.pk) == g.get("rtrip")), return_trips[0] if return_trips else None)
     session = open_session(desk) if desk else None
     t_tot = totals(session) if session else None
     ctx.update(dests=dests, dest=dest, date=date, trips=trips, trip=trip, fare=fare, price=price, transit=transit,
@@ -97,11 +110,23 @@ def sale(request):
             'destination':str(dest.pk),'seats':free_seats(trip,request.user)[:max(0,remaining_on_sale(trip))] if trip else [],
             'price':price,'error':fare_error,'session':session.number if session else '',
             'auto':bool(trip and trip.seat_assignment == 'AUTO'),
+            'return_trips':[{'id':str(x.pk),'label':f'{x.hour} · {x.route.code} · {x.number}'} for x in return_trips],
+            'return_trip':str(return_trip.pk) if return_trip else '','rdate':rdate.isoformat(),
+            'return_validity':st.return_validity_days,
             'hold_url':reverse('ticketing:hold',args=[trip.pk]) if trip else ''}
     ctx['sale_data'] = data
     if g.get('format') == 'json':
         return JsonResponse(data)
     return render(request, "ticketing/sale.html", ctx)
+
+
+def _return_trip(request, p):
+    if p.get("rmode") != "DATED":
+        return None
+    back = trip_scope(Trip.objects.filter(company=request.company), request).filter(pk=uid(p.get("rtrip"))).first()
+    if back is None:
+        raise BusinessError("NO_TARGET_TRIP")
+    return back
 
 
 @require_POST
@@ -131,7 +156,8 @@ def sell(request):
                              payment_mode=p.get("mode", "CASH"), treasury=desk,
                              amount_received=amount(p.get("received")), reserve=reserve,
                              advance=amount(p.get("advance")) or 0,
-                             payment_ref=p.get("ref", ""), branch=getattr(request, "branch", None))
+                             payment_ref=p.get("ref", ""), branch=getattr(request, "branch", None),
+                             return_trip=_return_trip(request, p) if p.get("tt") == "RETURN" else None)
     except BusinessError as e:
         return JsonResponse({"error": e.message, "field": e.field}, status=409)
     except ValidationError as error:
@@ -238,3 +264,32 @@ def ticket_print(request, pk):
                                                            "bk": settings_for(request.company), "appearance": print_settings(request.company),
                                                            "session": session.session if session else None,
                                                            "duplicate": request.GET.get("dup") == "1"})
+
+
+@require_priv("BOOKING.billets.read")
+def returns(request):
+    """Billetterie › Retours : retours ouverts à planifier, planifiés, effectués, expirés ou annulés."""
+    from django.db.models import Q
+    from apps.transport.scope import ticket_scope
+    now = timezone.now()
+    base = ticket_scope(Ticket.objects.filter(company=request.company, is_return_leg=True), request)
+    live = list(Ticket.LIVE)
+    states = {
+        "OPEN": Q(trip__isnull=True, status__in=live) & (Q(expires_at__isnull=True) | Q(expires_at__gt=now)),
+        "BOOKED": Q(trip__isnull=False, status__in=[Ticket.RESERVED, Ticket.PAID, Ticket.NO_SHOW],
+                    trip__status__in=[Trip.SCHEDULED, Trip.SUSPENDED]),
+        "DONE": Q(trip__isnull=False) & (Q(status=Ticket.BOARDED) | Q(status__in=live, trip__status__in=[Trip.DEPARTED, Trip.ARRIVED])),
+        "EXPIRED": Q(trip__isnull=True, status__in=live, expires_at__lte=now),
+        "CANCELLED": Q(status__in=[Ticket.CANCELLED, Ticket.REFUNDED]),
+    }
+    current = request.GET.get("etat") if request.GET.get("etat") in states else "OPEN"
+    q = request.GET.get("q", "").strip()
+    qs = base.filter(states[current])
+    if q:
+        qs = qs.filter(Q(number__icontains=q) | Q(passenger_name__icontains=q) | Q(phone__icontains=q) | Q(return_of__number__icontains=q))
+    rows = list(qs.select_related("trip", "trip__vehicle", "return_of", "return_of__trip", "from_station", "to_station", "fare_class")
+                .order_by("trip__departs_at" if current == "BOOKED" else "expires_at" if current == "OPEN" else "-sold_at")[:200])
+    tabs = [{"v": k, "label": label, "n": base.filter(states[k]).count(), "on": k == current} for k, label in svc.RETURN_STATES]
+    return render(request, "ticketing/returns.html", {"rows": rows, "tabs": tabs, "state": current, "q": q,
+                                                      "fee": settings_for(request.company).return_change_fee,
+                                                      "validity": settings_for(request.company).return_validity_days})

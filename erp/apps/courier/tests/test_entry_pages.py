@@ -62,7 +62,7 @@ def test_transvia_menus_follow_the_requested_order():
     from apps.ui.registry import ENTRIES
     def menu(code):
         return [e.title for e in ENTRIES if e.menu == code]
-    assert menu('bil') == ['Nouveau billet', 'Liste des billets', 'Fidélité']
+    assert menu('bil') == ['Nouveau billet', 'Liste des billets', 'Fidélité', 'Retours']
     assert menu('bag') == ['Nouveau bagage', 'Liste des bagages', 'Retrait des bagages']
     assert menu('col')[:2] == ['Nouveau colis', 'Liste des colis']
     assert menu('col')[2:] == ['Expédition', 'Réception', 'Livraison', 'Livraison à domicile']

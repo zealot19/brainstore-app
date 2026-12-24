@@ -199,7 +199,7 @@ SETTINGS_SECTIONS = [
     ("Caisse", "Au-delà des seuils, une demande d'explication est créée à la fermeture.",
      ["label_session_open", "label_session_close", "surplus_tolerance", "shortage_tolerance", "explanation_due_hours",
       "max_pending_explanations", "subject_surplus", "subject_shortage"]),
-    ("Vente", "", ["auto_print_ticket", "auto_sms", "ticket_expiry_days", "departure_delay_hours", "arrival_delay_hours", "late_tolerance_minutes", "release_unpaid_minutes",
+    ("Vente", "", ["auto_print_ticket", "auto_sms", "ticket_expiry_days", "return_validity_days", "return_change_fee", "departure_delay_hours", "arrival_delay_hours", "late_tolerance_minutes", "release_unpaid_minutes",
                    "unpaid_reservations_per_trip", "default_transit_fee", "free_baggage_kg", "predeparture_check_required",
                    "driver_required", "courier_vat_rate"]),
     ("Annulation des billets", "Pénalité retenue sur le montant payé ; un voyage annulé par la compagnie est remboursé sans pénalité.",

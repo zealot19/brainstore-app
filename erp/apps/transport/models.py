@@ -67,6 +67,8 @@ class Settings(models.Model):
     auto_print_ticket = models.BooleanField("Impression automatique du ticket", default=True)
     auto_sms = models.BooleanField("SMS automatique au client", default=False)
     ticket_expiry_days = models.PositiveSmallIntegerField("Validité du billet (jours, 0 = illimitée)", default=0)
+    return_validity_days = models.PositiveSmallIntegerField("Validité du retour ouvert (jours après l’aller, 0 = illimitée)", default=90)
+    return_change_fee = models.PositiveIntegerField("Frais de changement d’un retour planifié (XAF, 0 = gratuit)", default=0)
     departure_delay_hours = models.DecimalField("Délai de démarrage automatique (h)", max_digits=7, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0)], help_text="Vide : utiliser le retard toléré en minutes.")
     arrival_delay_hours = models.DecimalField("Délai d'arrêt automatique (h)", max_digits=7, decimal_places=3, default=0, validators=[MinValueValidator(0)])
     late_tolerance_minutes = models.PositiveSmallIntegerField("Retard toléré (min)", default=15)

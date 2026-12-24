@@ -104,7 +104,7 @@ def reset_points(customer, reason, user):
 # ─── Vente (§14.7) ──────────────────────────────────────────────────────────
 @transaction.atomic
 def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, treasury, amount_received=None,
-         reserve=False, advance=0, payment_ref="", branch=None):
+         reserve=False, advance=0, payment_ref="", branch=None, return_trip=None):
     from apps.treasury.services import record_payment, require_session, requires_payment, payment_method
     from apps.trips.services import free_seats, live_tickets, remaining_on_sale
     from apps.agency.authority import require_branch_authority
@@ -189,13 +189,16 @@ def sell(*, user, trip, seat, to_station, trip_type, passenger, payment_mode, tr
         record_payment(company, "TICKET", t, paid, payment_mode, treasury, user, session, payment_ref)
     if t.status == Ticket.PAID:
         earn_points(t, user)
-    if trip_type == "RETURN":  # retour ouvert : affecté plus tard (Billets › Affecter le retour)
-        Ticket.objects.create(company=company, branch=branch, number=next_number(company, "ticket", branch), trip=None,
+    if trip_type == "RETURN":  # retour daté maintenant, ou ouvert (planifié plus tard depuis Billetterie › Retours)
+        valid_until = trip.departs_at + timedelta(days=st.return_validity_days) if st.return_validity_days else t.expires_at
+        leg = Ticket.objects.create(company=company, branch=branch, number=next_number(company, "ticket", branch), trip=None,
                               customer=customer, passenger_name=name, phone=t.phone, id_type=t.id_type, id_number=t.id_number,
                               route=trip.route, from_station=to_station, to_station=trip.route.from_station,
                               fare_class=trip.fare_class, trip_type="RETURN", is_return_leg=True, return_of=t, amount=0,
                               paid_amount=0, payment_mode=payment_mode, treasury=treasury, status=t.status,
-                              expires_at=t.expires_at, fare_currency=t.fare_currency, fare_exchange_rate=t.fare_exchange_rate)
+                              expires_at=valid_until, fare_currency=t.fare_currency, fare_exchange_rate=t.fare_exchange_rate)
+        if return_trip is not None:
+            assign_return(leg, return_trip, user)
     bk_emit("vente", "create", obj=t, label=("Réservé" if t.status == Ticket.RESERVED else "Vendu") +
             f" au guichet · siège {seat} · {payment_mode}")
     from apps.sms.services import queue_event
@@ -375,6 +378,44 @@ def assign_return(t, target, user, seat=None):
     t.save(update_fields=["trip", "seat_number", "route"])
     bk_emit("billets", "update", obj=t, label=f"Retour affecté · {target.number} · siège {seat}")
     return t
+
+
+@transaction.atomic
+def change_return(t, target, user, treasury=None, mode="CASH"):
+    """Change a scheduled return to another trip; the configured change fee is collected first."""
+    from apps.treasury.services import own_open_till, record_payment, requires_payment
+    t.refresh_from_db(from_queryset=Ticket.objects.select_for_update())
+    if not t.is_return_leg or t.trip_id is None:
+        raise BusinessError("STATUS_INCOMPATIBLE")
+    fee = settings_for(t.company).return_change_fee
+    if fee:
+        if not requires_payment(t.company, mode):
+            raise BusinessError("STATUS_INCOMPATIBLE")
+        desk = treasury or own_open_till(user)
+        record_payment(t.company, "TICKET", t, fee, mode, desk, user)
+        Ticket.objects.filter(pk=t.pk).update(change_fees=t.change_fees + fee)
+    earliest = _return_earliest(t)
+    if earliest and target.departs_at < earliest:
+        raise BusinessError("RETURN_BEFORE_OUTBOUND", date=timezone.localtime(earliest).strftime("%d/%m/%Y %H:%M"))
+    changed = change_trip(t, target, user)
+    if fee:
+        bk_emit("billets", "update", obj=t, label=f"Frais de changement du retour · {fee} XAF")
+    return changed
+
+
+RETURN_STATES = [("OPEN", "À planifier"), ("BOOKED", "Planifié"), ("DONE", "Effectué"), ("EXPIRED", "Expiré"),
+                 ("CANCELLED", "Annulé")]
+
+
+def return_state(t):
+    """State of a return leg as the Returns screen shows it."""
+    if t.status in (Ticket.CANCELLED, Ticket.REFUNDED):
+        return "CANCELLED"
+    if t.trip_id is None:
+        return "EXPIRED" if t.expires_at and t.expires_at < timezone.now() else "OPEN"
+    if t.status == Ticket.BOARDED or t.trip.status in (Trip.DEPARTED, Trip.ARRIVED):
+        return "DONE"
+    return "BOOKED"
 
 
 def _return_earliest(t):

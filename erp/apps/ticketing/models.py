@@ -92,6 +92,7 @@ class Ticket(BaseModel):
     paid_amount = models.PositiveIntegerField("Payé", default=0)
     refunded_amount = models.PositiveIntegerField(default=0)
     penalty_amount = models.PositiveIntegerField(default=0)
+    change_fees = models.PositiveIntegerField("Frais de changement", default=0)  # encaissés, non remboursables
     payment_mode = models.CharField("Mode", max_length=20, default="CASH")
     payment_ref = models.CharField(max_length=60, blank=True)
     treasury = models.ForeignKey("treasury.Treasury", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",

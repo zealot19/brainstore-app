@@ -199,6 +199,8 @@ ENTRIES += [
     Entry("bk-billets", "bil", "Liste des billets", "bk-billets-list",
           "Tous les billets : modifier, changer de voyage, annuler, rembourser, réimprimer.", T + "billets.read"),
     Entry("bk-clients", "bil", "Fidélité", "bk-clients-list", "Les voyageurs, leurs points et leurs cadeaux.", T + "fidelite.read"),
+    Entry("bk-retours", "bil", "Retours", "ticketing:returns",
+          "Retours ouverts à planifier, retours planifiés, effectués ou expirés.", T + "billets.read"),
     Entry("bk-nouveau-bagage", "bag", "Nouveau bagage", "bk-bagages-new",
           "Enregistrer un bagage en soute, l'encaisser et imprimer son reçu.", T + "bagages.create"),
     Entry("bk-bagages", "bag", "Liste des bagages", "bk-bagages-list",

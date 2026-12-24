@@ -11,6 +11,7 @@ from apps.ticketing.models import Customer, Ticket
 from apps.transport.screens import BkScreen
 from apps.transport.scope import scope, ticket_scope, trip_scope
 from apps.transport.services import bk_emit
+from apps.treasury.models import Treasury
 from apps.trips.models import Trip
 from apps.ui.crud import Action, Col, Transition, done, fail, is_fetch, uid
 from apps.ui.forms import UiForm
@@ -126,13 +127,23 @@ class TicketScreen(BkScreen):
             if tgt is None:
                 return fail(request, "Choisissez un voyage")
             try:
-                (svc.assign_return if t.is_open_return else svc.change_trip)(t, tgt, request.user)
+                if t.is_open_return:
+                    svc.assign_return(t, tgt, request.user)
+                elif t.is_return_leg:
+                    desk = Treasury.objects.filter(company=request.company, pk=uid(request.POST.get("desk"))).first()
+                    svc.change_return(t, tgt, request.user, desk, request.POST.get("mode") or "CASH")
+                else:
+                    svc.change_trip(t, tgt, request.user)
             except BusinessError as e:
                 return fail(request, e.message)
             return done(request, self.url("list", flash=t.pk), f"Billet reporté sur {tgt.number} · siège {t.seat_number}", "swap")
         if not is_fetch(request):
             return self.sheet_or_list(request, request.path)
-        return render(request, "ticketing/change.html", {"t": t, "targets": targets})
+        fee = svc.settings_for(t.company).return_change_fee if t.is_return_leg and t.trip_id else 0
+        from apps.treasury.services import payment_choices, user_desks
+        return render(request, "ticketing/change.html", {"t": t, "targets": targets, "fee": fee,
+                                                         "desks": user_desks(request.user) if fee else [],
+                                                         "modes": payment_choices(request.company) if fee else []})
 
 
 class CustomerForm(UiForm):
