@@ -136,7 +136,7 @@
     }
     const html = await resp.text();
     if (sheetScrim) { fillSheet(sheetScrim, html); if (resp.status >= 400) E.toast("Vérifiez les champs signalés", "x"); }
-    else if (resp.status >= 400) E.toast("Action impossible (" + resp.status + ")", "x");
+    else if (resp.status >= 400) E.toast(resp.status === 422 ? "Vérifiez les champs signalés" : "Action impossible (" + resp.status + ")", "x");
     return html;
   }
   /* Retour vers la liste courante : on garde q / filter / sort / per / page de l'URL actuelle. */
@@ -213,6 +213,12 @@
       if(inlineError)inlineError.textContent = result && typeof result === "object" ? (result.error || result.message || "") :
         result === undefined ? "Réponse indisponible. Vérifiez le résultat avant de réessayer." : "";
       if (result && typeof result === "object" && (result.error || result.errors)) delete f._requestKey;
+      // A page form (not a sheet) re-renders in place with the fields the server marked.
+      if (typeof result === "string" && f.matches("[data-inline]") && f.isConnected) {
+        const t = document.createElement("template"); t.innerHTML = result;
+        const next = t.content.querySelector("form");
+        if (next) { delete f._requestKey; f.replaceWith(next); initWidgets(next); const bad = $(".in.err,.ferr", next); if (bad) bad.scrollIntoView({ block: "center" }); }
+      }
     } finally {
       f._busy = false; states.forEach(([b, disabled]) => b.disabled = disabled);
       if (busy === null) f.removeAttribute("aria-busy"); else f.setAttribute("aria-busy", busy);

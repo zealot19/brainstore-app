@@ -1149,3 +1149,8 @@ button.ss-btn:disabled{opacity:.55;cursor:default}
 .cs-opt{display:flex;flex-direction:column;gap:2px}
 .cs-opt span{font-size:12px;color:var(--fg2)}
 @media print{.ss-pop{display:none}}
+
+/* Pages de saisie (billet, bagage, colis) : largeur limitée */
+.entry-page{max-width:980px}
+.entry-printed{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--fill);font-size:13.5px}
+.entry-printed svg{width:16px;height:16px}

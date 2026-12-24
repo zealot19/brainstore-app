@@ -130,6 +130,7 @@ class CrudScreen:
     transitions: list = []
     row_actions: list = []
     toolbar: list = []
+    new_page = False  # True : la création s'ouvre sur sa propre page, pas dans une feuille
     new_label = "Nouveau"
     can_create = True
     can_edit = True
@@ -449,8 +450,10 @@ class CrudScreen:
         except PermissionDenied as e:
             form.add_error(None, str(e))
             return self.render_form(request, form, obj, status=403)
-        return done(request, self.url("list", flash=saved.pk),
-                    self.saved_toast(saved, is_new))
+        return done(request, self.after_save_url(request, saved, is_new), self.saved_toast(saved, is_new))
+
+    def after_save_url(self, request, saved, is_new):
+        return self.url("list", flash=saved.pk)
 
     def calc(self, request, form, obj):
         return []

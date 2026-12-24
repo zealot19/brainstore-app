@@ -1,5 +1,5 @@
 {% extends "ui/base.html" %}{% load ui static %}
-{% block content %}<header class="ph"><div class="ph-txt"><h1 class="h1">Vente de billets</h1><p class="sub">Un seul formulaire, du choix du voyage à l’encaissement.</p></div><a class="btn btn-s" href="{% url 'treasury:till' %}">Ma caisse</a></header>
+{% block content %}<div class="entry-page"><header class="ph"><div class="ph-txt"><h1 class="h1">Nouveau billet</h1><p class="sub">Un seul formulaire, du choix du voyage à l’encaissement.</p></div><a class="btn btn-s" href="{% url 'treasury:till' %}">Ma caisse</a></header>
 {% if not route or not cls %}<div class="empty"><b>Configuration incomplète</b>Créez au moins un trajet et une catégorie tarifaire.</div>{% else %}
 <form id="ticket-sale" class="card transaction-form" method="post" action="{% url 'ticketing:sell' %}" data-ajax data-choices="{% url 'ticketing:sale' %}" data-lookup="{% url 'ticketing:customer_lookup' %}">{% csrf_token %}<div class="card-b">
 <fieldset class="transaction-section"><legend>Voyage</legend><div class="fg">
@@ -26,5 +26,5 @@
 <div class="transaction-actions"><label class="tg"><input class="sw" type="checkbox" name="print" {% if settings.auto_print_ticket %}checked{% endif %}><span>Imprimer après l’enregistrement</span></label><p id="sale-error" data-form-error class="ferr" role="alert">{{ fare_error }}</p><div class="transaction-buttons">{% if request.user|has:'BOOKING.vente.reserve' %}<button type="submit" class="btn btn-s" name="reserve" value="1" id="sale-reserve" disabled>Réserver sans paiement</button>{% endif %}<button type="submit" class="btn btn-p" id="sale-submit" disabled>Encaisser & créer le billet</button></div></div>
 </div></form>{{ sale_data|json_script:'ticket-sale-data' }}
 {% if printed %}<button hidden id="ticket-auto-print" data-print data-print-doc="ticket" data-print-url="{% url 'documents:document' 'ticket' printed.pk %}">Imprimer</button>{% endif %}
-{% endif %}{% endblock %}
+{% endif %}</div>{% endblock %}
 {% block scripts %}<script src="{% static 'ui/ticket-sale.js' %}?v={% asset_v 'ui/ticket-sale.js' %}"></script>{% endblock %}

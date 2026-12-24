@@ -114,7 +114,9 @@ def _withdraw(o, note, request):
 class RegistrationScreen(BkScreen):
     form_template = "courier/registration_form.html"
     has_calc = True
+    new_page = True
     entry_sections = ()
+    print_documents = ()  # (code, libellé) imprimés après l'enregistrement, dans cet ordre
 
     def form_context(self, request, form, obj):
         ctx = super().form_context(request, form, obj)
@@ -122,7 +124,32 @@ class RegistrationScreen(BkScreen):
                         for title, names in self.entry_sections]
         ctx["entry_kind"] = "baggage" if self.id == "bk-bagages" else "parcel"
         ctx["choices_url"] = reverse("bk-bagages-choices") if ctx["entry_kind"] == "baggage" else ""
+        ctx["as_page"] = obj is None
+        ctx["list_url"] = self.url("list")
+        ctx["print_on"] = request.POST.get("print") == "on" if request.method == "POST" else True
+        ctx["print_label"] = ("Imprimer le reçu et l’étiquette après l’enregistrement" if len(self.print_documents) > 1
+                              else "Imprimer le reçu après l’enregistrement")
         return ctx
+
+    def new_view(self, request):
+        if request.method == "POST" or is_fetch(request):
+            return super().new_view(request)
+        self.need(request, ".create")
+        form = self._form(request, initial=self.initial(request, None))
+        ctx = self.form_context(request, form, None)
+        printed = None
+        if request.GET.get("printed"):
+            printed = self.get_queryset(request).filter(pk=uid(request.GET["printed"])).first()
+        ctx["printed"] = printed
+        ctx["print_docs"] = [{"code": code, "label": label, "url": reverse("documents:document", args=[code, printed.pk])}
+                             for code, label in self.print_documents] if printed else []
+        return render(request, "courier/registration_page.html", ctx)
+
+    def after_save_url(self, request, saved, is_new):
+        if not is_new:
+            return super().after_save_url(request, saved, is_new)
+        url = reverse(f"{self.id}-new")
+        return url + (f"?printed={saved.pk}" if request.POST.get("print") == "on" else "")
 
     def initial_desk(self, request):
         desks = list(user_desks(request.user))
@@ -177,6 +204,7 @@ class BaggageScreen(RegistrationScreen):
                Col("trip", "Voyage", "code", value=lambda o: o.trip.number), Col("count", "Nb", "num"),
                Col("price", "Montant", "money", sort="price"), Col("status", "Statut", "status")]
     new_label = "Nouveau bagage"
+    print_documents = (("baggage_ticket", "Reçu de bagage"),)
     transitions = [
         Transition("load", "Charger", "box", ["REGISTERED"], _bag(svc.load_baggage), ".load"),
         Transition("arrive", "Marquer arrivé", "check", ["LOADED"], _bag(svc.arrive_baggage), ".load"),
@@ -309,6 +337,7 @@ class ParcelScreen(RegistrationScreen):
                Col("created_at", "Saisi le", "date", sort="created_at"), Col("price", "Montant", "money", sort="price"),
                Col("status", "Statut", "status")]
     new_label = "Nouveau colis"
+    print_documents = (("parcel_receipt", "Reçu de colis"), ("parcel_label", "Étiquette de colis"))
     transitions = [
         Transition("cancel", "Annuler", "x", ["REGISTERED"], lambda o, n, r: svc.cancel_parcel(o, n, r.user), ".cancel",
                    confirm="Le colis est annulé et remboursé (sauf « payé à l'arrivée »)."),

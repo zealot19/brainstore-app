@@ -1,0 +1,13 @@
+{% extends "ui/base.html" %}{% load ui %}
+{% block content %}<div class="entry-page"><header class="ph"><div class="ph-txt"><div class="eyebrow">{{ screen.title }}</div><h1 class="h1">{{ screen.new_label }}</h1><p class="sub">Un seul formulaire, jusqu’à l’encaissement.</p></div><a class="btn btn-s" href="{{ list_url }}">{% if entry_kind == 'baggage' %}Liste des bagages{% else %}Liste des colis{% endif %}</a></header>
+{% if printed %}<div class="entry-printed" role="status">{% ic "check" %}<span><b>{{ printed.number }}</b> enregistré.</span>{% for d in print_docs %}<button type="button" class="btn btn-s btn-sm" data-print data-auto-print data-print-doc="{{ d.code }}" data-print-url="{{ d.url }}">{% ic "doc" %}{{ d.label }}</button>{% endfor %}</div>{% endif %}
+{% include "courier/registration_form.html" %}</div>{% endblock %}
+{% block scripts %}<script>
+(async function(){
+  // Receipt, then label: each goes to its configured printer, otherwise the browser dialogs open one after the other.
+  const items=[...document.querySelectorAll('[data-auto-print]')];
+  if(!items.length||!window.BSPrint)return;
+  const url=new URL(location.href);url.searchParams.delete('printed');history.replaceState(null,'',url);
+  for(const item of items){await window.BSPrint.printElement(item);}
+})();
+</script>{% endblock %}
