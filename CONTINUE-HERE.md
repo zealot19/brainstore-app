@@ -1,5 +1,15 @@
 # Continue the Brainstore session
 
+## Single source of truth (24 December 2026)
+
+`/Users/zealot/Desktop/brainstore-app` on branch `main` is the one working
+version and must match `origin/main`. Commit and push work there. The older
+implementation worktree (`/Users/zealot/.codex/worktrees/4724/brainstore-app`,
+branch `codex/saas-agency-installer-20261221`) was fast-forwarded to the same
+commit and only still serves the running local QA servers. The screenshot
+`licence-generation-20261223.png` shows real licence codes and stays local
+(git-ignored).
+
 ## Docker deployment kit (24 December 2026)
 
 Repository root: `docker-compose.yml` (db PostgreSQL 17, one-shot init,
