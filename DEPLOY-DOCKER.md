@@ -288,4 +288,4 @@ To start over **on a test server only** (this deletes all data):
 - **HR daily tasks and IMAP sync** (`hr_daily`, `mail_sync`) are not scheduled: they do not run per company in SaaS mode yet.
 - **Single server**: databases, files and backups are on one machine, so the off-server backup is mandatory.
 - **Not yet qualified in production**: PostgreSQL under heavy concurrent use, live Mobile Money, printers, offline agency sync.
-- **Agency (Windows) installers** connecting to this server must be built with this server's HTTPS address (separate procedure).
+- **Agency (Windows) installers** need no rebuild: during setup, enter this server's address (`https://<your domain>`) on the "BrainStore HTTPS uplink" page, or pass `/UPLINK=https://<your domain>` for a silent install. Pairing then uses the company's own address, e.g. `https://<your domain>/<company>/`. The Windows installer itself is still an unsigned internal candidate whose business qualification on Windows is pending.
