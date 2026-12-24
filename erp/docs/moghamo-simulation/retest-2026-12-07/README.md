@@ -1,5 +1,7 @@
 # MOGHAMO findings retest — 7 December 2026
 
+**Later follow-up:** the [11 December existing-profile completion retest](../retest-2026-12-11/README.md) resolved the remaining MOG-01 gap. The results below preserve the 7 December findings.
+
 **Result: six findings resolved in the tested scenarios; MOG-01 role onboarding is partially resolved. No product fixes were made during this retest.**
 
 This retest used the current workspace source, frozen into an isolated copy of **559 files**, and a separate database copied from the original MOGHAMO simulation. The historical database, report and screenshots were retained. Current source and the frozen test copy still matched at closing.

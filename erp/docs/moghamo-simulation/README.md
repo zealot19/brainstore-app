@@ -1,5 +1,7 @@
 # MOGHAMO company simulation — test results
 
+**Latest follow-up:** the [11 December role-onboarding retest](retest-2026-12-11/README.md) resolved the remaining existing-profile gap. The six other original findings passed the earlier retest linked below.
+
 **Follow-up:** the [7 December retest of current source](retest-2026-12-07/README.md) found six original findings resolved and role onboarding partially resolved. The report below preserves the original simulation results.
 
 Tested 6–7 December 2026, using a compressed business shift and December payroll. **Testing only: no product fixes were made by this test run.**

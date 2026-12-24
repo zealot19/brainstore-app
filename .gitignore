@@ -10,3 +10,6 @@ erp/.venv
 .env
 docker/publisher/*.pem
 backups/
+
+# Screenshot containing real licence codes (kept local only)
+licence-generation-20261223.png

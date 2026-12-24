@@ -1,0 +1,84 @@
+{
+  "proofs": [
+    {
+      "user": "it.admin",
+      "url": "http://127.0.0.1:8769/administration/"
+    },
+    {
+      "user": "comptable",
+      "url": "http://127.0.0.1:8769/comptabilite/configurations/plan/"
+    },
+    {
+      "user": "manager.douala",
+      "url": "http://127.0.0.1:8769/transport/"
+    },
+    {
+      "user": "it.admin",
+      "url": "http://127.0.0.1:8769/administration/"
+    },
+    {
+      "user": "comptable",
+      "url": "http://127.0.0.1:8769/comptabilite/"
+    },
+    {
+      "user": "manager.douala",
+      "url": "http://127.0.0.1:8769/transport/"
+    }
+  ],
+  "results": [
+    {
+      "user": "comptable",
+      "test": "Existing accountant before completion",
+      "status": "EXPECTED_DENIAL",
+      "detail": "HTTP 403"
+    },
+    {
+      "user": "manager.douala",
+      "test": "Existing branch manager before completion",
+      "status": "EXPECTED_DENIAL",
+      "detail": "Vehicle documents HTTP 403"
+    },
+    {
+      "user": "it.admin",
+      "test": "Complete existing profiles",
+      "status": "PASS",
+      "detail": "Submitted COMPTABLE and CHEF D AGENCE completion through admin UI; 39 missing rights per profile."
+    },
+    {
+      "user": "it.admin",
+      "test": "Template preview after completion",
+      "status": "PASS",
+      "detail": "Both formerly incomplete profiles show a jour; completion checkboxes disabled."
+    },
+    {
+      "user": "comptable",
+      "test": "Accountant entry access after completion",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "user": "comptable",
+      "test": "Accountant can open entry editor",
+      "status": "PASS",
+      "detail": "Écriture sans libellé"
+    },
+    {
+      "user": "comptable",
+      "test": "Accountant payment preparation access",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "user": "comptable",
+      "test": "Accountant still cannot administer profiles",
+      "status": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "user": "manager.douala",
+      "test": "Branch manager documents after completion",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    }
+  ]
+}
