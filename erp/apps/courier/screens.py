@@ -33,10 +33,10 @@ class PassengerSelect(forms.Select):
 class BaggageForm(UiForm):
     payment_mode = forms.ChoiceField(label="Mode de paiement")
     price = forms.IntegerField(label="Montant", required=False, min_value=0,
-                               help_text="Vide = calculé (franchise avec billet, puis prix par pièce).")
+                               help_text="Vide = prix calculé")
     ui = {"trip": {"span": 3}, "ticket": {"span": 3, "empty": "Sans billet"}, "owner_name": {"span": 3, "upper": True},
           "phone": {"span": 3}, "type": {"span": 2}, "weight_kg": {"span": 2}, "count": {"span": 1}, "declared_value": {"span": 1},
-          "price": {"span": 2, "unit": "XAF"}, "description": {"span": 6, "kind": "textarea", "rows": 3}, "payment_mode": {"span": 3},
+          "price": {"span": 2, "unit": "XAF"}, "description": {"span": 6, "kind": "textarea", "rows": 2}, "payment_mode": {"span": 3},
           "treasury": {"span": 3}}
 
     class Meta:
@@ -266,15 +266,15 @@ class BaggageScreen(RegistrationScreen):
 
 class ParcelForm(UiForm):
     departure = forms.ModelChoiceField(label="Départ", queryset=Station.objects.none(),
-                                       help_text="Votre agence : seuls ses trajets peuvent être vendus.")
+                                       help_text="Votre agence")
     payment_mode = forms.ChoiceField(label="Mode de paiement")
     price = forms.IntegerField(label="Montant", required=False, min_value=0,
-                               help_text="Vide = prix proposé selon le type, le poids, la valeur et la distance.")
-    ui = {"departure": {"span": 3}, "to_station": {"span": 3}, "type": {"span": 6},
+                               help_text="Vide = prix calculé")
+    ui = {"departure": {"span": 3}, "to_station": {"span": 3}, "type": {"span": 2},
           "sender_phone": {"span": 3}, "sender_name": {"span": 3, "upper": True}, "sender_id_type": {"span": 3}, "sender_id_number": {"span": 3},
           "recipient_phone": {"span": 3}, "recipient_name": {"span": 3, "upper": True}, "recipient_id_number": {"span": 6},
-          "count": {"span": 2}, "declared_value": {"span": 2, "unit": "XAF"}, "weight": {"span": 1}, "weight_unit": {"span": 1},
-          "description": {"span": 6, "kind": "textarea", "rows": 3}, "content": {"span": 6, "kind": "textarea", "rows": 3},
+          "count": {"span": 1}, "declared_value": {"span": 1, "unit": "XAF"}, "weight": {"span": 1}, "weight_unit": {"span": 1},
+          "description": {"span": 3, "kind": "textarea", "rows": 2}, "content": {"span": 3, "kind": "textarea", "rows": 2},
           "price": {"span": 2, "unit": "XAF"}, "payment_mode": {"span": 2},
           "treasury": {"span": 2}}
 
