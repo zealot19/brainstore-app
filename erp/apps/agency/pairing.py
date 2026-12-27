@@ -175,7 +175,8 @@ def redeem_pairing(company_url,code,node_identity,*,software_key):
     if candidate is None:raise PermissionDenied("Pairing approval is invalid, expired or already used")
     with db.atomic():
         branch=Branch.objects.select_for_update().get(pk=candidate["branch_id"])
-        record=PairingCode.objects.select_for_update().select_related("company","created_by","installation__peer").get(pk=candidate["pk"])
+        # Lock only the code: PostgreSQL refuses FOR UPDATE on the nullable installation join.
+        record=PairingCode.objects.select_for_update(of=("self",)).select_related("company","created_by","installation__peer").get(pk=candidate["pk"])
         now=timezone.now()
         if record.consumed_at or record.revoked_at or record.expires_at<=now:
             raise PermissionDenied("Pairing approval is invalid, expired or already used")
