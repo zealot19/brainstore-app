@@ -65,7 +65,14 @@ def saved_company_licences(actor,tenant_id,branch_id=None):
         disclosed=False
         for row in rows:
             row.update(licence_code='',expires_on=None,max_users=None,max_branches=None,expired=False)
-            if row['code']=='ADMIN':continue
+            if row['code']=='ADMIN':
+                # Administration is free; its permanent code is the software
+                # licence an offline agency installation asks for at pairing.
+                code=licences.issue(company.code,'ADMIN')
+                row.update(licence_code=code)
+                shared.append(f"{row['name']} (logiciel d’agence hors ligne) : {code} — permanente")
+                disclosed=True
+                continue
             code=decrypt(stored.get(row['code']))
             if not code:continue
             try:info=licences.decode(code,company.code,row['code'])

@@ -146,7 +146,9 @@ def test_each_business_module_has_its_own_expiry_and_retrievable_code(owned_comp
     assert len(expected)==4
     for row in rows:
         if row['code']=='ADMIN':
-            assert row['active'] and not row['licence_code'] and row['expires_on'] is None
+            # The permanent software licence an offline agency asks for at pairing.
+            assert row['active'] and row['licence_code'] and row['expires_on'] is None
+            assert decode(row['licence_code'],'AMOUR','ADMIN')['expires_on'] is None
         else:
             key,expiry=expected[row['code']]
             assert row['licence_code']==key and row['expires_on']==expiry and row['active']
