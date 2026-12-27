@@ -59,7 +59,11 @@ _WRITABLE -= {label for label,path in _BRANCH_PATH.items() if 'contracts' in pat
 _PARENT = {'core.exchangerate':'currency', 'iam.profilemodule':'profile','iam.profilefunction':'profile',
  'iam.profileprivilege':'profile','documents.documenttemplateversion':'template',
  'dataio.importroutinefield':'routine','transport.routestop':'route','hr.ruleversion':'rule','hr.ruleschedule':'rule',
- 'hr.hrsettingsversion':'settings','business.bizsettingsversion':'settings','business.pricerange':'article'}
+ 'hr.hrsettingsversion':'settings','business.bizsettingsversion':'settings','business.pricerange':'article',
+ # Child rows with several links: without a named parent they were never replicated.
+ 'ticketing.loyaltymove':'customer','courier.parcelevent':'parcel','hr.contractallowance':'contract',
+ 'payroll.loaninstallment':'loan','business.documentline':'document',
+ 'business.allocation':'settlement','business.bankstatementline':'statement'}
 _AUDIT = {'created_by','updated_by','validated_by','closed_by','uploaded_by','checked_by','user'}
 
 

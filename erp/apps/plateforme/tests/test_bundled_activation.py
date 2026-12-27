@@ -70,3 +70,26 @@ def test_first_activation_seeds_module_reference_data(agency):
     assert Journal.objects.filter(company=company, code='BKG').exists()
     assert OperationType.objects.filter(company=company, code='REMBRES', is_system=True).exists()
     assert SalaryCategory.objects.filter(company=company).exists()
+
+
+def test_branch_inherits_live_company_licences_within_agency_limit(agency):
+    company, branch, owner = agency
+    other = Branch.objects.create(company=company, code='BUE', name='Buea', city='Buea')
+    bundled.activate_company_module(company, 'BOOKING', licences.issue(company.code, 'BOOKING', max_branches=1), owner)
+    bundled.activate_company_module(company, 'BUSINESS', licences.issue(
+        company.code, 'BUSINESS', timezone.localdate() + timedelta(days=30)), owner)
+    assert set(bundled.inherit_company_licences(company, branch)) == {'BOOKING', 'BUSINESS'}
+    assert set(bundled.live_branch_licences(company, branch)) == {'BOOKING', 'BUSINESS'}
+    # The BOOKING key allows one agency: the second branch only gets BUSINESS.
+    assert bundled.inherit_company_licences(company, other) == ['BUSINESS']
+    # Nothing left to add, and live branch licences are kept as they are.
+    assert bundled.inherit_company_licences(company, branch) == []
+
+
+def test_branch_keeps_its_own_live_licence(agency):
+    company, branch, owner = agency
+    own = licences.issue(company.code, 'BOOKING', timezone.localdate() + timedelta(days=10))
+    bundled.activate_branch_module(company, branch, 'BOOKING', own, owner)
+    bundled.activate_company_module(company, 'BOOKING', licences.issue(company.code, 'BOOKING'), owner)
+    assert bundled.inherit_company_licences(company, branch) == []
+    assert bundled.live_branch_licences(company, branch)['BOOKING']['expires_on'] is not None

@@ -24,6 +24,30 @@ def live_branch_licences(company, branch):
     return {row.code: info for row in rows if (info := _live_vendor_info(row, company))}
 
 
+def inherit_company_licences(company, branch):
+    """Give an agency branch the company's live module licences it lacks.
+
+    The company key is reused for the branch, as an operator would do on the
+    licence page, so the key's agency limit still applies: once reached,
+    activate_branch_module refuses and the branch stays without that module.
+    A branch licence that is still live is never replaced.
+    """
+    if getattr(settings, 'AGENCY_MODE', False):
+        return []
+    live = set(live_branch_licences(company, branch))
+    added = []
+    for module in InstalledModule.objects.filter(company=company, code__in=BUSINESS_MODULES,
+                                                 status=InstalledModule.ACTIVE).exclude(code__in=live):
+        if _live_vendor_info(module, company) is None:
+            continue
+        try:
+            activate_branch_module(company, branch, module.code, decrypt(module.licence_key_enc))
+        except BusinessError:
+            continue
+        added.append(module.code)
+    return added
+
+
 def catalogue(company, branch=None):
     if getattr(settings, 'AGENCY_MODE', False):
         from apps.agency.licensing import agency_grant

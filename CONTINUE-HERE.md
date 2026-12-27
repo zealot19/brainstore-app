@@ -364,3 +364,19 @@ whole-project acceptance remain unfinished. See the full handoff for details.
   `erp/railway.json`, WhiteNoise behind `BRAINSTORE_SERVE_STATIC`); see
   `DEPLOY-RAILWAY.md`. Tested locally against PostgreSQL: first start, company
   provisioning to READY, second start keeps secrets.
+
+## Agency sync fixes (2026-12-27, from the first real Railway pairing)
+
+- Encryption keys must be URL-safe base64 (Fernet); SaaS settings refuse hex.
+- Platform licence page shows the permanent ADMIN code (agency software licence).
+- Pairing locked a nullable join (PostgreSQL 500); now `select_for_update(of=("self",))`.
+- Bootstrap 409 now reports and logs the exact reason (e.g. no employee assigned).
+- Branch-licensed agencies inherit the company's live module licences
+  (`bundled.inherit_company_licences`, at bootstrap and heartbeat, within each
+  key's agency limit). Before, an agency only ever got ADMIN.
+- Child tables with several links (document lines, loyalty moves, parcel events,
+  allocations, bank lines, contract allowances, loan instalments) had no company
+  path and were never replicated; `_PARENT` names them. Peers paired earlier keep
+  their old read list until re-paired. Guard: `apps/sync/tests/test_replication_coverage.py`.
+- Open design question: destination agencies do not receive incoming parcels
+  (parcels belong to the origin branch), so offline handover happens only at origin.

@@ -154,6 +154,10 @@ def prepare_bootstrap(peer, *, refresh=False):
     peer=SyncPeer.objects.select_related("company","branch").get(pk=peer.pk,revoked_at__isnull=True)
     if peer.expires_at<=timezone.now():raise PermissionDenied("Peer credential expired")
     device=AgencyInstallation.objects.get(peer=peer,revoked_at__isnull=True)
+    if device.branch_licensing:
+        # Before the read-only snapshot: the branch receives the company's licences.
+        from apps.plateforme.services.bundled import inherit_company_licences
+        inherit_company_licences(peer.company,peer.branch)
     package_id=uuid.uuid4();root=_cloud_root(peer,package_id)
     root.mkdir(mode=0o700,parents=True,exist_ok=False)
     with db.atomic():
@@ -357,6 +361,10 @@ def heartbeat(request):
             device=AgencyInstallation.objects.select_for_update().get(peer=peer,revoked_at__isnull=True)
             if device.state!="READY" and (not device.bootstrap_sha256 or data.get("bootstrap_package_sha256")!=device.bootstrap_sha256):
                 raise ValidationError("A verified initial snapshot must be acknowledged before readiness")
+            if device.branch_licensing:
+                # Licences bought online later reach the agency at its next contact.
+                from apps.plateforme.services.bundled import inherit_company_licences
+                inherit_company_licences(peer.company,peer.branch)
             grant=issue_agency_grant(peer)
             current={str(value) for value in User.objects.filter(company=peer.company,is_superuser=False,status=User.ACTIVE).filter(
                 __import__("django.db.models",fromlist=["Q"]).Q(default_branch=peer.branch)|__import__("django.db.models",fromlist=["Q"]).Q(branches=peer.branch)).values_list("pk",flat=True).distinct()}
