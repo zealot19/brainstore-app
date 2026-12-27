@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 import shutil
@@ -10,6 +11,8 @@ import uuid
 
 from django.apps import apps
 from django.conf import settings
+
+logger=logging.getLogger(__name__)
 from django.core import serializers
 from django.core.exceptions import PermissionDenied,ValidationError
 from django.db import connections
@@ -217,7 +220,11 @@ def _peer(request):
 def bootstrap_download(request):
     try:package=prepare_bootstrap(_peer(request), refresh=request.GET.get("refresh") == "modules")
     except PermissionDenied:return JsonResponse({"detail":"Agency credential or licence refused"},status=403)
-    except ValidationError:return JsonResponse({"detail":"Agency preparation requires matching schema, assigned staff and complete files"},status=409)
+    except ValidationError as error:
+        # The authenticated device and the operator both need the actual reason.
+        reason="; ".join(error.messages)
+        logger.warning("Agency bootstrap refused: %s",reason)
+        return JsonResponse({"detail":"Agency preparation refused: "+reason},status=409)
     response=JsonResponse(package);response["Cache-Control"]="private, no-store";return response
 
 
