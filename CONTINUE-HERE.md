@@ -360,7 +360,7 @@ whole-project acceptance remain unfinished. See the full handoff for details.
   `DEPLOY-DOCKER.md` running in `/opt/brainstore/app`. HTTPS blocked: another
   machine answers on the same IP (IP conflict at the provider), so Let's
   Encrypt fails. After the provider fix: `docker compose restart caddy`.
-- **Railway**: one-service mode added (`erp/deploy/railway/start.sh`,
+- **Railway** (live: https://brainstore-app-production.up.railway.app, project trustworthy-celebration, auto-deploy from main): one-service mode added (`erp/deploy/railway/start.sh`,
   `erp/railway.json`, WhiteNoise behind `BRAINSTORE_SERVE_STATIC`); see
   `DEPLOY-RAILWAY.md`. Tested locally against PostgreSQL: first start, company
   provisioning to READY, second start keeps secrets.
