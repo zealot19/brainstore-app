@@ -353,3 +353,14 @@ whole-project acceptance remain unfinished. See the full handoff for details.
 > Read CONTINUE-HERE.md and the complete handoff in this project. Continue from
 > the current implementation branch, check the newest Windows CI results first,
 > preserve user data and security guards, and keep CONTINUE-HERE.md updated.
+
+## Deployments (2026-12-27)
+
+- **VPS (Contabo, 79.143.189.56)**: old apps removed; Docker stack from
+  `DEPLOY-DOCKER.md` running in `/opt/brainstore/app`. HTTPS blocked: another
+  machine answers on the same IP (IP conflict at the provider), so Let's
+  Encrypt fails. After the provider fix: `docker compose restart caddy`.
+- **Railway**: one-service mode added (`erp/deploy/railway/start.sh`,
+  `erp/railway.json`, WhiteNoise behind `BRAINSTORE_SERVE_STATIC`); see
+  `DEPLOY-RAILWAY.md`. Tested locally against PostgreSQL: first start, company
+  provisioning to READY, second start keeps secrets.

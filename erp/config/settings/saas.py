@@ -37,3 +37,7 @@ if env_bool("BRAINSTORE_LOCAL_HTTP", False):
     CSRF_COOKIE_SECURE = False
     SECURE_HSTS_SECONDS = 0
     SECURE_PROXY_SSL_HEADER = None
+# Hosts without a separate web server for /static/ (Railway): the application
+# serves the collected files itself, before tenant resolution.
+if env_bool("BRAINSTORE_SERVE_STATIC", False):
+    MIDDLEWARE = [MIDDLEWARE[0], "whitenoise.middleware.WhiteNoiseMiddleware", *MIDDLEWARE[1:]]
