@@ -69,6 +69,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: agency-win64
-          path: erp/packaging/windows/BrainStore-Agency-Setup-*-win64.exe*
+          path: |
+            erp/packaging/windows/BrainStore-Agency-Setup-*-win64.exe*
+            erp/packaging/windows/BrainStore-Agency-Cleanup.exe
           if-no-files-found: warn
           retention-days: 14

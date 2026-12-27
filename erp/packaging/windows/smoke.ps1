@@ -72,8 +72,14 @@ if ((Get-FileHash "$data\instance.json").Hash -ne $identityDigest) { throw 'Refu
 Invoke-SilentInstaller "$app\Uninstall.exe"
 Start-Sleep -Seconds 3
 if (-not (Test-Path "$data\instance.json") -or -not (Test-Path "$db\PG_VERSION")) { throw 'Uninstall did not preserve private instance/database files' }
+# The cleaner must leave nothing behind, so a fresh install and pairing can follow.
+Invoke-SilentInstaller (Join-Path $PSScriptRoot 'BrainStore-Agency-Cleanup.exe')
+if ((Test-Path "$env:ProgramFiles\BrainStore") -or (Test-Path "$env:ProgramData\BrainStore") -or @(Get-Service 'BrainStore*' -ErrorAction SilentlyContinue).Count -or
+    @(Get-NetFirewallRule -DisplayName 'BrainStore Agency (local network)' -ErrorAction SilentlyContinue).Count) {
+    throw 'Cleaner left BrainStore files, services or firewall rule behind'
+}
 @{ installed=$true; health=$true; privateVirtualServiceIdentities=$true; localWizard=$true;
-   desktopShortcut=$true; pairedTlsEmployeeHttp=$true; supervisedReadyRestart=$true; serviceRestart=$true; silentReinstallRefusal=$true; uninstallPreservedData=$true;
+   desktopShortcut=$true; pairedTlsEmployeeHttp=$true; supervisedReadyRestart=$true; serviceRestart=$true; silentReinstallRefusal=$true; uninstallPreservedData=$true; cleanerRemovedEverything=$true;
    actualReboot='not-tested'; pairedBusinessJourneys='employee-http-booking-read-only'; browserVisual='not-tested'; LAN='not-tested' } | ConvertTo-Json |
     Set-Content "$Installer.windows-smoke.json"
 
