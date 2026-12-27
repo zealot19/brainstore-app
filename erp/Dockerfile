@@ -28,7 +28,6 @@ RUN mkdir -p /data /app/var/static /app/var/publisher \
     && chmod 700 /data
 
 USER brainstore
-VOLUME ["/data"]
 EXPOSE 8000
 
 # One process, several threads: privilege and licence invalidation lives in an
