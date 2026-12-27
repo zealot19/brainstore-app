@@ -41,7 +41,12 @@ def _readonly_here(label: str) -> bool:
     if label in _ALLOW_LOCAL:
         return False
     spec = registry.spec_for(label)
-    return bool(spec and spec.direction == registry.DOWN)
+    if spec and spec.direction == registry.DOWN:
+        return True
+    # Company settings only flow down: an agency edit would never reach the cloud.
+    from apps.sync import membership
+    from apps.sync.security import _WRITABLE
+    return membership.is_syncable(label) and label not in _WRITABLE and not (spec and spec.direction == registry.UP)
 
 
 
@@ -57,8 +62,8 @@ def _block(sender, instance, **kwargs):
     if _readonly_here(label):
         require_financial_write(label)
         raise PermissionDenied(
-            f"Configuration en lecture seule sur une instance agence : {label} "
-            f"(à modifier sur le master)."
+            f"« {sender._meta.verbose_name_plural} » se gère en ligne : créez ou modifiez-le sur la société "
+            f"en ligne, il arrivera automatiquement sur cette agence."
         )
 
 

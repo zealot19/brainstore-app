@@ -384,5 +384,11 @@ whole-project acceptance remain unfinished. See the full handoff for details.
   changed since the oldest active pairing, run once by the Railway start
   script (marker `<volume>/.sync-backfill-1`). Online hard deletes made before
   the fix are not recoverable this way. Guard: `apps/sync/tests/test_backfill.py`.
+- Company settings (synced tables outside `_WRITABLE`: stations, seat plans,
+  fares, vehicles, articles, HR/accounting settings…) were editable at an
+  agency but never uploaded. The user chose read-only offline: `guard._readonly_here`
+  now refuses them on agency nodes with a "se gère en ligne" message (downloads
+  still apply under suspend). Agency-side code: needs a new installer build.
+  Guard: `apps/sync/tests/test_agency_readonly_settings.py`.
 - Open design question: destination agencies do not receive incoming parcels
   (parcels belong to the origin branch), so offline handover happens only at origin.
