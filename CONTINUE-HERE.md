@@ -378,5 +378,11 @@ whole-project acceptance remain unfinished. See the full handoff for details.
   allocations, bank lines, contract allowances, loan instalments) had no company
   path and were never replicated; `_PARENT` names them. Peers paired earlier keep
   their old read list until re-paired. Guard: `apps/sync/tests/test_replication_coverage.py`.
+- The SaaS platform never logged changes (`SYNC_ENABLED` defaulted off), so
+  nothing created online after pairing reached agencies (pulls stayed at
+  `since=1`). `saas.py` now defaults it on; `sync_backfill` re-queues rows
+  changed since the oldest active pairing, run once by the Railway start
+  script (marker `<volume>/.sync-backfill-1`). Online hard deletes made before
+  the fix are not recoverable this way. Guard: `apps/sync/tests/test_backfill.py`.
 - Open design question: destination agencies do not receive incoming parcels
   (parcels belong to the origin branch), so offline handover happens only at origin.

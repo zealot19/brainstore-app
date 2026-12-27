@@ -100,6 +100,12 @@ esac
 
 python manage.py collectstatic --noinput --clear -v 0
 
+# Once: online changes made while the change log was off still reach the agencies.
+if [ ! -e "$data/.sync-backfill-1" ]; then
+    if python manage.py sync_backfill; then touch "$data/.sync-backfill-1"
+    else echo "sync_backfill failed; it is retried at the next start" >&2; fi
+fi
+
 # Background jobs, each restarted if it stops. Only the worker gets the
 # database-creation account, as in docker-compose.yml.
 forever() { while true; do "$@" || true; sleep 5; done; }

@@ -28,6 +28,9 @@ MEDIA_ROOT = SAAS_DATA_ROOT / "media"
 BACKUP_ROOT = SAAS_DATA_ROOT / "backups"
 LOG_ROOT = SAAS_DATA_ROOT / "logs"
 SAAS_ALLOW_SQLITE = env_bool("BRAINSTORE_SAAS_SQLITE", False)
+# The platform is the master of its offline agencies: without the change log
+# they would never receive what is created or edited online.
+SYNC_ENABLED = env_bool("SYNC_ENABLED", True)
 if SAAS_ALLOW_SQLITE:
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": SAAS_DATA_ROOT / "control.sqlite3", "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"}}}
 else:
