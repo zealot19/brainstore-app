@@ -106,7 +106,7 @@ nano .env
 ```
 
 Generate each password and secret with `openssl rand -hex 32` (a new value
-each time).
+each time), except the two encryption keys: see the table.
 
 | Variable | What to put |
 |----------|-------------|
@@ -115,7 +115,7 @@ each time).
 | `PG_SUPERUSER_PASSWORD`, `CONTROL_DB_PASSWORD`, `PROVISION_DB_PASSWORD` | Random values |
 | `DJANGO_SECRET_KEY` | Random value |
 | `LICENCE_SECRET` | Random value. **Never change it later**: every licence issued would become invalid. If licences were already generated with a secret, reuse that exact value. |
-| `FIELD_ENCRYPTION_KEY`, `BACKUP_ENCRYPTION_KEY` | Random values. **Never lose them**: encrypted fields and backups become unreadable. |
+| `FIELD_ENCRYPTION_KEY`, `BACKUP_ENCRYPTION_KEY` | **Not** `openssl rand -hex`: 32 random bytes in URL-safe base64, each from `python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())"`. The application refuses to start otherwise. **Never lose them**: encrypted fields and backups become unreadable. |
 | `BRAINSTORE_ADMIN_USERNAME` | First General Administrator (3–30 chars: `a-z 0-9 . _ -`) |
 | `BRAINSTORE_ADMIN_EMAIL` | Their email |
 | `BRAINSTORE_ADMIN_PASSWORD` | Their password (8–256 chars). Used only at the first start. |

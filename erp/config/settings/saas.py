@@ -1,4 +1,6 @@
 """Dedicated hosted SaaS settings; private data is separate from application code."""
+import base64
+
 from django.core.exceptions import ImproperlyConfigured
 from .production import *  # noqa: F401,F403
 
@@ -7,6 +9,18 @@ if not env("BRAINSTORE_SAAS_DATA"):
     raise ImproperlyConfigured("Set BRAINSTORE_SAAS_DATA to a private persistent data directory")
 if len(SECRET_KEY) < 32 or not env("LICENCE_SECRET"):
     raise ImproperlyConfigured("Configure private DJANGO_SECRET_KEY and LICENCE_SECRET values")
+# Both keys must be 32 random bytes in URL-safe base64, otherwise encryption
+# fails at the first use (MFA enrolment) instead of at start.
+for _name in ("FIELD_ENCRYPTION_KEY", "BACKUP_ENCRYPTION_KEY"):
+    _raw = env(_name, "")
+    try:
+        _ok = not _raw or len(base64.urlsafe_b64decode(_raw.encode())) == 32
+    except (ValueError, TypeError):
+        _ok = False
+    if not _ok:
+        raise ImproperlyConfigured(
+            f"{_name} must be 32 random bytes in URL-safe base64; generate it with: "
+            "python3 -c \"import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())\"")
 SAAS_DATA_ROOT = Path(env("BRAINSTORE_SAAS_DATA")).expanduser().resolve()
 TENANT_CONFIG_ROOT = SAAS_DATA_ROOT / "connections"
 TENANT_DATABASE_ROOT = SAAS_DATA_ROOT / "databases"

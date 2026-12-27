@@ -18,10 +18,15 @@ secret() {
     [ -s "$data/.secrets/$1" ] || python -c 'import secrets; print(secrets.token_hex(32))' > "$data/.secrets/$1"
     cat "$data/.secrets/$1"
 }
+# Encryption keys are 32 random bytes, URL-safe base64 (Fernet format).
+key() {
+    [ -s "$data/.secrets/$1" ] || python -c 'import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())' > "$data/.secrets/$1"
+    cat "$data/.secrets/$1"
+}
 export DJANGO_SECRET_KEY="${DJANGO_SECRET_KEY:-$(secret django_secret_key)}"
 export LICENCE_SECRET="${LICENCE_SECRET:-$(secret licence_secret)}"
-export FIELD_ENCRYPTION_KEY="${FIELD_ENCRYPTION_KEY:-$(secret field_encryption_key)}"
-export BACKUP_ENCRYPTION_KEY="${BACKUP_ENCRYPTION_KEY:-$(secret backup_encryption_key)}"
+export FIELD_ENCRYPTION_KEY="${FIELD_ENCRYPTION_KEY:-$(key field_key)}"
+export BACKUP_ENCRYPTION_KEY="${BACKUP_ENCRYPTION_KEY:-$(key backup_key)}"
 control_pw=$(secret control_db_password)
 provision_pw=$(secret provision_db_password)
 
