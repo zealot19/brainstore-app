@@ -80,7 +80,7 @@ def _collect(peer):
                 if not obj.has_usable_password():continue
                 login_ids.add(str(obj.pk))
             add(obj)
-    if not login_ids:raise ValidationError("Assign at least one active employee with a password to this agency before downloading staff")
+    if not login_ids:raise ValidationError("Affectez au moins un employé actif ayant un mot de passe à cette agence avant de télécharger le personnel.")
     add(peer.company);add(peer.branch)
     index=0
     while index<len(queue):

@@ -392,3 +392,19 @@ whole-project acceptance remain unfinished. See the full handoff for details.
   Guard: `apps/sync/tests/test_agency_readonly_settings.py`.
 - Open design question: destination agencies do not receive incoming parcels
   (parcels belong to the origin branch), so offline handover happens only at origin.
+- Module refresh used to move `licence-grant.json` aside while a newly licensed
+  module downloaded, locking the whole agency (every page) meanwhile; this was
+  also the intermittent CI failure at `owner-mfa-catalogue-activation`. A pure
+  addition now keeps the old grant (`sync_loop._granted`); removals still set it
+  aside. The qualification prints the HTTP status if that check fails again.
+- Mobile Money / transfer sales at a counter landed on the cash till, so no
+  balance showed them. `treasury.services.receiving_account` books them on the
+  branch's own active Mobile Money / bank account (main first), else the till.
+- Languages: About 730 catalogue entries added (`locale/en.json`, "branch" and
+  "luggage" wording); stats PDF/XLSX exports follow the document language;
+  activation/reset e-mails follow the recipient's language; agency setup and
+  permission errors are written in French (source language) with English in the
+  catalogue. Remaining French in English mode is deliberate: SMS templates,
+  proper names, the language switcher.
+- Not yet deployed (2026-12-29): committed locally, push to main waits for the
+  user's go (push deploys Railway and builds the installer).

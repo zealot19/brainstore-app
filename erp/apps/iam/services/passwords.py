@@ -79,7 +79,19 @@ def send_link(user, purpose, request=None):
     path = reverse("iam:reset_confirm", args=[raw])
     url = request.build_absolute_uri(path) if request is not None else path
     company = settings_for(user.company)
-    if purpose == PasswordResetToken.ACTIVATION:
+    from apps.ui.i18n import norm
+    name = user.first_name or user.last_name
+    # The message follows the language of the person who receives it.
+    if norm(user.language) == "en" and purpose == PasswordResetToken.ACTIVATION:
+        subject = f"Activate your {company.short_name or company.name} account"
+        body = (f"Hello {name},\n\nAn account has been created for you on the ERP "
+                f"(username: {user.username}).\nSet your password (link valid for 24 hours):\n{url}\n")
+    elif norm(user.language) == "en":
+        subject = "Reset your password"
+        body = (f"Hello {name},\n\nA password reset was requested for your account.\n"
+                f"Choose a new password (link valid for 24 hours):\n{url}\n\n"
+                "If you did not request this, ignore this message.\n")
+    elif purpose == PasswordResetToken.ACTIVATION:
         subject = f"Activation de votre compte {company.short_name or company.name}"
         body = (f"Bonjour {user.first_name or user.last_name},\n\nUn compte a été créé pour vous sur l'ERP "
                 f"(identifiant : {user.username}).\nDéfinissez votre mot de passe (lien valable 24 h) :\n{url}\n")

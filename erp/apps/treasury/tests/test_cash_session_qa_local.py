@@ -82,3 +82,17 @@ def test_refund_is_paid_from_the_refunders_own_open_till(seeded, booking):
     tickets.cancel(ticket, 'Voyage annulé', admin)
     assert tickets.refund(Ticket.objects.get(pk=ticket.pk), admin, own) == 6000
     assert Operation.objects.get(source='REFUND', source_ref=ticket.number).treasury == own
+
+
+def test_mobile_money_and_transfer_sales_land_on_the_agency_accounts(seeded, booking):
+    desk, main = booking['desk'], booking['main']
+    assert S.receiving_account(desk, 'MOMO') == desk  # no Mobile Money account yet: unchanged
+    momo = Treasury.objects.create(company=seeded, branch=desk.branch, kind=Treasury.MOBILE_MONEY, code='MOMO1', label='MoMo')
+    bank = Treasury.objects.create(company=seeded, branch=desk.branch, kind=Treasury.BANK, code='BQ1', label='Banque')
+    Treasury.objects.create(company=seeded, kind=Treasury.MOBILE_MONEY, code='MOMO-HQ', label='Siège', is_main=True)
+    assert S.receiving_account(desk, 'CASH') == desk
+    assert S.receiving_account(desk, 'MOMO') == momo  # the agency's own, never another agency's
+    assert S.receiving_account(desk, 'TRANSFER') == bank
+    from apps.treasury.models import Payment
+    Payment.objects.create(company=seeded, source='TICKET', treasury=momo, amount=7000, mode='MOMO')
+    assert S.balance(momo) == 7000 and S.balance(desk) == 0

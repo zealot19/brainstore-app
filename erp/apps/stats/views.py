@@ -107,12 +107,18 @@ def report(request, key):
             raise Http404
         from apps.transport.services import bk_emit
         bk_emit('statistique', 'export', label=f'Export {key} ({fmt}) · {d1} → {d2}')
+    if fmt in ('pdf', 'xlsx'):
+        # Exported files are documents: they follow the document language, like printed pages.
+        tr = _doc_translator(request)
+        cols = [(c[0], tr(c[1])) + tuple(c[2:]) for c in cols]
+        rows = [{k: tr(v) if isinstance(v, str) else v for k, v in r.items()} for r in rows]
+        applied = [tr(a) for a in applied]
     if fmt == 'pdf':
         printable = [{c[0]: _csv(r.get(c[0])) for c in cols} for r in rows]
         if total:
             printable.append({c[0]: ('Total' if i == 0 else total.get(c[0], '')) for i, c in enumerate(cols)})
         company = request.company.settings.name or request.company.name
-        title = f'{company} · {REPORT_LABELS[key]} · {d1} / {d2}' + (' · ' + ' · '.join(applied) if applied else '')
+        title = f'{company} · {tr(REPORT_LABELS[key])} · {d1} / {d2}' + (' · ' + ' · '.join(applied) if applied else '')
         response = HttpResponse(pdf_report(title, cols, printable),
                                 content_type='application/pdf')
         response['Content-Disposition'] = f'attachment; filename="{key}-{d1}-{d2}.pdf"'
@@ -122,9 +128,9 @@ def report(request, key):
         from openpyxl import Workbook
         from openpyxl.styles import Font
         from openpyxl.utils import get_column_letter
-        book = Workbook(); sheet = book.active; sheet.title = 'Rapport'
+        book = Workbook(); sheet = book.active; sheet.title = tr('Rapport')
         if applied:
-            sheet.append(['Filtres', ' · '.join(applied)]); sheet.append([])
+            sheet.append([tr('Filtres'), ' · '.join(applied)]); sheet.append([])
         sheet.append([c[1] for c in cols])
         for cell in sheet[3 if applied else 1]:
             cell.font = Font(bold=True)
@@ -207,3 +213,10 @@ def annual(request):
         charts.append({'label': label, 'bars': [{'month': r['month'], 'value': r[key], 'x': 30+(r['month']-1)*44,
             'height': r[key]/maximum*130, 'y': 150-r[key]/maximum*130} for r in rows]})
     return render(request, 'stats/annual.html', {'year': year, 'rows': rows, 'charts': charts})
+
+
+def _doc_translator(request):
+    from apps.ui import i18n
+    from apps.ui.i18n_middleware import doc_language
+    catalog = i18n.catalog(doc_language(request))
+    return catalog or (lambda text: text)

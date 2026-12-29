@@ -23,7 +23,7 @@ def local_installation():
         raise PermissionDenied("Agency installation identity is required")
     installation = AgencyInstallation.objects.filter(pk=installation_id, revoked_at__isnull=True, state="READY").first()
     if installation is None:
-        raise PermissionDenied("Agency installation is not ready or has been revoked")
+        raise PermissionDenied("L’installation de l’agence n’est pas prête ou a été révoquée.")
     return installation
 
 
@@ -35,10 +35,10 @@ def require_branch_authority(company, branch):
     if agency_mode():
         installation = local_installation()
         if installation.company_id != company.pk or branch is None or installation.branch_id != branch.pk:
-            raise PermissionDenied("Resource is outside this agency's authority")
+            raise PermissionDenied("Cet élément ne relève pas de cette agence.")
         return installation
     if branch is not None and AgencyInstallation.objects.filter(company=company, branch=branch, revoked_at__isnull=True).exists():
-        raise PermissionDenied("Agency confirmation is required; retain the online request as pending")
+        raise PermissionDenied("Cette opération doit être confirmée par l’agence concernée ; la demande en ligne reste en attente.")
     return None
 
 

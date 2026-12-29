@@ -97,6 +97,16 @@ def _disable_users(company, identifiers):
         end_user_sessions(user, "ACCOUNT_DISABLED")
 
 
+def _granted(root, instance, pin):
+    """Modules of the verified current grant; an unreadable grant counts as everything."""
+    try:
+        current = json.loads(_read(root, "licence-grant.json"))
+        grant = verify_agency_grant(current, instance["company_id"], instance["branch_id"], instance["installation_id"], pin)
+        return set(grant["modules"])
+    except Exception:
+        return {None}
+
+
 def _synchronize(root, instance):
     company = _company(instance["company_id"])
     saved = json.loads(_read(root, "credential.json"))
@@ -130,8 +140,10 @@ def _synchronize(root, instance):
         if added:
             from apps.agency.module_refresh import refresh
             # Mixed removals and additions must not leave an old grant active on failure.
+            # A pure addition keeps it: it grants only part of the new entitlement, and
+            # removing it would lock the whole agency while the refresh runs.
             old_grant = root / "licence-grant.json"
-            if old_grant.exists():
+            if old_grant.exists() and not _granted(root, instance, pin) <= set(versions):
                 os.replace(old_grant, root / "licence-grant.before-refresh.json")
             # Deliver local edits before merging any existing cloud rows.
             if pending:

@@ -193,11 +193,11 @@ def revoke_support_session(actor, session_id):
 def deny_identity_changes(user=None):
     scope = current_scope()
     if scope is not None and scope.mode=="agency" and (user is None or getattr(user,"is_replica_reference",False)):
-        raise PermissionDenied("Manage agency accounts and role assignments in the company cloud")
+        raise PermissionDenied("Les comptes et les profils de l’agence se gèrent sur la société en ligne.")
     is_technical = (user is not None and scope is not None and scope.mode == "tenant"
                     and SupportAccess.objects.filter(user_id=user.pk).exists())
     if current_support() is not None or is_technical:
-        raise PermissionDenied("Support is read-only; account and permission changes require the Company Administrator")
+        raise PermissionDenied("L’assistance est en lecture seule : les comptes et les droits se modifient par l’administrateur de l’entreprise.")
 
 
 def record_support_request(access, request, status_code):

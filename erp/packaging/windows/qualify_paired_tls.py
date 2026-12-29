@@ -396,7 +396,10 @@ def qualify(instance_root,report_path,installer):
                 raise RuntimeError('Agency catalogue lacks Administration or inactive modules')
             phase('owner-mfa-catalogue-activation')
             activate_booking(offer,password)
-            if http(opener,'/comptabilite/')[0]!=403:raise RuntimeError('Unlicensed ACCOUNTING was not denied')
+            status=http(opener,'/comptabilite/')[0]
+            if status!=403:
+                print(json.dumps({'qualification':'unlicensed-accounting-status','status':status}),flush=True)
+                raise RuntimeError('Unlicensed ACCOUNTING was not denied')
             if http(opener,'/platform/')[0]!=404:raise RuntimeError('Cloud platform was exposed on agency')
             phase('background-tls-heartbeat-and-grant-refresh')
             deadline=time.monotonic()+180

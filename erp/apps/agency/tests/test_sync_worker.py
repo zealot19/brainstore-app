@@ -194,12 +194,38 @@ def test_undelivered_local_edits_block_module_refresh(licensed, monkeypatch):
     assert not (root / "state" / "replicated-modules.json").exists()
 
 
+def _old_grant(w, root, modules):
+    (root / "licence-grant.json").write_text(json.dumps({"signed": "old"}))
+    (root / "licence-grant.json").chmod(0o600)
+    new = w.verify_agency_grant.return_value
+    w.verify_agency_grant.side_effect = lambda document, *a: {"modules": modules} if document == {"signed": "old"} else new
+
+
 def test_failed_refresh_does_not_leave_the_old_grant_active(licensed):
     w, root, instance, versions, refresh = licensed
-    (root / "licence-grant.json").write_text(json.dumps({"signed": "old"}))
+    _old_grant(w, root, {"BOOKING": {}, "ACCOUNTING": {}})  # ACCOUNTING was withdrawn
     refresh.side_effect = RuntimeError("network")
     with pytest.raises(RuntimeError):
         w._synchronize(root, instance)
     assert not (root / "licence-grant.json").exists()
     assert (root / "licence-grant.before-refresh.json").exists()
     assert not (root / "state" / "replicated-modules.json").exists()
+
+
+def test_added_module_keeps_the_agency_open_during_refresh(licensed):
+    """The old grant only covers part of the new one: users keep working meanwhile."""
+    w, root, instance, versions, refresh = licensed
+    _old_grant(w, root, {"BOOKING": {}})
+    seen = []
+    refresh.side_effect = lambda *a: seen.append((root / "licence-grant.json").exists())
+    assert w._synchronize(root, instance)["state"] == "CONNECTED"
+    assert seen == [True] and not (root / "licence-grant.before-refresh.json").exists()
+
+
+def test_unreadable_old_grant_is_still_set_aside(licensed):
+    w, root, instance, versions, refresh = licensed
+    (root / "licence-grant.json").write_text("not json")
+    refresh.side_effect = RuntimeError("network")
+    with pytest.raises(RuntimeError):
+        w._synchronize(root, instance)
+    assert (root / "licence-grant.before-refresh.json").exists()

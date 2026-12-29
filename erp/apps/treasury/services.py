@@ -85,6 +85,17 @@ def require_session(user, t: Treasury):
     return s
 
 
+def receiving_account(desk, mode):
+    """Where money taken at a desk lands: cash in the till, Mobile Money and transfers on the
+    agency's own account of that kind (the main one first), else the till as before."""
+    kind = {"MOMO": Treasury.MOBILE_MONEY, "TRANSFER": Treasury.BANK}.get(mode)
+    if kind is None:
+        return desk
+    account = Treasury.objects.filter(company=desk.company, kind=kind, branch=desk.branch_id, active=True,
+                                      closed=False).order_by("-is_main", "code").first()
+    return account or desk
+
+
 @transaction.atomic
 def record_payment(company, source, obj, amount, mode, treasury, user, session=None, reference=""):
     if obj.company_id != company.pk or user.company_id != company.pk or (treasury and treasury.company_id != company.pk):
@@ -100,6 +111,7 @@ def record_payment(company, source, obj, amount, mode, treasury, user, session=N
         raise BusinessError("NO_OPEN_SESSION", caisse=treasury.code)
     session = current
     kw = {"ticket": obj} if source == "TICKET" else {"baggage": obj} if source == "BAGGAGE" else {"parcel": obj}
+    treasury = receiving_account(treasury, mode)
     return Payment.objects.create(company=company, source=source, session=session, treasury=treasury, amount=amount,
                                   mode=mode, reference=reference, user=user, **kw)
 
