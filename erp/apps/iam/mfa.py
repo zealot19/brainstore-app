@@ -54,6 +54,9 @@ def requires_mfa(user):
     if not user.is_authenticated:return False
     if MfaDevice.objects.filter(user=user,enabled_at__isnull=False).exists():return True
     if not getattr(settings,'REQUIRE_PRIVILEGED_MFA',True):return False
+    # A personal factor always counts; otherwise only where the General Administrator turned it on.
+    from apps.core.models import CompanySettings
+    if not CompanySettings.objects.filter(company_id=user.company_id,require_mfa=True).exists():return False
     if user.is_superuser or user.is_platform_operator:return True
     from apps.iam.services.privileges import effective
     sensitive={'validate','invalidate','approve','refund','reverse','close','reopen','open_close','close_day','restore','install','uninstall','licence','edit_privileges','apply'}

@@ -1,5 +1,15 @@
 {
 "exact": {
+"Vérification en deux étapes obligatoire": "Two-step verification required",
+"Obligatoire : les comptes à droits sensibles de cette entreprise saisissent un code à chaque connexion.": "Required: accounts with sensitive rights in this company enter a code at every sign-in.",
+"Facultative : seuls les utilisateurs qui l’ont activée eux-mêmes saisissent un code.": "Optional: only users who turned it on themselves enter a code.",
+"Rendre facultative": "Make optional",
+"Rendre obligatoire": "Make required",
+"Vérification en deux étapes de la plateforme": "Platform two-step verification",
+"Obligatoire pour les comptes de la plateforme.": "Required for platform accounts.",
+"Facultative pour les comptes de la plateforme.": "Optional for platform accounts.",
+"obligatoire": "required",
+"facultative": "optional",
 "Saisissez le jeton de synchronisation complet de l’entreprise, qui commence par BS1.": "Enter the complete company synchronization token beginning with BS1.",
 "Le jeton de synchronisation est incomplet.": "The synchronization token is incomplete.",
 "Description de fichier du téléchargement initial invalide.": "Invalid bootstrap file descriptor.",

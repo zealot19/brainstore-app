@@ -13,6 +13,7 @@ urlpatterns = [
     path("support/<uuid:pk>/revoke/", support_views.support_revoke, name="platform-support-revoke"),
     path("", control_views.companies, name="platform-home"),
     path("", control_views.companies, name="home"),
+    path("security/mfa/", control_views.platform_mfa, name="platform-mfa"),
     path("companies/new/", control_views.company_new, name="platform-company-new"),
     path("companies/jobs/<uuid:pk>/", control_views.company_job, name="platform-company-job"),
     path("companies/jobs/<uuid:pk>/retry/", control_views.company_retry, name="platform-company-retry"),

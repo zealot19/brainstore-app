@@ -13,7 +13,7 @@ class MfaTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.company=Company.objects.create(code='MFA')
-        CompanySettings.objects.create(company=cls.company,name='MFA',legal_name='MFA')
+        CompanySettings.objects.create(company=cls.company,name='MFA',legal_name='MFA',require_mfa=True)
         cls.branch=Branch.objects.create(company=cls.company,code='HQ',name='HQ',city='Douala')
         cls.user=User.objects.create(company=cls.company,username='secureadmin',work_email='secure@example.test',last_name='Admin',
             is_superuser=True,default_branch=cls.branch)

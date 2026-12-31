@@ -195,3 +195,23 @@ def test_generation_and_existing_code_forms_have_distinct_field_ids(owned_compan
         response=manage(request_for(general),tenant.pk)
     fields=Fields();fields.feed(response.content.decode())
     assert len(fields.ids)==len(set(fields.ids)), 'Field labels must point to a unique control'
+
+
+def test_general_switches_company_two_step_verification_off_by_default(owned_company):
+    from apps.tenancy.company_admin import manage
+    from apps.core.models import CompanySettings
+    from apps.iam.mfa import requires_mfa
+    general,tenant,scope,owner=owned_company
+    with tenant_scope(scope),override_settings(REQUIRE_PRIVILEGED_MFA=True):
+        assert not CompanySettings.objects.get(company=owner.company).require_mfa
+        assert not requires_mfa(owner)
+    with tenant_scope(TenantScope.control()),override_settings(ROOT_URLCONF="apps.tenancy.control_urls"):
+        assert "Rendre obligatoire".encode() in manage(request_for(general),tenant.pk).content
+        assert manage(request_for(general,"post",{"action":"mfa","required":"1"}),tenant.pk).status_code==302
+    with tenant_scope(scope),override_settings(REQUIRE_PRIVILEGED_MFA=True):
+        assert CompanySettings.objects.get(company=owner.company).require_mfa
+        assert requires_mfa(owner)
+    with tenant_scope(TenantScope.control()),override_settings(ROOT_URLCONF="apps.tenancy.control_urls"):
+        assert manage(request_for(general,"post",{"action":"mfa","required":"0"}),tenant.pk).status_code==302
+    with tenant_scope(scope):
+        assert not CompanySettings.objects.get(company=owner.company).require_mfa

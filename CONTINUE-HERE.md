@@ -406,5 +406,13 @@ whole-project acceptance remain unfinished. See the full handoff for details.
   permission errors are written in French (source language) with English in the
   catalogue. Remaining French in English mode is deliberate: SMS templates,
   proper names, the language switcher.
-- Not yet deployed (2026-12-29): committed locally, push to main waits for the
-  user's go (push deploys Railway and builds the installer).
+- Deployed 2026-12-29 (974704e): Railway live; installer run 52593564147 passed
+  every check, artifact agency-win64 18175702194 (expires 2027-01-12).
+- VPS (brainstoregroup.com, vmi3702350) deployed 2026-12-31 at 974704e; backup
+  /opt/brainstore/backups/pre-upgrade-20261231-0953.sql.gz. Provider IP conflict
+  persists (other host key SHA256:EXr80b...): never bypass strict host keys.
+  `genadmin` password set by the owner via /opt/brainstore/set-admin-password.sh.
+- Two-step verification is now off by default: `CompanySettings.require_mfa`
+  (core 0010), switched only by the General Administrator (platform home card for
+  the platform, company "Agences et licences" card per company). A personal
+  factor still counts. Not yet pushed/deployed.

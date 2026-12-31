@@ -105,9 +105,29 @@ def test_support_account_cannot_be_repurposed_or_use_normal_authentication(owned
 
 def test_opening_support_requires_general_mfa_when_privileged_mfa_is_enabled(owned_company):
     from django.test import override_settings
+    from apps.core.models import CompanySettings
     from apps.tenancy.support import open_support_session
     with tenant_scope(TenantScope.control()), override_settings(REQUIRE_PRIVILEGED_MFA=True), pytest.raises(PermissionDenied):
+        CompanySettings.objects.filter(company_id=owned_company[0].company_id).update(require_mfa=True)
         open_support_session(owned_company[0], owned_company[1], "Requires source MFA")
+
+
+def test_platform_mfa_is_off_by_default_and_switched_by_the_general_administrator(owned_company):
+    from django.test import override_settings
+    from apps.core.models import CompanySettings
+    from apps.iam.mfa import requires_mfa
+    from apps.tenancy.control_views import platform_mfa
+    from apps.tenancy.support import open_support_session
+    from apps.tenancy.tests.test_licence_issuance import request_for
+    general = owned_company[0]
+    with tenant_scope(TenantScope.control()), override_settings(REQUIRE_PRIVILEGED_MFA=True):
+        assert not requires_mfa(general)
+        assert open_support_session(general, owned_company[1], "No MFA required by default")
+    with tenant_scope(TenantScope.control()), override_settings(ROOT_URLCONF="apps.tenancy.control_urls"):
+        assert platform_mfa(request_for(general, "post", {"required": "1"})).status_code == 302
+    with tenant_scope(TenantScope.control()), override_settings(REQUIRE_PRIVILEGED_MFA=True):
+        assert CompanySettings.objects.get(company_id=general.company_id).require_mfa
+        assert requires_mfa(general)
 
 
 def test_support_browser_entry_is_explicit_scoped_and_revocable(owned_company):

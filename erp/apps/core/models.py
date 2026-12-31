@@ -76,6 +76,8 @@ class CompanySettings(models.Model):
                                                          validators=[MinValueValidator(1)])
     max_concurrent_sessions = models.PositiveSmallIntegerField("Sessions simultanées par utilisateur", default=3,
                                                                validators=[MinValueValidator(1)])
+    # Only the General Administrator switches it, from the platform console; off by default.
+    require_mfa = models.BooleanField("Vérification en deux étapes obligatoire", default=False)
     # Régionalisation
     default_language = models.CharField("Langue des documents imprimés", max_length=5, choices=LANGUAGES, default="fr-FR",
                                         help_text="Factures, bulletins, reçus, tickets et états imprimés sont édités dans cette "

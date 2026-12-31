@@ -38,8 +38,10 @@ def test_general_activation_requires_source_freeze_attestation(owned_company,tmp
 
 def test_general_activation_respects_privileged_mfa(owned_company,tmp_path):
     from apps.tenancy.adoption import activate_migration
+    from apps.core.models import CompanySettings
     general=owned_company[0]
     with override_settings(REQUIRE_PRIVILEGED_MFA=True),tenant_scope(TenantScope.control()),pytest.raises(PermissionDenied,match="MFA|verification"):
+        CompanySettings.objects.filter(company_id=general.company_id).update(require_mfa=True)
         activate_migration(tmp_path/"not-read.json",general,**options())
 
 

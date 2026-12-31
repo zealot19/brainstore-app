@@ -32,7 +32,26 @@ def general_only(view):
 @general_only
 def companies(request):
     page = Paginator(Tenant.objects.select_related("provisioning_job").order_by("-created_at"), 50).get_page(request.GET.get("page"))
-    return render(request, "tenancy/companies.html", {"page": page})
+    from apps.core.services.company import settings_for
+    return render(request, "tenancy/companies.html", {"page": page,
+                  "mfa_required": settings_for(request.user.company).require_mfa})
+
+
+@general_only
+@require_POST
+def platform_mfa(request):
+    """Two-step verification for the platform's own privileged accounts; off by default."""
+    from apps.audit.services import emit
+    from apps.core.services.company import settings_for
+    with transaction.atomic():
+        current = settings_for(request.user.company)
+        current.require_mfa = request.POST.get("required") == "1"
+        current.save(update_fields=["require_mfa"])
+        emit("ADMIN", "institutions", "attrib", obj=request.user, user=request.user, company=request.user.company,
+             security=True, label="Vérification en deux étapes de la plateforme : "
+             + ("obligatoire" if current.require_mfa else "facultative"))
+    messages.success(request, "Opération enregistrée.")
+    return redirect("platform-home")
 
 
 @general_only

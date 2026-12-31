@@ -108,6 +108,15 @@ def assign_company_licence(actor,tenant_id,module_code,key,branch_id=None):
         return info
 
 
+def set_company_mfa(actor,tenant_id,required):
+    require_general_admin(actor)
+    with selected_company(actor,tenant_id) as (tenant,company),db.atomic():
+        current=company.settings
+        current.require_mfa=bool(required)
+        current.save(update_fields=['require_mfa'])
+        _audit(company,actor,tenant,'company_mfa_on' if current.require_mfa else 'company_mfa_off')
+
+
 def is_company_owner(user,company):
     from .support import current_support
     scope=current_scope()
@@ -123,12 +132,15 @@ def manage(request,pk):
     agency_form = AgencyForm(request.POST if action == 'agency' else None)
     with selected_company(request.user,tenant.pk) as (_,company):
         page = licence_context(request, company)
+        page['mfa_required'] = company.settings.require_mfa
     from .licence_issuance import GenerateLicenceForm,generate_company_licence,saved_company_licences
     generation_form=GenerateLicenceForm(request.POST if action=='generate_licence' else None,rows=page['catalogue'])
     if request.method == 'POST':
         form = page['licence_form']
         try:
-            if action == 'agency' and agency_form.is_valid():
+            if action == 'mfa':
+                set_company_mfa(request.user, tenant.pk, request.POST.get('required') == '1')
+            elif action == 'agency' and agency_form.is_valid():
                 create_agency(request.user,tenant.pk,agency_form.cleaned_data)
             elif action == 'generate_licence' and generation_form.is_valid():
                 generate_company_licence(request.user,tenant.pk,generation_form.cleaned_data,

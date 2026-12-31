@@ -5,7 +5,6 @@ from datetime import timedelta
 import hashlib
 import secrets
 
-from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import DatabaseError
 from django.utils import timezone
@@ -46,8 +45,10 @@ def _source_authority(session):
         from apps.iam.models import MfaDevice
         if not MfaDevice.objects.filter(user=actor, generation=session.mfa_generation, enabled_at__isnull=False).exists():
             raise PermissionDenied("Source MFA assurance has been revoked")
-    elif getattr(settings, "REQUIRE_PRIVILEGED_MFA", True):
-        raise PermissionDenied("Source MFA assurance is required")
+    else:
+        from apps.iam.mfa import requires_mfa
+        if requires_mfa(actor):
+            raise PermissionDenied("Source MFA assurance is required")
     return actor
 
 
