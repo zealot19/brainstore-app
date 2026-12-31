@@ -94,7 +94,13 @@ case "${BRAINSTORE_MIGRATE:-}" in
     "") ;;
     control) python manage.py saas_migrate --control ;;
     all) python manage.py saas_migrate --control
-         python manage.py saas_migrate --all-tenants --backup-confirmed ;;
+         # Company schemas are altered with the provisioning account, given to this step only.
+         (
+             export PROVISION_POSTGRES_USER=brainstore_provisioner PROVISION_POSTGRES_PASSWORD="$provision_pw"
+             export PROVISION_POSTGRES_DB=postgres PROVISION_POSTGRES_HOST="$db_host" PROVISION_POSTGRES_PORT="$db_port"
+             export PROVISION_POSTGRES_SSLMODE="$POSTGRES_SSLMODE"
+             python manage.py saas_migrate --all-tenants --backup-confirmed
+         ) || exit 1 ;;
     *) echo "BRAINSTORE_MIGRATE must be control or all" >&2; exit 1 ;;
 esac
 
